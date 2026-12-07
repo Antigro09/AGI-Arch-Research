@@ -1,0 +1,271 @@
+{
+  "status": "PUBLIC_TIMING_BOUND_ONLY",
+  "small_check": {
+    "cases": 24,
+    "max_exact_minus_relaxed": 0.015624999999999972,
+    "panels": [
+      {
+        "layout": 0,
+        "family": 0,
+        "old": 0.1984375,
+        "timed": 0.27861328125,
+        "exact": 0.27861328125,
+        "states": 3553
+      },
+      {
+        "layout": 0,
+        "family": 2,
+        "old": 0.1984375,
+        "timed": 0.3153507939091435,
+        "exact": 0.31578482168692135,
+        "states": 3553
+      },
+      {
+        "layout": 1,
+        "family": 0,
+        "old": 0.125,
+        "timed": 0.218359375,
+        "exact": 0.218359375,
+        "states": 3553
+      },
+      {
+        "layout": 1,
+        "family": 2,
+        "old": 0.125,
+        "timed": 0.2613462094907407,
+        "exact": 0.2613462094907407,
+        "states": 3553
+      },
+      {
+        "layout": 2,
+        "family": 0,
+        "old": 0.29638671875,
+        "timed": 0.33203125,
+        "exact": 0.33203125,
+        "states": 3553
+      },
+      {
+        "layout": 2,
+        "family": 2,
+        "old": 0.29638671875,
+        "timed": 0.3568693938078703,
+        "exact": 0.3568693938078703,
+        "states": 3553
+      },
+      {
+        "layout": 3,
+        "family": 0,
+        "old": 0.125,
+        "timed": 0.163671875,
+        "exact": 0.163671875,
+        "states": 3553
+      },
+      {
+        "layout": 3,
+        "family": 2,
+        "old": 0.125,
+        "timed": 0.2032084147135417,
+        "exact": 0.2034769694010417,
+        "states": 3553
+      },
+      {
+        "layout": 4,
+        "family": 0,
+        "old": 0.21484375,
+        "timed": 0.26767578125,
+        "exact": 0.28271484375,
+        "states": 3553
+      },
+      {
+        "layout": 4,
+        "family": 2,
+        "old": 0.21484375,
+        "timed": 0.2936563562463831,
+        "exact": 0.3044184366861979,
+        "states": 3553
+      },
+      {
+        "layout": 5,
+        "family": 0,
+        "old": 0.1984375,
+        "timed": 0.25517578125,
+        "exact": 0.2619140625,
+        "states": 3553
+      },
+      {
+        "layout": 5,
+        "family": 2,
+        "old": 0.1984375,
+        "timed": 0.28790825737847225,
+        "exact": 0.29561677155671295,
+        "states": 3553
+      },
+      {
+        "layout": 6,
+        "family": 0,
+        "old": 0.1984375,
+        "timed": 0.25078125,
+        "exact": 0.25078125,
+        "states": 3553
+      },
+      {
+        "layout": 6,
+        "family": 2,
+        "old": 0.1984375,
+        "timed": 0.2768986454716435,
+        "exact": 0.2768986454716435,
+        "states": 3553
+      },
+      {
+        "layout": 7,
+        "family": 0,
+        "old": 0.1984375,
+        "timed": 0.28173828125,
+        "exact": 0.28173828125,
+        "states": 3553
+      },
+      {
+        "layout": 7,
+        "family": 2,
+        "old": 0.1984375,
+        "timed": 0.3215223524305556,
+        "exact": 0.3235240794994213,
+        "states": 3553
+      },
+      {
+        "layout": 8,
+        "family": 0,
+        "old": 0.1984375,
+        "timed": 0.29609375,
+        "exact": 0.29609375,
+        "states": 3553
+      },
+      {
+        "layout": 8,
+        "family": 2,
+        "old": 0.1984375,
+        "timed": 0.33931952582465275,
+        "exact": 0.34027687355324077,
+        "states": 3553
+      },
+      {
+        "layout": 9,
+        "family": 0,
+        "old": 0.1984375,
+        "timed": 0.2484375,
+        "exact": 0.2640625,
+        "states": 3553
+      },
+      {
+        "layout": 9,
+        "family": 2,
+        "old": 0.1984375,
+        "timed": 0.28101128472222225,
+        "exact": 0.29473741319444446,
+        "states": 3553
+      },
+      {
+        "layout": 10,
+        "family": 0,
+        "old": 0.125,
+        "timed": 0.2171875,
+        "exact": 0.2171875,
+        "states": 3553
+      },
+      {
+        "layout": 10,
+        "family": 2,
+        "old": 0.125,
+        "timed": 0.2622169777199074,
+        "exact": 0.2622169777199074,
+        "states": 3553
+      },
+      {
+        "layout": 11,
+        "family": 0,
+        "old": 0.1984375,
+        "timed": 0.2580078125,
+        "exact": 0.2626953125,
+        "states": 3553
+      },
+      {
+        "layout": 11,
+        "family": 2,
+        "old": 0.1984375,
+        "timed": 0.2925445556640625,
+        "exact": 0.2968414306640625,
+        "states": 3553
+      }
+    ],
+    "scope": "Actual-edge exact Bellman, stable and announced independent law replacement"
+  },
+  "family": {
+    "persistent": {
+      "layouts": 64,
+      "old_floor": 0.2106773376464843,
+      "timed_floor": 0.2773834228515625,
+      "beam_conditional": 0.3041666666666667,
+      "opt_conditional": 0.30026041666666675,
+      "bellman_states": 336425,
+      "tail_states": 93610,
+      "transition_checks": 1768792
+    },
+    "transfer": {
+      "layouts": 64,
+      "old_floor": 0.2833778381347656,
+      "timed_floor": 0.3277046203613282,
+      "beam_conditional": 0.35664062500000016,
+      "opt_conditional": 0.36334635416666683,
+      "bellman_states": 1075158,
+      "tail_states": 685860,
+      "transition_checks": 14157151
+    },
+    "switch": {
+      "layouts": 64,
+      "old_floor": 0.21842956542968744,
+      "timed_floor": 0.3817916016249946,
+      "beam_conditional": 0.4134568745183577,
+      "opt_conditional": 0.4114449203768701,
+      "bellman_states": 332099,
+      "tail_states": 91701,
+      "transition_checks": 1752121
+    }
+  },
+  "scope": "Optimistic finite mask Bellman; conditional expected cost; no new holdout; model-scoped, not realized-sample ceiling",
+  "intervals": {
+    "critical": 2.5344353478976283,
+    "coordinates": {
+      "persistent:beam_headroom": {
+        "mean": 0.02678324381510417,
+        "lower": 0.00786776851839938,
+        "upper": 0.045698719111808964
+      },
+      "persistent:opt_headroom": {
+        "mean": 0.022876993815104166,
+        "lower": 0.00826737965292661,
+        "upper": 0.03748660797728172
+      },
+      "transfer:beam_headroom": {
+        "mean": 0.02893600463867187,
+        "lower": 0.011237606940813646,
+        "upper": 0.046634402336530094
+      },
+      "transfer:opt_headroom": {
+        "mean": 0.03564173380533854,
+        "lower": 0.018330464972455846,
+        "upper": 0.05295300263822124
+      },
+      "switch:beam_headroom": {
+        "mean": 0.03166527289336321,
+        "lower": 0.016632595389672832,
+        "upper": 0.046697950397053586
+      },
+      "switch:opt_headroom": {
+        "mean": 0.02965331875187535,
+        "lower": 0.0192214659555988,
+        "upper": 0.0400851715481519
+      }
+    }
+  },
+  "verdict": "PUBLIC_EXPECTED_HEADROOM_UPPER_AT_OR_BELOW_MARGIN"
+}
