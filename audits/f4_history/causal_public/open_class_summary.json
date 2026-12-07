@@ -1,0 +1,1322 @@
+{
+  "status": "public development only",
+  "families": [
+    "persistent",
+    "transfer",
+    "switch"
+  ],
+  "cells": [
+    "fresh",
+    "stale",
+    "conflict",
+    "missing"
+  ],
+  "arms": [
+    "joint",
+    "single",
+    "independent",
+    "passive",
+    "always",
+    "horizon",
+    "budget",
+    "tempered",
+    "ensemble",
+    "robust",
+    "no_probe",
+    "reset_truth"
+  ],
+  "candidate": "robust",
+  "controls": [
+    "joint",
+    "single",
+    "independent",
+    "passive",
+    "always",
+    "horizon",
+    "budget",
+    "tempered",
+    "ensemble"
+  ],
+  "layoutsPerCell": 12,
+  "ticks": 24,
+  "kernelCount": 24,
+  "kernels": [
+    "rbf0.35",
+    "rbf0.7",
+    "rbf1.3",
+    "linear",
+    "polynomial",
+    "sat_x",
+    "sat_z",
+    "sat_diag",
+    "sat_anti",
+    "ratio_x",
+    "ratio_z",
+    "sin_x",
+    "sin_z",
+    "sin_diag",
+    "cos_anti",
+    "hinge_diag",
+    "hinge_anti",
+    "product",
+    "sat_x+ratio_z",
+    "sat_diag+sin_diag",
+    "ratio_x+hinge_diag",
+    "sin_z+hinge_anti",
+    "cos_anti+product",
+    "sat_anti+sin_x"
+  ],
+  "numericChecks": 3672,
+  "numericMaxError": 3.3584246494910985e-14,
+  "decisionRecords": 41472,
+  "simulatedDecisions": 34560,
+  "independentAccountingReplay": 41472,
+  "replayMaxNumericError": 2.220446049250313e-16,
+  "means": {
+    "persistent": {
+      "joint": {
+        "cost": 0.47569444444444464,
+        "quality": 0.5243055555555557,
+        "coverage": 0.9999999999999983
+      },
+      "single": {
+        "cost": 0.47569444444444464,
+        "quality": 0.5243055555555557,
+        "coverage": 0.9999999999999983
+      },
+      "independent": {
+        "cost": 0.47569444444444464,
+        "quality": 0.5243055555555557,
+        "coverage": 0.9999999999999983
+      },
+      "passive": {
+        "cost": 0.49999999999999917,
+        "quality": 0.49999999999999917,
+        "coverage": 0
+      },
+      "always": {
+        "cost": 0.30503472222222233,
+        "quality": 0.7282986111111106,
+        "coverage": 0.9999999999999983
+      },
+      "horizon": {
+        "cost": 0.3010416666666667,
+        "quality": 0.731770833333333,
+        "coverage": 0.9999999999999983
+      },
+      "budget": {
+        "cost": 0.29097222222222224,
+        "quality": 0.7413194444444438,
+        "coverage": 0.9999999999999983
+      },
+      "tempered": {
+        "cost": 0.3109375000000001,
+        "quality": 0.7213541666666662,
+        "coverage": 0.9999999999999983
+      },
+      "ensemble": {
+        "cost": 0.3083333333333334,
+        "quality": 0.723958333333333,
+        "coverage": 0.9999999999999983
+      },
+      "robust": {
+        "cost": 0.3065972222222223,
+        "quality": 0.7256944444444439,
+        "coverage": 0.9878472222222207
+      },
+      "no_probe": {
+        "cost": 0.47569444444444464,
+        "quality": 0.5243055555555557,
+        "coverage": 0.9999999999999983
+      },
+      "reset_truth": {
+        "cost": 0.3065972222222223,
+        "quality": 0.7256944444444439,
+        "coverage": 0.9878472222222207
+      }
+    },
+    "transfer": {
+      "joint": {
+        "cost": 0.5130208333333336,
+        "quality": 0.4869791666666668,
+        "coverage": 0.9999999999999983
+      },
+      "single": {
+        "cost": 0.5130208333333336,
+        "quality": 0.4869791666666668,
+        "coverage": 0.9999999999999983
+      },
+      "independent": {
+        "cost": 0.5130208333333336,
+        "quality": 0.4869791666666668,
+        "coverage": 0.9999999999999983
+      },
+      "passive": {
+        "cost": 0.49999999999999917,
+        "quality": 0.49999999999999917,
+        "coverage": 0
+      },
+      "always": {
+        "cost": 0.362326388888889,
+        "quality": 0.6710069444444442,
+        "coverage": 0.9999999999999983
+      },
+      "horizon": {
+        "cost": 0.3116319444444446,
+        "quality": 0.7213541666666662,
+        "coverage": 0.9999999999999983
+      },
+      "budget": {
+        "cost": 0.32048611111111125,
+        "quality": 0.7126736111111106,
+        "coverage": 0.9999999999999983
+      },
+      "tempered": {
+        "cost": 0.2996527777777779,
+        "quality": 0.7335069444444439,
+        "coverage": 0.9999999999999983
+      },
+      "ensemble": {
+        "cost": 0.30625000000000013,
+        "quality": 0.7265624999999996,
+        "coverage": 0.9999999999999983
+      },
+      "robust": {
+        "cost": 0.2961805555555555,
+        "quality": 0.7369791666666664,
+        "coverage": 0.9479166666666653
+      },
+      "no_probe": {
+        "cost": 0.5130208333333336,
+        "quality": 0.4869791666666668,
+        "coverage": 0.9999999999999983
+      },
+      "reset_truth": {
+        "cost": 0.2961805555555555,
+        "quality": 0.7369791666666664,
+        "coverage": 0.9479166666666653
+      }
+    },
+    "switch": {
+      "joint": {
+        "cost": 0.513888888888889,
+        "quality": 0.4861111111111112,
+        "coverage": 0.9999999999999983
+      },
+      "single": {
+        "cost": 0.513888888888889,
+        "quality": 0.4861111111111112,
+        "coverage": 0.9999999999999983
+      },
+      "independent": {
+        "cost": 0.513888888888889,
+        "quality": 0.4861111111111112,
+        "coverage": 0.9999999999999983
+      },
+      "passive": {
+        "cost": 0.49999999999999917,
+        "quality": 0.49999999999999917,
+        "coverage": 0
+      },
+      "always": {
+        "cost": 0.45173611111111134,
+        "quality": 0.5815972222222222,
+        "coverage": 0.9999999999999983
+      },
+      "horizon": {
+        "cost": 0.44305555555555576,
+        "quality": 0.5902777777777778,
+        "coverage": 0.9999999999999983
+      },
+      "budget": {
+        "cost": 0.424826388888889,
+        "quality": 0.6085069444444443,
+        "coverage": 0.9999999999999983
+      },
+      "tempered": {
+        "cost": 0.4178819444444446,
+        "quality": 0.6154513888888888,
+        "coverage": 0.9999999999999983
+      },
+      "ensemble": {
+        "cost": 0.409201388888889,
+        "quality": 0.6241319444444443,
+        "coverage": 0.9999999999999983
+      },
+      "robust": {
+        "cost": 0.413107638888889,
+        "quality": 0.6202256944444443,
+        "coverage": 0.9869791666666653
+      },
+      "no_probe": {
+        "cost": 0.513888888888889,
+        "quality": 0.4861111111111112,
+        "coverage": 0.9999999999999983
+      },
+      "reset_truth": {
+        "cost": 0.40963541666666686,
+        "quality": 0.6236979166666666,
+        "coverage": 0.9921874999999986
+      }
+    }
+  },
+  "strongest": {
+    "persistent": {
+      "arm": "budget",
+      "cost": 0.29097222222222224,
+      "candidate": 0.3065972222222223,
+      "benefit": -0.015625000000000056,
+      "oracleFloor": 0,
+      "comparisons": [
+        {
+          "family": "persistent",
+          "control": "budget",
+          "metric": "cost",
+          "mean": -0.01562500000000006,
+          "se": 0.02344188370900684,
+          "lower": -0.08289930555555568,
+          "upper": 0.051649305555555566
+        },
+        {
+          "family": "persistent",
+          "control": "budget",
+          "metric": "quality",
+          "mean": -0.015624999999999917,
+          "se": 0.023441883709006742,
+          "lower": -0.08289930555555526,
+          "upper": 0.05164930555555543
+        },
+        {
+          "family": "persistent",
+          "control": "budget",
+          "metric": "coverage",
+          "mean": -0.012152777777777735,
+          "se": 0.0058524293616600675,
+          "lower": -0.028948276211521365,
+          "upper": 0.004642720655965896
+        }
+      ]
+    },
+    "transfer": {
+      "arm": "tempered",
+      "cost": 0.2996527777777779,
+      "candidate": 0.2961805555555555,
+      "benefit": 0.0034722222222223764,
+      "oracleFloor": 0,
+      "comparisons": [
+        {
+          "family": "transfer",
+          "control": "tempered",
+          "metric": "cost",
+          "mean": 0.0034722222222222676,
+          "se": 0.013770008908577817,
+          "lower": -0.036045412039501255,
+          "upper": 0.042989856483945786
+        },
+        {
+          "family": "transfer",
+          "control": "tempered",
+          "metric": "quality",
+          "mean": 0.0034722222222222467,
+          "se": 0.013770008908577776,
+          "lower": -0.03604541203950115,
+          "upper": 0.04298985648394564
+        },
+        {
+          "family": "transfer",
+          "control": "tempered",
+          "metric": "coverage",
+          "mean": -0.05208333333333315,
+          "se": 0.011029927531348538,
+          "lower": -0.08373738998725613,
+          "upper": -0.020429276679410156
+        }
+      ]
+    },
+    "switch": {
+      "arm": "ensemble",
+      "cost": 0.409201388888889,
+      "candidate": 0.413107638888889,
+      "benefit": -0.00390625,
+      "oracleFloor": 0,
+      "comparisons": [
+        {
+          "family": "switch",
+          "control": "ensemble",
+          "metric": "cost",
+          "mean": -0.0039062499999999814,
+          "se": 0.01199605268468253,
+          "lower": -0.03833292508242095,
+          "upper": 0.030520425082420987
+        },
+        {
+          "family": "switch",
+          "control": "ensemble",
+          "metric": "quality",
+          "mean": -0.003906249999999991,
+          "se": 0.01199605268468247,
+          "lower": -0.038332925082420796,
+          "upper": 0.030520425082420814
+        },
+        {
+          "family": "switch",
+          "control": "ensemble",
+          "metric": "coverage",
+          "mean": -0.013020833333333287,
+          "se": 0.003173290603359064,
+          "lower": -0.022127649334853144,
+          "upper": -0.00391401733181343
+        }
+      ]
+    }
+  },
+  "operations": {
+    "persistent": {
+      "joint": {
+        "query_evals": 9216,
+        "quadrature": 46080,
+        "component_ops": 1105920
+      },
+      "single": {
+        "query_evals": 9216,
+        "quadrature": 46080,
+        "component_ops": 1105920
+      },
+      "independent": {
+        "query_evals": 9216,
+        "quadrature": 46080,
+        "component_ops": 1105920
+      },
+      "passive": {
+        "query_evals": 0,
+        "quadrature": 0,
+        "component_ops": 0
+      },
+      "always": {
+        "query_evals": 1536,
+        "quadrature": 7680,
+        "component_ops": 184320
+      },
+      "horizon": {
+        "query_evals": 3224,
+        "quadrature": 16120,
+        "component_ops": 386880
+      },
+      "budget": {
+        "query_evals": 3720,
+        "quadrature": 18600,
+        "component_ops": 446400
+      },
+      "tempered": {
+        "query_evals": 3744,
+        "quadrature": 18720,
+        "component_ops": 449280
+      },
+      "ensemble": {
+        "query_evals": 3632,
+        "quadrature": 18160,
+        "component_ops": 871680
+      },
+      "robust": {
+        "query_evals": 3928,
+        "quadrature": 19640,
+        "component_ops": 942720
+      },
+      "no_probe": {
+        "query_evals": 0,
+        "quadrature": 0,
+        "component_ops": 0
+      },
+      "reset_truth": {
+        "query_evals": 3928,
+        "quadrature": 19640,
+        "component_ops": 942720
+      }
+    },
+    "transfer": {
+      "joint": {
+        "query_evals": 9216,
+        "quadrature": 46080,
+        "component_ops": 1105920
+      },
+      "single": {
+        "query_evals": 9216,
+        "quadrature": 46080,
+        "component_ops": 1105920
+      },
+      "independent": {
+        "query_evals": 9216,
+        "quadrature": 46080,
+        "component_ops": 1105920
+      },
+      "passive": {
+        "query_evals": 0,
+        "quadrature": 0,
+        "component_ops": 0
+      },
+      "always": {
+        "query_evals": 1536,
+        "quadrature": 7680,
+        "component_ops": 184320
+      },
+      "horizon": {
+        "query_evals": 2976,
+        "quadrature": 14880,
+        "component_ops": 357120
+      },
+      "budget": {
+        "query_evals": 3096,
+        "quadrature": 15480,
+        "component_ops": 371520
+      },
+      "tempered": {
+        "query_evals": 3464,
+        "quadrature": 17320,
+        "component_ops": 415680
+      },
+      "ensemble": {
+        "query_evals": 3512,
+        "quadrature": 17560,
+        "component_ops": 842880
+      },
+      "robust": {
+        "query_evals": 3672,
+        "quadrature": 18360,
+        "component_ops": 881280
+      },
+      "no_probe": {
+        "query_evals": 0,
+        "quadrature": 0,
+        "component_ops": 0
+      },
+      "reset_truth": {
+        "query_evals": 3672,
+        "quadrature": 18360,
+        "component_ops": 881280
+      }
+    },
+    "switch": {
+      "joint": {
+        "query_evals": 9216,
+        "quadrature": 46080,
+        "component_ops": 1105920
+      },
+      "single": {
+        "query_evals": 9216,
+        "quadrature": 46080,
+        "component_ops": 1105920
+      },
+      "independent": {
+        "query_evals": 9216,
+        "quadrature": 46080,
+        "component_ops": 1105920
+      },
+      "passive": {
+        "query_evals": 0,
+        "quadrature": 0,
+        "component_ops": 0
+      },
+      "always": {
+        "query_evals": 1536,
+        "quadrature": 7680,
+        "component_ops": 272640
+      },
+      "horizon": {
+        "query_evals": 2568,
+        "quadrature": 12840,
+        "component_ops": 592320
+      },
+      "budget": {
+        "query_evals": 2992,
+        "quadrature": 14960,
+        "component_ops": 730560
+      },
+      "tempered": {
+        "query_evals": 3456,
+        "quadrature": 17280,
+        "component_ops": 880320
+      },
+      "ensemble": {
+        "query_evals": 3280,
+        "quadrature": 16400,
+        "component_ops": 1662720
+      },
+      "robust": {
+        "query_evals": 3400,
+        "quadrature": 17000,
+        "component_ops": 1735680
+      },
+      "no_probe": {
+        "query_evals": 0,
+        "quadrature": 0,
+        "component_ops": 0
+      },
+      "reset_truth": {
+        "query_evals": 3032,
+        "quadrature": 15160,
+        "component_ops": 1372800
+      }
+    }
+  },
+  "diagnostics": {
+    "persistent": {
+      "matchedChargeMaskedCost": 0.5305555555555556,
+      "swappedReplyHistoryCost": 0.7605902777777778
+    },
+    "transfer": {
+      "matchedChargeMaskedCost": 0.5383680555555556,
+      "swappedReplyHistoryCost": 0.7684027777777778
+    },
+    "switch": {
+      "matchedChargeMaskedCost": 0.5420138888888889,
+      "swappedReplyHistoryCost": 0.6539930555555555
+    }
+  },
+  "descriptiveBootstrap": {
+    "draws": 2500,
+    "critical": 2.869833601712967,
+    "comparisons": [
+      {
+        "family": "persistent",
+        "control": "joint",
+        "metric": "cost",
+        "mean": 0.16909722222222237,
+        "se": 0.03463522877534415,
+        "lower": 0.06969987887972388,
+        "upper": 0.26849456556472084
+      },
+      {
+        "family": "persistent",
+        "control": "joint",
+        "metric": "quality",
+        "mean": 0.20138888888888826,
+        "se": 0.03459770919919703,
+        "lower": 0.10209922048673879,
+        "upper": 0.3006785572910377
+      },
+      {
+        "family": "persistent",
+        "control": "joint",
+        "metric": "coverage",
+        "mean": -0.012152777777777735,
+        "se": 0.0058524293616600675,
+        "lower": -0.028948276211521365,
+        "upper": 0.004642720655965896
+      },
+      {
+        "family": "persistent",
+        "control": "single",
+        "metric": "cost",
+        "mean": 0.16909722222222237,
+        "se": 0.03463522877534415,
+        "lower": 0.06969987887972388,
+        "upper": 0.26849456556472084
+      },
+      {
+        "family": "persistent",
+        "control": "single",
+        "metric": "quality",
+        "mean": 0.20138888888888826,
+        "se": 0.03459770919919703,
+        "lower": 0.10209922048673879,
+        "upper": 0.3006785572910377
+      },
+      {
+        "family": "persistent",
+        "control": "single",
+        "metric": "coverage",
+        "mean": -0.012152777777777735,
+        "se": 0.0058524293616600675,
+        "lower": -0.028948276211521365,
+        "upper": 0.004642720655965896
+      },
+      {
+        "family": "persistent",
+        "control": "independent",
+        "metric": "cost",
+        "mean": 0.16909722222222237,
+        "se": 0.03463522877534415,
+        "lower": 0.06969987887972388,
+        "upper": 0.26849456556472084
+      },
+      {
+        "family": "persistent",
+        "control": "independent",
+        "metric": "quality",
+        "mean": 0.20138888888888826,
+        "se": 0.03459770919919703,
+        "lower": 0.10209922048673879,
+        "upper": 0.3006785572910377
+      },
+      {
+        "family": "persistent",
+        "control": "independent",
+        "metric": "coverage",
+        "mean": -0.012152777777777735,
+        "se": 0.0058524293616600675,
+        "lower": -0.028948276211521365,
+        "upper": 0.004642720655965896
+      },
+      {
+        "family": "persistent",
+        "control": "passive",
+        "metric": "cost",
+        "mean": 0.19340277777777695,
+        "se": 0.03415966312078934,
+        "lower": 0.09537022873054049,
+        "upper": 0.2914353268250134
+      },
+      {
+        "family": "persistent",
+        "control": "passive",
+        "metric": "quality",
+        "mean": 0.22569444444444473,
+        "se": 0.0340106217058544,
+        "lower": 0.12808961945783537,
+        "upper": 0.3232992694310541
+      },
+      {
+        "family": "persistent",
+        "control": "passive",
+        "metric": "coverage",
+        "mean": 0.9878472222222207,
+        "se": 0.005852429361660067,
+        "lower": 0.971051723788477,
+        "upper": 1.0046427206559643
+      },
+      {
+        "family": "persistent",
+        "control": "always",
+        "metric": "cost",
+        "mean": -0.0015625000000000222,
+        "se": 0.03159674526502048,
+        "lower": -0.09223990126632088,
+        "upper": 0.08911490126632084
+      },
+      {
+        "family": "persistent",
+        "control": "always",
+        "metric": "quality",
+        "mean": -0.002604166666666625,
+        "se": 0.031625869811104254,
+        "lower": -0.09336515053397333,
+        "upper": 0.08815681720064007
+      },
+      {
+        "family": "persistent",
+        "control": "always",
+        "metric": "coverage",
+        "mean": -0.012152777777777735,
+        "se": 0.0058524293616600675,
+        "lower": -0.028948276211521365,
+        "upper": 0.004642720655965896
+      },
+      {
+        "family": "persistent",
+        "control": "horizon",
+        "metric": "cost",
+        "mean": -0.005555555555555594,
+        "se": 0.021082137006755406,
+        "lower": -0.06605778073345869,
+        "upper": 0.0549466696223475
+      },
+      {
+        "family": "persistent",
+        "control": "horizon",
+        "metric": "quality",
+        "mean": -0.0060763888888888395,
+        "se": 0.02105736290332855,
+        "lower": -0.06650751651232523,
+        "upper": 0.054354738734547554
+      },
+      {
+        "family": "persistent",
+        "control": "horizon",
+        "metric": "coverage",
+        "mean": -0.012152777777777735,
+        "se": 0.0058524293616600675,
+        "lower": -0.028948276211521365,
+        "upper": 0.004642720655965896
+      },
+      {
+        "family": "persistent",
+        "control": "budget",
+        "metric": "cost",
+        "mean": -0.01562500000000006,
+        "se": 0.02344188370900684,
+        "lower": -0.08289930555555568,
+        "upper": 0.051649305555555566
+      },
+      {
+        "family": "persistent",
+        "control": "budget",
+        "metric": "quality",
+        "mean": -0.015624999999999917,
+        "se": 0.023441883709006742,
+        "lower": -0.08289930555555526,
+        "upper": 0.05164930555555543
+      },
+      {
+        "family": "persistent",
+        "control": "budget",
+        "metric": "coverage",
+        "mean": -0.012152777777777735,
+        "se": 0.0058524293616600675,
+        "lower": -0.028948276211521365,
+        "upper": 0.004642720655965896
+      },
+      {
+        "family": "persistent",
+        "control": "tempered",
+        "metric": "cost",
+        "mean": 0.004340277777777786,
+        "se": 0.010781820555748124,
+        "lower": -0.026601753140747753,
+        "upper": 0.035282308696303326
+      },
+      {
+        "family": "persistent",
+        "control": "tempered",
+        "metric": "quality",
+        "mean": 0.004340277777777781,
+        "se": 0.010781820555748072,
+        "lower": -0.02660175314074761,
+        "upper": 0.03528230869630317
+      },
+      {
+        "family": "persistent",
+        "control": "tempered",
+        "metric": "coverage",
+        "mean": -0.012152777777777735,
+        "se": 0.0058524293616600675,
+        "lower": -0.028948276211521365,
+        "upper": 0.004642720655965896
+      },
+      {
+        "family": "persistent",
+        "control": "ensemble",
+        "metric": "cost",
+        "mean": 0.001736111111111105,
+        "se": 0.00609327559737878,
+        "lower": -0.015750575942744167,
+        "upper": 0.019222798164966377
+      },
+      {
+        "family": "persistent",
+        "control": "ensemble",
+        "metric": "quality",
+        "mean": 0.0017361111111111234,
+        "se": 0.006093275597378758,
+        "lower": -0.015750575942744087,
+        "upper": 0.01922279816496633
+      },
+      {
+        "family": "persistent",
+        "control": "ensemble",
+        "metric": "coverage",
+        "mean": -0.012152777777777735,
+        "se": 0.0058524293616600675,
+        "lower": -0.028948276211521365,
+        "upper": 0.004642720655965896
+      },
+      {
+        "family": "transfer",
+        "control": "joint",
+        "metric": "cost",
+        "mean": 0.21684027777777795,
+        "se": 0.024677606557302615,
+        "lower": 0.14601965326977867,
+        "upper": 0.28766090228577723
+      },
+      {
+        "family": "transfer",
+        "control": "joint",
+        "metric": "quality",
+        "mean": 0.24999999999999925,
+        "se": 0.024663667746991833,
+        "lower": 0.17921937755819772,
+        "upper": 0.3207806224418008
+      },
+      {
+        "family": "transfer",
+        "control": "joint",
+        "metric": "coverage",
+        "mean": -0.05208333333333315,
+        "se": 0.011029927531348538,
+        "lower": -0.08373738998725613,
+        "upper": -0.020429276679410156
+      },
+      {
+        "family": "transfer",
+        "control": "single",
+        "metric": "cost",
+        "mean": 0.21684027777777795,
+        "se": 0.024677606557302615,
+        "lower": 0.14601965326977867,
+        "upper": 0.28766090228577723
+      },
+      {
+        "family": "transfer",
+        "control": "single",
+        "metric": "quality",
+        "mean": 0.24999999999999925,
+        "se": 0.024663667746991833,
+        "lower": 0.17921937755819772,
+        "upper": 0.3207806224418008
+      },
+      {
+        "family": "transfer",
+        "control": "single",
+        "metric": "coverage",
+        "mean": -0.05208333333333315,
+        "se": 0.011029927531348538,
+        "lower": -0.08373738998725613,
+        "upper": -0.020429276679410156
+      },
+      {
+        "family": "transfer",
+        "control": "independent",
+        "metric": "cost",
+        "mean": 0.21684027777777795,
+        "se": 0.024677606557302615,
+        "lower": 0.14601965326977867,
+        "upper": 0.28766090228577723
+      },
+      {
+        "family": "transfer",
+        "control": "independent",
+        "metric": "quality",
+        "mean": 0.24999999999999925,
+        "se": 0.024663667746991833,
+        "lower": 0.17921937755819772,
+        "upper": 0.3207806224418008
+      },
+      {
+        "family": "transfer",
+        "control": "independent",
+        "metric": "coverage",
+        "mean": -0.05208333333333315,
+        "se": 0.011029927531348538,
+        "lower": -0.08373738998725613,
+        "upper": -0.020429276679410156
+      },
+      {
+        "family": "transfer",
+        "control": "passive",
+        "metric": "cost",
+        "mean": 0.20381944444444366,
+        "se": 0.019185688116596062,
+        "lower": 0.14875971201545113,
+        "upper": 0.2588791768734362
+      },
+      {
+        "family": "transfer",
+        "control": "passive",
+        "metric": "quality",
+        "mean": 0.23697916666666693,
+        "se": 0.019174187767313472,
+        "lower": 0.181952438326477,
+        "upper": 0.29200589500685686
+      },
+      {
+        "family": "transfer",
+        "control": "passive",
+        "metric": "coverage",
+        "mean": 0.9479166666666653,
+        "se": 0.01102992753134854,
+        "lower": 0.9162626100127423,
+        "upper": 0.9795707233205883
+      },
+      {
+        "family": "transfer",
+        "control": "always",
+        "metric": "cost",
+        "mean": 0.06614583333333342,
+        "se": 0.022611351439264616,
+        "lower": 0.001255017192790961,
+        "upper": 0.1310366494738759
+      },
+      {
+        "family": "transfer",
+        "control": "always",
+        "metric": "quality",
+        "mean": 0.06597222222222203,
+        "se": 0.02264217109193485,
+        "lower": 0.0009929588068534195,
+        "upper": 0.13095148563759063
+      },
+      {
+        "family": "transfer",
+        "control": "always",
+        "metric": "coverage",
+        "mean": -0.05208333333333315,
+        "se": 0.011029927531348538,
+        "lower": -0.08373738998725613,
+        "upper": -0.020429276679410156
+      },
+      {
+        "family": "transfer",
+        "control": "horizon",
+        "metric": "cost",
+        "mean": 0.01545138888888894,
+        "se": 0.016386049740168062,
+        "lower": -0.031573847254785396,
+        "upper": 0.06247662503256327
+      },
+      {
+        "family": "transfer",
+        "control": "horizon",
+        "metric": "quality",
+        "mean": 0.015624999999999981,
+        "se": 0.01652003043955741,
+        "lower": -0.031784738456762905,
+        "upper": 0.06303473845676287
+      },
+      {
+        "family": "transfer",
+        "control": "horizon",
+        "metric": "coverage",
+        "mean": -0.05208333333333315,
+        "se": 0.011029927531348538,
+        "lower": -0.08373738998725613,
+        "upper": -0.020429276679410156
+      },
+      {
+        "family": "transfer",
+        "control": "budget",
+        "metric": "cost",
+        "mean": 0.02430555555555561,
+        "se": 0.014396881067916284,
+        "lower": -0.0170110974930158,
+        "upper": 0.06562220860412703
+      },
+      {
+        "family": "transfer",
+        "control": "budget",
+        "metric": "quality",
+        "mean": 0.024305555555555507,
+        "se": 0.014440209776504231,
+        "lower": -0.017135443676840428,
+        "upper": 0.06574655478795144
+      },
+      {
+        "family": "transfer",
+        "control": "budget",
+        "metric": "coverage",
+        "mean": -0.05208333333333315,
+        "se": 0.011029927531348538,
+        "lower": -0.08373738998725613,
+        "upper": -0.020429276679410156
+      },
+      {
+        "family": "transfer",
+        "control": "tempered",
+        "metric": "cost",
+        "mean": 0.0034722222222222676,
+        "se": 0.013770008908577817,
+        "lower": -0.036045412039501255,
+        "upper": 0.042989856483945786
+      },
+      {
+        "family": "transfer",
+        "control": "tempered",
+        "metric": "quality",
+        "mean": 0.0034722222222222467,
+        "se": 0.013770008908577776,
+        "lower": -0.03604541203950115,
+        "upper": 0.04298985648394564
+      },
+      {
+        "family": "transfer",
+        "control": "tempered",
+        "metric": "coverage",
+        "mean": -0.05208333333333315,
+        "se": 0.011029927531348538,
+        "lower": -0.08373738998725613,
+        "upper": -0.020429276679410156
+      },
+      {
+        "family": "transfer",
+        "control": "ensemble",
+        "metric": "cost",
+        "mean": 0.010069444444444513,
+        "se": 0.0096832507153531,
+        "lower": -0.017719873832286938,
+        "upper": 0.03785876272117596
+      },
+      {
+        "family": "transfer",
+        "control": "ensemble",
+        "metric": "quality",
+        "mean": 0.010416666666666666,
+        "se": 0.009722785878321583,
+        "lower": -0.017486110949200932,
+        "upper": 0.03831944428253427
+      },
+      {
+        "family": "transfer",
+        "control": "ensemble",
+        "metric": "coverage",
+        "mean": -0.05208333333333315,
+        "se": 0.011029927531348538,
+        "lower": -0.08373738998725613,
+        "upper": -0.020429276679410156
+      },
+      {
+        "family": "switch",
+        "control": "joint",
+        "metric": "cost",
+        "mean": 0.10078125,
+        "se": 0.026333005750204,
+        "lower": 0.025209905263963786,
+        "upper": 0.1763525947360362
+      },
+      {
+        "family": "switch",
+        "control": "joint",
+        "metric": "quality",
+        "mean": 0.13411458333333307,
+        "se": 0.02633300575020399,
+        "lower": 0.05854323859729689,
+        "upper": 0.20968592806936925
+      },
+      {
+        "family": "switch",
+        "control": "joint",
+        "metric": "coverage",
+        "mean": -0.013020833333333287,
+        "se": 0.003173290603359064,
+        "lower": -0.022127649334853144,
+        "upper": -0.00391401733181343
+      },
+      {
+        "family": "switch",
+        "control": "single",
+        "metric": "cost",
+        "mean": 0.10078125,
+        "se": 0.026333005750204,
+        "lower": 0.025209905263963786,
+        "upper": 0.1763525947360362
+      },
+      {
+        "family": "switch",
+        "control": "single",
+        "metric": "quality",
+        "mean": 0.13411458333333307,
+        "se": 0.02633300575020399,
+        "lower": 0.05854323859729689,
+        "upper": 0.20968592806936925
+      },
+      {
+        "family": "switch",
+        "control": "single",
+        "metric": "coverage",
+        "mean": -0.013020833333333287,
+        "se": 0.003173290603359064,
+        "lower": -0.022127649334853144,
+        "upper": -0.00391401733181343
+      },
+      {
+        "family": "switch",
+        "control": "independent",
+        "metric": "cost",
+        "mean": 0.10078125,
+        "se": 0.026333005750204,
+        "lower": 0.025209905263963786,
+        "upper": 0.1763525947360362
+      },
+      {
+        "family": "switch",
+        "control": "independent",
+        "metric": "quality",
+        "mean": 0.13411458333333307,
+        "se": 0.02633300575020399,
+        "lower": 0.05854323859729689,
+        "upper": 0.20968592806936925
+      },
+      {
+        "family": "switch",
+        "control": "independent",
+        "metric": "coverage",
+        "mean": -0.013020833333333287,
+        "se": 0.003173290603359064,
+        "lower": -0.022127649334853144,
+        "upper": -0.00391401733181343
+      },
+      {
+        "family": "switch",
+        "control": "passive",
+        "metric": "cost",
+        "mean": 0.08689236111111022,
+        "se": 0.013816568141042049,
+        "lower": 0.04724110959959089,
+        "upper": 0.12654361262262956
+      },
+      {
+        "family": "switch",
+        "control": "passive",
+        "metric": "quality",
+        "mean": 0.12022569444444507,
+        "se": 0.013816568141041995,
+        "lower": 0.0805744429329259,
+        "upper": 0.15987694595596424
+      },
+      {
+        "family": "switch",
+        "control": "passive",
+        "metric": "coverage",
+        "mean": 0.9869791666666653,
+        "se": 0.003173290603359064,
+        "lower": 0.9778723506651454,
+        "upper": 0.9960859826681852
+      },
+      {
+        "family": "switch",
+        "control": "always",
+        "metric": "cost",
+        "mean": 0.03862847222222232,
+        "se": 0.017100213742410525,
+        "lower": -0.010446295772221247,
+        "upper": 0.0877032402166659
+      },
+      {
+        "family": "switch",
+        "control": "always",
+        "metric": "quality",
+        "mean": 0.03862847222222208,
+        "se": 0.017100213742410456,
+        "lower": -0.010446295772221295,
+        "upper": 0.08770324021666545
+      },
+      {
+        "family": "switch",
+        "control": "always",
+        "metric": "coverage",
+        "mean": -0.013020833333333287,
+        "se": 0.003173290603359064,
+        "lower": -0.022127649334853144,
+        "upper": -0.00391401733181343
+      },
+      {
+        "family": "switch",
+        "control": "horizon",
+        "metric": "cost",
+        "mean": 0.0299479166666667,
+        "se": 0.017593827745909528,
+        "lower": -0.020543441381294374,
+        "upper": 0.08043927471462778
+      },
+      {
+        "family": "switch",
+        "control": "horizon",
+        "metric": "quality",
+        "mean": 0.029947916666666564,
+        "se": 0.017593827745909466,
+        "lower": -0.02054344138129433,
+        "upper": 0.08043927471462746
+      },
+      {
+        "family": "switch",
+        "control": "horizon",
+        "metric": "coverage",
+        "mean": -0.013020833333333287,
+        "se": 0.003173290603359064,
+        "lower": -0.022127649334853144,
+        "upper": -0.00391401733181343
+      },
+      {
+        "family": "switch",
+        "control": "budget",
+        "metric": "cost",
+        "mean": 0.011718750000000005,
+        "se": 0.012711363404498379,
+        "lower": -0.024760747821813978,
+        "upper": 0.04819824782181399
+      },
+      {
+        "family": "switch",
+        "control": "budget",
+        "metric": "quality",
+        "mean": 0.011718749999999964,
+        "se": 0.012711363404498334,
+        "lower": -0.024760747821813887,
+        "upper": 0.04819824782181382
+      },
+      {
+        "family": "switch",
+        "control": "budget",
+        "metric": "coverage",
+        "mean": -0.013020833333333287,
+        "se": 0.003173290603359064,
+        "lower": -0.022127649334853144,
+        "upper": -0.00391401733181343
+      },
+      {
+        "family": "switch",
+        "control": "tempered",
+        "metric": "cost",
+        "mean": 0.004774305555555557,
+        "se": 0.015814017872023044,
+        "lower": -0.04060929431166556,
+        "upper": 0.05015790542277668
+      },
+      {
+        "family": "switch",
+        "control": "tempered",
+        "metric": "quality",
+        "mean": 0.004774305555555534,
+        "se": 0.01581401787202298,
+        "lower": -0.040609294311665406,
+        "upper": 0.05015790542277647
+      },
+      {
+        "family": "switch",
+        "control": "tempered",
+        "metric": "coverage",
+        "mean": -0.013020833333333287,
+        "se": 0.003173290603359064,
+        "lower": -0.022127649334853144,
+        "upper": -0.00391401733181343
+      },
+      {
+        "family": "switch",
+        "control": "ensemble",
+        "metric": "cost",
+        "mean": -0.0039062499999999814,
+        "se": 0.01199605268468253,
+        "lower": -0.03833292508242095,
+        "upper": 0.030520425082420987
+      },
+      {
+        "family": "switch",
+        "control": "ensemble",
+        "metric": "quality",
+        "mean": -0.003906249999999991,
+        "se": 0.01199605268468247,
+        "lower": -0.038332925082420796,
+        "upper": 0.030520425082420814
+      },
+      {
+        "family": "switch",
+        "control": "ensemble",
+        "metric": "coverage",
+        "mean": -0.013020833333333287,
+        "se": 0.003173290603359064,
+        "lower": -0.022127649334853144,
+        "upper": -0.00391401733181343
+      }
+    ],
+    "qualified": [
+      "persistent/passive",
+      "transfer/passive"
+    ],
+    "required": 27
+  },
+  "limitations": [
+    "Public synthetic screen; not preregistered confirmatory D2.",
+    "Moment-matched five-node quadrature and discounted fixed-bank continuation approximate the value of future information; no full adaptive global Bayes claim.",
+    "GP model conditioning exact under the common finite kernel prior; target generator outside that enumerated prior; tempered model weights generalized Bayes.",
+    "Single and independent rows duplicate joint exactly because nuisance is law-independent; privileged reset_truth and no_probe are diagnostics.",
+    "Accounting replay recomputes tapes, charges, legal actions, responses and regret; it does not independently optimize policies. Numeric conditioning crosscheck uses direct Cholesky; no Lean/native D1."
+  ]
+}
