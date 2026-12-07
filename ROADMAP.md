@@ -1353,3 +1353,20 @@ The original frozen +0.05 gate is blocked by nonnegative cost: the amended fixed
 | CG5: prospectively frozen D2 and superiority | CG2–CG4 | Paired locked family comparisons | Public redesign if qualification fails | OPEN |
 
 Start with **CG1 on public development data**. Run the contradiction/reset regression before trusting any recovered history certificate. Do not open a holdout before qualification and freeze. The historical miss and all three superiority thresholds are unchanged.
+
+
+### CG1/CG2 public development execution · causal-grounding branch
+
+**F4 OPEN; F5 gated.** See [execution status, protocols, exact sources and public receipts](audits/f4_history/causal_public/EXECUTION_STATUS.md). Five public pilots A–E produced 185,856 scored decision records, including identical matched sensor-control copies and excluding repeated reanalysis. They test binary and compositional mechanisms, delayed-feedback network calibration, adaptive scheduling, and open-class numeric mechanisms. The decision-reversal and 192-case contradiction/reset regressions were executed; no candidate clears matched public superiority.
+
+| AND node | Status | Evidence |
+|---|---|---|
+| CG1 | PUBLIC WITNESSES / SCREENING; qualification OPEN | Small exact model reference; public C/D timing-aware bound; open-class E oracle floor. No new confirmatory design selected. |
+| CG2 | UNMET | Strongest memory-aware control comparisons fail in every tested candidate family roster. |
+| CG3 | GATED | Architecture-specific proof work awaits a qualifying candidate; native Lean/Lake runtime unavailable here. No historical proof altered or new placeholder introduced. |
+| CG4 | GATED | Public accounting and separate numerical checks are not native D1. |
+| CG5 | GATED | No candidate selection, new commitment or fresh D2 holdout opening. |
+
+C/D are retired as proposed superiority designs: [timing-aware optimistic Bellman bound](audits/f4_history/causal_public/timing_bound_summary.json) gives descriptive simultaneous 95% **upper** expected headroom ceilings of 0.04569872, 0.04663440 and 0.04669795 against the matched schedule beam, below +0.05. This is model-scoped, not a universal impossibility theorem or a pointwise guarantee. E's [corrected original-metric summary](audits/f4_history/causal_public/open_class_corrected_summary.json) reproduces all 41,472 raw decisions exactly, restores binary suboptimal-action quality, and shows no practical gain against strongest matched controls (2/27 descriptive comparisons clear, both passive). Preserve the original and corrected E records.
+
+No threshold, historical objective, frozen evidence lock or prior failure is changed. The next viable direction must qualify on public data under genuinely matched evidence and resources before Lean/D1 and before one prospectively locked D2. F5 is not started.
