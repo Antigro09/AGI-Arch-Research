@@ -1,0 +1,12 @@
+# Lean and Lake build outputs
+.lake/
+*.olean
+*.ilean
+
+# macOS
+.DS_Store
+
+# Editor temporary files
+*.swp
+*.swo
+*~
