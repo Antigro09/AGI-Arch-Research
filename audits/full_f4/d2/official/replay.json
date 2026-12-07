@@ -1,0 +1,5658 @@
+{
+  "cell_sum_order": [
+    "decisions",
+    "normalized",
+    "wrong",
+    "coverage",
+    "spend",
+    "regret",
+    "excluded",
+    "violation"
+  ],
+  "cell_sums": {
+    "compound|closed|changed|fresh|always": [
+      400,
+      85.14581244842122,
+      257,
+      241,
+      592,
+      1367,
+      0,
+      0
+    ],
+    "compound|closed|changed|fresh|independent": [
+      400,
+      7.296359148098279,
+      12,
+      371,
+      106,
+      63,
+      0,
+      0
+    ],
+    "compound|closed|changed|fresh|joint": [
+      400,
+      6.876962457832023,
+      16,
+      372,
+      53,
+      105,
+      0,
+      0
+    ],
+    "compound|closed|changed|fresh|native": [
+      400,
+      71.60219671632721,
+      293,
+      158,
+      109,
+      1529,
+      0,
+      0
+    ],
+    "compound|closed|changed|fresh|no_source": [
+      400,
+      84.09527110570592,
+      268,
+      212,
+      260,
+      1659,
+      0,
+      0
+    ],
+    "compound|closed|changed|fresh|oracle_symbols": [
+      400,
+      71.60219671632721,
+      293,
+      158,
+      109,
+      1529,
+      0,
+      0
+    ],
+    "compound|closed|changed|fresh|passive": [
+      400,
+      88.70047068873139,
+      347,
+      95,
+      0,
+      2029,
+      0,
+      0
+    ],
+    "compound|closed|changed|fresh|perfect": [
+      400,
+      0.0,
+      0,
+      373,
+      0,
+      0,
+      0,
+      0
+    ],
+    "compound|closed|changed|fresh|single": [
+      400,
+      49.451243104721286,
+      210,
+      319,
+      37,
+      1109,
+      0,
+      0
+    ],
+    "compound|closed|changed|fresh|ungrouped": [
+      400,
+      57.46306324110669,
+      233,
+      200,
+      243,
+      1083,
+      0,
+      0
+    ],
+    "compound|closed|changed|stale|always": [
+      400,
+      81.416348506566,
+      245,
+      257,
+      585,
+      1286,
+      0,
+      0
+    ],
+    "compound|closed|changed|stale|independent": [
+      400,
+      58.97576220880572,
+      108,
+      378,
+      156,
+      1210,
+      0,
+      0
+    ],
+    "compound|closed|changed|stale|joint": [
+      400,
+      40.74993325515061,
+      82,
+      357,
+      340,
+      594,
+      0,
+      0
+    ],
+    "compound|closed|changed|stale|native": [
+      400,
+      70.87150950498778,
+      291,
+      162,
+      103,
+      1520,
+      0,
+      0
+    ],
+    "compound|closed|changed|stale|no_source": [
+      400,
+      77.12212483169017,
+      263,
+      242,
+      307,
+      1454,
+      0,
+      0
+    ],
+    "compound|closed|changed|stale|oracle_symbols": [
+      400,
+      70.87150950498778,
+      291,
+      162,
+      103,
+      1520,
+      0,
+      0
+    ],
+    "compound|closed|changed|stale|passive": [
+      400,
+      83.57225535334224,
+      331,
+      112,
+      0,
+      1910,
+      0,
+      0
+    ],
+    "compound|closed|changed|stale|perfect": [
+      400,
+      0.0,
+      0,
+      373,
+      0,
+      0,
+      0,
+      0
+    ],
+    "compound|closed|changed|stale|single": [
+      400,
+      49.451243104721286,
+      210,
+      319,
+      37,
+      1109,
+      0,
+      0
+    ],
+    "compound|closed|changed|stale|ungrouped": [
+      400,
+      77.26065065369417,
+      261,
+      208,
+      273,
+      1501,
+      162,
+      162
+    ],
+    "compound|closed|double|fresh|always": [
+      80,
+      14.000013320013323,
+      39,
+      48,
+      119,
+      205,
+      0,
+      0
+    ],
+    "compound|closed|double|fresh|independent": [
+      80,
+      2.826593696158913,
+      5,
+      77,
+      20,
+      47,
+      0,
+      0
+    ],
+    "compound|closed|double|fresh|joint": [
+      80,
+      3.3672595520421607,
+      7,
+      77,
+      2,
+      77,
+      0,
+      0
+    ],
+    "compound|closed|double|fresh|native": [
+      80,
+      10.261275825623661,
+      41,
+      39,
+      25,
+      209,
+      0,
+      0
+    ],
+    "compound|closed|double|fresh|no_source": [
+      80,
+      26.8513777526821,
+      62,
+      46,
+      43,
+      561,
+      0,
+      0
+    ],
+    "compound|closed|double|fresh|oracle_symbols": [
+      80,
+      10.261275825623661,
+      41,
+      39,
+      25,
+      209,
+      0,
+      0
+    ],
+    "compound|closed|double|fresh|passive": [
+      80,
+      15.394213902039988,
+      59,
+      20,
+      0,
+      352,
+      0,
+      0
+    ],
+    "compound|closed|double|fresh|perfect": [
+      80,
+      0.0,
+      0,
+      77,
+      0,
+      0,
+      0,
+      0
+    ],
+    "compound|closed|double|fresh|single": [
+      80,
+      15.422430830039525,
+      36,
+      73,
+      0,
+      359,
+      0,
+      0
+    ],
+    "compound|closed|double|fresh|ungrouped": [
+      80,
+      6.9721666739058055,
+      24,
+      55,
+      56,
+      105,
+      0,
+      0
+    ],
+    "compound|closed|double|joint|always": [
+      80,
+      14.821756359582444,
+      37,
+      51,
+      114,
+      234,
+      5,
+      38
+    ],
+    "compound|closed|double|joint|independent": [
+      80,
+      18.463686675643196,
+      38,
+      71,
+      18,
+      410,
+      5,
+      36
+    ],
+    "compound|closed|double|joint|joint": [
+      80,
+      13.71303877282138,
+      28,
+      70,
+      34,
+      285,
+      6,
+      39
+    ],
+    "compound|closed|double|joint|native": [
+      80,
+      11.413816111424804,
+      41,
+      39,
+      26,
+      236,
+      4,
+      33
+    ],
+    "compound|closed|double|joint|no_source": [
+      80,
+      36.5557462827028,
+      64,
+      49,
+      45,
+      782,
+      6,
+      25
+    ],
+    "compound|closed|double|joint|oracle_symbols": [
+      80,
+      11.413816111424804,
+      41,
+      39,
+      26,
+      236,
+      4,
+      33
+    ],
+    "compound|closed|double|joint|passive": [
+      80,
+      18.027890080933552,
+      65,
+      17,
+      0,
+      414,
+      5,
+      21
+    ],
+    "compound|closed|double|joint|perfect": [
+      80,
+      0.0,
+      0,
+      77,
+      0,
+      0,
+      4,
+      45
+    ],
+    "compound|closed|double|joint|single": [
+      80,
+      15.422430830039525,
+      36,
+      73,
+      0,
+      359,
+      6,
+      39
+    ],
+    "compound|closed|double|joint|ungrouped": [
+      80,
+      12.148358742706566,
+      38,
+      44,
+      45,
+      234,
+      34,
+      51
+    ],
+    "compound|closed|familiar|alias|always": [
+      80,
+      14.17264959678003,
+      37,
+      55,
+      122,
+      200,
+      0,
+      0
+    ],
+    "compound|closed|familiar|alias|independent": [
+      80,
+      27.892714097496704,
+      47,
+      71,
+      23,
+      619,
+      0,
+      0
+    ],
+    "compound|closed|familiar|alias|joint": [
+      80,
+      32.371600790513824,
+      56,
+      69,
+      18,
+      728,
+      0,
+      0
+    ],
+    "compound|closed|familiar|alias|native": [
+      80,
+      14.57351916199742,
+      47,
+      38,
+      54,
+      284,
+      0,
+      0
+    ],
+    "compound|closed|familiar|alias|no_source": [
+      80,
+      14.57351916199742,
+      47,
+      38,
+      54,
+      284,
+      0,
+      0
+    ],
+    "compound|closed|familiar|alias|oracle_symbols": [
+      80,
+      14.57351916199742,
+      47,
+      38,
+      54,
+      284,
+      0,
+      0
+    ],
+    "compound|closed|familiar|alias|passive": [
+      80,
+      15.070527950310558,
+      71,
+      16,
+      0,
+      349,
+      0,
+      0
+    ],
+    "compound|closed|familiar|alias|perfect": [
+      80,
+      0.0,
+      0,
+      75,
+      0,
+      0,
+      0,
+      0
+    ],
+    "compound|closed|familiar|alias|single": [
+      80,
+      8.402399774138903,
+      33,
+      70,
+      39,
+      153,
+      0,
+      0
+    ],
+    "compound|closed|familiar|alias|ungrouped": [
+      80,
+      29.758137080311002,
+      69,
+      52,
+      22,
+      661,
+      71,
+      71
+    ],
+    "compound|closed|familiar|anchor|always": [
+      80,
+      16.810520421607382,
+      37,
+      61,
+      125,
+      264,
+      0,
+      34
+    ],
+    "compound|closed|familiar|anchor|independent": [
+      80,
+      4.46195652173913,
+      6,
+      76,
+      26,
+      74,
+      0,
+      44
+    ],
+    "compound|closed|familiar|anchor|joint": [
+      80,
+      1.9996706192358364,
+      6,
+      75,
+      15,
+      30,
+      0,
+      46
+    ],
+    "compound|closed|familiar|anchor|native": [
+      80,
+      12.45853849049501,
+      49,
+      43,
+      43,
+      247,
+      0,
+      26
+    ],
+    "compound|closed|familiar|anchor|no_source": [
+      80,
+      12.45853849049501,
+      49,
+      43,
+      43,
+      247,
+      0,
+      26
+    ],
+    "compound|closed|familiar|anchor|oracle_symbols": [
+      80,
+      12.45853849049501,
+      49,
+      43,
+      43,
+      247,
+      0,
+      26
+    ],
+    "compound|closed|familiar|anchor|passive": [
+      80,
+      15.505878976096366,
+      66,
+      21,
+      0,
+      356,
+      0,
+      15
+    ],
+    "compound|closed|familiar|anchor|perfect": [
+      80,
+      0.0,
+      0,
+      75,
+      0,
+      0,
+      0,
+      47
+    ],
+    "compound|closed|familiar|anchor|single": [
+      80,
+      11.694776962168266,
+      38,
+      68,
+      45,
+      227,
+      0,
+      38
+    ],
+    "compound|closed|familiar|anchor|ungrouped": [
+      80,
+      7.716880293619424,
+      28,
+      59,
+      41,
+      136,
+      0,
+      38
+    ],
+    "compound|closed|familiar|fresh|always": [
+      400,
+      66.66240715805944,
+      194,
+      272,
+      618,
+      921,
+      0,
+      0
+    ],
+    "compound|closed|familiar|fresh|independent": [
+      400,
+      5.122761224282963,
+      5,
+      378,
+      102,
+      16,
+      0,
+      0
+    ],
+    "compound|closed|familiar|fresh|joint": [
+      400,
+      3.7978319506580362,
+      4,
+      378,
+      72,
+      14,
+      0,
+      0
+    ],
+    "compound|closed|familiar|fresh|native": [
+      400,
+      51.68866980845235,
+      245,
+      210,
+      235,
+      953,
+      0,
+      0
+    ],
+    "compound|closed|familiar|fresh|no_source": [
+      400,
+      51.68866980845235,
+      245,
+      210,
+      235,
+      953,
+      0,
+      0
+    ],
+    "compound|closed|familiar|fresh|oracle_symbols": [
+      400,
+      51.68866980845235,
+      245,
+      210,
+      235,
+      953,
+      0,
+      0
+    ],
+    "compound|closed|familiar|fresh|passive": [
+      400,
+      84.98401294357805,
+      352,
+      93,
+      0,
+      1951,
+      0,
+      0
+    ],
+    "compound|closed|familiar|fresh|perfect": [
+      400,
+      0.0,
+      0,
+      377,
+      0,
+      0,
+      0,
+      0
+    ],
+    "compound|closed|familiar|fresh|single": [
+      400,
+      43.79209022861191,
+      172,
+      343,
+      183,
+      831,
+      0,
+      0
+    ],
+    "compound|closed|familiar|fresh|ungrouped": [
+      400,
+      34.075548364678774,
+      180,
+      260,
+      168,
+      614,
+      0,
+      0
+    ],
+    "compound|closed|familiar|stale|always": [
+      400,
+      70.35454530976281,
+      188,
+      280,
+      619,
+      998,
+      0,
+      0
+    ],
+    "compound|closed|familiar|stale|independent": [
+      400,
+      58.67379497314287,
+      107,
+      381,
+      135,
+      1218,
+      0,
+      0
+    ],
+    "compound|closed|familiar|stale|joint": [
+      400,
+      30.638788819875757,
+      56,
+      367,
+      320,
+      385,
+      0,
+      0
+    ],
+    "compound|closed|familiar|stale|native": [
+      400,
+      58.62604352169574,
+      206,
+      246,
+      310,
+      1036,
+      0,
+      0
+    ],
+    "compound|closed|familiar|stale|no_source": [
+      400,
+      58.62604352169574,
+      206,
+      246,
+      310,
+      1036,
+      0,
+      0
+    ],
+    "compound|closed|familiar|stale|oracle_symbols": [
+      400,
+      58.62604352169574,
+      206,
+      246,
+      310,
+      1036,
+      0,
+      0
+    ],
+    "compound|closed|familiar|stale|passive": [
+      400,
+      77.15913658804963,
+      345,
+      108,
+      0,
+      1782,
+      0,
+      0
+    ],
+    "compound|closed|familiar|stale|perfect": [
+      400,
+      0.0,
+      0,
+      377,
+      0,
+      0,
+      0,
+      0
+    ],
+    "compound|closed|familiar|stale|single": [
+      400,
+      43.79209022861191,
+      172,
+      343,
+      183,
+      831,
+      0,
+      0
+    ],
+    "compound|closed|familiar|stale|ungrouped": [
+      400,
+      76.35044296283431,
+      239,
+      277,
+      180,
+      1572,
+      154,
+      154
+    ],
+    "compound|closed|familiar|unregistered|always": [
+      80,
+      17.335504857461384,
+      39,
+      55,
+      128,
+      270,
+      28,
+      28
+    ],
+    "compound|closed|familiar|unregistered|independent": [
+      80,
+      10.107832674571805,
+      20,
+      75,
+      18,
+      211,
+      23,
+      23
+    ],
+    "compound|closed|familiar|unregistered|joint": [
+      80,
+      8.429267833615663,
+      18,
+      75,
+      66,
+      127,
+      23,
+      23
+    ],
+    "compound|closed|familiar|unregistered|native": [
+      80,
+      17.730630963239662,
+      50,
+      45,
+      73,
+      331,
+      30,
+      30
+    ],
+    "compound|closed|familiar|unregistered|no_source": [
+      80,
+      17.730630963239662,
+      50,
+      45,
+      73,
+      331,
+      30,
+      30
+    ],
+    "compound|closed|familiar|unregistered|oracle_symbols": [
+      80,
+      17.730630963239662,
+      50,
+      45,
+      73,
+      331,
+      30,
+      30
+    ],
+    "compound|closed|familiar|unregistered|passive": [
+      80,
+      16.527973837756445,
+      62,
+      22,
+      0,
+      380,
+      28,
+      28
+    ],
+    "compound|closed|familiar|unregistered|perfect": [
+      80,
+      0.0,
+      0,
+      75,
+      0,
+      0,
+      26,
+      26
+    ],
+    "compound|closed|familiar|unregistered|single": [
+      80,
+      8.402399774138903,
+      33,
+      70,
+      39,
+      153,
+      25,
+      25
+    ],
+    "compound|closed|familiar|unregistered|ungrouped": [
+      80,
+      15.289181687877338,
+      39,
+      55,
+      44,
+      307,
+      31,
+      31
+    ],
+    "compound|same|changed|fresh|always": [
+      400,
+      77.90347934674027,
+      222,
+      279,
+      589,
+      1193,
+      0,
+      0
+    ],
+    "compound|same|changed|fresh|independent": [
+      400,
+      6.411711332146115,
+      11,
+      383,
+      93,
+      55,
+      0,
+      0
+    ],
+    "compound|same|changed|fresh|joint": [
+      400,
+      5.427328323850063,
+      14,
+      384,
+      48,
+      77,
+      0,
+      0
+    ],
+    "compound|same|changed|fresh|native": [
+      400,
+      63.36593457267369,
+      239,
+      220,
+      154,
+      1293,
+      0,
+      0
+    ],
+    "compound|same|changed|fresh|no_source": [
+      400,
+      72.0004857461379,
+      220,
+      257,
+      286,
+      1359,
+      0,
+      0
+    ],
+    "compound|same|changed|fresh|oracle_symbols": [
+      400,
+      63.36593457267369,
+      239,
+      220,
+      154,
+      1293,
+      0,
+      0
+    ],
+    "compound|same|changed|fresh|passive": [
+      400,
+      77.92272162619987,
+      305,
+      149,
+      0,
+      1777,
+      0,
+      0
+    ],
+    "compound|same|changed|fresh|perfect": [
+      400,
+      0.0,
+      0,
+      385,
+      0,
+      0,
+      0,
+      0
+    ],
+    "compound|same|changed|fresh|single": [
+      400,
+      41.205108804239195,
+      173,
+      350,
+      30,
+      914,
+      0,
+      0
+    ],
+    "compound|same|changed|fresh|ungrouped": [
+      400,
+      52.63053287292415,
+      184,
+      259,
+      295,
+      908,
+      0,
+      0
+    ],
+    "compound|same|changed|stale|always": [
+      400,
+      80.06499290564517,
+      225,
+      270,
+      587,
+      1243,
+      0,
+      0
+    ],
+    "compound|same|changed|stale|independent": [
+      400,
+      47.4755595853422,
+      94,
+      380,
+      127,
+      974,
+      0,
+      0
+    ],
+    "compound|same|changed|stale|joint": [
+      400,
+      32.177276057276025,
+      73,
+      376,
+      265,
+      472,
+      0,
+      0
+    ],
+    "compound|same|changed|stale|native": [
+      400,
+      68.60641300728257,
+      253,
+      204,
+      156,
+      1412,
+      0,
+      0
+    ],
+    "compound|same|changed|stale|no_source": [
+      400,
+      76.36021102086326,
+      233,
+      246,
+      323,
+      1421,
+      0,
+      0
+    ],
+    "compound|same|changed|stale|oracle_symbols": [
+      400,
+      68.60641300728257,
+      253,
+      204,
+      156,
+      1412,
+      0,
+      0
+    ],
+    "compound|same|changed|stale|passive": [
+      400,
+      83.27590011437832,
+      318,
+      133,
+      0,
+      1900,
+      0,
+      0
+    ],
+    "compound|same|changed|stale|perfect": [
+      400,
+      0.0,
+      0,
+      385,
+      0,
+      0,
+      0,
+      0
+    ],
+    "compound|same|changed|stale|single": [
+      400,
+      41.205108804239195,
+      173,
+      350,
+      30,
+      914,
+      0,
+      0
+    ],
+    "compound|same|changed|stale|ungrouped": [
+      400,
+      71.37354927681015,
+      224,
+      233,
+      276,
+      1358,
+      136,
+      136
+    ],
+    "compound|same|double|fresh|always": [
+      80,
+      14.236955580651237,
+      39,
+      55,
+      118,
+      210,
+      0,
+      0
+    ],
+    "compound|same|double|fresh|independent": [
+      80,
+      1.9990118577075096,
+      3,
+      76,
+      16,
+      31,
+      0,
+      0
+    ],
+    "compound|same|double|fresh|joint": [
+      80,
+      2.0951910408432144,
+      4,
+      76,
+      3,
+      46,
+      0,
+      0
+    ],
+    "compound|same|double|fresh|native": [
+      80,
+      11.260638057594576,
+      43,
+      45,
+      20,
+      238,
+      0,
+      0
+    ],
+    "compound|same|double|fresh|no_source": [
+      80,
+      22.711817240730284,
+      55,
+      50,
+      48,
+      467,
+      0,
+      0
+    ],
+    "compound|same|double|fresh|oracle_symbols": [
+      80,
+      11.260638057594576,
+      43,
+      45,
+      20,
+      238,
+      0,
+      0
+    ],
+    "compound|same|double|fresh|passive": [
+      80,
+      14.283760587238843,
+      55,
+      33,
+      0,
+      327,
+      0,
+      0
+    ],
+    "compound|same|double|fresh|perfect": [
+      80,
+      0.0,
+      0,
+      76,
+      0,
+      0,
+      0,
+      0
+    ],
+    "compound|same|double|fresh|single": [
+      80,
+      9.20407491059665,
+      24,
+      76,
+      0,
+      212,
+      0,
+      0
+    ],
+    "compound|same|double|fresh|ungrouped": [
+      80,
+      8.82038302277433,
+      30,
+      53,
+      52,
+      150,
+      0,
+      0
+    ],
+    "compound|same|double|joint|always": [
+      80,
+      14.464699792960666,
+      33,
+      57,
+      119,
+      214,
+      4,
+      32
+    ],
+    "compound|same|double|joint|independent": [
+      80,
+      14.955860154338414,
+      34,
+      75,
+      16,
+      327,
+      4,
+      32
+    ],
+    "compound|same|double|joint|joint": [
+      80,
+      13.669556747600225,
+      28,
+      73,
+      49,
+      266,
+      4,
+      32
+    ],
+    "compound|same|double|joint|native": [
+      80,
+      12.190051759834365,
+      41,
+      41,
+      31,
+      248,
+      4,
+      32
+    ],
+    "compound|same|double|joint|no_source": [
+      80,
+      29.960749105966485,
+      62,
+      48,
+      42,
+      636,
+      4,
+      32
+    ],
+    "compound|same|double|joint|oracle_symbols": [
+      80,
+      12.190051759834365,
+      41,
+      41,
+      31,
+      248,
+      4,
+      32
+    ],
+    "compound|same|double|joint|passive": [
+      80,
+      16.123358742706568,
+      58,
+      24,
+      0,
+      368,
+      4,
+      32
+    ],
+    "compound|same|double|joint|perfect": [
+      80,
+      0.0,
+      0,
+      76,
+      0,
+      0,
+      4,
+      32
+    ],
+    "compound|same|double|joint|single": [
+      80,
+      9.20407491059665,
+      24,
+      76,
+      0,
+      212,
+      4,
+      32
+    ],
+    "compound|same|double|joint|ungrouped": [
+      80,
+      14.0782269904009,
+      39,
+      46,
+      47,
+      276,
+      39,
+      50
+    ],
+    "compound|same|familiar|alias|always": [
+      80,
+      13.766594058115803,
+      34,
+      60,
+      120,
+      197,
+      0,
+      0
+    ],
+    "compound|same|familiar|alias|independent": [
+      80,
+      19.84957839262187,
+      31,
+      77,
+      28,
+      424,
+      0,
+      0
+    ],
+    "compound|same|familiar|alias|joint": [
+      80,
+      23.38152832674572,
+      37,
+      77,
+      17,
+      515,
+      0,
+      0
+    ],
+    "compound|same|familiar|alias|native": [
+      80,
+      13.83697425762643,
+      42,
+      50,
+      62,
+      258,
+      0,
+      0
+    ],
+    "compound|same|familiar|alias|no_source": [
+      80,
+      13.83697425762643,
+      42,
+      50,
+      62,
+      258,
+      0,
+      0
+    ],
+    "compound|same|familiar|alias|oracle_symbols": [
+      80,
+      13.83697425762643,
+      42,
+      50,
+      62,
+      258,
+      0,
+      0
+    ],
+    "compound|same|familiar|alias|passive": [
+      80,
+      16.73084118779772,
+      69,
+      27,
+      0,
+      387,
+      0,
+      0
+    ],
+    "compound|same|familiar|alias|perfect": [
+      80,
+      0.0,
+      0,
+      79,
+      0,
+      0,
+      0,
+      0
+    ],
+    "compound|same|familiar|alias|single": [
+      80,
+      6.023432147562582,
+      22,
+      76,
+      31,
+      107,
+      0,
+      0
+    ],
+    "compound|same|familiar|alias|ungrouped": [
+      80,
+      23.022171886084934,
+      55,
+      55,
+      36,
+      488,
+      66,
+      66
+    ],
+    "compound|same|familiar|anchor|always": [
+      80,
+      18.220062546149514,
+      41,
+      59,
+      123,
+      296,
+      0,
+      30
+    ],
+    "compound|same|familiar|anchor|independent": [
+      80,
+      2.4696969696969697,
+      4,
+      78,
+      14,
+      43,
+      0,
+      30
+    ],
+    "compound|same|familiar|anchor|joint": [
+      80,
+      1.606060606060606,
+      3,
+      78,
+      14,
+      24,
+      0,
+      30
+    ],
+    "compound|same|familiar|anchor|native": [
+      80,
+      14.575534393143087,
+      49,
+      49,
+      47,
+      289,
+      0,
+      30
+    ],
+    "compound|same|familiar|anchor|no_source": [
+      80,
+      14.575534393143087,
+      49,
+      49,
+      47,
+      289,
+      0,
+      30
+    ],
+    "compound|same|familiar|anchor|oracle_symbols": [
+      80,
+      14.575534393143087,
+      49,
+      49,
+      47,
+      289,
+      0,
+      30
+    ],
+    "compound|same|familiar|anchor|passive": [
+      80,
+      15.742574671705109,
+      64,
+      32,
+      0,
+      362,
+      0,
+      30
+    ],
+    "compound|same|familiar|anchor|perfect": [
+      80,
+      0.0,
+      0,
+      79,
+      0,
+      0,
+      0,
+      30
+    ],
+    "compound|same|familiar|anchor|single": [
+      80,
+      8.093432147562583,
+      24,
+      75,
+      29,
+      158,
+      0,
+      30
+    ],
+    "compound|same|familiar|anchor|ungrouped": [
+      80,
+      9.229223457701716,
+      31,
+      58,
+      36,
+      176,
+      0,
+      30
+    ],
+    "compound|same|familiar|fresh|always": [
+      400,
+      65.04959366720243,
+      169,
+      284,
+      618,
+      872,
+      0,
+      0
+    ],
+    "compound|same|familiar|fresh|independent": [
+      400,
+      4.863403408186017,
+      5,
+      386,
+      96,
+      17,
+      0,
+      0
+    ],
+    "compound|same|familiar|fresh|joint": [
+      400,
+      3.2616341629385106,
+      6,
+      385,
+      53,
+      22,
+      0,
+      0
+    ],
+    "compound|same|familiar|fresh|native": [
+      400,
+      50.12111822959647,
+      197,
+      250,
+      274,
+      872,
+      0,
+      0
+    ],
+    "compound|same|familiar|fresh|no_source": [
+      400,
+      50.12111822959647,
+      197,
+      250,
+      274,
+      872,
+      0,
+      0
+    ],
+    "compound|same|familiar|fresh|oracle_symbols": [
+      400,
+      50.12111822959647,
+      197,
+      250,
+      274,
+      872,
+      0,
+      0
+    ],
+    "compound|same|familiar|fresh|passive": [
+      400,
+      73.53563993977032,
+      311,
+      145,
+      0,
+      1685,
+      0,
+      0
+    ],
+    "compound|same|familiar|fresh|perfect": [
+      400,
+      0.0,
+      0,
+      388,
+      0,
+      0,
+      0,
+      0
+    ],
+    "compound|same|familiar|fresh|single": [
+      400,
+      32.87870839305619,
+      126,
+      366,
+      141,
+      613,
+      0,
+      0
+    ],
+    "compound|same|familiar|fresh|ungrouped": [
+      400,
+      32.62700473439603,
+      144,
+      285,
+      179,
+      567,
+      0,
+      0
+    ],
+    "compound|same|familiar|stale|always": [
+      400,
+      68.70646990690477,
+      173,
+      281,
+      614,
+      961,
+      0,
+      0
+    ],
+    "compound|same|familiar|stale|independent": [
+      400,
+      46.85137818703037,
+      83,
+      386,
+      114,
+      963,
+      0,
+      0
+    ],
+    "compound|same|familiar|stale|joint": [
+      400,
+      24.174164893077926,
+      49,
+      379,
+      250,
+      301,
+      0,
+      0
+    ],
+    "compound|same|familiar|stale|native": [
+      400,
+      59.8617759052542,
+      206,
+      237,
+      306,
+      1067,
+      0,
+      0
+    ],
+    "compound|same|familiar|stale|no_source": [
+      400,
+      59.8617759052542,
+      206,
+      237,
+      306,
+      1067,
+      0,
+      0
+    ],
+    "compound|same|familiar|stale|oracle_symbols": [
+      400,
+      59.8617759052542,
+      206,
+      237,
+      306,
+      1067,
+      0,
+      0
+    ],
+    "compound|same|familiar|stale|passive": [
+      400,
+      78.67930294343334,
+      327,
+      128,
+      0,
+      1803,
+      0,
+      0
+    ],
+    "compound|same|familiar|stale|perfect": [
+      400,
+      0.0,
+      0,
+      388,
+      0,
+      0,
+      0,
+      0
+    ],
+    "compound|same|familiar|stale|single": [
+      400,
+      32.87870839305619,
+      126,
+      366,
+      141,
+      613,
+      0,
+      0
+    ],
+    "compound|same|familiar|stale|ungrouped": [
+      400,
+      71.14584734106478,
+      209,
+      274,
+      187,
+      1442,
+      134,
+      134
+    ],
+    "compound|same|familiar|unregistered|always": [
+      80,
+      16.02947096381879,
+      36,
+      59,
+      129,
+      239,
+      27,
+      27
+    ],
+    "compound|same|familiar|unregistered|independent": [
+      80,
+      8.463794466403163,
+      18,
+      76,
+      25,
+      166,
+      27,
+      27
+    ],
+    "compound|same|familiar|unregistered|joint": [
+      80,
+      8.121916996047434,
+      18,
+      76,
+      54,
+      130,
+      27,
+      27
+    ],
+    "compound|same|familiar|unregistered|native": [
+      80,
+      16.781600645731086,
+      46,
+      50,
+      77,
+      307,
+      27,
+      27
+    ],
+    "compound|same|familiar|unregistered|no_source": [
+      80,
+      16.781600645731086,
+      46,
+      50,
+      77,
+      307,
+      27,
+      27
+    ],
+    "compound|same|familiar|unregistered|oracle_symbols": [
+      80,
+      16.781600645731086,
+      46,
+      50,
+      77,
+      307,
+      27,
+      27
+    ],
+    "compound|same|familiar|unregistered|passive": [
+      80,
+      16.408400946879212,
+      61,
+      27,
+      0,
+      379,
+      27,
+      27
+    ],
+    "compound|same|familiar|unregistered|perfect": [
+      80,
+      0.0,
+      0,
+      79,
+      0,
+      0,
+      27,
+      27
+    ],
+    "compound|same|familiar|unregistered|single": [
+      80,
+      6.023432147562582,
+      22,
+      76,
+      31,
+      107,
+      27,
+      27
+    ],
+    "compound|same|familiar|unregistered|ungrouped": [
+      80,
+      14.022417510026205,
+      36,
+      56,
+      47,
+      274,
+      29,
+      29
+    ],
+    "fork|closed|changed|fresh|always": [
+      400,
+      83.53855901281544,
+      268,
+      328,
+      600,
+      996,
+      0,
+      0
+    ],
+    "fork|closed|changed|fresh|independent": [
+      400,
+      9.996324143692554,
+      97,
+      382,
+      20,
+      166,
+      0,
+      0
+    ],
+    "fork|closed|changed|fresh|joint": [
+      400,
+      13.659774436090215,
+      116,
+      380,
+      20,
+      237,
+      0,
+      0
+    ],
+    "fork|closed|changed|fresh|native": [
+      400,
+      67.20505050505054,
+      298,
+      322,
+      40,
+      1238,
+      0,
+      0
+    ],
+    "fork|closed|changed|fresh|no_source": [
+      400,
+      96.75641755904911,
+      295,
+      332,
+      200,
+      1651,
+      0,
+      0
+    ],
+    "fork|closed|changed|fresh|oracle_symbols": [
+      400,
+      67.20505050505054,
+      298,
+      322,
+      40,
+      1238,
+      0,
+      0
+    ],
+    "fork|closed|changed|fresh|passive": [
+      400,
+      72.65100250626564,
+      316,
+      312,
+      0,
+      1383,
+      0,
+      0
+    ],
+    "fork|closed|changed|fresh|perfect": [
+      400,
+      0.0,
+      0,
+      383,
+      0,
+      0,
+      0,
+      0
+    ],
+    "fork|closed|changed|fresh|single": [
+      400,
+      41.73478772689305,
+      238,
+      336,
+      6,
+      797,
+      0,
+      0
+    ],
+    "fork|closed|changed|fresh|ungrouped": [
+      400,
+      60.50408976987931,
+      242,
+      327,
+      152,
+      1002,
+      0,
+      0
+    ],
+    "fork|closed|changed|stale|always": [
+      400,
+      79.53233511974939,
+      252,
+      339,
+      596,
+      917,
+      0,
+      0
+    ],
+    "fork|closed|changed|stale|independent": [
+      400,
+      52.912400896840325,
+      199,
+      385,
+      18,
+      1003,
+      0,
+      0
+    ],
+    "fork|closed|changed|stale|joint": [
+      400,
+      32.538338269917226,
+      202,
+      376,
+      13,
+      610,
+      0,
+      0
+    ],
+    "fork|closed|changed|stale|native": [
+      400,
+      67.73375863902183,
+      303,
+      320,
+      28,
+      1261,
+      0,
+      0
+    ],
+    "fork|closed|changed|stale|no_source": [
+      400,
+      84.13242576137311,
+      295,
+      335,
+      177,
+      1429,
+      0,
+      0
+    ],
+    "fork|closed|changed|stale|oracle_symbols": [
+      400,
+      67.73375863902183,
+      303,
+      320,
+      28,
+      1261,
+      0,
+      0
+    ],
+    "fork|closed|changed|stale|passive": [
+      400,
+      72.40129490392647,
+      316,
+      312,
+      0,
+      1378,
+      0,
+      0
+    ],
+    "fork|closed|changed|stale|perfect": [
+      400,
+      0.0,
+      0,
+      383,
+      0,
+      0,
+      0,
+      0
+    ],
+    "fork|closed|changed|stale|single": [
+      400,
+      41.73478772689305,
+      238,
+      336,
+      6,
+      797,
+      0,
+      0
+    ],
+    "fork|closed|changed|stale|ungrouped": [
+      400,
+      75.24194577352478,
+      282,
+      321,
+      132,
+      1296,
+      136,
+      136
+    ],
+    "fork|closed|double|fresh|always": [
+      80,
+      14.688304093567249,
+      44,
+      76,
+      126,
+      148,
+      0,
+      0
+    ],
+    "fork|closed|double|fresh|independent": [
+      80,
+      2.4599415204678357,
+      21,
+      79,
+      8,
+      37,
+      0,
+      0
+    ],
+    "fork|closed|double|fresh|joint": [
+      80,
+      3.9716374269005827,
+      27,
+      79,
+      2,
+      71,
+      0,
+      0
+    ],
+    "fork|closed|double|fresh|native": [
+      80,
+      11.375730994152047,
+      55,
+      76,
+      14,
+      197,
+      0,
+      0
+    ],
+    "fork|closed|double|fresh|no_source": [
+      80,
+      22.337050960735176,
+      62,
+      65,
+      35,
+      392,
+      0,
+      0
+    ],
+    "fork|closed|double|fresh|oracle_symbols": [
+      80,
+      11.375730994152047,
+      55,
+      76,
+      14,
+      197,
+      0,
+      0
+    ],
+    "fork|closed|double|fresh|passive": [
+      80,
+      13.001461988304094,
+      59,
+      73,
+      0,
+      239,
+      0,
+      0
+    ],
+    "fork|closed|double|fresh|perfect": [
+      80,
+      0.0,
+      0,
+      80,
+      0,
+      0,
+      0,
+      0
+    ],
+    "fork|closed|double|fresh|single": [
+      80,
+      12.217836257309942,
+      52,
+      77,
+      22,
+      204,
+      0,
+      0
+    ],
+    "fork|closed|double|fresh|ungrouped": [
+      80,
+      10.19736842105263,
+      38,
+      73,
+      47,
+      143,
+      0,
+      0
+    ],
+    "fork|closed|double|joint|always": [
+      80,
+      20.822263993316618,
+      51,
+      77,
+      133,
+      255,
+      3,
+      49
+    ],
+    "fork|closed|double|joint|independent": [
+      80,
+      31.841771094402674,
+      60,
+      76,
+      3,
+      598,
+      3,
+      38
+    ],
+    "fork|closed|double|joint|joint": [
+      80,
+      21.01340852130325,
+      56,
+      76,
+      1,
+      397,
+      4,
+      45
+    ],
+    "fork|closed|double|joint|native": [
+      80,
+      13.399122807017543,
+      56,
+      70,
+      10,
+      238,
+      1,
+      49
+    ],
+    "fork|closed|double|joint|no_source": [
+      80,
+      24.449540517961577,
+      63,
+      67,
+      32,
+      433,
+      4,
+      38
+    ],
+    "fork|closed|double|joint|oracle_symbols": [
+      80,
+      13.399122807017543,
+      56,
+      70,
+      10,
+      238,
+      1,
+      49
+    ],
+    "fork|closed|double|joint|passive": [
+      80,
+      13.62719298245614,
+      59,
+      70,
+      0,
+      252,
+      1,
+      48
+    ],
+    "fork|closed|double|joint|perfect": [
+      80,
+      0.0,
+      0,
+      80,
+      0,
+      0,
+      5,
+      56
+    ],
+    "fork|closed|double|joint|single": [
+      80,
+      13.337719298245615,
+      53,
+      77,
+      22,
+      223,
+      2,
+      50
+    ],
+    "fork|closed|double|joint|ungrouped": [
+      80,
+      21.962573099415206,
+      61,
+      70,
+      51,
+      358,
+      37,
+      56
+    ],
+    "fork|closed|familiar|alias|always": [
+      80,
+      14.96604010025062,
+      45,
+      70,
+      117,
+      164,
+      0,
+      0
+    ],
+    "fork|closed|familiar|alias|independent": [
+      80,
+      30.112949039264855,
+      66,
+      76,
+      6,
+      558,
+      0,
+      0
+    ],
+    "fork|closed|familiar|alias|joint": [
+      80,
+      23.196950710108613,
+      60,
+      76,
+      13,
+      427,
+      0,
+      0
+    ],
+    "fork|closed|familiar|alias|native": [
+      80,
+      13.26837928153718,
+      58,
+      72,
+      21,
+      227,
+      0,
+      0
+    ],
+    "fork|closed|familiar|alias|no_source": [
+      80,
+      13.26837928153718,
+      58,
+      72,
+      21,
+      227,
+      0,
+      0
+    ],
+    "fork|closed|familiar|alias|oracle_symbols": [
+      80,
+      13.26837928153718,
+      58,
+      72,
+      21,
+      227,
+      0,
+      0
+    ],
+    "fork|closed|familiar|alias|passive": [
+      80,
+      13.445279866332495,
+      64,
+      65,
+      0,
+      254,
+      0,
+      0
+    ],
+    "fork|closed|familiar|alias|perfect": [
+      80,
+      0.0,
+      0,
+      80,
+      0,
+      0,
+      0,
+      0
+    ],
+    "fork|closed|familiar|alias|single": [
+      80,
+      9.521428571428569,
+      49,
+      70,
+      18,
+      165,
+      0,
+      0
+    ],
+    "fork|closed|familiar|alias|ungrouped": [
+      80,
+      34.35484544695073,
+      75,
+      70,
+      8,
+      635,
+      60,
+      60
+    ],
+    "fork|closed|familiar|anchor|always": [
+      80,
+      19.33408521303259,
+      54,
+      66,
+      128,
+      239,
+      0,
+      43
+    ],
+    "fork|closed|familiar|anchor|independent": [
+      80,
+      2.4023391812865493,
+      15,
+      80,
+      5,
+      40,
+      0,
+      45
+    ],
+    "fork|closed|familiar|anchor|joint": [
+      80,
+      2.014619883040936,
+      20,
+      79,
+      7,
+      30,
+      0,
+      44
+    ],
+    "fork|closed|familiar|anchor|native": [
+      80,
+      12.03922305764411,
+      59,
+      65,
+      28,
+      199,
+      0,
+      43
+    ],
+    "fork|closed|familiar|anchor|no_source": [
+      80,
+      12.03922305764411,
+      59,
+      65,
+      28,
+      199,
+      0,
+      43
+    ],
+    "fork|closed|familiar|anchor|oracle_symbols": [
+      80,
+      12.03922305764411,
+      59,
+      65,
+      28,
+      199,
+      0,
+      43
+    ],
+    "fork|closed|familiar|anchor|passive": [
+      80,
+      13.445279866332495,
+      64,
+      65,
+      0,
+      254,
+      0,
+      46
+    ],
+    "fork|closed|familiar|anchor|perfect": [
+      80,
+      0.0,
+      0,
+      80,
+      0,
+      0,
+      0,
+      47
+    ],
+    "fork|closed|familiar|anchor|single": [
+      80,
+      10.577777777777776,
+      49,
+      71,
+      20,
+      183,
+      0,
+      42
+    ],
+    "fork|closed|familiar|anchor|ungrouped": [
+      80,
+      5.379573934837093,
+      25,
+      73,
+      9,
+      94,
+      0,
+      37
+    ],
+    "fork|closed|familiar|fresh|always": [
+      400,
+      65.28842230741553,
+      173,
+      333,
+      604,
+      635,
+      0,
+      0
+    ],
+    "fork|closed|familiar|fresh|independent": [
+      400,
+      4.817669172932329,
+      40,
+      372,
+      11,
+      79,
+      0,
+      0
+    ],
+    "fork|closed|familiar|fresh|joint": [
+      400,
+      8.773224728487884,
+      56,
+      370,
+      77,
+      88,
+      0,
+      0
+    ],
+    "fork|closed|familiar|fresh|native": [
+      400,
+      52.15529353687251,
+      224,
+      328,
+      171,
+      815,
+      0,
+      0
+    ],
+    "fork|closed|familiar|fresh|no_source": [
+      400,
+      52.15529353687251,
+      224,
+      328,
+      171,
+      815,
+      0,
+      0
+    ],
+    "fork|closed|familiar|fresh|oracle_symbols": [
+      400,
+      52.15529353687251,
+      224,
+      328,
+      171,
+      815,
+      0,
+      0
+    ],
+    "fork|closed|familiar|fresh|passive": [
+      400,
+      68.52234753550549,
+      306,
+      312,
+      0,
+      1304,
+      0,
+      0
+    ],
+    "fork|closed|familiar|fresh|perfect": [
+      400,
+      0.0,
+      0,
+      373,
+      0,
+      0,
+      0,
+      0
+    ],
+    "fork|closed|familiar|fresh|single": [
+      400,
+      34.61576289207867,
+      174,
+      349,
+      170,
+      494,
+      0,
+      0
+    ],
+    "fork|closed|familiar|fresh|ungrouped": [
+      400,
+      23.98020050125312,
+      116,
+      348,
+      28,
+      425,
+      0,
+      0
+    ],
+    "fork|closed|familiar|stale|always": [
+      400,
+      64.40213841586848,
+      174,
+      338,
+      610,
+      612,
+      0,
+      0
+    ],
+    "fork|closed|familiar|stale|independent": [
+      400,
+      69.74720381322216,
+      170,
+      379,
+      38,
+      1298,
+      0,
+      0
+    ],
+    "fork|closed|familiar|stale|joint": [
+      400,
+      27.455377079061257,
+      139,
+      370,
+      156,
+      370,
+      0,
+      0
+    ],
+    "fork|closed|familiar|stale|native": [
+      400,
+      55.38351940457206,
+      229,
+      332,
+      169,
+      884,
+      0,
+      0
+    ],
+    "fork|closed|familiar|stale|no_source": [
+      400,
+      55.38351940457206,
+      229,
+      332,
+      169,
+      884,
+      0,
+      0
+    ],
+    "fork|closed|familiar|stale|oracle_symbols": [
+      400,
+      55.38351940457206,
+      229,
+      332,
+      169,
+      884,
+      0,
+      0
+    ],
+    "fork|closed|familiar|stale|passive": [
+      400,
+      68.58842940685052,
+      307,
+      312,
+      0,
+      1305,
+      0,
+      0
+    ],
+    "fork|closed|familiar|stale|perfect": [
+      400,
+      0.0,
+      0,
+      373,
+      0,
+      0,
+      0,
+      0
+    ],
+    "fork|closed|familiar|stale|single": [
+      400,
+      34.61576289207867,
+      174,
+      349,
+      170,
+      494,
+      0,
+      0
+    ],
+    "fork|closed|familiar|stale|ungrouped": [
+      400,
+      95.3578841702411,
+      234,
+      358,
+      27,
+      1780,
+      146,
+      146
+    ],
+    "fork|closed|familiar|unregistered|always": [
+      80,
+      16.678947368421056,
+      49,
+      67,
+      125,
+      189,
+      30,
+      30
+    ],
+    "fork|closed|familiar|unregistered|independent": [
+      80,
+      14.30994152046783,
+      36,
+      79,
+      0,
+      268,
+      27,
+      27
+    ],
+    "fork|closed|familiar|unregistered|joint": [
+      80,
+      12.344193817878025,
+      44,
+      74,
+      13,
+      218,
+      28,
+      28
+    ],
+    "fork|closed|familiar|unregistered|native": [
+      80,
+      13.132080200501251,
+      58,
+      67,
+      36,
+      212,
+      29,
+      29
+    ],
+    "fork|closed|familiar|unregistered|no_source": [
+      80,
+      13.132080200501251,
+      58,
+      67,
+      36,
+      212,
+      29,
+      29
+    ],
+    "fork|closed|familiar|unregistered|oracle_symbols": [
+      80,
+      13.132080200501251,
+      58,
+      67,
+      36,
+      212,
+      29,
+      29
+    ],
+    "fork|closed|familiar|unregistered|passive": [
+      80,
+      13.519256474519635,
+      63,
+      64,
+      0,
+      254,
+      26,
+      26
+    ],
+    "fork|closed|familiar|unregistered|perfect": [
+      80,
+      0.0,
+      0,
+      80,
+      0,
+      0,
+      30,
+      30
+    ],
+    "fork|closed|familiar|unregistered|single": [
+      80,
+      9.521428571428569,
+      49,
+      70,
+      18,
+      165,
+      27,
+      27
+    ],
+    "fork|closed|familiar|unregistered|ungrouped": [
+      80,
+      15.084377610693394,
+      48,
+      75,
+      10,
+      276,
+      29,
+      29
+    ],
+    "fork|same|changed|fresh|always": [
+      400,
+      77.48189082719989,
+      243,
+      359,
+      614,
+      855,
+      0,
+      0
+    ],
+    "fork|same|changed|fresh|independent": [
+      400,
+      11.108020050125308,
+      106,
+      387,
+      8,
+      199,
+      0,
+      0
+    ],
+    "fork|same|changed|fresh|joint": [
+      400,
+      13.22059314954051,
+      118,
+      388,
+      17,
+      230,
+      0,
+      0
+    ],
+    "fork|same|changed|fresh|native": [
+      400,
+      61.87572719677982,
+      279,
+      349,
+      55,
+      1115,
+      0,
+      0
+    ],
+    "fork|same|changed|fresh|no_source": [
+      400,
+      100.83862307283354,
+      290,
+      360,
+      224,
+      1696,
+      0,
+      0
+    ],
+    "fork|same|changed|fresh|oracle_symbols": [
+      400,
+      61.87572719677982,
+      279,
+      349,
+      55,
+      1115,
+      0,
+      0
+    ],
+    "fork|same|changed|fresh|passive": [
+      400,
+      65.75379737221841,
+      298,
+      346,
+      0,
+      1243,
+      0,
+      0
+    ],
+    "fork|same|changed|fresh|perfect": [
+      400,
+      0.0,
+      0,
+      391,
+      0,
+      0,
+      0,
+      0
+    ],
+    "fork|same|changed|fresh|single": [
+      400,
+      37.20233538391436,
+      215,
+      369,
+      7,
+      701,
+      0,
+      0
+    ],
+    "fork|same|changed|fresh|ungrouped": [
+      400,
+      56.15438216754006,
+      226,
+      351,
+      170,
+      893,
+      0,
+      0
+    ],
+    "fork|same|changed|stale|always": [
+      400,
+      75.77387077707455,
+      233,
+      362,
+      609,
+      827,
+      0,
+      0
+    ],
+    "fork|same|changed|stale|independent": [
+      400,
+      56.385031584230745,
+      199,
+      388,
+      16,
+      1060,
+      0,
+      0
+    ],
+    "fork|same|changed|stale|joint": [
+      400,
+      28.03652774888473,
+      181,
+      380,
+      16,
+      518,
+      0,
+      0
+    ],
+    "fork|same|changed|stale|native": [
+      400,
+      62.232425761373115,
+      280,
+      351,
+      53,
+      1124,
+      0,
+      0
+    ],
+    "fork|same|changed|stale|no_source": [
+      400,
+      82.16908939014203,
+      280,
+      358,
+      191,
+      1373,
+      0,
+      0
+    ],
+    "fork|same|changed|stale|oracle_symbols": [
+      400,
+      62.232425761373115,
+      280,
+      351,
+      53,
+      1124,
+      0,
+      0
+    ],
+    "fork|same|changed|stale|passive": [
+      400,
+      65.7414900888585,
+      298,
+      348,
+      0,
+      1243,
+      0,
+      0
+    ],
+    "fork|same|changed|stale|perfect": [
+      400,
+      0.0,
+      0,
+      391,
+      0,
+      0,
+      0,
+      0
+    ],
+    "fork|same|changed|stale|single": [
+      400,
+      37.20233538391436,
+      215,
+      369,
+      7,
+      701,
+      0,
+      0
+    ],
+    "fork|same|changed|stale|ungrouped": [
+      400,
+      71.06692868534981,
+      258,
+      353,
+      177,
+      1169,
+      146,
+      146
+    ],
+    "fork|same|double|fresh|always": [
+      80,
+      15.735338345864658,
+      48,
+      79,
+      121,
+      171,
+      0,
+      0
+    ],
+    "fork|same|double|fresh|independent": [
+      80,
+      2.6228070175438587,
+      19,
+      79,
+      7,
+      41,
+      0,
+      0
+    ],
+    "fork|same|double|fresh|joint": [
+      80,
+      3.781871345029238,
+      22,
+      79,
+      2,
+      68,
+      0,
+      0
+    ],
+    "fork|same|double|fresh|native": [
+      80,
+      12.940935672514621,
+      58,
+      78,
+      12,
+      227,
+      0,
+      0
+    ],
+    "fork|same|double|fresh|no_source": [
+      80,
+      20.109189640768594,
+      57,
+      75,
+      39,
+      338,
+      0,
+      0
+    ],
+    "fork|same|double|fresh|oracle_symbols": [
+      80,
+      12.940935672514621,
+      58,
+      78,
+      12,
+      227,
+      0,
+      0
+    ],
+    "fork|same|double|fresh|passive": [
+      80,
+      13.43216374269006,
+      59,
+      77,
+      0,
+      248,
+      0,
+      0
+    ],
+    "fork|same|double|fresh|perfect": [
+      80,
+      0.0,
+      0,
+      80,
+      0,
+      0,
+      0,
+      0
+    ],
+    "fork|same|double|fresh|single": [
+      80,
+      12.102046783625731,
+      52,
+      79,
+      27,
+      195,
+      0,
+      0
+    ],
+    "fork|same|double|fresh|ungrouped": [
+      80,
+      10.984795321637428,
+      40,
+      78,
+      48,
+      155,
+      0,
+      0
+    ],
+    "fork|same|double|joint|always": [
+      80,
+      19.208730158730155,
+      49,
+      78,
+      127,
+      230,
+      1,
+      44
+    ],
+    "fork|same|double|joint|independent": [
+      80,
+      26.539557226399335,
+      62,
+      79,
+      3,
+      495,
+      1,
+      44
+    ],
+    "fork|same|double|joint|joint": [
+      80,
+      18.073182957393485,
+      54,
+      78,
+      2,
+      335,
+      1,
+      44
+    ],
+    "fork|same|double|joint|native": [
+      80,
+      13.663157894736845,
+      59,
+      76,
+      10,
+      243,
+      1,
+      44
+    ],
+    "fork|same|double|joint|no_source": [
+      80,
+      24.194068504594817,
+      58,
+      76,
+      41,
+      410,
+      1,
+      44
+    ],
+    "fork|same|double|joint|oracle_symbols": [
+      80,
+      13.663157894736845,
+      59,
+      76,
+      10,
+      243,
+      1,
+      44
+    ],
+    "fork|same|double|joint|passive": [
+      80,
+      14.057894736842107,
+      61,
+      76,
+      0,
+      260,
+      1,
+      44
+    ],
+    "fork|same|double|joint|perfect": [
+      80,
+      0.0,
+      0,
+      80,
+      0,
+      0,
+      1,
+      44
+    ],
+    "fork|same|double|joint|single": [
+      80,
+      13.768713450292399,
+      55,
+      79,
+      27,
+      226,
+      1,
+      44
+    ],
+    "fork|same|double|joint|ungrouped": [
+      80,
+      19.2593567251462,
+      61,
+      77,
+      44,
+      313,
+      40,
+      61
+    ],
+    "fork|same|familiar|alias|always": [
+      80,
+      15.40914786967418,
+      44,
+      75,
+      128,
+      162,
+      0,
+      0
+    ],
+    "fork|same|familiar|alias|independent": [
+      80,
+      25.780325814536354,
+      67,
+      79,
+      8,
+      478,
+      0,
+      0
+    ],
+    "fork|same|familiar|alias|joint": [
+      80,
+      22.616875522138688,
+      65,
+      79,
+      11,
+      417,
+      0,
+      0
+    ],
+    "fork|same|familiar|alias|native": [
+      80,
+      13.094319131161233,
+      54,
+      75,
+      29,
+      219,
+      0,
+      0
+    ],
+    "fork|same|familiar|alias|no_source": [
+      80,
+      13.094319131161233,
+      54,
+      75,
+      29,
+      219,
+      0,
+      0
+    ],
+    "fork|same|familiar|alias|oracle_symbols": [
+      80,
+      13.094319131161233,
+      54,
+      75,
+      29,
+      219,
+      0,
+      0
+    ],
+    "fork|same|familiar|alias|passive": [
+      80,
+      13.723809523809521,
+      61,
+      73,
+      0,
+      260,
+      0,
+      0
+    ],
+    "fork|same|familiar|alias|perfect": [
+      80,
+      0.0,
+      0,
+      80,
+      0,
+      0,
+      0,
+      0
+    ],
+    "fork|same|familiar|alias|single": [
+      80,
+      8.416583124477864,
+      48,
+      76,
+      27,
+      134,
+      0,
+      0
+    ],
+    "fork|same|familiar|alias|ungrouped": [
+      80,
+      34.97038429406852,
+      76,
+      75,
+      7,
+      649,
+      64,
+      64
+    ],
+    "fork|same|familiar|anchor|always": [
+      80,
+      21.94269005847954,
+      56,
+      75,
+      127,
+      287,
+      0,
+      47
+    ],
+    "fork|same|familiar|anchor|independent": [
+      80,
+      2.266081871345029,
+      15,
+      80,
+      6,
+      36,
+      0,
+      47
+    ],
+    "fork|same|familiar|anchor|joint": [
+      80,
+      3.400877192982455,
+      20,
+      79,
+      19,
+      45,
+      0,
+      47
+    ],
+    "fork|same|familiar|anchor|native": [
+      80,
+      12.027736006683373,
+      53,
+      75,
+      41,
+      187,
+      0,
+      47
+    ],
+    "fork|same|familiar|anchor|no_source": [
+      80,
+      12.027736006683373,
+      53,
+      75,
+      41,
+      187,
+      0,
+      47
+    ],
+    "fork|same|familiar|anchor|oracle_symbols": [
+      80,
+      12.027736006683373,
+      53,
+      75,
+      41,
+      187,
+      0,
+      47
+    ],
+    "fork|same|familiar|anchor|passive": [
+      80,
+      13.723809523809521,
+      61,
+      73,
+      0,
+      260,
+      0,
+      47
+    ],
+    "fork|same|familiar|anchor|perfect": [
+      80,
+      0.0,
+      0,
+      80,
+      0,
+      0,
+      0,
+      47
+    ],
+    "fork|same|familiar|anchor|single": [
+      80,
+      10.28550543024227,
+      51,
+      77,
+      27,
+      170,
+      0,
+      47
+    ],
+    "fork|same|familiar|anchor|ungrouped": [
+      80,
+      5.284920634920635,
+      27,
+      78,
+      4,
+      96,
+      0,
+      47
+    ],
+    "fork|same|familiar|fresh|always": [
+      400,
+      62.73414217361596,
+      159,
+      362,
+      627,
+      560,
+      0,
+      0
+    ],
+    "fork|same|familiar|fresh|independent": [
+      400,
+      4.584920634920635,
+      42,
+      381,
+      6,
+      79,
+      0,
+      0
+    ],
+    "fork|same|familiar|fresh|joint": [
+      400,
+      7.177610693400161,
+      53,
+      380,
+      48,
+      86,
+      0,
+      0
+    ],
+    "fork|same|familiar|fresh|native": [
+      400,
+      48.482190324295615,
+      205,
+      358,
+      198,
+      719,
+      0,
+      0
+    ],
+    "fork|same|familiar|fresh|no_source": [
+      400,
+      48.482190324295615,
+      205,
+      358,
+      198,
+      719,
+      0,
+      0
+    ],
+    "fork|same|familiar|fresh|oracle_symbols": [
+      400,
+      48.482190324295615,
+      205,
+      358,
+      198,
+      719,
+      0,
+      0
+    ],
+    "fork|same|familiar|fresh|passive": [
+      400,
+      61.48341307814993,
+      283,
+      343,
+      0,
+      1165,
+      0,
+      0
+    ],
+    "fork|same|familiar|fresh|perfect": [
+      400,
+      0.0,
+      0,
+      382,
+      0,
+      0,
+      0,
+      0
+    ],
+    "fork|same|familiar|fresh|single": [
+      400,
+      35.181271360218744,
+      168,
+      371,
+      203,
+      469,
+      0,
+      0
+    ],
+    "fork|same|familiar|fresh|ungrouped": [
+      400,
+      22.56532999164576,
+      107,
+      367,
+      36,
+      389,
+      0,
+      0
+    ],
+    "fork|same|familiar|stale|always": [
+      400,
+      64.24963924963932,
+      169,
+      363,
+      626,
+      589,
+      0,
+      0
+    ],
+    "fork|same|familiar|stale|independent": [
+      400,
+      75.50345643423454,
+      184,
+      383,
+      24,
+      1410,
+      0,
+      0
+    ],
+    "fork|same|familiar|stale|joint": [
+      400,
+      29.841001053358028,
+      140,
+      382,
+      150,
+      419,
+      0,
+      0
+    ],
+    "fork|same|familiar|stale|native": [
+      400,
+      52.40668337510447,
+      215,
+      356,
+      194,
+      800,
+      0,
+      0
+    ],
+    "fork|same|familiar|stale|no_source": [
+      400,
+      52.40668337510447,
+      215,
+      356,
+      194,
+      800,
+      0,
+      0
+    ],
+    "fork|same|familiar|stale|oracle_symbols": [
+      400,
+      52.40668337510447,
+      215,
+      356,
+      194,
+      800,
+      0,
+      0
+    ],
+    "fork|same|familiar|stale|passive": [
+      400,
+      61.77812333864967,
+      284,
+      344,
+      0,
+      1171,
+      0,
+      0
+    ],
+    "fork|same|familiar|stale|perfect": [
+      400,
+      0.0,
+      0,
+      382,
+      0,
+      0,
+      0,
+      0
+    ],
+    "fork|same|familiar|stale|single": [
+      400,
+      35.181271360218744,
+      168,
+      371,
+      203,
+      469,
+      0,
+      0
+    ],
+    "fork|same|familiar|stale|ungrouped": [
+      400,
+      100.59031670084298,
+      240,
+      367,
+      25,
+      1874,
+      151,
+      151
+    ],
+    "fork|same|familiar|unregistered|always": [
+      80,
+      17.425522138680034,
+      48,
+      74,
+      127,
+      201,
+      21,
+      21
+    ],
+    "fork|same|familiar|unregistered|independent": [
+      80,
+      14.040350877192976,
+      36,
+      79,
+      8,
+      256,
+      21,
+      21
+    ],
+    "fork|same|familiar|unregistered|joint": [
+      80,
+      9.619715956558059,
+      41,
+      78,
+      32,
+      149,
+      21,
+      21
+    ],
+    "fork|same|familiar|unregistered|native": [
+      80,
+      13.701712614870502,
+      53,
+      74,
+      43,
+      215,
+      21,
+      21
+    ],
+    "fork|same|familiar|unregistered|no_source": [
+      80,
+      13.701712614870502,
+      53,
+      74,
+      43,
+      215,
+      21,
+      21
+    ],
+    "fork|same|familiar|unregistered|oracle_symbols": [
+      80,
+      13.701712614870502,
+      53,
+      74,
+      43,
+      215,
+      21,
+      21
+    ],
+    "fork|same|familiar|unregistered|passive": [
+      80,
+      15.089014202172097,
+      64,
+      73,
+      0,
+      285,
+      21,
+      21
+    ],
+    "fork|same|familiar|unregistered|perfect": [
+      80,
+      0.0,
+      0,
+      80,
+      0,
+      0,
+      21,
+      21
+    ],
+    "fork|same|familiar|unregistered|single": [
+      80,
+      8.416583124477864,
+      48,
+      76,
+      27,
+      134,
+      21,
+      21
+    ],
+    "fork|same|familiar|unregistered|ungrouped": [
+      80,
+      16.07088554720133,
+      46,
+      76,
+      9,
+      294,
+      24,
+      24
+    ],
+    "inspection|closed|changed|fresh|always": [
+      400,
+      76.68048060635017,
+      240,
+      124,
+      623,
+      1124,
+      0,
+      0
+    ],
+    "inspection|closed|changed|fresh|independent": [
+      400,
+      8.732284382284384,
+      62,
+      295,
+      81,
+      118,
+      0,
+      0
+    ],
+    "inspection|closed|changed|fresh|joint": [
+      400,
+      9.1693361710753,
+      62,
+      280,
+      73,
+      136,
+      0,
+      0
+    ],
+    "inspection|closed|changed|fresh|native": [
+      400,
+      60.6574113567592,
+      282,
+      72,
+      113,
+      1267,
+      0,
+      0
+    ],
+    "inspection|closed|changed|fresh|no_source": [
+      400,
+      60.648318565492495,
+      283,
+      72,
+      99,
+      1281,
+      0,
+      0
+    ],
+    "inspection|closed|changed|fresh|oracle_symbols": [
+      400,
+      60.6574113567592,
+      282,
+      72,
+      113,
+      1267,
+      0,
+      0
+    ],
+    "inspection|closed|changed|fresh|passive": [
+      400,
+      68.96304347826089,
+      336,
+      23,
+      0,
+      1572,
+      0,
+      0
+    ],
+    "inspection|closed|changed|fresh|perfect": [
+      400,
+      0.0,
+      0,
+      316,
+      0,
+      0,
+      0,
+      0
+    ],
+    "inspection|closed|changed|fresh|single": [
+      400,
+      55.46170098017919,
+      227,
+      158,
+      260,
+      1008,
+      0,
+      0
+    ],
+    "inspection|closed|changed|fresh|ungrouped": [
+      400,
+      61.10330423199987,
+      253,
+      124,
+      156,
+      1237,
+      0,
+      0
+    ],
+    "inspection|closed|changed|stale|always": [
+      400,
+      69.44368218737785,
+      227,
+      142,
+      615,
+      965,
+      0,
+      0
+    ],
+    "inspection|closed|changed|stale|independent": [
+      400,
+      42.62507521464043,
+      114,
+      305,
+      100,
+      874,
+      0,
+      0
+    ],
+    "inspection|closed|changed|stale|joint": [
+      400,
+      32.725413571935306,
+      115,
+      275,
+      166,
+      574,
+      0,
+      0
+    ],
+    "inspection|closed|changed|stale|native": [
+      400,
+      58.75575127770779,
+      274,
+      88,
+      108,
+      1232,
+      0,
+      0
+    ],
+    "inspection|closed|changed|stale|no_source": [
+      400,
+      62.113760587238836,
+      281,
+      88,
+      130,
+      1283,
+      0,
+      0
+    ],
+    "inspection|closed|changed|stale|oracle_symbols": [
+      400,
+      58.75575127770779,
+      274,
+      88,
+      108,
+      1232,
+      0,
+      0
+    ],
+    "inspection|closed|changed|stale|passive": [
+      400,
+      64.42083568605302,
+      315,
+      53,
+      0,
+      1475,
+      0,
+      0
+    ],
+    "inspection|closed|changed|stale|perfect": [
+      400,
+      0.0,
+      0,
+      316,
+      0,
+      0,
+      0,
+      0
+    ],
+    "inspection|closed|changed|stale|single": [
+      400,
+      55.46170098017919,
+      227,
+      158,
+      260,
+      1008,
+      0,
+      0
+    ],
+    "inspection|closed|changed|stale|ungrouped": [
+      400,
+      74.13052541661244,
+      253,
+      145,
+      181,
+      1507,
+      154,
+      154
+    ],
+    "inspection|closed|double|fresh|always": [
+      80,
+      14.596584792019577,
+      44,
+      28,
+      125,
+      216,
+      0,
+      0
+    ],
+    "inspection|closed|double|fresh|independent": [
+      80,
+      1.6524779568257826,
+      4,
+      68,
+      15,
+      25,
+      0,
+      0
+    ],
+    "inspection|closed|double|fresh|joint": [
+      80,
+      1.6245059288537549,
+      6,
+      66,
+      18,
+      20,
+      0,
+      0
+    ],
+    "inspection|closed|double|fresh|native": [
+      80,
+      12.796157900070941,
+      58,
+      19,
+      25,
+      273,
+      0,
+      0
+    ],
+    "inspection|closed|double|fresh|no_source": [
+      80,
+      21.742903618121012,
+      64,
+      23,
+      30,
+      468,
+      0,
+      0
+    ],
+    "inspection|closed|double|fresh|oracle_symbols": [
+      80,
+      12.796157900070941,
+      58,
+      19,
+      25,
+      273,
+      0,
+      0
+    ],
+    "inspection|closed|double|fresh|passive": [
+      80,
+      15.690555241859585,
+      71,
+      7,
+      0,
+      365,
+      0,
+      0
+    ],
+    "inspection|closed|double|fresh|perfect": [
+      80,
+      0.0,
+      0,
+      67,
+      0,
+      0,
+      0,
+      0
+    ],
+    "inspection|closed|double|fresh|single": [
+      80,
+      14.917192734801427,
+      49,
+      36,
+      76,
+      277,
+      0,
+      0
+    ],
+    "inspection|closed|double|fresh|ungrouped": [
+      80,
+      14.310665711100487,
+      54,
+      24,
+      39,
+      293,
+      0,
+      0
+    ],
+    "inspection|closed|double|joint|always": [
+      80,
+      17.591411414672276,
+      49,
+      34,
+      123,
+      288,
+      7,
+      28
+    ],
+    "inspection|closed|double|joint|independent": [
+      80,
+      30.805461205461192,
+      61,
+      63,
+      18,
+      705,
+      6,
+      25
+    ],
+    "inspection|closed|double|joint|joint": [
+      80,
+      28.60123854406462,
+      60,
+      53,
+      27,
+      640,
+      6,
+      24
+    ],
+    "inspection|closed|double|joint|native": [
+      80,
+      13.946491479534956,
+      55,
+      26,
+      49,
+      277,
+      5,
+      25
+    ],
+    "inspection|closed|double|joint|no_source": [
+      80,
+      22.40495801300148,
+      70,
+      19,
+      44,
+      471,
+      7,
+      17
+    ],
+    "inspection|closed|double|joint|oracle_symbols": [
+      80,
+      13.946491479534956,
+      55,
+      26,
+      49,
+      277,
+      5,
+      25
+    ],
+    "inspection|closed|double|joint|passive": [
+      80,
+      13.820331262939954,
+      68,
+      9,
+      0,
+      322,
+      5,
+      19
+    ],
+    "inspection|closed|double|joint|perfect": [
+      80,
+      0.0,
+      0,
+      67,
+      0,
+      0,
+      7,
+      42
+    ],
+    "inspection|closed|double|joint|single": [
+      80,
+      17.73213301191562,
+      52,
+      41,
+      82,
+      338,
+      7,
+      30
+    ],
+    "inspection|closed|double|joint|ungrouped": [
+      80,
+      17.89971941102376,
+      54,
+      33,
+      53,
+      360,
+      32,
+      40
+    ],
+    "inspection|closed|familiar|alias|always": [
+      80,
+      13.012139816705035,
+      38,
+      31,
+      123,
+      171,
+      0,
+      0
+    ],
+    "inspection|closed|familiar|alias|independent": [
+      80,
+      18.595898449376715,
+      34,
+      65,
+      22,
+      406,
+      0,
+      0
+    ],
+    "inspection|closed|familiar|alias|joint": [
+      80,
+      23.05717543326239,
+      44,
+      60,
+      7,
+      519,
+      0,
+      0
+    ],
+    "inspection|closed|familiar|alias|native": [
+      80,
+      12.38883594666203,
+      56,
+      19,
+      37,
+      249,
+      0,
+      0
+    ],
+    "inspection|closed|familiar|alias|no_source": [
+      80,
+      12.38883594666203,
+      56,
+      19,
+      37,
+      249,
+      0,
+      0
+    ],
+    "inspection|closed|familiar|alias|oracle_symbols": [
+      80,
+      12.38883594666203,
+      56,
+      19,
+      37,
+      249,
+      0,
+      0
+    ],
+    "inspection|closed|familiar|alias|passive": [
+      80,
+      14.390000941087894,
+      68,
+      3,
+      0,
+      331,
+      0,
+      0
+    ],
+    "inspection|closed|familiar|alias|perfect": [
+      80,
+      0.0,
+      0,
+      60,
+      0,
+      0,
+      0,
+      0
+    ],
+    "inspection|closed|familiar|alias|single": [
+      80,
+      10.599372656329178,
+      48,
+      29,
+      67,
+      176,
+      0,
+      0
+    ],
+    "inspection|closed|familiar|alias|ungrouped": [
+      80,
+      23.877689701602744,
+      60,
+      33,
+      68,
+      480,
+      59,
+      59
+    ],
+    "inspection|closed|familiar|anchor|always": [
+      80,
+      18.187352068221625,
+      55,
+      21,
+      128,
+      290,
+      0,
+      15
+    ],
+    "inspection|closed|familiar|anchor|independent": [
+      80,
+      2.677489611837438,
+      10,
+      60,
+      11,
+      49,
+      0,
+      27
+    ],
+    "inspection|closed|familiar|anchor|joint": [
+      80,
+      2.1662511401641833,
+      12,
+      56,
+      2,
+      47,
+      0,
+      27
+    ],
+    "inspection|closed|familiar|anchor|native": [
+      80,
+      13.202936556197429,
+      54,
+      21,
+      38,
+      268,
+      0,
+      15
+    ],
+    "inspection|closed|familiar|anchor|no_source": [
+      80,
+      13.202936556197429,
+      54,
+      21,
+      38,
+      268,
+      0,
+      15
+    ],
+    "inspection|closed|familiar|anchor|oracle_symbols": [
+      80,
+      13.202936556197429,
+      54,
+      21,
+      38,
+      268,
+      0,
+      15
+    ],
+    "inspection|closed|familiar|anchor|passive": [
+      80,
+      14.997332015810278,
+      69,
+      4,
+      0,
+      346,
+      0,
+      11
+    ],
+    "inspection|closed|familiar|anchor|perfect": [
+      80,
+      0.0,
+      0,
+      60,
+      0,
+      0,
+      0,
+      32
+    ],
+    "inspection|closed|familiar|anchor|single": [
+      80,
+      14.41585486976791,
+      50,
+      33,
+      67,
+      265,
+      0,
+      17
+    ],
+    "inspection|closed|familiar|anchor|ungrouped": [
+      80,
+      9.562964788834355,
+      40,
+      33,
+      63,
+      158,
+      0,
+      21
+    ],
+    "inspection|closed|familiar|fresh|always": [
+      400,
+      75.87087825218268,
+      246,
+      113,
+      630,
+      1104,
+      0,
+      0
+    ],
+    "inspection|closed|familiar|fresh|independent": [
+      400,
+      6.42162569314743,
+      42,
+      297,
+      49,
+      97,
+      0,
+      0
+    ],
+    "inspection|closed|familiar|fresh|joint": [
+      400,
+      6.812524866437907,
+      41,
+      283,
+      29,
+      125,
+      0,
+      0
+    ],
+    "inspection|closed|familiar|fresh|native": [
+      400,
+      59.26827245218545,
+      275,
+      72,
+      99,
+      1254,
+      0,
+      0
+    ],
+    "inspection|closed|familiar|fresh|no_source": [
+      400,
+      59.26827245218545,
+      275,
+      72,
+      99,
+      1254,
+      0,
+      0
+    ],
+    "inspection|closed|familiar|fresh|oracle_symbols": [
+      400,
+      59.26827245218545,
+      275,
+      72,
+      99,
+      1254,
+      0,
+      0
+    ],
+    "inspection|closed|familiar|fresh|passive": [
+      400,
+      68.37129587803507,
+      321,
+      27,
+      0,
+      1566,
+      0,
+      0
+    ],
+    "inspection|closed|familiar|fresh|perfect": [
+      400,
+      0.0,
+      0,
+      301,
+      0,
+      0,
+      0,
+      0
+    ],
+    "inspection|closed|familiar|fresh|single": [
+      400,
+      53.930050312006784,
+      220,
+      145,
+      294,
+      935,
+      0,
+      0
+    ],
+    "inspection|closed|familiar|fresh|ungrouped": [
+      400,
+      41.69045519697691,
+      191,
+      142,
+      263,
+      691,
+      0,
+      0
+    ],
+    "inspection|closed|familiar|stale|always": [
+      400,
+      71.00064674455993,
+      229,
+      127,
+      620,
+      994,
+      0,
+      0
+    ],
+    "inspection|closed|familiar|stale|independent": [
+      400,
+      45.95800445930884,
+      110,
+      309,
+      65,
+      980,
+      0,
+      0
+    ],
+    "inspection|closed|familiar|stale|joint": [
+      400,
+      26.10486021225152,
+      107,
+      249,
+      131,
+      461,
+      0,
+      0
+    ],
+    "inspection|closed|familiar|stale|native": [
+      400,
+      60.255359495576805,
+      272,
+      88,
+      130,
+      1245,
+      0,
+      0
+    ],
+    "inspection|closed|familiar|stale|no_source": [
+      400,
+      60.255359495576805,
+      272,
+      88,
+      130,
+      1245,
+      0,
+      0
+    ],
+    "inspection|closed|familiar|stale|oracle_symbols": [
+      400,
+      60.255359495576805,
+      272,
+      88,
+      130,
+      1245,
+      0,
+      0
+    ],
+    "inspection|closed|familiar|stale|passive": [
+      400,
+      66.67140880858273,
+      315,
+      46,
+      0,
+      1528,
+      0,
+      0
+    ],
+    "inspection|closed|familiar|stale|perfect": [
+      400,
+      0.0,
+      0,
+      301,
+      0,
+      0,
+      0,
+      0
+    ],
+    "inspection|closed|familiar|stale|single": [
+      400,
+      53.930050312006784,
+      220,
+      145,
+      294,
+      935,
+      0,
+      0
+    ],
+    "inspection|closed|familiar|stale|ungrouped": [
+      400,
+      67.7312737986651,
+      225,
+      158,
+      297,
+      1248,
+      158,
+      158
+    ],
+    "inspection|closed|familiar|unregistered|always": [
+      80,
+      17.501317812622155,
+      49,
+      26,
+      127,
+      268,
+      30,
+      30
+    ],
+    "inspection|closed|familiar|unregistered|independent": [
+      80,
+      18.582921571182442,
+      41,
+      59,
+      14,
+      410,
+      29,
+      29
+    ],
+    "inspection|closed|familiar|unregistered|joint": [
+      80,
+      18.24515759602717,
+      45,
+      51,
+      21,
+      398,
+      31,
+      31
+    ],
+    "inspection|closed|familiar|unregistered|native": [
+      80,
+      17.235620249315897,
+      58,
+      25,
+      47,
+      348,
+      30,
+      30
+    ],
+    "inspection|closed|familiar|unregistered|no_source": [
+      80,
+      17.235620249315897,
+      58,
+      25,
+      47,
+      348,
+      30,
+      30
+    ],
+    "inspection|closed|familiar|unregistered|oracle_symbols": [
+      80,
+      17.235620249315897,
+      58,
+      25,
+      47,
+      348,
+      30,
+      30
+    ],
+    "inspection|closed|familiar|unregistered|passive": [
+      80,
+      14.997332015810278,
+      69,
+      4,
+      0,
+      346,
+      32,
+      32
+    ],
+    "inspection|closed|familiar|unregistered|perfect": [
+      80,
+      0.0,
+      0,
+      60,
+      0,
+      0,
+      28,
+      28
+    ],
+    "inspection|closed|familiar|unregistered|single": [
+      80,
+      10.599372656329178,
+      48,
+      29,
+      67,
+      176,
+      30,
+      30
+    ],
+    "inspection|closed|familiar|unregistered|ungrouped": [
+      80,
+      15.58343598430555,
+      45,
+      41,
+      77,
+      275,
+      33,
+      33
+    ],
+    "inspection|same|changed|fresh|always": [
+      400,
+      70.6783999333999,
+      224,
+      163,
+      610,
+      1000,
+      0,
+      0
+    ],
+    "inspection|same|changed|fresh|independent": [
+      400,
+      7.219245681854376,
+      54,
+      333,
+      41,
+      122,
+      0,
+      0
+    ],
+    "inspection|same|changed|fresh|joint": [
+      400,
+      8.71245385049733,
+      58,
+      319,
+      51,
+      146,
+      0,
+      0
+    ],
+    "inspection|same|changed|fresh|native": [
+      400,
+      54.84797890515285,
+      256,
+      132,
+      165,
+      1081,
+      0,
+      0
+    ],
+    "inspection|same|changed|fresh|no_source": [
+      400,
+      56.2116719512372,
+      256,
+      127,
+      170,
+      1109,
+      0,
+      0
+    ],
+    "inspection|same|changed|fresh|oracle_symbols": [
+      400,
+      54.84797890515285,
+      256,
+      132,
+      165,
+      1081,
+      0,
+      0
+    ],
+    "inspection|same|changed|fresh|passive": [
+      400,
+      63.64934688499908,
+      316,
+      61,
+      0,
+      1446,
+      0,
+      0
+    ],
+    "inspection|same|changed|fresh|perfect": [
+      400,
+      0.0,
+      0,
+      353,
+      0,
+      0,
+      0,
+      0
+    ],
+    "inspection|same|changed|fresh|single": [
+      400,
+      54.63023186957963,
+      213,
+      215,
+      298,
+      943,
+      0,
+      0
+    ],
+    "inspection|same|changed|fresh|ungrouped": [
+      400,
+      52.207443426139065,
+      211,
+      194,
+      198,
+      990,
+      0,
+      0
+    ],
+    "inspection|same|changed|stale|always": [
+      400,
+      68.8611228626446,
+      219,
+      165,
+      617,
+      952,
+      0,
+      0
+    ],
+    "inspection|same|changed|stale|independent": [
+      400,
+      39.32294191315932,
+      102,
+      333,
+      81,
+      813,
+      0,
+      0
+    ],
+    "inspection|same|changed|stale|joint": [
+      400,
+      26.960296008339487,
+      97,
+      307,
+      168,
+      445,
+      0,
+      0
+    ],
+    "inspection|same|changed|stale|native": [
+      400,
+      56.580178155178174,
+      266,
+      117,
+      150,
+      1137,
+      0,
+      0
+    ],
+    "inspection|same|changed|stale|no_source": [
+      400,
+      58.841425386208016,
+      265,
+      118,
+      171,
+      1166,
+      0,
+      0
+    ],
+    "inspection|same|changed|stale|oracle_symbols": [
+      400,
+      56.580178155178174,
+      266,
+      117,
+      150,
+      1137,
+      0,
+      0
+    ],
+    "inspection|same|changed|stale|passive": [
+      400,
+      63.787404479578406,
+      321,
+      55,
+      0,
+      1450,
+      0,
+      0
+    ],
+    "inspection|same|changed|stale|perfect": [
+      400,
+      0.0,
+      0,
+      353,
+      0,
+      0,
+      0,
+      0
+    ],
+    "inspection|same|changed|stale|single": [
+      400,
+      54.63023186957963,
+      213,
+      215,
+      298,
+      943,
+      0,
+      0
+    ],
+    "inspection|same|changed|stale|ungrouped": [
+      400,
+      70.66970847992589,
+      249,
+      165,
+      201,
+      1406,
+      136,
+      136
+    ],
+    "inspection|same|double|fresh|always": [
+      80,
+      14.230942608116525,
+      41,
+      34,
+      128,
+      200,
+      0,
+      0
+    ],
+    "inspection|same|double|fresh|independent": [
+      80,
+      1.3054484645788995,
+      2,
+      71,
+      16,
+      15,
+      0,
+      0
+    ],
+    "inspection|same|double|fresh|joint": [
+      80,
+      1.7249807438937872,
+      6,
+      67,
+      10,
+      31,
+      0,
+      0
+    ],
+    "inspection|same|double|fresh|native": [
+      80,
+      10.974644196383327,
+      47,
+      29,
+      40,
+      212,
+      0,
+      0
+    ],
+    "inspection|same|double|fresh|no_source": [
+      80,
+      17.595286959417397,
+      48,
+      33,
+      60,
+      342,
+      0,
+      0
+    ],
+    "inspection|same|double|fresh|oracle_symbols": [
+      80,
+      10.974644196383327,
+      47,
+      29,
+      40,
+      212,
+      0,
+      0
+    ],
+    "inspection|same|double|fresh|passive": [
+      80,
+      13.420955131824694,
+      63,
+      12,
+      0,
+      308,
+      0,
+      0
+    ],
+    "inspection|same|double|fresh|perfect": [
+      80,
+      0.0,
+      0,
+      71,
+      0,
+      0,
+      0,
+      0
+    ],
+    "inspection|same|double|fresh|single": [
+      80,
+      13.046598908338037,
+      38,
+      50,
+      98,
+      204,
+      0,
+      0
+    ],
+    "inspection|same|double|fresh|ungrouped": [
+      80,
+      11.132667911798347,
+      40,
+      36,
+      48,
+      208,
+      0,
+      0
+    ],
+    "inspection|same|double|joint|always": [
+      80,
+      18.948373655330172,
+      51,
+      35,
+      127,
+      307,
+      4,
+      31
+    ],
+    "inspection|same|double|joint|independent": [
+      80,
+      30.420445641315197,
+      58,
+      67,
+      24,
+      676,
+      4,
+      31
+    ],
+    "inspection|same|double|joint|joint": [
+      80,
+      25.538804311630393,
+      52,
+      58,
+      44,
+      543,
+      4,
+      31
+    ],
+    "inspection|same|double|joint|native": [
+      80,
+      15.20261282196065,
+      55,
+      29,
+      55,
+      292,
+      4,
+      31
+    ],
+    "inspection|same|double|joint|no_source": [
+      80,
+      24.135201754766975,
+      60,
+      31,
+      60,
+      491,
+      4,
+      31
+    ],
+    "inspection|same|double|joint|oracle_symbols": [
+      80,
+      15.20261282196065,
+      55,
+      29,
+      55,
+      292,
+      4,
+      31
+    ],
+    "inspection|same|double|joint|passive": [
+      80,
+      13.798825449912403,
+      68,
+      9,
+      0,
+      316,
+      4,
+      31
+    ],
+    "inspection|same|double|joint|perfect": [
+      80,
+      0.0,
+      0,
+      71,
+      0,
+      0,
+      4,
+      31
+    ],
+    "inspection|same|double|joint|single": [
+      80,
+      18.452730602730597,
+      47,
+      51,
+      98,
+      327,
+      4,
+      31
+    ],
+    "inspection|same|double|joint|ungrouped": [
+      80,
+      18.674944837770923,
+      56,
+      34,
+      55,
+      370,
+      37,
+      50
+    ],
+    "inspection|same|familiar|alias|always": [
+      80,
+      13.504830531787054,
+      38,
+      34,
+      124,
+      182,
+      0,
+      0
+    ],
+    "inspection|same|familiar|alias|independent": [
+      80,
+      20.050165197121714,
+      33,
+      68,
+      10,
+      439,
+      0,
+      0
+    ],
+    "inspection|same|familiar|alias|joint": [
+      80,
+      23.747477956825783,
+      42,
+      63,
+      8,
+      528,
+      0,
+      0
+    ],
+    "inspection|same|familiar|alias|native": [
+      80,
+      11.081879786879787,
+      43,
+      32,
+      55,
+      195,
+      0,
+      0
+    ],
+    "inspection|same|familiar|alias|no_source": [
+      80,
+      11.081879786879787,
+      43,
+      32,
+      55,
+      195,
+      0,
+      0
+    ],
+    "inspection|same|familiar|alias|oracle_symbols": [
+      80,
+      11.081879786879787,
+      43,
+      32,
+      55,
+      195,
+      0,
+      0
+    ],
+    "inspection|same|familiar|alias|passive": [
+      80,
+      14.497007774833861,
+      65,
+      9,
+      0,
+      328,
+      0,
+      0
+    ],
+    "inspection|same|familiar|alias|perfect": [
+      80,
+      0.0,
+      0,
+      67,
+      0,
+      0,
+      0,
+      0
+    ],
+    "inspection|same|familiar|alias|single": [
+      80,
+      11.598719975676499,
+      39,
+      43,
+      86,
+      176,
+      0,
+      0
+    ],
+    "inspection|same|familiar|alias|ungrouped": [
+      80,
+      26.295219056306006,
+      53,
+      47,
+      85,
+      509,
+      66,
+      66
+    ],
+    "inspection|same|familiar|anchor|always": [
+      80,
+      18.034508679726073,
+      50,
+      28,
+      128,
+      282,
+      0,
+      25
+    ],
+    "inspection|same|familiar|anchor|independent": [
+      80,
+      2.069322416713721,
+      9,
+      67,
+      6,
+      40,
+      0,
+      25
+    ],
+    "inspection|same|familiar|anchor|joint": [
+      80,
+      1.3803830227743268,
+      11,
+      63,
+      4,
+      27,
+      0,
+      25
+    ],
+    "inspection|same|familiar|anchor|native": [
+      80,
+      13.292054829228743,
+      47,
+      30,
+      44,
+      259,
+      0,
+      25
+    ],
+    "inspection|same|familiar|anchor|no_source": [
+      80,
+      13.292054829228743,
+      47,
+      30,
+      44,
+      259,
+      0,
+      25
+    ],
+    "inspection|same|familiar|anchor|oracle_symbols": [
+      80,
+      13.292054829228743,
+      47,
+      30,
+      44,
+      259,
+      0,
+      25
+    ],
+    "inspection|same|familiar|anchor|passive": [
+      80,
+      13.779992905645079,
+      60,
+      11,
+      0,
+      313,
+      0,
+      25
+    ],
+    "inspection|same|familiar|anchor|perfect": [
+      80,
+      0.0,
+      0,
+      67,
+      0,
+      0,
+      0,
+      25
+    ],
+    "inspection|same|familiar|anchor|single": [
+      80,
+      16.782759704064055,
+      47,
+      46,
+      86,
+      298,
+      0,
+      25
+    ],
+    "inspection|same|familiar|anchor|ungrouped": [
+      80,
+      10.161516020211675,
+      29,
+      47,
+      78,
+      156,
+      0,
+      25
+    ],
+    "inspection|same|familiar|fresh|always": [
+      400,
+      74.40754238515116,
+      238,
+      133,
+      633,
+      1064,
+      0,
+      0
+    ],
+    "inspection|same|familiar|fresh|independent": [
+      400,
+      6.148479201957461,
+      39,
+      334,
+      56,
+      82,
+      0,
+      0
+    ],
+    "inspection|same|familiar|fresh|joint": [
+      400,
+      7.399373235460191,
+      45,
+      314,
+      30,
+      136,
+      0,
+      0
+    ],
+    "inspection|same|familiar|fresh|native": [
+      400,
+      54.14361290883029,
+      242,
+      129,
+      180,
+      1053,
+      0,
+      0
+    ],
+    "inspection|same|familiar|fresh|no_source": [
+      400,
+      54.14361290883029,
+      242,
+      129,
+      180,
+      1053,
+      0,
+      0
+    ],
+    "inspection|same|familiar|fresh|oracle_symbols": [
+      400,
+      54.14361290883029,
+      242,
+      129,
+      180,
+      1053,
+      0,
+      0
+    ],
+    "inspection|same|familiar|fresh|passive": [
+      400,
+      62.235955638564356,
+      304,
+      55,
+      0,
+      1416,
+      0,
+      0
+    ],
+    "inspection|same|familiar|fresh|perfect": [
+      400,
+      0.0,
+      0,
+      339,
+      0,
+      0,
+      0,
+      0
+    ],
+    "inspection|same|familiar|fresh|single": [
+      400,
+      52.704922324052724,
+      199,
+      200,
+      327,
+      870,
+      0,
+      0
+    ],
+    "inspection|same|familiar|fresh|ungrouped": [
+      400,
+      42.76783506348724,
+      162,
+      200,
+      346,
+      625,
+      0,
+      0
+    ],
+    "inspection|same|familiar|stale|always": [
+      400,
+      69.95694479433617,
+      220,
+      155,
+      629,
+      963,
+      0,
+      0
+    ],
+    "inspection|same|familiar|stale|independent": [
+      400,
+      44.14538823495348,
+      98,
+      340,
+      53,
+      950,
+      0,
+      0
+    ],
+    "inspection|same|familiar|stale|joint": [
+      400,
+      23.68889986824769,
+      91,
+      287,
+      137,
+      400,
+      0,
+      0
+    ],
+    "inspection|same|familiar|stale|native": [
+      400,
+      54.619993484776074,
+      247,
+      123,
+      187,
+      1055,
+      0,
+      0
+    ],
+    "inspection|same|familiar|stale|no_source": [
+      400,
+      54.619993484776074,
+      247,
+      123,
+      187,
+      1055,
+      0,
+      0
+    ],
+    "inspection|same|familiar|stale|oracle_symbols": [
+      400,
+      54.619993484776074,
+      247,
+      123,
+      187,
+      1055,
+      0,
+      0
+    ],
+    "inspection|same|familiar|stale|passive": [
+      400,
+      63.068606683171915,
+      310,
+      47,
+      0,
+      1434,
+      0,
+      0
+    ],
+    "inspection|same|familiar|stale|perfect": [
+      400,
+      0.0,
+      0,
+      339,
+      0,
+      0,
+      0,
+      0
+    ],
+    "inspection|same|familiar|stale|single": [
+      400,
+      52.704922324052724,
+      199,
+      200,
+      327,
+      870,
+      0,
+      0
+    ],
+    "inspection|same|familiar|stale|ungrouped": [
+      400,
+      67.68231876818834,
+      213,
+      186,
+      333,
+      1206,
+      136,
+      136
+    ],
+    "inspection|same|familiar|unregistered|always": [
+      80,
+      19.46015687211339,
+      48,
+      32,
+      128,
+      313,
+      24,
+      24
+    ],
+    "inspection|same|familiar|unregistered|independent": [
+      80,
+      15.820669113495198,
+      33,
+      65,
+      8,
+      348,
+      24,
+      24
+    ],
+    "inspection|same|familiar|unregistered|joint": [
+      80,
+      16.119002446828535,
+      36,
+      54,
+      20,
+      341,
+      24,
+      24
+    ],
+    "inspection|same|familiar|unregistered|native": [
+      80,
+      16.804915736437472,
+      47,
+      35,
+      57,
+      323,
+      24,
+      24
+    ],
+    "inspection|same|familiar|unregistered|no_source": [
+      80,
+      16.804915736437472,
+      47,
+      35,
+      57,
+      323,
+      24,
+      24
+    ],
+    "inspection|same|familiar|unregistered|oracle_symbols": [
+      80,
+      16.804915736437472,
+      47,
+      35,
+      57,
+      323,
+      24,
+      24
+    ],
+    "inspection|same|familiar|unregistered|passive": [
+      80,
+      13.779992905645079,
+      60,
+      11,
+      0,
+      313,
+      24,
+      24
+    ],
+    "inspection|same|familiar|unregistered|perfect": [
+      80,
+      0.0,
+      0,
+      67,
+      0,
+      0,
+      24,
+      24
+    ],
+    "inspection|same|familiar|unregistered|single": [
+      80,
+      11.598719975676499,
+      39,
+      43,
+      86,
+      176,
+      24,
+      24
+    ],
+    "inspection|same|familiar|unregistered|ungrouped": [
+      80,
+      15.287470138557099,
+      37,
+      49,
+      82,
+      264,
+      26,
+      26
+    ]
+  },
+  "counts": {
+    "attempts": 27555,
+    "charged": 50660,
+    "decisions": 120000,
+    "erased_attempts": 4754,
+    "in_contract_decisions": 11439,
+    "regret": 282165,
+    "violating_decisions": 561
+  },
+  "episodes": 30000,
+  "frames": 3748,
+  "layouts": 300,
+  "primary": {
+    "critical": 3.1287031314883578,
+    "intervals": {
+      "compound|always|coverage": {
+        "high": -0.060144484478090454,
+        "low": -0.19360551552190952,
+        "mean": -0.126875
+      },
+      "compound|always|normalized": {
+        "high": 0.040541218700850895,
+        "low": 0.02167039893875587,
+        "mean": 0.031105808819803384
+      },
+      "compound|always|wrong": {
+        "high": -0.019097767585308574,
+        "low": -0.11340223241469144,
+        "mean": -0.06625
+      },
+      "compound|independent|coverage": {
+        "high": -0.31277033060057147,
+        "low": -0.46722966939942856,
+        "mean": -0.39
+      },
+      "compound|independent|normalized": {
+        "high": -0.06401745603319087,
+        "low": -0.10642403046943694,
+        "mean": -0.0852207432513139
+      },
+      "compound|independent|wrong": {
+        "high": -0.3635545812474206,
+        "low": -0.5139454187525793,
+        "mean": -0.43875
+      },
+      "compound|joint|coverage": {
+        "high": -0.30626957277385547,
+        "low": -0.4599804272261445,
+        "mean": -0.383125
+      },
+      "compound|joint|normalized": {
+        "high": -0.09319169928215114,
+        "low": -0.1279518485649293,
+        "mean": -0.11057177392354021
+      },
+      "compound|joint|wrong": {
+        "high": -0.39535385689425856,
+        "low": -0.5458961431057414,
+        "mean": -0.470625
+      },
+      "compound|passive|coverage": {
+        "high": 0.2749640574122828,
+        "low": 0.17003594258771718,
+        "mean": 0.2225
+      },
+      "compound|passive|normalized": {
+        "high": 0.056340254288095755,
+        "low": 0.032982649348123096,
+        "mean": 0.044661451818109425
+      },
+      "compound|passive|wrong": {
+        "high": 0.2759349861227358,
+        "low": 0.1815650138772642,
+        "mean": 0.22875
+      },
+      "compound|single|coverage": {
+        "high": -0.2505676213499127,
+        "low": -0.4006823786500873,
+        "mean": -0.325625
+      },
+      "compound|single|normalized": {
+        "high": -0.038154160556589795,
+        "low": -0.07908034859368022,
+        "mean": -0.05861725457513501
+      },
+      "compound|single|wrong": {
+        "high": -0.12289219753768423,
+        "low": -0.2483578024623158,
+        "mean": -0.185625
+      },
+      "fork|always|coverage": {
+        "high": 0.0005896434529334069,
+        "low": -0.04058964345293341,
+        "mean": -0.02
+      },
+      "fork|always|normalized": {
+        "high": 0.04702878944726771,
+        "low": 0.022024356015202685,
+        "mean": 0.034526572731235196
+      },
+      "fork|always|wrong": {
+        "high": -0.06655375759951908,
+        "low": -0.1521962424004809,
+        "mean": -0.109375
+      },
+      "fork|independent|coverage": {
+        "high": -0.03035792567880584,
+        "low": -0.12589207432119415,
+        "mean": -0.078125
+      },
+      "fork|independent|normalized": {
+        "high": -0.02271870520557577,
+        "low": -0.0740507922369766,
+        "mean": -0.04838474872127618
+      },
+      "fork|independent|wrong": {
+        "high": -0.2109357623235395,
+        "low": -0.34906423767646055,
+        "mean": -0.28
+      },
+      "fork|joint|coverage": {
+        "high": -0.026601312284585954,
+        "low": -0.11839868771541404,
+        "mean": -0.0725
+      },
+      "fork|joint|normalized": {
+        "high": -0.0754993254790646,
+        "low": -0.10790229203639731,
+        "mean": -0.09170080875773096
+      },
+      "fork|joint|wrong": {
+        "high": -0.24382267756985299,
+        "low": -0.364927322430147,
+        "mean": -0.304375
+      },
+      "fork|passive|coverage": {
+        "high": 0.037543629640204315,
+        "low": 0.003706370359795687,
+        "mean": 0.020625
+      },
+      "fork|passive|normalized": {
+        "high": 0.02685353270101108,
+        "low": 0.010346213824393335,
+        "mean": 0.018599873262702207
+      },
+      "fork|passive|wrong": {
+        "high": 0.15892061754415174,
+        "low": 0.07107938245584827,
+        "mean": 0.115
+      },
+      "fork|single|coverage": {
+        "high": -0.0027162690086201882,
+        "low": -0.07978373099137981,
+        "mean": -0.04125
+      },
+      "fork|single|normalized": {
+        "high": -0.03054978951223272,
+        "low": -0.06973747694937585,
+        "mean": -0.050143633230804285
+      },
+      "fork|single|wrong": {
+        "high": -0.0778409178132641,
+        "low": -0.18840908218673588,
+        "mean": -0.133125
+      },
+      "inspection|always|coverage": {
+        "high": -0.02702717185572756,
+        "low": -0.11672282814427243,
+        "mean": -0.071875
+      },
+      "inspection|always|normalized": {
+        "high": 0.049214242198633865,
+        "low": 0.03042606595335906,
+        "mean": 0.03982015407599646
+      },
+      "inspection|always|wrong": {
+        "high": -0.02423714406031921,
+        "low": -0.1132628559396808,
+        "mean": -0.06875
+      },
+      "inspection|independent|coverage": {
+        "high": -0.43431857379204447,
+        "low": -0.6144314262079557,
+        "mean": -0.524375
+      },
+      "inspection|independent|normalized": {
+        "high": -0.058154267159219675,
+        "low": -0.09604036836829627,
+        "mean": -0.07709731776375797
+      },
+      "inspection|independent|wrong": {
+        "high": -0.3723621097056156,
+        "low": -0.5251378902943844,
+        "mean": -0.44875
+      },
+      "inspection|joint|coverage": {
+        "high": -0.3674730711547032,
+        "low": -0.5400269288452968,
+        "mean": -0.45375
+      },
+      "inspection|joint|normalized": {
+        "high": -0.07696623331816374,
+        "low": -0.1148221922960771,
+        "mean": -0.09589421280712042
+      },
+      "inspection|joint|wrong": {
+        "high": -0.37036328204051516,
+        "low": -0.5296367179594849,
+        "mean": -0.45
+      },
+      "inspection|passive|coverage": {
+        "high": 0.236682832547145,
+        "low": 0.11706716745285499,
+        "mean": 0.176875
+      },
+      "inspection|passive|normalized": {
+        "high": 0.029649334955534908,
+        "low": 0.011037602834935488,
+        "mean": 0.0203434688952352
+      },
+      "inspection|passive|wrong": {
+        "high": 0.20783433188923855,
+        "low": 0.09216566811076143,
+        "mean": 0.15
+      },
+      "inspection|single|coverage": {
+        "high": -0.14743812507867748,
+        "low": -0.2638118749213225,
+        "mean": -0.205625
+      },
+      "inspection|single|normalized": {
+        "high": 0.009521838160163018,
+        "low": -0.016423656993503587,
+        "mean": -0.003450909416670285
+      },
+      "inspection|single|wrong": {
+        "high": -0.0475776718302407,
+        "low": -0.18617232816975932,
+        "mean": -0.116875
+      }
+    }
+  },
+  "split": "test",
+  "status": "PASS"
+}

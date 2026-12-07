@@ -1,0 +1,33 @@
+{"synthetic": false,
+ "schemaVersion": "2025-09-10",
+ "outputs":
+ {"o": ["a683cd687234be16.olean"],
+  "m": false,
+  "i": "dc49140386ec3f40.ilean",
+  "c": "5eec23bc2dc3e9e8.c"},
+ "log":
+ [{"message":
+   ".> LEAN_PATH=/Users/anthonycavero/Documents/Research/AGI/.lake/build/lib/lean /Users/anthonycavero/.elan/toolchains/leanprover--lean4---v4.34.0/bin/lean /Users/anthonycavero/Documents/Research/AGI/src/FullF1Law.lean -o /Users/anthonycavero/Documents/Research/AGI/.lake/build/lib/lean/FullF1Law.olean -i /Users/anthonycavero/Documents/Research/AGI/.lake/build/lib/lean/FullF1Law.ilean -c /Users/anthonycavero/Documents/Research/AGI/.lake/build/ir/FullF1Law.c --setup /Users/anthonycavero/Documents/Research/AGI/.lake/build/ir/FullF1Law.setup.json --json",
+   "level": "trace"}],
+ "inputs":
+ [["deps",
+   [["agiBlueprint/FullF1:extraDep",
+     [["@agiBlueprint:extraDep", "00000000000006bb"]]],
+    ["imports",
+     [["FullF1Model transitive imports (legacy)", "e9da4c7aca4a3234"],
+      ["FullF1Model:importAllArts", "2dae52c194fe0332"]]]]],
+  ["libs",
+   [["import dynlibs", "00000000000006bb"],
+    ["package external libraries", "00000000000006bb"],
+    ["module dynlibs", "00000000000006bb"],
+    ["module plugins", "00000000000006bb"]]],
+  ["Lean 4.34.0, commit 293d5d0c0c3f3dded4688b3ccd6a33939ac5102b",
+   "a1c6c7aa3e9abfe7"],
+  ["/Users/anthonycavero/Documents/Research/AGI/src/FullF1Law.lean",
+   "e388bafc0aff7888"],
+  ["options", "00000000000006bb"],
+  ["isModule: false", "feefd2a0d3a1847e"],
+  ["Module.name: FullF1Law", "b6b9a5198db85cf4"],
+  ["Package.id?: (some agiBlueprint)", "594f2645c743b7a8"],
+  ["Module.leanArgs: #[]", "00000000000006bb"]],
+ "depHash": "c02aa9939d021f00"}

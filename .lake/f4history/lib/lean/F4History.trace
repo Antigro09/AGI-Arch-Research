@@ -1,0 +1,33 @@
+{"synthetic": false,
+ "schemaVersion": "2025-09-10",
+ "outputs":
+ {"o": ["f0bca65942a14593.olean"],
+  "m": false,
+  "i": "13fa659ae438a9e1.ilean",
+  "c": "3ca71963a352f5db.c"},
+ "log":
+ [{"message":
+   ".> LEAN_PATH=/Users/anthonycavero/Documents/Research/AGI/.lake/f4history/lib/lean /Users/anthonycavero/.elan/toolchains/leanprover--lean4---v4.34.0/bin/lean /Users/anthonycavero/Documents/Research/AGI/src/F4History.lean -o /Users/anthonycavero/Documents/Research/AGI/.lake/f4history/lib/lean/F4History.olean -i /Users/anthonycavero/Documents/Research/AGI/.lake/f4history/lib/lean/F4History.ilean -c /Users/anthonycavero/Documents/Research/AGI/.lake/f4history/ir/F4History.c --setup /Users/anthonycavero/Documents/Research/AGI/.lake/f4history/ir/F4History.setup.json --json",
+   "level": "trace"}],
+ "inputs":
+ [["deps",
+   [["agiBlueprint/F4HistoryProof:extraDep",
+     [["@agiBlueprint:extraDep", "00000000000006bb"]]],
+    ["imports",
+     [["F4Tree transitive imports (legacy)", "a8aee140fec05658"],
+      ["F4Tree:importAllArts", "615ea77a56cff644"]]]]],
+  ["libs",
+   [["import dynlibs", "00000000000006bb"],
+    ["package external libraries", "00000000000006bb"],
+    ["module dynlibs", "00000000000006bb"],
+    ["module plugins", "00000000000006bb"]]],
+  ["Lean 4.34.0, commit 293d5d0c0c3f3dded4688b3ccd6a33939ac5102b",
+   "a1c6c7aa3e9abfe7"],
+  ["/Users/anthonycavero/Documents/Research/AGI/src/F4History.lean",
+   "6e81e6f4f840a48d"],
+  ["options", "00000000000006bb"],
+  ["isModule: false", "feefd2a0d3a1847e"],
+  ["Module.name: F4History", "84085776d51112a8"],
+  ["Package.id?: (some agiBlueprint)", "594f2645c743b7a8"],
+  ["Module.leanArgs: #[]", "00000000000006bb"]],
+ "depHash": "30d2ed8de1739b86"}

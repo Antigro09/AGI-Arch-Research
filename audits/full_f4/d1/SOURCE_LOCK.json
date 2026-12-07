@@ -1,0 +1,49 @@
+{
+  "adapter_episode_fields": [
+    "total_loss",
+    "total_spend",
+    "total_regret",
+    "total_certificate"
+  ],
+  "adapter_round_fields": [
+    "budget",
+    "candidate_mask",
+    "passive_action",
+    "passive_risk",
+    "admissible_mask",
+    "query_plus_one",
+    "certificate",
+    "received_plus_one",
+    "attempts",
+    "spend",
+    "action",
+    "regret",
+    "offer0",
+    "offer1",
+    "offer2",
+    "offer3"
+  ],
+  "files": {
+    ".lake/f4/bin/f4D1": "4b89ba4f95af1418393e4108a0c00c92ae2b50d68761c70e62f91722697cca9f",
+    "audits/full_f4/d1/PROTOCOL.md": "c673ed3f08ad040a23a05edb90ed9aac9305ee644ce881256aea924f04ddd627",
+    "audits/full_f4/d1/grid.py": "aace98676758a6874a0db11563ac1fe69d652146e410438285acdf8d3a1308c7",
+    "audits/full_f4/d1/run.py": "39408ae1246a0860e249205a3c32ceb6a72d9914b13e21d3938875ee2d4d5538",
+    "audits/full_f4/d1/score.py": "2bad2cfdf908a9213accad21756632dc8d3cd1acd7c9e6bd742e5b20dff34bc7",
+    "lakefile.f4.toml": "d8f9f95bcd6cb79be5d331fd8fffdcc48290b007d554fd9ca787f0ee549626e9",
+    "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
+    "src/F4D1Main.lean": "ad0008ab3ea14ac0c67070a60dc0df53c9b3857ea9c4dd4517a1ce363db1acc7",
+    "src/F4Target.lean": "935ecfd60e112d76a1f8e8d59ab83aae273fdc784bb2909ce3a6fd42ded379e3",
+    "src/Target.lean": "65643a3d4e829266c39c1459380f94188198048b33cd837bf435f30b01e9b2db"
+  },
+  "public": {
+    "receipt_sha256": "6e685098915d03f2681b9ec1b314f4fd61c66e432c642b251fb6567bc940db64",
+    "replayed_episodes": 12,
+    "replayed_rounds": 48,
+    "score_sha256": "858968b0f959122c5e8518c32d8a437317ae42d0c0e2e7b398f52f97382dc316",
+    "status": "PASS",
+    "trees_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+  },
+  "python": "3.9.6",
+  "toolchain": "Lake version 5.0.0-src+293d5d0 (Lean version 4.34.0)",
+  "utc": "2026-12-05T07:57:35.978924+00:00"
+}

@@ -1,0 +1,43 @@
+{
+  "counts": {
+    "credential|current": {
+      "mismatched": 0,
+      "observed": 266
+    },
+    "doorA|current": {
+      "mismatched": 0,
+      "observed": 170
+    },
+    "doorA|old exposure": {
+      "mismatched": 48,
+      "observed": 79
+    },
+    "doorA|same station": {
+      "mismatched": 0,
+      "observed": 11
+    },
+    "doorB|current odd copy": {
+      "mismatched": 1,
+      "observed": 54
+    },
+    "doorB|other": {
+      "mismatched": 0,
+      "observed": 203
+    }
+  },
+  "opportunities": 288,
+  "untimed": {
+    "credential": [
+      266,
+      0
+    ],
+    "doorA": [
+      260,
+      53
+    ],
+    "doorB": [
+      257,
+      1
+    ]
+  }
+}

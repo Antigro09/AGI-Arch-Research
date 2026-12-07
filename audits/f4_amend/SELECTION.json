@@ -1,0 +1,14 @@
+{
+  "d1": {
+    "availability": 0.5,
+    "reply_count": 3,
+    "world_weights": "uniform"
+  },
+  "development_receipt": "development_v1/selection.json",
+  "development_sha256": "d55c6f4682a748171ff45b3cb76ec41b18348b37a72906109a410fca95f6ac76",
+  "exact_unshielded_counterpart": "joint",
+  "selected_by": "Maximize worst signed development point margin over all primary thresholds and six controls, then minimize equal-family normalized cost.",
+  "stronger_control": "Unconstrained posterior tree search with a convex penalty for depleting two tokens per remaining opportunity, using the same evidence, fitted posterior and charged prices.",
+  "unshielded": "shadow",
+  "variant": "certified_myopic"
+}

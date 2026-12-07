@@ -1,0 +1,33 @@
+{"synthetic": false,
+ "schemaVersion": "2025-09-10",
+ "outputs":
+ {"o": ["d938c123e5a52bf2.olean"],
+  "m": false,
+  "i": "743f71dc1edae61c.ilean",
+  "c": "2a9091a757665393.c"},
+ "log":
+ [{"message":
+   ".> LEAN_PATH=/Users/anthonycavero/Documents/Research/AGI/.lake/frontier-proofs/lib/lean /Users/anthonycavero/.elan/toolchains/leanprover--lean4---v4.34.0/bin/lean /Users/anthonycavero/Documents/Research/AGI/src/F3Lower.lean -o /Users/anthonycavero/Documents/Research/AGI/.lake/frontier-proofs/lib/lean/F3Lower.olean -i /Users/anthonycavero/Documents/Research/AGI/.lake/frontier-proofs/lib/lean/F3Lower.ilean -c /Users/anthonycavero/Documents/Research/AGI/.lake/frontier-proofs/ir/F3Lower.c --setup /Users/anthonycavero/Documents/Research/AGI/.lake/frontier-proofs/ir/F3Lower.setup.json --json",
+   "level": "trace"}],
+ "inputs":
+ [["deps",
+   [["agiBlueprint/FrontierProofs:extraDep",
+     [["@agiBlueprint:extraDep", "00000000000006bb"]]],
+    ["imports",
+     [["F3TreeLower transitive imports (legacy)", "6c5dd8e8f343d43f"],
+      ["F3TreeLower:importAllArts", "70050052dea0ae4d"]]]]],
+  ["libs",
+   [["import dynlibs", "00000000000006bb"],
+    ["package external libraries", "00000000000006bb"],
+    ["module dynlibs", "00000000000006bb"],
+    ["module plugins", "00000000000006bb"]]],
+  ["Lean 4.34.0, commit 293d5d0c0c3f3dded4688b3ccd6a33939ac5102b",
+   "a1c6c7aa3e9abfe7"],
+  ["/Users/anthonycavero/Documents/Research/AGI/src/F3Lower.lean",
+   "af04dd4769ef5e50"],
+  ["options", "00000000000006bb"],
+  ["isModule: false", "feefd2a0d3a1847e"],
+  ["Module.name: F3Lower", "a252279045672efd"],
+  ["Package.id?: (some agiBlueprint)", "594f2645c743b7a8"],
+  ["Module.leanArgs: #[]", "00000000000006bb"]],
+ "depHash": "b4fd2e1e963c8914"}

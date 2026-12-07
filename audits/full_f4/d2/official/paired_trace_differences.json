@@ -1,0 +1,80 @@
+[
+  {
+    "arm": "no_source",
+    "differences": {
+      "action": 682,
+      "position_after": 755,
+      "regret": 818,
+      "requests": 592,
+      "spend": 587
+    },
+    "mode": "closed",
+    "paired_records": 6000,
+    "same_symbols": 5547
+  },
+  {
+    "arm": "oracle_symbols",
+    "differences": {
+      "action": 0,
+      "position_after": 0,
+      "regret": 0,
+      "requests": 0,
+      "spend": 0
+    },
+    "mode": "closed",
+    "paired_records": 6000,
+    "same_symbols": 6000
+  },
+  {
+    "arm": "ungrouped",
+    "differences": {
+      "action": 1387,
+      "position_after": 1673,
+      "regret": 1691,
+      "requests": 977,
+      "spend": 964
+    },
+    "mode": "closed",
+    "paired_records": 6000,
+    "same_symbols": 5038
+  },
+  {
+    "arm": "no_source",
+    "differences": {
+      "action": 642,
+      "position_after": 0,
+      "regret": 642,
+      "requests": 658,
+      "spend": 646
+    },
+    "mode": "same",
+    "paired_records": 6000,
+    "same_symbols": 6000
+  },
+  {
+    "arm": "oracle_symbols",
+    "differences": {
+      "action": 0,
+      "position_after": 0,
+      "regret": 0,
+      "requests": 0,
+      "spend": 0
+    },
+    "mode": "same",
+    "paired_records": 6000,
+    "same_symbols": 6000
+  },
+  {
+    "arm": "ungrouped",
+    "differences": {
+      "action": 1153,
+      "position_after": 0,
+      "regret": 1153,
+      "requests": 950,
+      "spend": 936
+    },
+    "mode": "same",
+    "paired_records": 6000,
+    "same_symbols": 6000
+  }
+]

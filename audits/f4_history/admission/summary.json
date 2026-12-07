@@ -1,0 +1,9 @@
+{
+  "admitted": 80,
+  "generated_layouts": 24000,
+  "lower_admission_probability": 0.9549359649323077,
+  "n": 80,
+  "raw_sha256": "4315ce6ebc780962ad8cc4374bd89a356a918db9fe55fc2f79cdbf752cb0b0d6",
+  "upper_conditional": 0.04459026239889649,
+  "upper_unconditional": 0.042580845250475015
+}

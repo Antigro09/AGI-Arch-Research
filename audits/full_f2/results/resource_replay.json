@@ -1,0 +1,8 @@
+{
+  "all_native_setting_digests_reproduced": 1013,
+  "native_vs_compact_parity_trace_matches": 95756,
+  "native_result_lines": 95756,
+  "native_result_transport_bytes": 766112,
+  "compact_packed_baseline_cases": 287268,
+  "source_sha256": "79332d7ae45f525a16f74c29e9ff075276939eedefa8ecfdd3d75e1ac404de1a"
+}

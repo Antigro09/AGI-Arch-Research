@@ -1,0 +1,11 @@
+{"plugins": [],
+ "package": "agiBlueprint",
+ "options": {},
+ "name": "F4Delivery",
+ "isModule": false,
+ "importArts":
+ {"Target":
+  [["/Users/anthonycavero/Documents/Research/AGI/.lake/f4tree/lib/lean/Target.olean"]],
+  "F4Target":
+  [["/Users/anthonycavero/Documents/Research/AGI/.lake/f4tree/lib/lean/F4Target.olean"]]},
+ "dynlibs": []}

@@ -1,0 +1,9 @@
+{
+  "binary_sha256": "14d7fc49f4e9c4c59f6cad3cc666e723473a53045cb8ac47f9d979ee707a5e58",
+  "counts": {
+    "decisions": 7776,
+    "frames": 139,
+    "layouts": 9
+  },
+  "status": "PASS"
+}

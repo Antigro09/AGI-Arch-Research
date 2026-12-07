@@ -1,0 +1,24 @@
+{
+  "budget": {
+    "cpu_s": 5,
+    "peak_rss_acceptance_bytes": 268435456,
+    "wall_s": 5
+  },
+  "dimensions": [
+    [
+      4,
+      2,
+      1
+    ],
+    [
+      6,
+      3,
+      2
+    ]
+  ],
+  "mode": "public_rehearsal",
+  "platform": "macOS-26.7.3-arm64-arm-64bit",
+  "python_version": "3.9.6 (default, Oct 19 2026, 19:18:13) \n[Clang 21.0.0 (clang-2100.4.1.1)]",
+  "source_count_per_dimension": 1,
+  "started_utc": "2026-12-05T07:33:50.586591+00:00"
+}

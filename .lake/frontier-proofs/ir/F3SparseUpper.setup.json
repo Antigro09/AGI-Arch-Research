@@ -1,0 +1,15 @@
+{"plugins": [],
+ "package": "agiBlueprint",
+ "options": {},
+ "name": "F3SparseUpper",
+ "isModule": false,
+ "importArts":
+ {"Target":
+  [["/Users/anthonycavero/Documents/Research/AGI/.lake/frontier-proofs/lib/lean/Target.olean"]],
+  "F3Parity":
+  [["/Users/anthonycavero/Documents/Research/AGI/.lake/frontier-proofs/lib/lean/F3Parity.olean"]],
+  "F2WordCode":
+  [["/Users/anthonycavero/Documents/Research/AGI/.lake/frontier-proofs/lib/lean/F2WordCode.olean"]],
+  "F2Upper":
+  [["/Users/anthonycavero/Documents/Research/AGI/.lake/frontier-proofs/lib/lean/F2Upper.olean"]]},
+ "dynlibs": []}

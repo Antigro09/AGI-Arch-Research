@@ -1,0 +1,17 @@
+{"plugins": [],
+ "package": "agiBlueprint",
+ "options": {},
+ "name": "F1Proof",
+ "isModule": false,
+ "importArts":
+ {"Target":
+  [["/Users/anthonycavero/Documents/Research/AGI/.lake/build/lib/lean/Target.olean"]],
+  "F1Windows":
+  [["/Users/anthonycavero/Documents/Research/AGI/.lake/build/lib/lean/F1Windows.olean"]],
+  "F1Stream":
+  [["/Users/anthonycavero/Documents/Research/AGI/.lake/build/lib/lean/F1Stream.olean"]],
+  "F1Regret":
+  [["/Users/anthonycavero/Documents/Research/AGI/.lake/build/lib/lean/F1Regret.olean"]],
+  "F1Noise":
+  [["/Users/anthonycavero/Documents/Research/AGI/.lake/build/lib/lean/F1Noise.olean"]]},
+ "dynlibs": []}

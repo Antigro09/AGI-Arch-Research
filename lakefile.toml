@@ -1,0 +1,36 @@
+name = "agiBlueprint"
+version = "0.1.0"
+defaultTargets = ["Target", "FullF1", "FullF2", "F2OnlineSketch", "f2online"]
+
+[[lean_lib]]
+name = "Target"
+srcDir = "src"
+
+[[lean_lib]]
+name = "FullF1"
+srcDir = "src"
+roots = ["FullF1Model", "FullF1Law", "F1Windows", "F1Stream", "F1Regret", "F1Noise", "F1Proof"]
+
+[[lean_exe]]
+name = "f1audit"
+root = "F1AuditMain"
+srcDir = "src"
+
+[[lean_lib]]
+name = "FullF2"
+srcDir = "src"
+roots = ["F2Calibration", "F2WordCode", "F2Upper", "F2Lower", "F2Proof"]
+
+[[lean_exe]]
+name = "f2audit"
+root = "F2AuditMain"
+srcDir = "src"
+
+[[lean_lib]]
+name = "F2OnlineSketch"
+srcDir = "src"
+
+[[lean_exe]]
+name = "f2online"
+root = "F2OnlineMain"
+srcDir = "src"

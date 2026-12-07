@@ -1,0 +1,10 @@
+{
+  "aggregate_intervals_replayed": 648,
+  "arm_cell_means_replayed": 6480,
+  "bootstrap_critical": 3.1287031314883578,
+  "cell_intervals_replayed": 5832,
+  "matched_contrasts_clearing_all_three": 0,
+  "performance_gate": "UNMET",
+  "simultaneous_components": 45,
+  "status": "PASS"
+}

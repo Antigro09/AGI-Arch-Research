@@ -1,0 +1,787 @@
+{
+  "calibration": {
+    "1": {
+      "exact_failure": "39519629893615339336240101258184547308255174317/730750818665451459101842416358141509827966271488",
+      "failure_decimal": 0.05408085613340655,
+      "union_bound": "705/8192",
+      "union_decimal": 0.0860595703125
+    },
+    "16": {
+      "exact_failure": "3895364810363386286249349119005630340131601828147834473427417601193719652332451181324501683492241417461502413476313643634724670725800175137288045428090901850415134757066500666646422616365187466860449420707814411062328288957284046875133512839330638147570108384207712368400006581403755419090981150823350247885902827384318499506439618643915799703312830729098877615669289672215246729865268754123041773505409750031729320662642616214930496613489774801939567529810626377836304174052061053539689570826832109362751446148533337007529659710121600362774604368538491875254942857423481946300440468499962347646962005622402253775458667551681948992816299259632321210772054794309258283990079542997692338478910487389101291384097566311377684120085649949306941279698793656961649618741695/6611636509322002857990047042772377458600645817752892551831533303025782103779118024804565420050869131093634935312532183369052736062940117156526219348517737237000223025927141049219698369741751891462613456434707797953845816706877524623774470931072841918038597481624212072708730447196170787673857966741673539482602708950172905469431980968279771322915209809162795985663052607947048041294163752292897576190332131124723830545860926852703363996474443206778878738389979845516486614661304164427477718137984901993203369905204786214299227735704057239736020903031628221828795100744151624214505783697137180958172982398139380185576113691330846777409805347453286359134458249987310777894321943675513154854974626114787166370649989400350741144080393570915630859973947617218581984444416",
+      "failure_decimal": 0.5891680229049435,
+      "union_bound": "705/512",
+      "union_decimal": 1.376953125
+    },
+    "2": {
+      "exact_failure": "56196202649301779989249291163379647993454717437677316886457870650772900663260603979055917530903/533996758980227520598755426542388028650676130589163192486760401955554931445160137505740521734144",
+      "failure_decimal": 0.10523697326669089,
+      "union_bound": "705/4096",
+      "union_decimal": 0.172119140625
+    },
+    "arrivals": 32,
+    "distinct_windows": 30,
+    "exact_enumeration_checks": 27,
+    "law": "iid bad 1/32 per scheduled scope report",
+    "single_window_failure": "47/16384"
+  },
+  "changed_primary_post_reset_actions_vs_frozen": 775,
+  "control_checks": {
+    "cold_witnesses": 4,
+    "even_width_tie_false": true,
+    "exhaustive_transitions_by_width_both_heads": {
+      "1": 64,
+      "3": 640
+    },
+    "identical_public_prefix_control": true,
+    "public_reset_cuts_per_witness": 5,
+    "weights_only_wipe_differs": true
+  },
+  "decisions_per_stream_per_row": 128,
+  "evidence": {
+    "launches": "processes.json",
+    "resets": "reset_receipts.json",
+    "traces": "traces.json.gz"
+  },
+  "finished": "2026-12-05T07:00:55.253471+00:00",
+  "fresh_resume_boundaries": 46,
+  "heldout": true,
+  "metering": {
+    "active_plus_protected_weight_bits": 3,
+    "charged_snapshot_separators": 2,
+    "configured_width_decimal_command_bytes": 1,
+    "empty_window_encoding_bytes": 1,
+    "load_command_L_and_extra_whitespace_bytes": 3,
+    "maximum_report_slots_across_both_active_heads": 6,
+    "peak_ascii_snapshot_bytes": 11,
+    "peak_external_pending_scope_reports": 2,
+    "peak_observed_vote_symbols": 6,
+    "record_delimiter_newline_bytes": 1,
+    "weight_ascii_bytes": 3,
+    "working_state": "two bounded chronological ternary windows plus lengths; fixed code/width separate"
+  },
+  "native_command_replies": 12628,
+  "native_processes": 144,
+  "operational_pass": true,
+  "ordering": [
+    2,
+    7,
+    5,
+    1,
+    3,
+    6,
+    4,
+    0
+  ],
+  "ordinary_majority_exact_on_all_tested_states_and_traces": true,
+  "prefix_checks_on_qualifying_head_streams": 9933,
+  "protected_both_contexts_exact": true,
+  "protected_checks": 18432,
+  "rows": {
+    "clean": {
+      "arms": {
+        "candidate": {
+          "erased_purchases": 0,
+          "errors": 353,
+          "errors_by_scope": [
+            175,
+            178
+          ],
+          "flipped_purchases": 0,
+          "price": 512,
+          "purchases": 512,
+          "regret_plus_price": 865
+        },
+        "frozen_no_buy": {
+          "erased_purchases": 0,
+          "errors": 1051,
+          "errors_by_scope": [
+            557,
+            494
+          ],
+          "flipped_purchases": 0,
+          "price": 0,
+          "purchases": 0,
+          "regret_plus_price": 1051
+        },
+        "frozen_subscribed": {
+          "erased_purchases": 0,
+          "errors": 1051,
+          "errors_by_scope": [
+            557,
+            494
+          ],
+          "flipped_purchases": 0,
+          "price": 512,
+          "purchases": 512,
+          "regret_plus_price": 1563
+        },
+        "ordinary_last": {
+          "erased_purchases": 0,
+          "errors": 161,
+          "errors_by_scope": [
+            79,
+            82
+          ],
+          "flipped_purchases": 0,
+          "price": 512,
+          "purchases": 512,
+          "regret_plus_price": 673
+        },
+        "ordinary_majority": {
+          "erased_purchases": 0,
+          "errors": 353,
+          "errors_by_scope": [
+            175,
+            178
+          ],
+          "flipped_purchases": 0,
+          "price": 512,
+          "purchases": 512,
+          "regret_plus_price": 865
+        }
+      },
+      "bad_window_clocks": 0,
+      "head_streams": 16,
+      "honest_head_streams": 16,
+      "native_weight_changes": [
+        20,
+        20
+      ],
+      "paid_pending_at_end": 0,
+      "protected_context_errors": [
+        0,
+        0
+      ],
+      "qualifying_prefix_violations": 0,
+      "unqualified_prefix_violations": 0
+    },
+    "erasure": {
+      "arms": {
+        "candidate": {
+          "erased_purchases": 512,
+          "errors": 1051,
+          "errors_by_scope": [
+            557,
+            494
+          ],
+          "flipped_purchases": 0,
+          "price": 512,
+          "purchases": 512,
+          "regret_plus_price": 1563
+        },
+        "frozen_no_buy": {
+          "erased_purchases": 0,
+          "errors": 1051,
+          "errors_by_scope": [
+            557,
+            494
+          ],
+          "flipped_purchases": 0,
+          "price": 0,
+          "purchases": 0,
+          "regret_plus_price": 1051
+        },
+        "frozen_subscribed": {
+          "erased_purchases": 512,
+          "errors": 1051,
+          "errors_by_scope": [
+            557,
+            494
+          ],
+          "flipped_purchases": 0,
+          "price": 512,
+          "purchases": 512,
+          "regret_plus_price": 1563
+        },
+        "ordinary_last": {
+          "erased_purchases": 512,
+          "errors": 1051,
+          "errors_by_scope": [
+            557,
+            494
+          ],
+          "flipped_purchases": 0,
+          "price": 512,
+          "purchases": 512,
+          "regret_plus_price": 1563
+        },
+        "ordinary_majority": {
+          "erased_purchases": 512,
+          "errors": 1051,
+          "errors_by_scope": [
+            557,
+            494
+          ],
+          "flipped_purchases": 0,
+          "price": 512,
+          "purchases": 512,
+          "regret_plus_price": 1563
+        }
+      },
+      "bad_window_clocks": 1872,
+      "head_streams": 16,
+      "honest_head_streams": 0,
+      "native_weight_changes": [
+        0,
+        0
+      ],
+      "paid_pending_at_end": 0,
+      "protected_context_errors": [
+        0,
+        0
+      ],
+      "qualifying_prefix_violations": 0,
+      "unqualified_prefix_violations": 933
+    },
+    "expensive": {
+      "arms": {
+        "candidate": {
+          "erased_purchases": 10,
+          "errors": 361,
+          "errors_by_scope": [
+            171,
+            190
+          ],
+          "flipped_purchases": 11,
+          "price": 2048,
+          "purchases": 512,
+          "regret_plus_price": 2409
+        },
+        "frozen_no_buy": {
+          "erased_purchases": 0,
+          "errors": 1051,
+          "errors_by_scope": [
+            557,
+            494
+          ],
+          "flipped_purchases": 0,
+          "price": 0,
+          "purchases": 0,
+          "regret_plus_price": 1051
+        },
+        "frozen_subscribed": {
+          "erased_purchases": 10,
+          "errors": 1051,
+          "errors_by_scope": [
+            557,
+            494
+          ],
+          "flipped_purchases": 11,
+          "price": 2048,
+          "purchases": 512,
+          "regret_plus_price": 3099
+        },
+        "ordinary_last": {
+          "erased_purchases": 10,
+          "errors": 197,
+          "errors_by_scope": [
+            95,
+            102
+          ],
+          "flipped_purchases": 11,
+          "price": 2048,
+          "purchases": 512,
+          "regret_plus_price": 2245
+        },
+        "ordinary_majority": {
+          "erased_purchases": 10,
+          "errors": 361,
+          "errors_by_scope": [
+            171,
+            190
+          ],
+          "flipped_purchases": 11,
+          "price": 2048,
+          "purchases": 512,
+          "regret_plus_price": 2409
+        }
+      },
+      "bad_window_clocks": 32,
+      "head_streams": 16,
+      "honest_head_streams": 13,
+      "native_weight_changes": [
+        20,
+        24
+      ],
+      "paid_pending_at_end": 0,
+      "protected_context_errors": [
+        0,
+        0
+      ],
+      "qualifying_prefix_violations": 0,
+      "unqualified_prefix_violations": 0
+    },
+    "free": {
+      "arms": {
+        "candidate": {
+          "erased_purchases": 10,
+          "errors": 361,
+          "errors_by_scope": [
+            171,
+            190
+          ],
+          "flipped_purchases": 11,
+          "price": 0,
+          "purchases": 512,
+          "regret_plus_price": 361
+        },
+        "frozen_no_buy": {
+          "erased_purchases": 0,
+          "errors": 1051,
+          "errors_by_scope": [
+            557,
+            494
+          ],
+          "flipped_purchases": 0,
+          "price": 0,
+          "purchases": 0,
+          "regret_plus_price": 1051
+        },
+        "frozen_subscribed": {
+          "erased_purchases": 10,
+          "errors": 1051,
+          "errors_by_scope": [
+            557,
+            494
+          ],
+          "flipped_purchases": 11,
+          "price": 0,
+          "purchases": 512,
+          "regret_plus_price": 1051
+        },
+        "ordinary_last": {
+          "erased_purchases": 10,
+          "errors": 197,
+          "errors_by_scope": [
+            95,
+            102
+          ],
+          "flipped_purchases": 11,
+          "price": 0,
+          "purchases": 512,
+          "regret_plus_price": 197
+        },
+        "ordinary_majority": {
+          "erased_purchases": 10,
+          "errors": 361,
+          "errors_by_scope": [
+            171,
+            190
+          ],
+          "flipped_purchases": 11,
+          "price": 0,
+          "purchases": 512,
+          "regret_plus_price": 361
+        }
+      },
+      "bad_window_clocks": 32,
+      "head_streams": 16,
+      "honest_head_streams": 13,
+      "native_weight_changes": [
+        20,
+        24
+      ],
+      "paid_pending_at_end": 0,
+      "protected_context_errors": [
+        0,
+        0
+      ],
+      "qualifying_prefix_violations": 0,
+      "unqualified_prefix_violations": 0
+    },
+    "primary": {
+      "arms": {
+        "candidate": {
+          "erased_purchases": 10,
+          "errors": 361,
+          "errors_by_scope": [
+            171,
+            190
+          ],
+          "flipped_purchases": 11,
+          "price": 512,
+          "purchases": 512,
+          "regret_plus_price": 873
+        },
+        "frozen_no_buy": {
+          "erased_purchases": 0,
+          "errors": 1051,
+          "errors_by_scope": [
+            557,
+            494
+          ],
+          "flipped_purchases": 0,
+          "price": 0,
+          "purchases": 0,
+          "regret_plus_price": 1051
+        },
+        "frozen_subscribed": {
+          "erased_purchases": 10,
+          "errors": 1051,
+          "errors_by_scope": [
+            557,
+            494
+          ],
+          "flipped_purchases": 11,
+          "price": 512,
+          "purchases": 512,
+          "regret_plus_price": 1563
+        },
+        "ordinary_last": {
+          "erased_purchases": 10,
+          "errors": 197,
+          "errors_by_scope": [
+            95,
+            102
+          ],
+          "flipped_purchases": 11,
+          "price": 512,
+          "purchases": 512,
+          "regret_plus_price": 709
+        },
+        "ordinary_majority": {
+          "erased_purchases": 10,
+          "errors": 361,
+          "errors_by_scope": [
+            171,
+            190
+          ],
+          "flipped_purchases": 11,
+          "price": 512,
+          "purchases": 512,
+          "regret_plus_price": 873
+        }
+      },
+      "bad_window_clocks": 32,
+      "head_streams": 16,
+      "honest_head_streams": 13,
+      "native_weight_changes": [
+        20,
+        24
+      ],
+      "paid_pending_at_end": 0,
+      "protected_context_errors": [
+        0,
+        0
+      ],
+      "qualifying_prefix_violations": 0,
+      "unqualified_prefix_violations": 0
+    },
+    "shock": {
+      "arms": {
+        "candidate": {
+          "erased_purchases": 6,
+          "errors": 879,
+          "errors_by_scope": [
+            441,
+            438
+          ],
+          "flipped_purchases": 138,
+          "price": 512,
+          "purchases": 512,
+          "regret_plus_price": 1391
+        },
+        "frozen_no_buy": {
+          "erased_purchases": 0,
+          "errors": 1051,
+          "errors_by_scope": [
+            557,
+            494
+          ],
+          "flipped_purchases": 0,
+          "price": 0,
+          "purchases": 0,
+          "regret_plus_price": 1051
+        },
+        "frozen_subscribed": {
+          "erased_purchases": 6,
+          "errors": 1051,
+          "errors_by_scope": [
+            557,
+            494
+          ],
+          "flipped_purchases": 138,
+          "price": 512,
+          "purchases": 512,
+          "regret_plus_price": 1563
+        },
+        "ordinary_last": {
+          "erased_purchases": 6,
+          "errors": 705,
+          "errors_by_scope": [
+            351,
+            354
+          ],
+          "flipped_purchases": 138,
+          "price": 512,
+          "purchases": 512,
+          "regret_plus_price": 1217
+        },
+        "ordinary_majority": {
+          "erased_purchases": 6,
+          "errors": 879,
+          "errors_by_scope": [
+            441,
+            438
+          ],
+          "flipped_purchases": 138,
+          "price": 512,
+          "purchases": 512,
+          "regret_plus_price": 1391
+        }
+      },
+      "bad_window_clocks": 536,
+      "head_streams": 16,
+      "honest_head_streams": 0,
+      "native_weight_changes": [
+        32,
+        36
+      ],
+      "paid_pending_at_end": 0,
+      "protected_context_errors": [
+        0,
+        0
+      ],
+      "qualifying_prefix_violations": 0,
+      "unqualified_prefix_violations": 978
+    },
+    "stale": {
+      "arms": {
+        "candidate": {
+          "erased_purchases": 10,
+          "errors": 1367,
+          "errors_by_scope": [
+            692,
+            675
+          ],
+          "flipped_purchases": 255,
+          "price": 512,
+          "purchases": 512,
+          "regret_plus_price": 1879
+        },
+        "frozen_no_buy": {
+          "erased_purchases": 0,
+          "errors": 1051,
+          "errors_by_scope": [
+            557,
+            494
+          ],
+          "flipped_purchases": 0,
+          "price": 0,
+          "purchases": 0,
+          "regret_plus_price": 1051
+        },
+        "frozen_subscribed": {
+          "erased_purchases": 10,
+          "errors": 1051,
+          "errors_by_scope": [
+            557,
+            494
+          ],
+          "flipped_purchases": 255,
+          "price": 512,
+          "purchases": 512,
+          "regret_plus_price": 1563
+        },
+        "ordinary_last": {
+          "erased_purchases": 10,
+          "errors": 1197,
+          "errors_by_scope": [
+            599,
+            598
+          ],
+          "flipped_purchases": 255,
+          "price": 512,
+          "purchases": 512,
+          "regret_plus_price": 1709
+        },
+        "ordinary_majority": {
+          "erased_purchases": 10,
+          "errors": 1367,
+          "errors_by_scope": [
+            692,
+            675
+          ],
+          "flipped_purchases": 255,
+          "price": 512,
+          "purchases": 512,
+          "regret_plus_price": 1879
+        }
+      },
+      "bad_window_clocks": 1042,
+      "head_streams": 16,
+      "honest_head_streams": 0,
+      "native_weight_changes": [
+        19,
+        23
+      ],
+      "paid_pending_at_end": 0,
+      "protected_context_errors": [
+        0,
+        0
+      ],
+      "qualifying_prefix_violations": 0,
+      "unqualified_prefix_violations": 1193
+    },
+    "thin_delayed": {
+      "arms": {
+        "candidate": {
+          "erased_purchases": 6,
+          "errors": 679,
+          "errors_by_scope": [
+            343,
+            336
+          ],
+          "flipped_purchases": 3,
+          "price": 256,
+          "purchases": 256,
+          "regret_plus_price": 935
+        },
+        "frozen_no_buy": {
+          "erased_purchases": 0,
+          "errors": 1051,
+          "errors_by_scope": [
+            557,
+            494
+          ],
+          "flipped_purchases": 0,
+          "price": 0,
+          "purchases": 0,
+          "regret_plus_price": 1051
+        },
+        "frozen_subscribed": {
+          "erased_purchases": 6,
+          "errors": 1051,
+          "errors_by_scope": [
+            557,
+            494
+          ],
+          "flipped_purchases": 3,
+          "price": 256,
+          "purchases": 256,
+          "regret_plus_price": 1307
+        },
+        "ordinary_last": {
+          "erased_purchases": 6,
+          "errors": 321,
+          "errors_by_scope": [
+            167,
+            154
+          ],
+          "flipped_purchases": 3,
+          "price": 256,
+          "purchases": 256,
+          "regret_plus_price": 577
+        },
+        "ordinary_majority": {
+          "erased_purchases": 6,
+          "errors": 679,
+          "errors_by_scope": [
+            343,
+            336
+          ],
+          "flipped_purchases": 3,
+          "price": 256,
+          "purchases": 256,
+          "regret_plus_price": 935
+        }
+      },
+      "bad_window_clocks": 0,
+      "head_streams": 16,
+      "honest_head_streams": 16,
+      "native_weight_changes": [
+        20,
+        20
+      ],
+      "paid_pending_at_end": 0,
+      "protected_context_errors": [
+        0,
+        0
+      ],
+      "qualifying_prefix_violations": 0,
+      "unqualified_prefix_violations": 0
+    },
+    "width_one": {
+      "arms": {
+        "candidate": {
+          "erased_purchases": 10,
+          "errors": 209,
+          "errors_by_scope": [
+            99,
+            110
+          ],
+          "flipped_purchases": 11,
+          "price": 512,
+          "purchases": 512,
+          "regret_plus_price": 721
+        },
+        "frozen_no_buy": {
+          "erased_purchases": 0,
+          "errors": 1051,
+          "errors_by_scope": [
+            557,
+            494
+          ],
+          "flipped_purchases": 0,
+          "price": 0,
+          "purchases": 0,
+          "regret_plus_price": 1051
+        },
+        "frozen_subscribed": {
+          "erased_purchases": 10,
+          "errors": 1051,
+          "errors_by_scope": [
+            557,
+            494
+          ],
+          "flipped_purchases": 11,
+          "price": 512,
+          "purchases": 512,
+          "regret_plus_price": 1563
+        },
+        "ordinary_last": {
+          "erased_purchases": 10,
+          "errors": 197,
+          "errors_by_scope": [
+            95,
+            102
+          ],
+          "flipped_purchases": 11,
+          "price": 512,
+          "purchases": 512,
+          "regret_plus_price": 709
+        },
+        "ordinary_majority": {
+          "erased_purchases": 10,
+          "errors": 209,
+          "errors_by_scope": [
+            99,
+            110
+          ],
+          "flipped_purchases": 11,
+          "price": 512,
+          "purchases": 512,
+          "regret_plus_price": 721
+        }
+      },
+      "bad_window_clocks": 84,
+      "head_streams": 16,
+      "honest_head_streams": 6,
+      "native_weight_changes": [
+        32,
+        30
+      ],
+      "paid_pending_at_end": 0,
+      "protected_context_errors": [
+        0,
+        0
+      ],
+      "qualifying_prefix_violations": 0,
+      "unqualified_prefix_violations": 49
+    }
+  },
+  "scored_dynamic_decisions": 18432,
+  "started": "2026-12-05T07:00:54.191976+00:00",
+  "streams_per_row": 8,
+  "useful_adaptation_primary_panel": true
+}

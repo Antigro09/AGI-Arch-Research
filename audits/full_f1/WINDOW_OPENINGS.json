@@ -1,0 +1,10 @@
+{
+  "opened_at": "2026-12-05T07:00:54.141118+00:00",
+  "seed_drawn_at": "2026-12-05T06:53:11.196955+00:00",
+  "seeds": {
+    "erasures": "a7de51163ddf58d286bbf6d93932e29c5d041b34882f0b78a8887f16822cf2c2",
+    "initial": "ecc318143c2057aff2dd946931a7c5cae72c2b9e9c396a0286d7af795d6e41be",
+    "order": "fb77950757047d8d55195bcf38db870fd361f13d59d84ecc3c9534b2cc9c7ffe",
+    "truth": "7b478104427526308f66eb5c132ef00a8efb8f5a84142f0dcb901c7158e78ef8"
+  }
+}

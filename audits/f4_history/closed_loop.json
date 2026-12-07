@@ -1,0 +1,90 @@
+{
+  "archived_joint_decisions_matched": 4800,
+  "arm_episodes": 3600,
+  "decisions": 14400,
+  "factorial_cells": 4,
+  "interpretation": "Own closed-loop paths. Absolute model-based claims are restricted to realized contexts.",
+  "layouts": 300,
+  "levels": {
+    "compound": {
+      "history_aligned": {
+        "attempts": 0.1875,
+        "coverage": 0.925625,
+        "movement": 0.918125,
+        "normalized": 0.03354340537180211,
+        "spend": 0.400625,
+        "wrong": 0.0625
+      },
+      "history_certified": {
+        "attempts": 0.3025,
+        "coverage": 0.54875,
+        "movement": 0.54875,
+        "normalized": 0.15080409133439024,
+        "spend": 0.59625,
+        "wrong": 0.591875
+      },
+      "joint": {
+        "attempts": 0.24875,
+        "coverage": 0.92125,
+        "movement": 0.898125,
+        "normalized": 0.0512896978021978,
+        "spend": 0.490625,
+        "wrong": 0.09875
+      }
+    },
+    "fork": {
+      "history_aligned": {
+        "attempts": 0.04875,
+        "coverage": 0.944375,
+        "movement": 0.93625,
+        "normalized": 0.033238313586997796,
+        "spend": 0.101875,
+        "wrong": 0.18125
+      },
+      "history_certified": {
+        "attempts": 0.209375,
+        "coverage": 0.845,
+        "movement": 0.845,
+        "normalized": 0.1294200225943647,
+        "spend": 0.3975,
+        "wrong": 0.576875
+      },
+      "joint": {
+        "attempts": 0.093125,
+        "coverage": 0.935,
+        "movement": 0.926875,
+        "normalized": 0.05151669657097289,
+        "spend": 0.16625,
+        "wrong": 0.320625
+      }
+    },
+    "inspection": {
+      "history_aligned": {
+        "attempts": 0.105,
+        "coverage": 0.7475,
+        "movement": 0.739375,
+        "normalized": 0.02862035437388698,
+        "spend": 0.2325,
+        "wrong": 0.103125
+      },
+      "history_certified": {
+        "attempts": 0.21375,
+        "coverage": 0.29125,
+        "movement": 0.29125,
+        "normalized": 0.13627040690287973,
+        "spend": 0.44875,
+        "wrong": 0.599375
+      },
+      "joint": {
+        "attempts": 0.12125,
+        "coverage": 0.679375,
+        "movement": 0.6625,
+        "normalized": 0.046757584263562524,
+        "spend": 0.249375,
+        "wrong": 0.203125
+      }
+    }
+  },
+  "source_split": "original D2 release",
+  "status": "DEVELOPMENT"
+}

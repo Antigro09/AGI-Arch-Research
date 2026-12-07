@@ -1,0 +1,8 @@
+{
+  "receipt_sha256": "fe2f79cc019187c092746bbf0b96a10685112fd9150a09d2521966de7a9909ab",
+  "replayed_episodes": 70626,
+  "replayed_rounds": 72126,
+  "score_sha256": "65436183da67826af8ac52d4d7a334c29baf7712d25d241f81555da529e6a1ea",
+  "status": "PASS",
+  "trees_sha256": "4f332bab426963e52c191f1b8cf1bb391ae211fd47378427068968ac079565fd"
+}

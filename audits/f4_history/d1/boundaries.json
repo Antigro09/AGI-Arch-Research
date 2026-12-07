@@ -1,0 +1,19 @@
+{
+  "counts": {
+    "attempts": 32,
+    "budget_zero": 288,
+    "empty_menu": 720,
+    "empty_support": 480,
+    "erased": 32,
+    "invalid_public_packets_rejected": 8,
+    "trials": 1440,
+    "within_restricted_contract": 900
+  },
+  "source": {
+    ".lake/f4history/bin/f4history": "842beefa5fbdbca207fc0978088ca90f342bf0ed459974bb528a23d3317dfd14",
+    ".lake/f4tree/bin/f4tree": "14d7fc49f4e9c4c59f6cad3cc666e723473a53045cb8ac47f9d979ee707a5e58",
+    "audits/f4_history/d1/boundaries.py": "62d9d38e1f0bb639ba5304114931dc9de34af6b76b453a79f4da268572034fcd",
+    "audits/f4_history/method/history.py": "7bb8008e9101e9b21e1fa94bc12c7ff596a6dea8b382af62f1a8669dc2e0b1c4"
+  },
+  "status": "PASS"
+}

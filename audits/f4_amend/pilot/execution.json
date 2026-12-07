@@ -1,0 +1,21 @@
+{
+  "counts": {
+    "arm_episodes": 1944,
+    "decisions": 7776,
+    "layouts": 9
+  },
+  "digests": {
+    "decisions.jsonl.gz": "c3aacec247b7d801677122bddd82fb2e0b5d0b94ba3e226e1fc62937a1761858",
+    "frames.jsonl.gz": "1107ef11f67418a76dd92cad67a275151be93313f65a61a47b1fd6ef42b8fe95",
+    "layouts.jsonl.gz": "d01d23fb9cf04e6c4ffdba43b048fa0a6070541f24c92d9fce9f94ec82d3a84d"
+  },
+  "frame_count": 139,
+  "native_distinct_requests": 1047,
+  "native_input_bytes": 476784,
+  "native_output_bytes": 137437,
+  "platform": "macOS-26.7.3-arm64-arm-64bit",
+  "public_pilot": true,
+  "rss_native_units": 27230208,
+  "source_lock": null,
+  "wall_s": 1.9698645410000002
+}

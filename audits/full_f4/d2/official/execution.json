@@ -1,0 +1,29 @@
+{
+  "child_cpu_s": 0.40901499999999996,
+  "counts": {
+    "arm_episodes": 30000,
+    "decisions": 120000,
+    "layouts": 300
+  },
+  "cpu_s": 24.051958,
+  "digests": {
+    "decisions.jsonl.gz": "72118659e8c575cf2d4c6aa3af0adfbb8cd26a198a9f46313a47be93c1c3813c",
+    "frames.jsonl.gz": "f35917c448a1e6b767d80f80812376e724fef3d980e7d23e254e90ba0c1f87cc",
+    "layouts.jsonl.gz": "f458f310a7909e6abfe038181d856b7df1efeee1a26c249933ab184615229241"
+  },
+  "frame_count": 3748,
+  "max_child_rss_native_units": 37961728,
+  "max_process_rss_native_units": 175046656,
+  "native_distinct_requests": 14178,
+  "native_input_bytes": 5608707,
+  "native_output_bytes": 1364664,
+  "platform": "macOS-26.7.3-arm64-arm-64bit",
+  "public_manifest_cardinalities": {
+    "asset_alias_sha256": 121,
+    "generator_id": 168,
+    "geometry_sha256": 168,
+    "mechanic_instance_sha256": 168
+  },
+  "public_pilot": false,
+  "wall_s": 24.333839375
+}

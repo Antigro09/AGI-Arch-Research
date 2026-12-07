@@ -1,0 +1,5683 @@
+{
+  "rows": {
+    "all_erasures": {
+      "panels": {
+        "generated": {
+          "fifo": {
+            "episodes": 160,
+            "means": {
+              "cost": 2.975,
+              "erasures": 0.0,
+              "mistake": 0.425,
+              "penalty": 2.975,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "observed_maxima": {
+              "cost": 7,
+              "mistake": 1
+            },
+            "sums": {
+              "cost": 476,
+              "erasures": 0,
+              "mistake": 68,
+              "penalty": 476,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "native": {
+            "episodes": 160,
+            "means": {
+              "cost": 2.975,
+              "erasures": 0.0,
+              "mistake": 0.425,
+              "penalty": 2.975,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "observed_maxima": {
+              "cost": 7,
+              "mistake": 1
+            },
+            "sums": {
+              "cost": 476,
+              "erasures": 0,
+              "mistake": 68,
+              "penalty": 476,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "ordinary": {
+            "episodes": 160,
+            "means": {
+              "cost": 2.975,
+              "erasures": 0.0,
+              "mistake": 0.425,
+              "penalty": 2.975,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "observed_maxima": {
+              "cost": 7,
+              "mistake": 1
+            },
+            "sums": {
+              "cost": 476,
+              "erasures": 0,
+              "mistake": 68,
+              "penalty": 476,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "privileged_hindsight": {
+            "episodes": 160,
+            "means": {
+              "cost": 0.0,
+              "erasures": 0.0,
+              "mistake": 0.0,
+              "penalty": 0.0,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "observed_maxima": {
+              "cost": 0,
+              "mistake": 0
+            },
+            "sums": {
+              "cost": 0,
+              "erasures": 0,
+              "mistake": 0,
+              "penalty": 0,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "reservoir_0": {
+            "episodes": 160,
+            "means": {
+              "cost": 2.975,
+              "erasures": 0.0,
+              "mistake": 0.425,
+              "penalty": 2.975,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "sums": {
+              "cost": 476,
+              "erasures": 0,
+              "mistake": 68,
+              "penalty": 476,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "reservoir_1": {
+            "episodes": 160,
+            "means": {
+              "cost": 2.975,
+              "erasures": 0.0,
+              "mistake": 0.425,
+              "penalty": 2.975,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "sums": {
+              "cost": 476,
+              "erasures": 0,
+              "mistake": 68,
+              "penalty": 476,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "reservoir_2": {
+            "episodes": 160,
+            "means": {
+              "cost": 2.975,
+              "erasures": 0.0,
+              "mistake": 0.425,
+              "penalty": 2.975,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "sums": {
+              "cost": 476,
+              "erasures": 0,
+              "mistake": 68,
+              "penalty": 476,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "reservoir_3": {
+            "episodes": 160,
+            "means": {
+              "cost": 2.975,
+              "erasures": 0.0,
+              "mistake": 0.425,
+              "penalty": 2.975,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "sums": {
+              "cost": 476,
+              "erasures": 0,
+              "mistake": 68,
+              "penalty": 476,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "reservoir_across_seed_means": {
+            "cost": 2.975,
+            "erasures": 0.0,
+            "mistake": 0.425,
+            "penalty": 2.975,
+            "price": 0.0,
+            "reads": 0.0,
+            "reply_bits": 0.0,
+            "reply_bytes": 0.0,
+            "request_bits": 0.0,
+            "request_bytes": 0.0,
+            "successes": 0.0
+          }
+        },
+        "stress": {
+          "fifo": {
+            "episodes": 120,
+            "means": {
+              "cost": 1.1666666666666667,
+              "erasures": 0.0,
+              "mistake": 0.16666666666666666,
+              "penalty": 1.1666666666666667,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "observed_maxima": {
+              "cost": 7,
+              "mistake": 1
+            },
+            "sums": {
+              "cost": 140,
+              "erasures": 0,
+              "mistake": 20,
+              "penalty": 140,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "native": {
+            "episodes": 120,
+            "means": {
+              "cost": 1.1666666666666667,
+              "erasures": 0.0,
+              "mistake": 0.16666666666666666,
+              "penalty": 1.1666666666666667,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "observed_maxima": {
+              "cost": 7,
+              "mistake": 1
+            },
+            "sums": {
+              "cost": 140,
+              "erasures": 0,
+              "mistake": 20,
+              "penalty": 140,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "ordinary": {
+            "episodes": 120,
+            "means": {
+              "cost": 1.1666666666666667,
+              "erasures": 0.0,
+              "mistake": 0.16666666666666666,
+              "penalty": 1.1666666666666667,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "observed_maxima": {
+              "cost": 7,
+              "mistake": 1
+            },
+            "sums": {
+              "cost": 140,
+              "erasures": 0,
+              "mistake": 20,
+              "penalty": 140,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "privileged_hindsight": {
+            "episodes": 120,
+            "means": {
+              "cost": 0.0,
+              "erasures": 0.0,
+              "mistake": 0.0,
+              "penalty": 0.0,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "observed_maxima": {
+              "cost": 0,
+              "mistake": 0
+            },
+            "sums": {
+              "cost": 0,
+              "erasures": 0,
+              "mistake": 0,
+              "penalty": 0,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "reservoir_0": {
+            "episodes": 120,
+            "means": {
+              "cost": 1.1666666666666667,
+              "erasures": 0.0,
+              "mistake": 0.16666666666666666,
+              "penalty": 1.1666666666666667,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "sums": {
+              "cost": 140,
+              "erasures": 0,
+              "mistake": 20,
+              "penalty": 140,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "reservoir_1": {
+            "episodes": 120,
+            "means": {
+              "cost": 1.1666666666666667,
+              "erasures": 0.0,
+              "mistake": 0.16666666666666666,
+              "penalty": 1.1666666666666667,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "sums": {
+              "cost": 140,
+              "erasures": 0,
+              "mistake": 20,
+              "penalty": 140,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "reservoir_2": {
+            "episodes": 120,
+            "means": {
+              "cost": 1.1666666666666667,
+              "erasures": 0.0,
+              "mistake": 0.16666666666666666,
+              "penalty": 1.1666666666666667,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "sums": {
+              "cost": 140,
+              "erasures": 0,
+              "mistake": 20,
+              "penalty": 140,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "reservoir_3": {
+            "episodes": 120,
+            "means": {
+              "cost": 1.1666666666666667,
+              "erasures": 0.0,
+              "mistake": 0.16666666666666666,
+              "penalty": 1.1666666666666667,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "sums": {
+              "cost": 140,
+              "erasures": 0,
+              "mistake": 20,
+              "penalty": 140,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "reservoir_across_seed_means": {
+            "cost": 1.1666666666666667,
+            "erasures": 0.0,
+            "mistake": 0.16666666666666666,
+            "penalty": 1.1666666666666667,
+            "price": 0.0,
+            "reads": 0.0,
+            "reply_bits": 0.0,
+            "reply_bytes": 0.0,
+            "request_bits": 0.0,
+            "request_bytes": 0.0,
+            "successes": 0.0
+          }
+        }
+      },
+      "resources": {
+        "archive_bits": 5,
+        "candidate_and_ordinary_used_bits": 1,
+        "candidate_worst_over_legal_inputs": {
+          "cost": 7,
+          "mistake": 1
+        },
+        "checkpoint_bytes": 1,
+        "clock_bits": 7,
+        "durable_cap_bits": 1,
+        "external_schedule_bits": 2,
+        "hindsight_early_goal_bits": 3,
+        "hindsight_used_bits": 1,
+        "public_reservoir_seed_bits_per_repetition": 256,
+        "raw_bits_per_slot": 3,
+        "raw_slots": 0,
+        "raw_used_bits": 0,
+        "reservoir_keys_hex": [
+          "56d6e4460ed782fb48183f83c8664f01d3d03583c99ffb04b0af97f6a6d31156",
+          "b2a7f4bf4649887c089e309b687df2b6b6402a6d969e1094778d1941c7726e7d",
+          "ac496d9fa95aeb956cd01326de1de3b6e97c62381439ee6847ecd89671dbbf15",
+          "00c79f425651ef1e0a3f89fede2c6a6ca7737d0ae650798b9093cd9eab3796d8"
+        ]
+      },
+      "row": {
+        "B": 1,
+        "E": 3,
+        "L": 7,
+        "Q": 2,
+        "T": 64,
+        "n": 5,
+        "name": "all_erasures",
+        "p": 2
+      }
+    },
+    "cost_tie": {
+      "panels": {
+        "generated": {
+          "fifo": {
+            "episodes": 160,
+            "means": {
+              "cost": 2.55,
+              "erasures": 0.0,
+              "mistake": 0.425,
+              "penalty": 2.55,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "observed_maxima": {
+              "cost": 6,
+              "mistake": 1
+            },
+            "sums": {
+              "cost": 408,
+              "erasures": 0,
+              "mistake": 68,
+              "penalty": 408,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "native": {
+            "episodes": 160,
+            "means": {
+              "cost": 2.55,
+              "erasures": 0.0,
+              "mistake": 0.425,
+              "penalty": 2.55,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "observed_maxima": {
+              "cost": 6,
+              "mistake": 1
+            },
+            "sums": {
+              "cost": 408,
+              "erasures": 0,
+              "mistake": 68,
+              "penalty": 408,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "ordinary": {
+            "episodes": 160,
+            "means": {
+              "cost": 2.55,
+              "erasures": 0.0,
+              "mistake": 0.425,
+              "penalty": 2.55,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "observed_maxima": {
+              "cost": 6,
+              "mistake": 1
+            },
+            "sums": {
+              "cost": 408,
+              "erasures": 0,
+              "mistake": 68,
+              "penalty": 408,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "privileged_hindsight": {
+            "episodes": 160,
+            "means": {
+              "cost": 0.0,
+              "erasures": 0.0,
+              "mistake": 0.0,
+              "penalty": 0.0,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "observed_maxima": {
+              "cost": 0,
+              "mistake": 0
+            },
+            "sums": {
+              "cost": 0,
+              "erasures": 0,
+              "mistake": 0,
+              "penalty": 0,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "reservoir_0": {
+            "episodes": 160,
+            "means": {
+              "cost": 2.55,
+              "erasures": 0.0,
+              "mistake": 0.425,
+              "penalty": 2.55,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "sums": {
+              "cost": 408,
+              "erasures": 0,
+              "mistake": 68,
+              "penalty": 408,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "reservoir_1": {
+            "episodes": 160,
+            "means": {
+              "cost": 2.55,
+              "erasures": 0.0,
+              "mistake": 0.425,
+              "penalty": 2.55,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "sums": {
+              "cost": 408,
+              "erasures": 0,
+              "mistake": 68,
+              "penalty": 408,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "reservoir_2": {
+            "episodes": 160,
+            "means": {
+              "cost": 2.55,
+              "erasures": 0.0,
+              "mistake": 0.425,
+              "penalty": 2.55,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "sums": {
+              "cost": 408,
+              "erasures": 0,
+              "mistake": 68,
+              "penalty": 408,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "reservoir_3": {
+            "episodes": 160,
+            "means": {
+              "cost": 2.55,
+              "erasures": 0.0,
+              "mistake": 0.425,
+              "penalty": 2.55,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "sums": {
+              "cost": 408,
+              "erasures": 0,
+              "mistake": 68,
+              "penalty": 408,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "reservoir_across_seed_means": {
+            "cost": 2.55,
+            "erasures": 0.0,
+            "mistake": 0.425,
+            "penalty": 2.55,
+            "price": 0.0,
+            "reads": 0.0,
+            "reply_bits": 0.0,
+            "reply_bytes": 0.0,
+            "request_bits": 0.0,
+            "request_bytes": 0.0,
+            "successes": 0.0
+          }
+        },
+        "stress": {
+          "fifo": {
+            "episodes": 120,
+            "means": {
+              "cost": 1.0,
+              "erasures": 0.0,
+              "mistake": 0.16666666666666666,
+              "penalty": 1.0,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "observed_maxima": {
+              "cost": 6,
+              "mistake": 1
+            },
+            "sums": {
+              "cost": 120,
+              "erasures": 0,
+              "mistake": 20,
+              "penalty": 120,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "native": {
+            "episodes": 120,
+            "means": {
+              "cost": 1.0,
+              "erasures": 0.0,
+              "mistake": 0.16666666666666666,
+              "penalty": 1.0,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "observed_maxima": {
+              "cost": 6,
+              "mistake": 1
+            },
+            "sums": {
+              "cost": 120,
+              "erasures": 0,
+              "mistake": 20,
+              "penalty": 120,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "ordinary": {
+            "episodes": 120,
+            "means": {
+              "cost": 1.0,
+              "erasures": 0.0,
+              "mistake": 0.16666666666666666,
+              "penalty": 1.0,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "observed_maxima": {
+              "cost": 6,
+              "mistake": 1
+            },
+            "sums": {
+              "cost": 120,
+              "erasures": 0,
+              "mistake": 20,
+              "penalty": 120,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "privileged_hindsight": {
+            "episodes": 120,
+            "means": {
+              "cost": 0.0,
+              "erasures": 0.0,
+              "mistake": 0.0,
+              "penalty": 0.0,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "observed_maxima": {
+              "cost": 0,
+              "mistake": 0
+            },
+            "sums": {
+              "cost": 0,
+              "erasures": 0,
+              "mistake": 0,
+              "penalty": 0,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "reservoir_0": {
+            "episodes": 120,
+            "means": {
+              "cost": 1.0,
+              "erasures": 0.0,
+              "mistake": 0.16666666666666666,
+              "penalty": 1.0,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "sums": {
+              "cost": 120,
+              "erasures": 0,
+              "mistake": 20,
+              "penalty": 120,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "reservoir_1": {
+            "episodes": 120,
+            "means": {
+              "cost": 1.0,
+              "erasures": 0.0,
+              "mistake": 0.16666666666666666,
+              "penalty": 1.0,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "sums": {
+              "cost": 120,
+              "erasures": 0,
+              "mistake": 20,
+              "penalty": 120,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "reservoir_2": {
+            "episodes": 120,
+            "means": {
+              "cost": 1.0,
+              "erasures": 0.0,
+              "mistake": 0.16666666666666666,
+              "penalty": 1.0,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "sums": {
+              "cost": 120,
+              "erasures": 0,
+              "mistake": 20,
+              "penalty": 120,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "reservoir_3": {
+            "episodes": 120,
+            "means": {
+              "cost": 1.0,
+              "erasures": 0.0,
+              "mistake": 0.16666666666666666,
+              "penalty": 1.0,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "sums": {
+              "cost": 120,
+              "erasures": 0,
+              "mistake": 20,
+              "penalty": 120,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "reservoir_across_seed_means": {
+            "cost": 1.0,
+            "erasures": 0.0,
+            "mistake": 0.16666666666666666,
+            "penalty": 1.0,
+            "price": 0.0,
+            "reads": 0.0,
+            "reply_bits": 0.0,
+            "reply_bytes": 0.0,
+            "request_bits": 0.0,
+            "request_bytes": 0.0,
+            "successes": 0.0
+          }
+        }
+      },
+      "resources": {
+        "archive_bits": 5,
+        "candidate_and_ordinary_used_bits": 1,
+        "candidate_worst_over_legal_inputs": {
+          "cost": 6,
+          "mistake": 1
+        },
+        "checkpoint_bytes": 1,
+        "clock_bits": 7,
+        "durable_cap_bits": 1,
+        "external_schedule_bits": 3,
+        "hindsight_early_goal_bits": 3,
+        "hindsight_used_bits": 1,
+        "public_reservoir_seed_bits_per_repetition": 256,
+        "raw_bits_per_slot": 3,
+        "raw_slots": 0,
+        "raw_used_bits": 0,
+        "reservoir_keys_hex": [
+          "56d6e4460ed782fb48183f83c8664f01d3d03583c99ffb04b0af97f6a6d31156",
+          "b2a7f4bf4649887c089e309b687df2b6b6402a6d969e1094778d1941c7726e7d",
+          "ac496d9fa95aeb956cd01326de1de3b6e97c62381439ee6847ecd89671dbbf15",
+          "00c79f425651ef1e0a3f89fede2c6a6ca7737d0ae650798b9093cd9eab3796d8"
+        ]
+      },
+      "row": {
+        "B": 1,
+        "E": 1,
+        "L": 6,
+        "Q": 3,
+        "T": 64,
+        "n": 5,
+        "name": "cost_tie",
+        "p": 3
+      }
+    },
+    "expensive": {
+      "panels": {
+        "generated": {
+          "fifo": {
+            "episodes": 160,
+            "means": {
+              "cost": 2.975,
+              "erasures": 0.0,
+              "mistake": 0.425,
+              "penalty": 2.975,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "observed_maxima": {
+              "cost": 7,
+              "mistake": 1
+            },
+            "sums": {
+              "cost": 476,
+              "erasures": 0,
+              "mistake": 68,
+              "penalty": 476,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "native": {
+            "episodes": 160,
+            "means": {
+              "cost": 2.975,
+              "erasures": 0.0,
+              "mistake": 0.425,
+              "penalty": 2.975,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "observed_maxima": {
+              "cost": 7,
+              "mistake": 1
+            },
+            "sums": {
+              "cost": 476,
+              "erasures": 0,
+              "mistake": 68,
+              "penalty": 476,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "ordinary": {
+            "episodes": 160,
+            "means": {
+              "cost": 2.975,
+              "erasures": 0.0,
+              "mistake": 0.425,
+              "penalty": 2.975,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "observed_maxima": {
+              "cost": 7,
+              "mistake": 1
+            },
+            "sums": {
+              "cost": 476,
+              "erasures": 0,
+              "mistake": 68,
+              "penalty": 476,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "privileged_hindsight": {
+            "episodes": 160,
+            "means": {
+              "cost": 0.0,
+              "erasures": 0.0,
+              "mistake": 0.0,
+              "penalty": 0.0,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "observed_maxima": {
+              "cost": 0,
+              "mistake": 0
+            },
+            "sums": {
+              "cost": 0,
+              "erasures": 0,
+              "mistake": 0,
+              "penalty": 0,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "reservoir_0": {
+            "episodes": 160,
+            "means": {
+              "cost": 2.975,
+              "erasures": 0.0,
+              "mistake": 0.425,
+              "penalty": 2.975,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "sums": {
+              "cost": 476,
+              "erasures": 0,
+              "mistake": 68,
+              "penalty": 476,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "reservoir_1": {
+            "episodes": 160,
+            "means": {
+              "cost": 2.975,
+              "erasures": 0.0,
+              "mistake": 0.425,
+              "penalty": 2.975,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "sums": {
+              "cost": 476,
+              "erasures": 0,
+              "mistake": 68,
+              "penalty": 476,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "reservoir_2": {
+            "episodes": 160,
+            "means": {
+              "cost": 2.975,
+              "erasures": 0.0,
+              "mistake": 0.425,
+              "penalty": 2.975,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "sums": {
+              "cost": 476,
+              "erasures": 0,
+              "mistake": 68,
+              "penalty": 476,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "reservoir_3": {
+            "episodes": 160,
+            "means": {
+              "cost": 2.975,
+              "erasures": 0.0,
+              "mistake": 0.425,
+              "penalty": 2.975,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "sums": {
+              "cost": 476,
+              "erasures": 0,
+              "mistake": 68,
+              "penalty": 476,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "reservoir_across_seed_means": {
+            "cost": 2.975,
+            "erasures": 0.0,
+            "mistake": 0.425,
+            "penalty": 2.975,
+            "price": 0.0,
+            "reads": 0.0,
+            "reply_bits": 0.0,
+            "reply_bytes": 0.0,
+            "request_bits": 0.0,
+            "request_bytes": 0.0,
+            "successes": 0.0
+          }
+        },
+        "stress": {
+          "fifo": {
+            "episodes": 120,
+            "means": {
+              "cost": 1.1666666666666667,
+              "erasures": 0.0,
+              "mistake": 0.16666666666666666,
+              "penalty": 1.1666666666666667,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "observed_maxima": {
+              "cost": 7,
+              "mistake": 1
+            },
+            "sums": {
+              "cost": 140,
+              "erasures": 0,
+              "mistake": 20,
+              "penalty": 140,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "native": {
+            "episodes": 120,
+            "means": {
+              "cost": 1.1666666666666667,
+              "erasures": 0.0,
+              "mistake": 0.16666666666666666,
+              "penalty": 1.1666666666666667,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "observed_maxima": {
+              "cost": 7,
+              "mistake": 1
+            },
+            "sums": {
+              "cost": 140,
+              "erasures": 0,
+              "mistake": 20,
+              "penalty": 140,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "ordinary": {
+            "episodes": 120,
+            "means": {
+              "cost": 1.1666666666666667,
+              "erasures": 0.0,
+              "mistake": 0.16666666666666666,
+              "penalty": 1.1666666666666667,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "observed_maxima": {
+              "cost": 7,
+              "mistake": 1
+            },
+            "sums": {
+              "cost": 140,
+              "erasures": 0,
+              "mistake": 20,
+              "penalty": 140,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "privileged_hindsight": {
+            "episodes": 120,
+            "means": {
+              "cost": 0.0,
+              "erasures": 0.0,
+              "mistake": 0.0,
+              "penalty": 0.0,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "observed_maxima": {
+              "cost": 0,
+              "mistake": 0
+            },
+            "sums": {
+              "cost": 0,
+              "erasures": 0,
+              "mistake": 0,
+              "penalty": 0,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "reservoir_0": {
+            "episodes": 120,
+            "means": {
+              "cost": 1.1666666666666667,
+              "erasures": 0.0,
+              "mistake": 0.16666666666666666,
+              "penalty": 1.1666666666666667,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "sums": {
+              "cost": 140,
+              "erasures": 0,
+              "mistake": 20,
+              "penalty": 140,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "reservoir_1": {
+            "episodes": 120,
+            "means": {
+              "cost": 1.1666666666666667,
+              "erasures": 0.0,
+              "mistake": 0.16666666666666666,
+              "penalty": 1.1666666666666667,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "sums": {
+              "cost": 140,
+              "erasures": 0,
+              "mistake": 20,
+              "penalty": 140,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "reservoir_2": {
+            "episodes": 120,
+            "means": {
+              "cost": 1.1666666666666667,
+              "erasures": 0.0,
+              "mistake": 0.16666666666666666,
+              "penalty": 1.1666666666666667,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "sums": {
+              "cost": 140,
+              "erasures": 0,
+              "mistake": 20,
+              "penalty": 140,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "reservoir_3": {
+            "episodes": 120,
+            "means": {
+              "cost": 1.1666666666666667,
+              "erasures": 0.0,
+              "mistake": 0.16666666666666666,
+              "penalty": 1.1666666666666667,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "sums": {
+              "cost": 140,
+              "erasures": 0,
+              "mistake": 20,
+              "penalty": 140,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "reservoir_across_seed_means": {
+            "cost": 1.1666666666666667,
+            "erasures": 0.0,
+            "mistake": 0.16666666666666666,
+            "penalty": 1.1666666666666667,
+            "price": 0.0,
+            "reads": 0.0,
+            "reply_bits": 0.0,
+            "reply_bytes": 0.0,
+            "request_bits": 0.0,
+            "request_bytes": 0.0,
+            "successes": 0.0
+          }
+        }
+      },
+      "resources": {
+        "archive_bits": 5,
+        "candidate_and_ordinary_used_bits": 1,
+        "candidate_worst_over_legal_inputs": {
+          "cost": 7,
+          "mistake": 1
+        },
+        "checkpoint_bytes": 1,
+        "clock_bits": 7,
+        "durable_cap_bits": 1,
+        "external_schedule_bits": 3,
+        "hindsight_early_goal_bits": 3,
+        "hindsight_used_bits": 1,
+        "public_reservoir_seed_bits_per_repetition": 256,
+        "raw_bits_per_slot": 3,
+        "raw_slots": 0,
+        "raw_used_bits": 0,
+        "reservoir_keys_hex": [
+          "56d6e4460ed782fb48183f83c8664f01d3d03583c99ffb04b0af97f6a6d31156",
+          "b2a7f4bf4649887c089e309b687df2b6b6402a6d969e1094778d1941c7726e7d",
+          "ac496d9fa95aeb956cd01326de1de3b6e97c62381439ee6847ecd89671dbbf15",
+          "00c79f425651ef1e0a3f89fede2c6a6ca7737d0ae650798b9093cd9eab3796d8"
+        ]
+      },
+      "row": {
+        "B": 1,
+        "E": 1,
+        "L": 7,
+        "Q": 3,
+        "T": 64,
+        "n": 5,
+        "name": "expensive",
+        "p": 5
+      }
+    },
+    "free_reads": {
+      "panels": {
+        "generated": {
+          "fifo": {
+            "episodes": 160,
+            "means": {
+              "cost": 2.975,
+              "erasures": 0.0,
+              "mistake": 0.425,
+              "penalty": 2.975,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "observed_maxima": {
+              "cost": 7,
+              "mistake": 1
+            },
+            "sums": {
+              "cost": 476,
+              "erasures": 0,
+              "mistake": 68,
+              "penalty": 476,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "native": {
+            "episodes": 160,
+            "means": {
+              "cost": 0.0,
+              "erasures": 0.25,
+              "mistake": 0.0,
+              "penalty": 0.0,
+              "price": 0.0,
+              "reads": 1.25,
+              "reply_bits": 6.25,
+              "reply_bytes": 1.25,
+              "request_bits": 5.0,
+              "request_bytes": 1.25,
+              "successes": 1.0
+            },
+            "observed_maxima": {
+              "cost": 0,
+              "mistake": 0
+            },
+            "sums": {
+              "cost": 0,
+              "erasures": 40,
+              "mistake": 0,
+              "penalty": 0,
+              "price": 0,
+              "reads": 200,
+              "reply_bits": 1000,
+              "reply_bytes": 200,
+              "request_bits": 800,
+              "request_bytes": 200,
+              "successes": 160
+            }
+          },
+          "ordinary": {
+            "episodes": 160,
+            "means": {
+              "cost": 0.0,
+              "erasures": 0.25,
+              "mistake": 0.0,
+              "penalty": 0.0,
+              "price": 0.0,
+              "reads": 1.25,
+              "reply_bits": 6.25,
+              "reply_bytes": 1.25,
+              "request_bits": 5.0,
+              "request_bytes": 1.25,
+              "successes": 1.0
+            },
+            "observed_maxima": {
+              "cost": 0,
+              "mistake": 0
+            },
+            "sums": {
+              "cost": 0,
+              "erasures": 40,
+              "mistake": 0,
+              "penalty": 0,
+              "price": 0,
+              "reads": 200,
+              "reply_bits": 1000,
+              "reply_bytes": 200,
+              "request_bits": 800,
+              "request_bytes": 200,
+              "successes": 160
+            }
+          },
+          "privileged_hindsight": {
+            "episodes": 160,
+            "means": {
+              "cost": 0.0,
+              "erasures": 0.0,
+              "mistake": 0.0,
+              "penalty": 0.0,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "observed_maxima": {
+              "cost": 0,
+              "mistake": 0
+            },
+            "sums": {
+              "cost": 0,
+              "erasures": 0,
+              "mistake": 0,
+              "penalty": 0,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "reservoir_0": {
+            "episodes": 160,
+            "means": {
+              "cost": 2.975,
+              "erasures": 0.0,
+              "mistake": 0.425,
+              "penalty": 2.975,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "sums": {
+              "cost": 476,
+              "erasures": 0,
+              "mistake": 68,
+              "penalty": 476,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "reservoir_1": {
+            "episodes": 160,
+            "means": {
+              "cost": 2.975,
+              "erasures": 0.0,
+              "mistake": 0.425,
+              "penalty": 2.975,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "sums": {
+              "cost": 476,
+              "erasures": 0,
+              "mistake": 68,
+              "penalty": 476,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "reservoir_2": {
+            "episodes": 160,
+            "means": {
+              "cost": 2.975,
+              "erasures": 0.0,
+              "mistake": 0.425,
+              "penalty": 2.975,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "sums": {
+              "cost": 476,
+              "erasures": 0,
+              "mistake": 68,
+              "penalty": 476,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "reservoir_3": {
+            "episodes": 160,
+            "means": {
+              "cost": 2.975,
+              "erasures": 0.0,
+              "mistake": 0.425,
+              "penalty": 2.975,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "sums": {
+              "cost": 476,
+              "erasures": 0,
+              "mistake": 68,
+              "penalty": 476,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "reservoir_across_seed_means": {
+            "cost": 2.975,
+            "erasures": 0.0,
+            "mistake": 0.425,
+            "penalty": 2.975,
+            "price": 0.0,
+            "reads": 0.0,
+            "reply_bits": 0.0,
+            "reply_bytes": 0.0,
+            "request_bits": 0.0,
+            "request_bytes": 0.0,
+            "successes": 0.0
+          }
+        },
+        "stress": {
+          "fifo": {
+            "episodes": 120,
+            "means": {
+              "cost": 1.1666666666666667,
+              "erasures": 0.0,
+              "mistake": 0.16666666666666666,
+              "penalty": 1.1666666666666667,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "observed_maxima": {
+              "cost": 7,
+              "mistake": 1
+            },
+            "sums": {
+              "cost": 140,
+              "erasures": 0,
+              "mistake": 20,
+              "penalty": 140,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "native": {
+            "episodes": 120,
+            "means": {
+              "cost": 0.0,
+              "erasures": 0.25,
+              "mistake": 0.0,
+              "penalty": 0.0,
+              "price": 0.0,
+              "reads": 1.25,
+              "reply_bits": 6.25,
+              "reply_bytes": 1.25,
+              "request_bits": 5.0,
+              "request_bytes": 1.25,
+              "successes": 1.0
+            },
+            "observed_maxima": {
+              "cost": 0,
+              "mistake": 0
+            },
+            "sums": {
+              "cost": 0,
+              "erasures": 30,
+              "mistake": 0,
+              "penalty": 0,
+              "price": 0,
+              "reads": 150,
+              "reply_bits": 750,
+              "reply_bytes": 150,
+              "request_bits": 600,
+              "request_bytes": 150,
+              "successes": 120
+            }
+          },
+          "ordinary": {
+            "episodes": 120,
+            "means": {
+              "cost": 0.0,
+              "erasures": 0.25,
+              "mistake": 0.0,
+              "penalty": 0.0,
+              "price": 0.0,
+              "reads": 1.25,
+              "reply_bits": 6.25,
+              "reply_bytes": 1.25,
+              "request_bits": 5.0,
+              "request_bytes": 1.25,
+              "successes": 1.0
+            },
+            "observed_maxima": {
+              "cost": 0,
+              "mistake": 0
+            },
+            "sums": {
+              "cost": 0,
+              "erasures": 30,
+              "mistake": 0,
+              "penalty": 0,
+              "price": 0,
+              "reads": 150,
+              "reply_bits": 750,
+              "reply_bytes": 150,
+              "request_bits": 600,
+              "request_bytes": 150,
+              "successes": 120
+            }
+          },
+          "privileged_hindsight": {
+            "episodes": 120,
+            "means": {
+              "cost": 0.0,
+              "erasures": 0.0,
+              "mistake": 0.0,
+              "penalty": 0.0,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "observed_maxima": {
+              "cost": 0,
+              "mistake": 0
+            },
+            "sums": {
+              "cost": 0,
+              "erasures": 0,
+              "mistake": 0,
+              "penalty": 0,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "reservoir_0": {
+            "episodes": 120,
+            "means": {
+              "cost": 1.1666666666666667,
+              "erasures": 0.0,
+              "mistake": 0.16666666666666666,
+              "penalty": 1.1666666666666667,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "sums": {
+              "cost": 140,
+              "erasures": 0,
+              "mistake": 20,
+              "penalty": 140,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "reservoir_1": {
+            "episodes": 120,
+            "means": {
+              "cost": 1.1666666666666667,
+              "erasures": 0.0,
+              "mistake": 0.16666666666666666,
+              "penalty": 1.1666666666666667,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "sums": {
+              "cost": 140,
+              "erasures": 0,
+              "mistake": 20,
+              "penalty": 140,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "reservoir_2": {
+            "episodes": 120,
+            "means": {
+              "cost": 1.1666666666666667,
+              "erasures": 0.0,
+              "mistake": 0.16666666666666666,
+              "penalty": 1.1666666666666667,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "sums": {
+              "cost": 140,
+              "erasures": 0,
+              "mistake": 20,
+              "penalty": 140,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "reservoir_3": {
+            "episodes": 120,
+            "means": {
+              "cost": 1.1666666666666667,
+              "erasures": 0.0,
+              "mistake": 0.16666666666666666,
+              "penalty": 1.1666666666666667,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "sums": {
+              "cost": 140,
+              "erasures": 0,
+              "mistake": 20,
+              "penalty": 140,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "reservoir_across_seed_means": {
+            "cost": 1.1666666666666667,
+            "erasures": 0.0,
+            "mistake": 0.16666666666666666,
+            "penalty": 1.1666666666666667,
+            "price": 0.0,
+            "reads": 0.0,
+            "reply_bits": 0.0,
+            "reply_bytes": 0.0,
+            "request_bits": 0.0,
+            "request_bytes": 0.0,
+            "successes": 0.0
+          }
+        }
+      },
+      "resources": {
+        "archive_bits": 5,
+        "candidate_and_ordinary_used_bits": 1,
+        "candidate_worst_over_legal_inputs": {
+          "cost": 0,
+          "mistake": 0
+        },
+        "checkpoint_bytes": 1,
+        "clock_bits": 7,
+        "durable_cap_bits": 1,
+        "external_schedule_bits": 3,
+        "hindsight_early_goal_bits": 3,
+        "hindsight_used_bits": 1,
+        "public_reservoir_seed_bits_per_repetition": 256,
+        "raw_bits_per_slot": 3,
+        "raw_slots": 0,
+        "raw_used_bits": 0,
+        "reservoir_keys_hex": [
+          "56d6e4460ed782fb48183f83c8664f01d3d03583c99ffb04b0af97f6a6d31156",
+          "b2a7f4bf4649887c089e309b687df2b6b6402a6d969e1094778d1941c7726e7d",
+          "ac496d9fa95aeb956cd01326de1de3b6e97c62381439ee6847ecd89671dbbf15",
+          "00c79f425651ef1e0a3f89fede2c6a6ca7737d0ae650798b9093cd9eab3796d8"
+        ]
+      },
+      "row": {
+        "B": 1,
+        "E": 1,
+        "L": 7,
+        "Q": 3,
+        "T": 64,
+        "n": 5,
+        "name": "free_reads",
+        "p": 0
+      }
+    },
+    "full": {
+      "panels": {
+        "generated": {
+          "fifo": {
+            "episodes": 216,
+            "means": {
+              "cost": 3.986111111111111,
+              "erasures": 0.0,
+              "mistake": 0.5694444444444444,
+              "penalty": 3.986111111111111,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "observed_maxima": {
+              "cost": 7,
+              "mistake": 1
+            },
+            "sums": {
+              "cost": 861,
+              "erasures": 0,
+              "mistake": 123,
+              "penalty": 861,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "native": {
+            "episodes": 216,
+            "means": {
+              "cost": 0.0,
+              "erasures": 0.0,
+              "mistake": 0.0,
+              "penalty": 0.0,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "observed_maxima": {
+              "cost": 0,
+              "mistake": 0
+            },
+            "sums": {
+              "cost": 0,
+              "erasures": 0,
+              "mistake": 0,
+              "penalty": 0,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "ordinary": {
+            "episodes": 216,
+            "means": {
+              "cost": 0.0,
+              "erasures": 0.0,
+              "mistake": 0.0,
+              "penalty": 0.0,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "observed_maxima": {
+              "cost": 0,
+              "mistake": 0
+            },
+            "sums": {
+              "cost": 0,
+              "erasures": 0,
+              "mistake": 0,
+              "penalty": 0,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "privileged_hindsight": {
+            "episodes": 216,
+            "means": {
+              "cost": 0.0,
+              "erasures": 0.0,
+              "mistake": 0.0,
+              "penalty": 0.0,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "observed_maxima": {
+              "cost": 0,
+              "mistake": 0
+            },
+            "sums": {
+              "cost": 0,
+              "erasures": 0,
+              "mistake": 0,
+              "penalty": 0,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "reservoir_0": {
+            "episodes": 216,
+            "means": {
+              "cost": 3.6944444444444446,
+              "erasures": 0.0,
+              "mistake": 0.5277777777777778,
+              "penalty": 3.6944444444444446,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "sums": {
+              "cost": 798,
+              "erasures": 0,
+              "mistake": 114,
+              "penalty": 798,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "reservoir_1": {
+            "episodes": 216,
+            "means": {
+              "cost": 3.2083333333333335,
+              "erasures": 0.0,
+              "mistake": 0.4583333333333333,
+              "penalty": 3.2083333333333335,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "sums": {
+              "cost": 693,
+              "erasures": 0,
+              "mistake": 99,
+              "penalty": 693,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "reservoir_2": {
+            "episodes": 216,
+            "means": {
+              "cost": 3.4027777777777777,
+              "erasures": 0.0,
+              "mistake": 0.4861111111111111,
+              "penalty": 3.4027777777777777,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "sums": {
+              "cost": 735,
+              "erasures": 0,
+              "mistake": 105,
+              "penalty": 735,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "reservoir_3": {
+            "episodes": 216,
+            "means": {
+              "cost": 3.013888888888889,
+              "erasures": 0.0,
+              "mistake": 0.4305555555555556,
+              "penalty": 3.013888888888889,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "sums": {
+              "cost": 651,
+              "erasures": 0,
+              "mistake": 93,
+              "penalty": 651,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "reservoir_across_seed_means": {
+            "cost": 3.3298611111111116,
+            "erasures": 0.0,
+            "mistake": 0.4756944444444445,
+            "penalty": 3.3298611111111116,
+            "price": 0.0,
+            "reads": 0.0,
+            "reply_bits": 0.0,
+            "reply_bytes": 0.0,
+            "request_bits": 0.0,
+            "request_bytes": 0.0,
+            "successes": 0.0
+          }
+        },
+        "stress": {
+          "fifo": {
+            "episodes": 270,
+            "means": {
+              "cost": 0.7,
+              "erasures": 0.0,
+              "mistake": 0.1,
+              "penalty": 0.7,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "observed_maxima": {
+              "cost": 7,
+              "mistake": 1
+            },
+            "sums": {
+              "cost": 189,
+              "erasures": 0,
+              "mistake": 27,
+              "penalty": 189,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "native": {
+            "episodes": 270,
+            "means": {
+              "cost": 0.0,
+              "erasures": 0.0,
+              "mistake": 0.0,
+              "penalty": 0.0,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "observed_maxima": {
+              "cost": 0,
+              "mistake": 0
+            },
+            "sums": {
+              "cost": 0,
+              "erasures": 0,
+              "mistake": 0,
+              "penalty": 0,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "ordinary": {
+            "episodes": 270,
+            "means": {
+              "cost": 0.0,
+              "erasures": 0.0,
+              "mistake": 0.0,
+              "penalty": 0.0,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "observed_maxima": {
+              "cost": 0,
+              "mistake": 0
+            },
+            "sums": {
+              "cost": 0,
+              "erasures": 0,
+              "mistake": 0,
+              "penalty": 0,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "privileged_hindsight": {
+            "episodes": 270,
+            "means": {
+              "cost": 0.0,
+              "erasures": 0.0,
+              "mistake": 0.0,
+              "penalty": 0.0,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "observed_maxima": {
+              "cost": 0,
+              "mistake": 0
+            },
+            "sums": {
+              "cost": 0,
+              "erasures": 0,
+              "mistake": 0,
+              "penalty": 0,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "reservoir_0": {
+            "episodes": 270,
+            "means": {
+              "cost": 0.7,
+              "erasures": 0.0,
+              "mistake": 0.1,
+              "penalty": 0.7,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "sums": {
+              "cost": 189,
+              "erasures": 0,
+              "mistake": 27,
+              "penalty": 189,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "reservoir_1": {
+            "episodes": 270,
+            "means": {
+              "cost": 0.7,
+              "erasures": 0.0,
+              "mistake": 0.1,
+              "penalty": 0.7,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "sums": {
+              "cost": 189,
+              "erasures": 0,
+              "mistake": 27,
+              "penalty": 189,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "reservoir_2": {
+            "episodes": 270,
+            "means": {
+              "cost": 0.7,
+              "erasures": 0.0,
+              "mistake": 0.1,
+              "penalty": 0.7,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "sums": {
+              "cost": 189,
+              "erasures": 0,
+              "mistake": 27,
+              "penalty": 189,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "reservoir_3": {
+            "episodes": 270,
+            "means": {
+              "cost": 0.7,
+              "erasures": 0.0,
+              "mistake": 0.1,
+              "penalty": 0.7,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "sums": {
+              "cost": 189,
+              "erasures": 0,
+              "mistake": 27,
+              "penalty": 189,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "reservoir_across_seed_means": {
+            "cost": 0.7,
+            "erasures": 0.0,
+            "mistake": 0.1,
+            "penalty": 0.7,
+            "price": 0.0,
+            "reads": 0.0,
+            "reply_bits": 0.0,
+            "reply_bytes": 0.0,
+            "request_bits": 0.0,
+            "request_bytes": 0.0,
+            "successes": 0.0
+          }
+        }
+      },
+      "resources": {
+        "archive_bits": 9,
+        "candidate_and_ordinary_used_bits": 9,
+        "candidate_worst_over_legal_inputs": {
+          "cost": 0,
+          "mistake": 0
+        },
+        "checkpoint_bytes": 2,
+        "clock_bits": 7,
+        "durable_cap_bits": 10,
+        "external_schedule_bits": 2,
+        "hindsight_early_goal_bits": 4,
+        "hindsight_used_bits": 1,
+        "public_reservoir_seed_bits_per_repetition": 256,
+        "raw_bits_per_slot": 4,
+        "raw_slots": 2,
+        "raw_used_bits": 8,
+        "reservoir_keys_hex": [
+          "56d6e4460ed782fb48183f83c8664f01d3d03583c99ffb04b0af97f6a6d31156",
+          "b2a7f4bf4649887c089e309b687df2b6b6402a6d969e1094778d1941c7726e7d",
+          "ac496d9fa95aeb956cd01326de1de3b6e97c62381439ee6847ecd89671dbbf15",
+          "00c79f425651ef1e0a3f89fede2c6a6ca7737d0ae650798b9093cd9eab3796d8"
+        ]
+      },
+      "row": {
+        "B": 10,
+        "E": 1,
+        "L": 7,
+        "Q": 2,
+        "T": 64,
+        "n": 9,
+        "name": "full",
+        "p": 2
+      }
+    },
+    "no_reads": {
+      "panels": {
+        "generated": {
+          "fifo": {
+            "episodes": 40,
+            "means": {
+              "cost": 2.975,
+              "erasures": 0.0,
+              "mistake": 0.425,
+              "penalty": 2.975,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "observed_maxima": {
+              "cost": 7,
+              "mistake": 1
+            },
+            "sums": {
+              "cost": 119,
+              "erasures": 0,
+              "mistake": 17,
+              "penalty": 119,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "native": {
+            "episodes": 40,
+            "means": {
+              "cost": 2.975,
+              "erasures": 0.0,
+              "mistake": 0.425,
+              "penalty": 2.975,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "observed_maxima": {
+              "cost": 7,
+              "mistake": 1
+            },
+            "sums": {
+              "cost": 119,
+              "erasures": 0,
+              "mistake": 17,
+              "penalty": 119,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "ordinary": {
+            "episodes": 40,
+            "means": {
+              "cost": 2.975,
+              "erasures": 0.0,
+              "mistake": 0.425,
+              "penalty": 2.975,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "observed_maxima": {
+              "cost": 7,
+              "mistake": 1
+            },
+            "sums": {
+              "cost": 119,
+              "erasures": 0,
+              "mistake": 17,
+              "penalty": 119,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "privileged_hindsight": {
+            "episodes": 40,
+            "means": {
+              "cost": 0.0,
+              "erasures": 0.0,
+              "mistake": 0.0,
+              "penalty": 0.0,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "observed_maxima": {
+              "cost": 0,
+              "mistake": 0
+            },
+            "sums": {
+              "cost": 0,
+              "erasures": 0,
+              "mistake": 0,
+              "penalty": 0,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "reservoir_0": {
+            "episodes": 40,
+            "means": {
+              "cost": 2.975,
+              "erasures": 0.0,
+              "mistake": 0.425,
+              "penalty": 2.975,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "sums": {
+              "cost": 119,
+              "erasures": 0,
+              "mistake": 17,
+              "penalty": 119,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "reservoir_1": {
+            "episodes": 40,
+            "means": {
+              "cost": 2.975,
+              "erasures": 0.0,
+              "mistake": 0.425,
+              "penalty": 2.975,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "sums": {
+              "cost": 119,
+              "erasures": 0,
+              "mistake": 17,
+              "penalty": 119,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "reservoir_2": {
+            "episodes": 40,
+            "means": {
+              "cost": 2.975,
+              "erasures": 0.0,
+              "mistake": 0.425,
+              "penalty": 2.975,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "sums": {
+              "cost": 119,
+              "erasures": 0,
+              "mistake": 17,
+              "penalty": 119,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "reservoir_3": {
+            "episodes": 40,
+            "means": {
+              "cost": 2.975,
+              "erasures": 0.0,
+              "mistake": 0.425,
+              "penalty": 2.975,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "sums": {
+              "cost": 119,
+              "erasures": 0,
+              "mistake": 17,
+              "penalty": 119,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "reservoir_across_seed_means": {
+            "cost": 2.975,
+            "erasures": 0.0,
+            "mistake": 0.425,
+            "penalty": 2.975,
+            "price": 0.0,
+            "reads": 0.0,
+            "reply_bits": 0.0,
+            "reply_bytes": 0.0,
+            "request_bits": 0.0,
+            "request_bytes": 0.0,
+            "successes": 0.0
+          }
+        },
+        "stress": {
+          "fifo": {
+            "episodes": 30,
+            "means": {
+              "cost": 1.1666666666666667,
+              "erasures": 0.0,
+              "mistake": 0.16666666666666666,
+              "penalty": 1.1666666666666667,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "observed_maxima": {
+              "cost": 7,
+              "mistake": 1
+            },
+            "sums": {
+              "cost": 35,
+              "erasures": 0,
+              "mistake": 5,
+              "penalty": 35,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "native": {
+            "episodes": 30,
+            "means": {
+              "cost": 1.1666666666666667,
+              "erasures": 0.0,
+              "mistake": 0.16666666666666666,
+              "penalty": 1.1666666666666667,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "observed_maxima": {
+              "cost": 7,
+              "mistake": 1
+            },
+            "sums": {
+              "cost": 35,
+              "erasures": 0,
+              "mistake": 5,
+              "penalty": 35,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "ordinary": {
+            "episodes": 30,
+            "means": {
+              "cost": 1.1666666666666667,
+              "erasures": 0.0,
+              "mistake": 0.16666666666666666,
+              "penalty": 1.1666666666666667,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "observed_maxima": {
+              "cost": 7,
+              "mistake": 1
+            },
+            "sums": {
+              "cost": 35,
+              "erasures": 0,
+              "mistake": 5,
+              "penalty": 35,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "privileged_hindsight": {
+            "episodes": 30,
+            "means": {
+              "cost": 0.0,
+              "erasures": 0.0,
+              "mistake": 0.0,
+              "penalty": 0.0,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "observed_maxima": {
+              "cost": 0,
+              "mistake": 0
+            },
+            "sums": {
+              "cost": 0,
+              "erasures": 0,
+              "mistake": 0,
+              "penalty": 0,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "reservoir_0": {
+            "episodes": 30,
+            "means": {
+              "cost": 1.1666666666666667,
+              "erasures": 0.0,
+              "mistake": 0.16666666666666666,
+              "penalty": 1.1666666666666667,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "sums": {
+              "cost": 35,
+              "erasures": 0,
+              "mistake": 5,
+              "penalty": 35,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "reservoir_1": {
+            "episodes": 30,
+            "means": {
+              "cost": 1.1666666666666667,
+              "erasures": 0.0,
+              "mistake": 0.16666666666666666,
+              "penalty": 1.1666666666666667,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "sums": {
+              "cost": 35,
+              "erasures": 0,
+              "mistake": 5,
+              "penalty": 35,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "reservoir_2": {
+            "episodes": 30,
+            "means": {
+              "cost": 1.1666666666666667,
+              "erasures": 0.0,
+              "mistake": 0.16666666666666666,
+              "penalty": 1.1666666666666667,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "sums": {
+              "cost": 35,
+              "erasures": 0,
+              "mistake": 5,
+              "penalty": 35,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "reservoir_3": {
+            "episodes": 30,
+            "means": {
+              "cost": 1.1666666666666667,
+              "erasures": 0.0,
+              "mistake": 0.16666666666666666,
+              "penalty": 1.1666666666666667,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "sums": {
+              "cost": 35,
+              "erasures": 0,
+              "mistake": 5,
+              "penalty": 35,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "reservoir_across_seed_means": {
+            "cost": 1.1666666666666667,
+            "erasures": 0.0,
+            "mistake": 0.16666666666666666,
+            "penalty": 1.1666666666666667,
+            "price": 0.0,
+            "reads": 0.0,
+            "reply_bits": 0.0,
+            "reply_bytes": 0.0,
+            "request_bits": 0.0,
+            "request_bytes": 0.0,
+            "successes": 0.0
+          }
+        }
+      },
+      "resources": {
+        "archive_bits": 5,
+        "candidate_and_ordinary_used_bits": 1,
+        "candidate_worst_over_legal_inputs": {
+          "cost": 7,
+          "mistake": 1
+        },
+        "checkpoint_bytes": 1,
+        "clock_bits": 7,
+        "durable_cap_bits": 1,
+        "external_schedule_bits": 0,
+        "hindsight_early_goal_bits": 3,
+        "hindsight_used_bits": 1,
+        "public_reservoir_seed_bits_per_repetition": 256,
+        "raw_bits_per_slot": 3,
+        "raw_slots": 0,
+        "raw_used_bits": 0,
+        "reservoir_keys_hex": [
+          "56d6e4460ed782fb48183f83c8664f01d3d03583c99ffb04b0af97f6a6d31156",
+          "b2a7f4bf4649887c089e309b687df2b6b6402a6d969e1094778d1941c7726e7d",
+          "ac496d9fa95aeb956cd01326de1de3b6e97c62381439ee6847ecd89671dbbf15",
+          "00c79f425651ef1e0a3f89fede2c6a6ca7737d0ae650798b9093cd9eab3796d8"
+        ]
+      },
+      "row": {
+        "B": 1,
+        "E": 0,
+        "L": 7,
+        "Q": 0,
+        "T": 64,
+        "n": 5,
+        "name": "no_reads",
+        "p": 2
+      }
+    },
+    "raw_one": {
+      "panels": {
+        "generated": {
+          "fifo": {
+            "episodes": 224,
+            "means": {
+              "cost": 3.75,
+              "erasures": 0.0,
+              "mistake": 0.5357142857142857,
+              "penalty": 3.75,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "observed_maxima": {
+              "cost": 7,
+              "mistake": 1
+            },
+            "sums": {
+              "cost": 840,
+              "erasures": 0,
+              "mistake": 120,
+              "penalty": 840,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "native": {
+            "episodes": 224,
+            "means": {
+              "cost": 2.5,
+              "erasures": 0.25,
+              "mistake": 0.0,
+              "penalty": 0.0,
+              "price": 2.5,
+              "reads": 1.25,
+              "reply_bits": 8.25,
+              "reply_bytes": 1.25,
+              "request_bits": 5.0,
+              "request_bytes": 1.25,
+              "successes": 1.0
+            },
+            "observed_maxima": {
+              "cost": 4,
+              "mistake": 0
+            },
+            "sums": {
+              "cost": 560,
+              "erasures": 56,
+              "mistake": 0,
+              "penalty": 0,
+              "price": 560,
+              "reads": 280,
+              "reply_bits": 1848,
+              "reply_bytes": 280,
+              "request_bits": 1120,
+              "request_bytes": 280,
+              "successes": 224
+            }
+          },
+          "ordinary": {
+            "episodes": 224,
+            "means": {
+              "cost": 2.5,
+              "erasures": 0.25,
+              "mistake": 0.0,
+              "penalty": 0.0,
+              "price": 2.5,
+              "reads": 1.25,
+              "reply_bits": 8.25,
+              "reply_bytes": 1.25,
+              "request_bits": 5.0,
+              "request_bytes": 1.25,
+              "successes": 1.0
+            },
+            "observed_maxima": {
+              "cost": 4,
+              "mistake": 0
+            },
+            "sums": {
+              "cost": 560,
+              "erasures": 56,
+              "mistake": 0,
+              "penalty": 0,
+              "price": 560,
+              "reads": 280,
+              "reply_bits": 1848,
+              "reply_bytes": 280,
+              "request_bits": 1120,
+              "request_bytes": 280,
+              "successes": 224
+            }
+          },
+          "privileged_hindsight": {
+            "episodes": 224,
+            "means": {
+              "cost": 0.0,
+              "erasures": 0.0,
+              "mistake": 0.0,
+              "penalty": 0.0,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "observed_maxima": {
+              "cost": 0,
+              "mistake": 0
+            },
+            "sums": {
+              "cost": 0,
+              "erasures": 0,
+              "mistake": 0,
+              "penalty": 0,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "reservoir_0": {
+            "episodes": 224,
+            "means": {
+              "cost": 3.5,
+              "erasures": 0.0,
+              "mistake": 0.5,
+              "penalty": 3.5,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "sums": {
+              "cost": 784,
+              "erasures": 0,
+              "mistake": 112,
+              "penalty": 784,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "reservoir_1": {
+            "episodes": 224,
+            "means": {
+              "cost": 4.0,
+              "erasures": 0.0,
+              "mistake": 0.5714285714285714,
+              "penalty": 4.0,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "sums": {
+              "cost": 896,
+              "erasures": 0,
+              "mistake": 128,
+              "penalty": 896,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "reservoir_2": {
+            "episodes": 224,
+            "means": {
+              "cost": 3.75,
+              "erasures": 0.0,
+              "mistake": 0.5357142857142857,
+              "penalty": 3.75,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "sums": {
+              "cost": 840,
+              "erasures": 0,
+              "mistake": 120,
+              "penalty": 840,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "reservoir_3": {
+            "episodes": 224,
+            "means": {
+              "cost": 3.625,
+              "erasures": 0.0,
+              "mistake": 0.5178571428571429,
+              "penalty": 3.625,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "sums": {
+              "cost": 812,
+              "erasures": 0,
+              "mistake": 116,
+              "penalty": 812,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "reservoir_across_seed_means": {
+            "cost": 3.71875,
+            "erasures": 0.0,
+            "mistake": 0.53125,
+            "penalty": 3.71875,
+            "price": 0.0,
+            "reads": 0.0,
+            "reply_bits": 0.0,
+            "reply_bytes": 0.0,
+            "request_bits": 0.0,
+            "request_bytes": 0.0,
+            "successes": 0.0
+          }
+        },
+        "stress": {
+          "fifo": {
+            "episodes": 224,
+            "means": {
+              "cost": 0.875,
+              "erasures": 0.0,
+              "mistake": 0.125,
+              "penalty": 0.875,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "observed_maxima": {
+              "cost": 7,
+              "mistake": 1
+            },
+            "sums": {
+              "cost": 196,
+              "erasures": 0,
+              "mistake": 28,
+              "penalty": 196,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "native": {
+            "episodes": 224,
+            "means": {
+              "cost": 2.5,
+              "erasures": 0.25,
+              "mistake": 0.0,
+              "penalty": 0.0,
+              "price": 2.5,
+              "reads": 1.25,
+              "reply_bits": 8.25,
+              "reply_bytes": 1.25,
+              "request_bits": 5.0,
+              "request_bytes": 1.25,
+              "successes": 1.0
+            },
+            "observed_maxima": {
+              "cost": 4,
+              "mistake": 0
+            },
+            "sums": {
+              "cost": 560,
+              "erasures": 56,
+              "mistake": 0,
+              "penalty": 0,
+              "price": 560,
+              "reads": 280,
+              "reply_bits": 1848,
+              "reply_bytes": 280,
+              "request_bits": 1120,
+              "request_bytes": 280,
+              "successes": 224
+            }
+          },
+          "ordinary": {
+            "episodes": 224,
+            "means": {
+              "cost": 2.5,
+              "erasures": 0.25,
+              "mistake": 0.0,
+              "penalty": 0.0,
+              "price": 2.5,
+              "reads": 1.25,
+              "reply_bits": 8.25,
+              "reply_bytes": 1.25,
+              "request_bits": 5.0,
+              "request_bytes": 1.25,
+              "successes": 1.0
+            },
+            "observed_maxima": {
+              "cost": 4,
+              "mistake": 0
+            },
+            "sums": {
+              "cost": 560,
+              "erasures": 56,
+              "mistake": 0,
+              "penalty": 0,
+              "price": 560,
+              "reads": 280,
+              "reply_bits": 1848,
+              "reply_bytes": 280,
+              "request_bits": 1120,
+              "request_bytes": 280,
+              "successes": 224
+            }
+          },
+          "privileged_hindsight": {
+            "episodes": 224,
+            "means": {
+              "cost": 0.0,
+              "erasures": 0.0,
+              "mistake": 0.0,
+              "penalty": 0.0,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "observed_maxima": {
+              "cost": 0,
+              "mistake": 0
+            },
+            "sums": {
+              "cost": 0,
+              "erasures": 0,
+              "mistake": 0,
+              "penalty": 0,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "reservoir_0": {
+            "episodes": 224,
+            "means": {
+              "cost": 0.875,
+              "erasures": 0.0,
+              "mistake": 0.125,
+              "penalty": 0.875,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "sums": {
+              "cost": 196,
+              "erasures": 0,
+              "mistake": 28,
+              "penalty": 196,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "reservoir_1": {
+            "episodes": 224,
+            "means": {
+              "cost": 0.875,
+              "erasures": 0.0,
+              "mistake": 0.125,
+              "penalty": 0.875,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "sums": {
+              "cost": 196,
+              "erasures": 0,
+              "mistake": 28,
+              "penalty": 196,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "reservoir_2": {
+            "episodes": 224,
+            "means": {
+              "cost": 0.875,
+              "erasures": 0.0,
+              "mistake": 0.125,
+              "penalty": 0.875,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "sums": {
+              "cost": 196,
+              "erasures": 0,
+              "mistake": 28,
+              "penalty": 196,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "reservoir_3": {
+            "episodes": 224,
+            "means": {
+              "cost": 0.875,
+              "erasures": 0.0,
+              "mistake": 0.125,
+              "penalty": 0.875,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "sums": {
+              "cost": 196,
+              "erasures": 0,
+              "mistake": 28,
+              "penalty": 196,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "reservoir_across_seed_means": {
+            "cost": 0.875,
+            "erasures": 0.0,
+            "mistake": 0.125,
+            "penalty": 0.875,
+            "price": 0.0,
+            "reads": 0.0,
+            "reply_bits": 0.0,
+            "reply_bytes": 0.0,
+            "request_bits": 0.0,
+            "request_bytes": 0.0,
+            "successes": 0.0
+          }
+        }
+      },
+      "resources": {
+        "archive_bits": 7,
+        "candidate_and_ordinary_used_bits": 1,
+        "candidate_worst_over_legal_inputs": {
+          "cost": 4,
+          "mistake": 0
+        },
+        "checkpoint_bytes": 1,
+        "clock_bits": 8,
+        "durable_cap_bits": 3,
+        "external_schedule_bits": 3,
+        "hindsight_early_goal_bits": 3,
+        "hindsight_used_bits": 1,
+        "public_reservoir_seed_bits_per_repetition": 256,
+        "raw_bits_per_slot": 3,
+        "raw_slots": 1,
+        "raw_used_bits": 3,
+        "reservoir_keys_hex": [
+          "56d6e4460ed782fb48183f83c8664f01d3d03583c99ffb04b0af97f6a6d31156",
+          "b2a7f4bf4649887c089e309b687df2b6b6402a6d969e1094778d1941c7726e7d",
+          "ac496d9fa95aeb956cd01326de1de3b6e97c62381439ee6847ecd89671dbbf15",
+          "00c79f425651ef1e0a3f89fede2c6a6ca7737d0ae650798b9093cd9eab3796d8"
+        ]
+      },
+      "row": {
+        "B": 3,
+        "E": 1,
+        "L": 7,
+        "Q": 3,
+        "T": 128,
+        "n": 7,
+        "name": "raw_one",
+        "p": 2
+      }
+    },
+    "raw_two": {
+      "panels": {
+        "generated": {
+          "fifo": {
+            "episodes": 544,
+            "means": {
+              "cost": 3.2941176470588234,
+              "erasures": 0.0,
+              "mistake": 0.47058823529411764,
+              "penalty": 3.2941176470588234,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "observed_maxima": {
+              "cost": 7,
+              "mistake": 1
+            },
+            "sums": {
+              "cost": 1792,
+              "erasures": 0,
+              "mistake": 256,
+              "penalty": 1792,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "native": {
+            "episodes": 544,
+            "means": {
+              "cost": 2.5,
+              "erasures": 0.25,
+              "mistake": 0.0,
+              "penalty": 0.0,
+              "price": 2.5,
+              "reads": 1.25,
+              "reply_bits": 18.25,
+              "reply_bytes": 3.25,
+              "request_bits": 7.5,
+              "request_bytes": 1.25,
+              "successes": 1.0
+            },
+            "observed_maxima": {
+              "cost": 4,
+              "mistake": 0
+            },
+            "sums": {
+              "cost": 1360,
+              "erasures": 136,
+              "mistake": 0,
+              "penalty": 0,
+              "price": 1360,
+              "reads": 680,
+              "reply_bits": 9928,
+              "reply_bytes": 1768,
+              "request_bits": 4080,
+              "request_bytes": 680,
+              "successes": 544
+            }
+          },
+          "ordinary": {
+            "episodes": 544,
+            "means": {
+              "cost": 2.5,
+              "erasures": 0.25,
+              "mistake": 0.0,
+              "penalty": 0.0,
+              "price": 2.5,
+              "reads": 1.25,
+              "reply_bits": 18.25,
+              "reply_bytes": 3.25,
+              "request_bits": 7.5,
+              "request_bytes": 1.25,
+              "successes": 1.0
+            },
+            "observed_maxima": {
+              "cost": 4,
+              "mistake": 0
+            },
+            "sums": {
+              "cost": 1360,
+              "erasures": 136,
+              "mistake": 0,
+              "penalty": 0,
+              "price": 1360,
+              "reads": 680,
+              "reply_bits": 9928,
+              "reply_bytes": 1768,
+              "request_bits": 4080,
+              "request_bytes": 680,
+              "successes": 544
+            }
+          },
+          "privileged_hindsight": {
+            "episodes": 544,
+            "means": {
+              "cost": 0.0,
+              "erasures": 0.0,
+              "mistake": 0.0,
+              "penalty": 0.0,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "observed_maxima": {
+              "cost": 0,
+              "mistake": 0
+            },
+            "sums": {
+              "cost": 0,
+              "erasures": 0,
+              "mistake": 0,
+              "penalty": 0,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "reservoir_0": {
+            "episodes": 544,
+            "means": {
+              "cost": 3.7058823529411766,
+              "erasures": 0.0,
+              "mistake": 0.5294117647058824,
+              "penalty": 3.7058823529411766,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "sums": {
+              "cost": 2016,
+              "erasures": 0,
+              "mistake": 288,
+              "penalty": 2016,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "reservoir_1": {
+            "episodes": 544,
+            "means": {
+              "cost": 3.3970588235294117,
+              "erasures": 0.0,
+              "mistake": 0.4852941176470588,
+              "penalty": 3.3970588235294117,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "sums": {
+              "cost": 1848,
+              "erasures": 0,
+              "mistake": 264,
+              "penalty": 1848,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "reservoir_2": {
+            "episodes": 544,
+            "means": {
+              "cost": 3.551470588235294,
+              "erasures": 0.0,
+              "mistake": 0.5073529411764706,
+              "penalty": 3.551470588235294,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "sums": {
+              "cost": 1932,
+              "erasures": 0,
+              "mistake": 276,
+              "penalty": 1932,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "reservoir_3": {
+            "episodes": 544,
+            "means": {
+              "cost": 3.3455882352941178,
+              "erasures": 0.0,
+              "mistake": 0.47794117647058826,
+              "penalty": 3.3455882352941178,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "sums": {
+              "cost": 1820,
+              "erasures": 0,
+              "mistake": 260,
+              "penalty": 1820,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "reservoir_across_seed_means": {
+            "cost": 3.5,
+            "erasures": 0.0,
+            "mistake": 0.5,
+            "penalty": 3.5,
+            "price": 0.0,
+            "reads": 0.0,
+            "reply_bits": 0.0,
+            "reply_bytes": 0.0,
+            "request_bits": 0.0,
+            "request_bytes": 0.0,
+            "successes": 0.0
+          }
+        },
+        "stress": {
+          "fifo": {
+            "episodes": 1224,
+            "means": {
+              "cost": 0.3888888888888889,
+              "erasures": 0.0,
+              "mistake": 0.05555555555555555,
+              "penalty": 0.3888888888888889,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "observed_maxima": {
+              "cost": 7,
+              "mistake": 1
+            },
+            "sums": {
+              "cost": 476,
+              "erasures": 0,
+              "mistake": 68,
+              "penalty": 476,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "native": {
+            "episodes": 1224,
+            "means": {
+              "cost": 2.5,
+              "erasures": 0.25,
+              "mistake": 0.0,
+              "penalty": 0.0,
+              "price": 2.5,
+              "reads": 1.25,
+              "reply_bits": 18.25,
+              "reply_bytes": 3.25,
+              "request_bits": 7.5,
+              "request_bytes": 1.25,
+              "successes": 1.0
+            },
+            "observed_maxima": {
+              "cost": 4,
+              "mistake": 0
+            },
+            "sums": {
+              "cost": 3060,
+              "erasures": 306,
+              "mistake": 0,
+              "penalty": 0,
+              "price": 3060,
+              "reads": 1530,
+              "reply_bits": 22338,
+              "reply_bytes": 3978,
+              "request_bits": 9180,
+              "request_bytes": 1530,
+              "successes": 1224
+            }
+          },
+          "ordinary": {
+            "episodes": 1224,
+            "means": {
+              "cost": 2.5,
+              "erasures": 0.25,
+              "mistake": 0.0,
+              "penalty": 0.0,
+              "price": 2.5,
+              "reads": 1.25,
+              "reply_bits": 18.25,
+              "reply_bytes": 3.25,
+              "request_bits": 7.5,
+              "request_bytes": 1.25,
+              "successes": 1.0
+            },
+            "observed_maxima": {
+              "cost": 4,
+              "mistake": 0
+            },
+            "sums": {
+              "cost": 3060,
+              "erasures": 306,
+              "mistake": 0,
+              "penalty": 0,
+              "price": 3060,
+              "reads": 1530,
+              "reply_bits": 22338,
+              "reply_bytes": 3978,
+              "request_bits": 9180,
+              "request_bytes": 1530,
+              "successes": 1224
+            }
+          },
+          "privileged_hindsight": {
+            "episodes": 1224,
+            "means": {
+              "cost": 0.0,
+              "erasures": 0.0,
+              "mistake": 0.0,
+              "penalty": 0.0,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "observed_maxima": {
+              "cost": 0,
+              "mistake": 0
+            },
+            "sums": {
+              "cost": 0,
+              "erasures": 0,
+              "mistake": 0,
+              "penalty": 0,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "reservoir_0": {
+            "episodes": 1224,
+            "means": {
+              "cost": 0.3888888888888889,
+              "erasures": 0.0,
+              "mistake": 0.05555555555555555,
+              "penalty": 0.3888888888888889,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "sums": {
+              "cost": 476,
+              "erasures": 0,
+              "mistake": 68,
+              "penalty": 476,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "reservoir_1": {
+            "episodes": 1224,
+            "means": {
+              "cost": 0.3888888888888889,
+              "erasures": 0.0,
+              "mistake": 0.05555555555555555,
+              "penalty": 0.3888888888888889,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "sums": {
+              "cost": 476,
+              "erasures": 0,
+              "mistake": 68,
+              "penalty": 476,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "reservoir_2": {
+            "episodes": 1224,
+            "means": {
+              "cost": 0.3888888888888889,
+              "erasures": 0.0,
+              "mistake": 0.05555555555555555,
+              "penalty": 0.3888888888888889,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "sums": {
+              "cost": 476,
+              "erasures": 0,
+              "mistake": 68,
+              "penalty": 476,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "reservoir_3": {
+            "episodes": 1224,
+            "means": {
+              "cost": 0.3888888888888889,
+              "erasures": 0.0,
+              "mistake": 0.05555555555555555,
+              "penalty": 0.3888888888888889,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "sums": {
+              "cost": 476,
+              "erasures": 0,
+              "mistake": 68,
+              "penalty": 476,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "reservoir_across_seed_means": {
+            "cost": 0.3888888888888889,
+            "erasures": 0.0,
+            "mistake": 0.05555555555555555,
+            "penalty": 0.3888888888888889,
+            "price": 0.0,
+            "reads": 0.0,
+            "reply_bits": 0.0,
+            "reply_bytes": 0.0,
+            "request_bits": 0.0,
+            "request_bytes": 0.0,
+            "successes": 0.0
+          }
+        }
+      },
+      "resources": {
+        "archive_bits": 17,
+        "candidate_and_ordinary_used_bits": 1,
+        "candidate_worst_over_legal_inputs": {
+          "cost": 4,
+          "mistake": 0
+        },
+        "checkpoint_bytes": 2,
+        "clock_bits": 9,
+        "durable_cap_bits": 10,
+        "external_schedule_bits": 3,
+        "hindsight_early_goal_bits": 5,
+        "hindsight_used_bits": 1,
+        "public_reservoir_seed_bits_per_repetition": 256,
+        "raw_bits_per_slot": 5,
+        "raw_slots": 2,
+        "raw_used_bits": 10,
+        "reservoir_keys_hex": [
+          "56d6e4460ed782fb48183f83c8664f01d3d03583c99ffb04b0af97f6a6d31156",
+          "b2a7f4bf4649887c089e309b687df2b6b6402a6d969e1094778d1941c7726e7d",
+          "ac496d9fa95aeb956cd01326de1de3b6e97c62381439ee6847ecd89671dbbf15",
+          "00c79f425651ef1e0a3f89fede2c6a6ca7737d0ae650798b9093cd9eab3796d8"
+        ]
+      },
+      "row": {
+        "B": 10,
+        "E": 1,
+        "L": 7,
+        "Q": 3,
+        "T": 257,
+        "n": 17,
+        "name": "raw_two",
+        "p": 2
+      }
+    },
+    "small_retry": {
+      "panels": {
+        "exhaustive": {
+          "fifo": {
+            "episodes": 768,
+            "means": {
+              "cost": 3.0625,
+              "erasures": 0.0,
+              "mistake": 0.4375,
+              "penalty": 3.0625,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "observed_maxima": {
+              "cost": 7,
+              "mistake": 1
+            },
+            "sums": {
+              "cost": 2352,
+              "erasures": 0,
+              "mistake": 336,
+              "penalty": 2352,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "native": {
+            "episodes": 768,
+            "means": {
+              "cost": 2.5,
+              "erasures": 0.25,
+              "mistake": 0.0,
+              "penalty": 0.0,
+              "price": 2.5,
+              "reads": 1.25,
+              "reply_bits": 4.25,
+              "reply_bytes": 1.25,
+              "request_bits": 3.75,
+              "request_bytes": 1.25,
+              "successes": 1.0
+            },
+            "observed_maxima": {
+              "cost": 4,
+              "mistake": 0
+            },
+            "sums": {
+              "cost": 1920,
+              "erasures": 192,
+              "mistake": 0,
+              "penalty": 0,
+              "price": 1920,
+              "reads": 960,
+              "reply_bits": 3264,
+              "reply_bytes": 960,
+              "request_bits": 2880,
+              "request_bytes": 960,
+              "successes": 768
+            }
+          },
+          "ordinary": {
+            "episodes": 768,
+            "means": {
+              "cost": 2.5,
+              "erasures": 0.25,
+              "mistake": 0.0,
+              "penalty": 0.0,
+              "price": 2.5,
+              "reads": 1.25,
+              "reply_bits": 4.25,
+              "reply_bytes": 1.25,
+              "request_bits": 3.75,
+              "request_bytes": 1.25,
+              "successes": 1.0
+            },
+            "observed_maxima": {
+              "cost": 4,
+              "mistake": 0
+            },
+            "sums": {
+              "cost": 1920,
+              "erasures": 192,
+              "mistake": 0,
+              "penalty": 0,
+              "price": 1920,
+              "reads": 960,
+              "reply_bits": 3264,
+              "reply_bytes": 960,
+              "request_bits": 2880,
+              "request_bytes": 960,
+              "successes": 768
+            }
+          },
+          "privileged_hindsight": {
+            "episodes": 768,
+            "means": {
+              "cost": 0.0,
+              "erasures": 0.0,
+              "mistake": 0.0,
+              "penalty": 0.0,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "observed_maxima": {
+              "cost": 0,
+              "mistake": 0
+            },
+            "sums": {
+              "cost": 0,
+              "erasures": 0,
+              "mistake": 0,
+              "penalty": 0,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "reservoir_0": {
+            "episodes": 768,
+            "means": {
+              "cost": 3.0625,
+              "erasures": 0.0,
+              "mistake": 0.4375,
+              "penalty": 3.0625,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "sums": {
+              "cost": 2352,
+              "erasures": 0,
+              "mistake": 336,
+              "penalty": 2352,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "reservoir_1": {
+            "episodes": 768,
+            "means": {
+              "cost": 3.0625,
+              "erasures": 0.0,
+              "mistake": 0.4375,
+              "penalty": 3.0625,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "sums": {
+              "cost": 2352,
+              "erasures": 0,
+              "mistake": 336,
+              "penalty": 2352,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "reservoir_2": {
+            "episodes": 768,
+            "means": {
+              "cost": 3.0625,
+              "erasures": 0.0,
+              "mistake": 0.4375,
+              "penalty": 3.0625,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "sums": {
+              "cost": 2352,
+              "erasures": 0,
+              "mistake": 336,
+              "penalty": 2352,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "reservoir_3": {
+            "episodes": 768,
+            "means": {
+              "cost": 3.0625,
+              "erasures": 0.0,
+              "mistake": 0.4375,
+              "penalty": 3.0625,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "sums": {
+              "cost": 2352,
+              "erasures": 0,
+              "mistake": 336,
+              "penalty": 2352,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "reservoir_across_seed_means": {
+            "cost": 3.0625,
+            "erasures": 0.0,
+            "mistake": 0.4375,
+            "penalty": 3.0625,
+            "price": 0.0,
+            "reads": 0.0,
+            "reply_bits": 0.0,
+            "reply_bytes": 0.0,
+            "request_bits": 0.0,
+            "request_bytes": 0.0,
+            "successes": 0.0
+          }
+        }
+      },
+      "resources": {
+        "archive_bits": 3,
+        "candidate_and_ordinary_used_bits": 1,
+        "candidate_worst_over_legal_inputs": {
+          "cost": 4,
+          "mistake": 0
+        },
+        "checkpoint_bytes": 1,
+        "clock_bits": 2,
+        "durable_cap_bits": 1,
+        "external_schedule_bits": 3,
+        "hindsight_early_goal_bits": 2,
+        "hindsight_used_bits": 1,
+        "public_reservoir_seed_bits_per_repetition": 256,
+        "raw_bits_per_slot": 2,
+        "raw_slots": 0,
+        "raw_used_bits": 0,
+        "reservoir_keys_hex": [
+          "56d6e4460ed782fb48183f83c8664f01d3d03583c99ffb04b0af97f6a6d31156",
+          "b2a7f4bf4649887c089e309b687df2b6b6402a6d969e1094778d1941c7726e7d",
+          "ac496d9fa95aeb956cd01326de1de3b6e97c62381439ee6847ecd89671dbbf15",
+          "00c79f425651ef1e0a3f89fede2c6a6ca7737d0ae650798b9093cd9eab3796d8"
+        ]
+      },
+      "row": {
+        "B": 1,
+        "E": 1,
+        "L": 7,
+        "Q": 3,
+        "T": 3,
+        "n": 3,
+        "name": "small_retry",
+        "p": 2
+      }
+    },
+    "small_zero": {
+      "panels": {
+        "exhaustive": {
+          "fifo": {
+            "episodes": 54,
+            "means": {
+              "cost": 3.111111111111111,
+              "erasures": 0.0,
+              "mistake": 0.4444444444444444,
+              "penalty": 3.111111111111111,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "observed_maxima": {
+              "cost": 7,
+              "mistake": 1
+            },
+            "sums": {
+              "cost": 168,
+              "erasures": 0,
+              "mistake": 24,
+              "penalty": 168,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "native": {
+            "episodes": 54,
+            "means": {
+              "cost": 3.111111111111111,
+              "erasures": 0.0,
+              "mistake": 0.4444444444444444,
+              "penalty": 3.111111111111111,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "observed_maxima": {
+              "cost": 7,
+              "mistake": 1
+            },
+            "sums": {
+              "cost": 168,
+              "erasures": 0,
+              "mistake": 24,
+              "penalty": 168,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "ordinary": {
+            "episodes": 54,
+            "means": {
+              "cost": 3.111111111111111,
+              "erasures": 0.0,
+              "mistake": 0.4444444444444444,
+              "penalty": 3.111111111111111,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "observed_maxima": {
+              "cost": 7,
+              "mistake": 1
+            },
+            "sums": {
+              "cost": 168,
+              "erasures": 0,
+              "mistake": 24,
+              "penalty": 168,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "privileged_hindsight": {
+            "episodes": 54,
+            "means": {
+              "cost": 3.111111111111111,
+              "erasures": 0.0,
+              "mistake": 0.4444444444444444,
+              "penalty": 3.111111111111111,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "observed_maxima": {
+              "cost": 7,
+              "mistake": 1
+            },
+            "sums": {
+              "cost": 168,
+              "erasures": 0,
+              "mistake": 24,
+              "penalty": 168,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "reservoir_0": {
+            "episodes": 54,
+            "means": {
+              "cost": 3.111111111111111,
+              "erasures": 0.0,
+              "mistake": 0.4444444444444444,
+              "penalty": 3.111111111111111,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "sums": {
+              "cost": 168,
+              "erasures": 0,
+              "mistake": 24,
+              "penalty": 168,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "reservoir_1": {
+            "episodes": 54,
+            "means": {
+              "cost": 3.111111111111111,
+              "erasures": 0.0,
+              "mistake": 0.4444444444444444,
+              "penalty": 3.111111111111111,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "sums": {
+              "cost": 168,
+              "erasures": 0,
+              "mistake": 24,
+              "penalty": 168,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "reservoir_2": {
+            "episodes": 54,
+            "means": {
+              "cost": 3.111111111111111,
+              "erasures": 0.0,
+              "mistake": 0.4444444444444444,
+              "penalty": 3.111111111111111,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "sums": {
+              "cost": 168,
+              "erasures": 0,
+              "mistake": 24,
+              "penalty": 168,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "reservoir_3": {
+            "episodes": 54,
+            "means": {
+              "cost": 3.111111111111111,
+              "erasures": 0.0,
+              "mistake": 0.4444444444444444,
+              "penalty": 3.111111111111111,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "sums": {
+              "cost": 168,
+              "erasures": 0,
+              "mistake": 24,
+              "penalty": 168,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "reservoir_across_seed_means": {
+            "cost": 3.111111111111111,
+            "erasures": 0.0,
+            "mistake": 0.4444444444444444,
+            "penalty": 3.111111111111111,
+            "price": 0.0,
+            "reads": 0.0,
+            "reply_bits": 0.0,
+            "reply_bytes": 0.0,
+            "request_bits": 0.0,
+            "request_bytes": 0.0,
+            "successes": 0.0
+          }
+        }
+      },
+      "resources": {
+        "archive_bits": 2,
+        "candidate_and_ordinary_used_bits": 0,
+        "candidate_worst_over_legal_inputs": {
+          "cost": 7,
+          "mistake": 1
+        },
+        "checkpoint_bytes": 0,
+        "clock_bits": 2,
+        "durable_cap_bits": 0,
+        "external_schedule_bits": 2,
+        "hindsight_early_goal_bits": 1,
+        "hindsight_used_bits": 0,
+        "public_reservoir_seed_bits_per_repetition": 256,
+        "raw_bits_per_slot": 2,
+        "raw_slots": 0,
+        "raw_used_bits": 0,
+        "reservoir_keys_hex": [
+          "56d6e4460ed782fb48183f83c8664f01d3d03583c99ffb04b0af97f6a6d31156",
+          "b2a7f4bf4649887c089e309b687df2b6b6402a6d969e1094778d1941c7726e7d",
+          "ac496d9fa95aeb956cd01326de1de3b6e97c62381439ee6847ecd89671dbbf15",
+          "00c79f425651ef1e0a3f89fede2c6a6ca7737d0ae650798b9093cd9eab3796d8"
+        ]
+      },
+      "row": {
+        "B": 0,
+        "E": 1,
+        "L": 7,
+        "Q": 2,
+        "T": 2,
+        "n": 2,
+        "name": "small_zero",
+        "p": 1
+      }
+    },
+    "thin_useful": {
+      "panels": {
+        "generated": {
+          "fifo": {
+            "episodes": 160,
+            "means": {
+              "cost": 2.975,
+              "erasures": 0.0,
+              "mistake": 0.425,
+              "penalty": 2.975,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "observed_maxima": {
+              "cost": 7,
+              "mistake": 1
+            },
+            "sums": {
+              "cost": 476,
+              "erasures": 0,
+              "mistake": 68,
+              "penalty": 476,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "native": {
+            "episodes": 160,
+            "means": {
+              "cost": 2.5,
+              "erasures": 0.25,
+              "mistake": 0.0,
+              "penalty": 0.0,
+              "price": 2.5,
+              "reads": 1.25,
+              "reply_bits": 6.25,
+              "reply_bytes": 1.25,
+              "request_bits": 5.0,
+              "request_bytes": 1.25,
+              "successes": 1.0
+            },
+            "observed_maxima": {
+              "cost": 4,
+              "mistake": 0
+            },
+            "sums": {
+              "cost": 400,
+              "erasures": 40,
+              "mistake": 0,
+              "penalty": 0,
+              "price": 400,
+              "reads": 200,
+              "reply_bits": 1000,
+              "reply_bytes": 200,
+              "request_bits": 800,
+              "request_bytes": 200,
+              "successes": 160
+            }
+          },
+          "ordinary": {
+            "episodes": 160,
+            "means": {
+              "cost": 2.5,
+              "erasures": 0.25,
+              "mistake": 0.0,
+              "penalty": 0.0,
+              "price": 2.5,
+              "reads": 1.25,
+              "reply_bits": 6.25,
+              "reply_bytes": 1.25,
+              "request_bits": 5.0,
+              "request_bytes": 1.25,
+              "successes": 1.0
+            },
+            "observed_maxima": {
+              "cost": 4,
+              "mistake": 0
+            },
+            "sums": {
+              "cost": 400,
+              "erasures": 40,
+              "mistake": 0,
+              "penalty": 0,
+              "price": 400,
+              "reads": 200,
+              "reply_bits": 1000,
+              "reply_bytes": 200,
+              "request_bits": 800,
+              "request_bytes": 200,
+              "successes": 160
+            }
+          },
+          "privileged_hindsight": {
+            "episodes": 160,
+            "means": {
+              "cost": 0.0,
+              "erasures": 0.0,
+              "mistake": 0.0,
+              "penalty": 0.0,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "observed_maxima": {
+              "cost": 0,
+              "mistake": 0
+            },
+            "sums": {
+              "cost": 0,
+              "erasures": 0,
+              "mistake": 0,
+              "penalty": 0,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "reservoir_0": {
+            "episodes": 160,
+            "means": {
+              "cost": 2.975,
+              "erasures": 0.0,
+              "mistake": 0.425,
+              "penalty": 2.975,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "sums": {
+              "cost": 476,
+              "erasures": 0,
+              "mistake": 68,
+              "penalty": 476,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "reservoir_1": {
+            "episodes": 160,
+            "means": {
+              "cost": 2.975,
+              "erasures": 0.0,
+              "mistake": 0.425,
+              "penalty": 2.975,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "sums": {
+              "cost": 476,
+              "erasures": 0,
+              "mistake": 68,
+              "penalty": 476,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "reservoir_2": {
+            "episodes": 160,
+            "means": {
+              "cost": 2.975,
+              "erasures": 0.0,
+              "mistake": 0.425,
+              "penalty": 2.975,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "sums": {
+              "cost": 476,
+              "erasures": 0,
+              "mistake": 68,
+              "penalty": 476,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "reservoir_3": {
+            "episodes": 160,
+            "means": {
+              "cost": 2.975,
+              "erasures": 0.0,
+              "mistake": 0.425,
+              "penalty": 2.975,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "sums": {
+              "cost": 476,
+              "erasures": 0,
+              "mistake": 68,
+              "penalty": 476,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "reservoir_across_seed_means": {
+            "cost": 2.975,
+            "erasures": 0.0,
+            "mistake": 0.425,
+            "penalty": 2.975,
+            "price": 0.0,
+            "reads": 0.0,
+            "reply_bits": 0.0,
+            "reply_bytes": 0.0,
+            "request_bits": 0.0,
+            "request_bytes": 0.0,
+            "successes": 0.0
+          }
+        },
+        "stress": {
+          "fifo": {
+            "episodes": 120,
+            "means": {
+              "cost": 1.1666666666666667,
+              "erasures": 0.0,
+              "mistake": 0.16666666666666666,
+              "penalty": 1.1666666666666667,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "observed_maxima": {
+              "cost": 7,
+              "mistake": 1
+            },
+            "sums": {
+              "cost": 140,
+              "erasures": 0,
+              "mistake": 20,
+              "penalty": 140,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "native": {
+            "episodes": 120,
+            "means": {
+              "cost": 2.5,
+              "erasures": 0.25,
+              "mistake": 0.0,
+              "penalty": 0.0,
+              "price": 2.5,
+              "reads": 1.25,
+              "reply_bits": 6.25,
+              "reply_bytes": 1.25,
+              "request_bits": 5.0,
+              "request_bytes": 1.25,
+              "successes": 1.0
+            },
+            "observed_maxima": {
+              "cost": 4,
+              "mistake": 0
+            },
+            "sums": {
+              "cost": 300,
+              "erasures": 30,
+              "mistake": 0,
+              "penalty": 0,
+              "price": 300,
+              "reads": 150,
+              "reply_bits": 750,
+              "reply_bytes": 150,
+              "request_bits": 600,
+              "request_bytes": 150,
+              "successes": 120
+            }
+          },
+          "ordinary": {
+            "episodes": 120,
+            "means": {
+              "cost": 2.5,
+              "erasures": 0.25,
+              "mistake": 0.0,
+              "penalty": 0.0,
+              "price": 2.5,
+              "reads": 1.25,
+              "reply_bits": 6.25,
+              "reply_bytes": 1.25,
+              "request_bits": 5.0,
+              "request_bytes": 1.25,
+              "successes": 1.0
+            },
+            "observed_maxima": {
+              "cost": 4,
+              "mistake": 0
+            },
+            "sums": {
+              "cost": 300,
+              "erasures": 30,
+              "mistake": 0,
+              "penalty": 0,
+              "price": 300,
+              "reads": 150,
+              "reply_bits": 750,
+              "reply_bytes": 150,
+              "request_bits": 600,
+              "request_bytes": 150,
+              "successes": 120
+            }
+          },
+          "privileged_hindsight": {
+            "episodes": 120,
+            "means": {
+              "cost": 0.0,
+              "erasures": 0.0,
+              "mistake": 0.0,
+              "penalty": 0.0,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "observed_maxima": {
+              "cost": 0,
+              "mistake": 0
+            },
+            "sums": {
+              "cost": 0,
+              "erasures": 0,
+              "mistake": 0,
+              "penalty": 0,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "reservoir_0": {
+            "episodes": 120,
+            "means": {
+              "cost": 1.1666666666666667,
+              "erasures": 0.0,
+              "mistake": 0.16666666666666666,
+              "penalty": 1.1666666666666667,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "sums": {
+              "cost": 140,
+              "erasures": 0,
+              "mistake": 20,
+              "penalty": 140,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "reservoir_1": {
+            "episodes": 120,
+            "means": {
+              "cost": 1.1666666666666667,
+              "erasures": 0.0,
+              "mistake": 0.16666666666666666,
+              "penalty": 1.1666666666666667,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "sums": {
+              "cost": 140,
+              "erasures": 0,
+              "mistake": 20,
+              "penalty": 140,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "reservoir_2": {
+            "episodes": 120,
+            "means": {
+              "cost": 1.1666666666666667,
+              "erasures": 0.0,
+              "mistake": 0.16666666666666666,
+              "penalty": 1.1666666666666667,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "sums": {
+              "cost": 140,
+              "erasures": 0,
+              "mistake": 20,
+              "penalty": 140,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "reservoir_3": {
+            "episodes": 120,
+            "means": {
+              "cost": 1.1666666666666667,
+              "erasures": 0.0,
+              "mistake": 0.16666666666666666,
+              "penalty": 1.1666666666666667,
+              "price": 0.0,
+              "reads": 0.0,
+              "reply_bits": 0.0,
+              "reply_bytes": 0.0,
+              "request_bits": 0.0,
+              "request_bytes": 0.0,
+              "successes": 0.0
+            },
+            "sums": {
+              "cost": 140,
+              "erasures": 0,
+              "mistake": 20,
+              "penalty": 140,
+              "price": 0,
+              "reads": 0,
+              "reply_bits": 0,
+              "reply_bytes": 0,
+              "request_bits": 0,
+              "request_bytes": 0,
+              "successes": 0
+            }
+          },
+          "reservoir_across_seed_means": {
+            "cost": 1.1666666666666667,
+            "erasures": 0.0,
+            "mistake": 0.16666666666666666,
+            "penalty": 1.1666666666666667,
+            "price": 0.0,
+            "reads": 0.0,
+            "reply_bits": 0.0,
+            "reply_bytes": 0.0,
+            "request_bits": 0.0,
+            "request_bytes": 0.0,
+            "successes": 0.0
+          }
+        }
+      },
+      "resources": {
+        "archive_bits": 5,
+        "candidate_and_ordinary_used_bits": 1,
+        "candidate_worst_over_legal_inputs": {
+          "cost": 4,
+          "mistake": 0
+        },
+        "checkpoint_bytes": 1,
+        "clock_bits": 7,
+        "durable_cap_bits": 1,
+        "external_schedule_bits": 3,
+        "hindsight_early_goal_bits": 3,
+        "hindsight_used_bits": 1,
+        "public_reservoir_seed_bits_per_repetition": 256,
+        "raw_bits_per_slot": 3,
+        "raw_slots": 0,
+        "raw_used_bits": 0,
+        "reservoir_keys_hex": [
+          "56d6e4460ed782fb48183f83c8664f01d3d03583c99ffb04b0af97f6a6d31156",
+          "b2a7f4bf4649887c089e309b687df2b6b6402a6d969e1094778d1941c7726e7d",
+          "ac496d9fa95aeb956cd01326de1de3b6e97c62381439ee6847ecd89671dbbf15",
+          "00c79f425651ef1e0a3f89fede2c6a6ca7737d0ae650798b9093cd9eab3796d8"
+        ]
+      },
+      "row": {
+        "B": 1,
+        "E": 1,
+        "L": 7,
+        "Q": 3,
+        "T": 64,
+        "n": 5,
+        "name": "thin_useful",
+        "p": 2
+      }
+    }
+  },
+  "traces_sha256": "5f4c38d297662242c504041cc0a0e5ee8e61ea872def1bf33ddf74a64966b242"
+}

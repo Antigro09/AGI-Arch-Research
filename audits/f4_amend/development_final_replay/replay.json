@@ -1,0 +1,13 @@
+{
+  "adversarial_sha256": "7e93be97e19d810fad66e01fc146f54a24e89ff40e649fe5428763997f3f6ad9",
+  "arbitrary_world_short_tape_and_payloads": 7128,
+  "byte_identical": {
+    "selection.json": "d55c6f4682a748171ff45b3cb76ec41b18348b37a72906109a410fca95f6ac76",
+    "traces.jsonl.gz": "f2f01172925dfafbc6014aa59788fc384c8d4fd85f9740646f512318e5e5f88a"
+  },
+  "final_binary_sha256": "14d7fc49f4e9c4c59f6cad3cc666e723473a53045cb8ac47f9d979ee707a5e58",
+  "hypothesis_world_tapes": 311,
+  "policy_records": 28800,
+  "selected": "certified_myopic",
+  "unique_native_requests": 4984
+}

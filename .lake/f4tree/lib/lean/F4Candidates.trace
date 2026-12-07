@@ -1,0 +1,33 @@
+{"synthetic": false,
+ "schemaVersion": "2025-09-10",
+ "outputs":
+ {"o": ["4becf5956c6e1db8.olean"],
+  "m": false,
+  "i": "3ab08b9083aa58fd.ilean",
+  "c": "468062afd58741f9.c"},
+ "log":
+ [{"message":
+   ".> LEAN_PATH=/Users/anthonycavero/Documents/Research/AGI/.lake/f4tree/lib/lean /Users/anthonycavero/.elan/toolchains/leanprover--lean4---v4.34.0/bin/lean /Users/anthonycavero/Documents/Research/AGI/src/F4Candidates.lean -o /Users/anthonycavero/Documents/Research/AGI/.lake/f4tree/lib/lean/F4Candidates.olean -i /Users/anthonycavero/Documents/Research/AGI/.lake/f4tree/lib/lean/F4Candidates.ilean -c /Users/anthonycavero/Documents/Research/AGI/.lake/f4tree/ir/F4Candidates.c --setup /Users/anthonycavero/Documents/Research/AGI/.lake/f4tree/ir/F4Candidates.setup.json --json",
+   "level": "trace"}],
+ "inputs":
+ [["deps",
+   [["agiBlueprint/F4TreeProof:extraDep",
+     [["@agiBlueprint:extraDep", "00000000000006bb"]]],
+    ["imports",
+     [["F4Target transitive imports (legacy)", "e9da4c7aca4a3234"],
+      ["F4Target:importAllArts", "7b99747d94e196ab"]]]]],
+  ["libs",
+   [["import dynlibs", "00000000000006bb"],
+    ["package external libraries", "00000000000006bb"],
+    ["module dynlibs", "00000000000006bb"],
+    ["module plugins", "00000000000006bb"]]],
+  ["Lean 4.34.0, commit 293d5d0c0c3f3dded4688b3ccd6a33939ac5102b",
+   "a1c6c7aa3e9abfe7"],
+  ["/Users/anthonycavero/Documents/Research/AGI/src/F4Candidates.lean",
+   "183d58ea1b5a1493"],
+  ["options", "00000000000006bb"],
+  ["isModule: false", "feefd2a0d3a1847e"],
+  ["Module.name: F4Candidates", "38707b239019e303"],
+  ["Package.id?: (some agiBlueprint)", "594f2645c743b7a8"],
+  ["Module.leanArgs: #[]", "00000000000006bb"]],
+ "depHash": "2e18205a1d435400"}

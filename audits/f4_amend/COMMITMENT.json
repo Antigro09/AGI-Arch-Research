@@ -1,0 +1,15 @@
+{
+  "sha256": "31d91dd7858e22486e4a52aa535fdcbdce42eca9cd26682eed5f621e8d3d9286",
+  "utc": "2026-12-05T09:59:20.067022+00:00",
+  "count": 1,
+  "indices": [
+    100,
+    199
+  ],
+  "families": [
+    "compound",
+    "fork",
+    "inspection"
+  ],
+  "test_protocol": "One attempt after proof, D1, public rehearsal and freeze. Preserve a miss."
+}

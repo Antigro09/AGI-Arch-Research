@@ -1,0 +1,819 @@
+{
+  "contrasts": {
+    "certified": {
+      "compound": {
+        "always": {
+          "coverage": -0.11250000000000004,
+          "normalized": 0.03204394111323458,
+          "wrong": -0.05125000000000007
+        },
+        "independent": {
+          "coverage": -0.375625,
+          "normalized": -0.0842826109578827,
+          "wrong": -0.42375000000000007
+        },
+        "joint": {
+          "coverage": -0.36875,
+          "normalized": -0.10963364163010902,
+          "wrong": -0.45562500000000006
+        },
+        "native": {
+          "coverage": 0.014375000000000027,
+          "normalized": 0.0009381322934312042,
+          "wrong": 0.014999999999999902
+        },
+        "passive": {
+          "coverage": 0.236875,
+          "normalized": 0.045599584111540636,
+          "wrong": 0.2437499999999999
+        },
+        "shadow": {
+          "coverage": -0.36687500000000006,
+          "normalized": -0.11039043628472978,
+          "wrong": -0.45250000000000007
+        },
+        "single": {
+          "coverage": -0.31125,
+          "normalized": -0.0576791222817038,
+          "wrong": -0.17062500000000003
+        }
+      },
+      "fork": {
+        "always": {
+          "coverage": -0.009375000000000022,
+          "normalized": 0.038773747506942596,
+          "wrong": -0.0681250000000001
+        },
+        "independent": {
+          "coverage": -0.0675,
+          "normalized": -0.04413757394556879,
+          "wrong": -0.23875000000000007
+        },
+        "joint": {
+          "coverage": -0.06187500000000001,
+          "normalized": -0.08745363398202356,
+          "wrong": -0.26312500000000005
+        },
+        "native": {
+          "coverage": 0.010624999999999996,
+          "normalized": 0.00424717477570738,
+          "wrong": 0.0412499999999999
+        },
+        "passive": {
+          "coverage": 0.03125,
+          "normalized": 0.022847048038409618,
+          "wrong": 0.15625
+        },
+        "shadow": {
+          "coverage": -0.06187500000000001,
+          "normalized": -0.087523078426468,
+          "wrong": -0.26250000000000007
+        },
+        "single": {
+          "coverage": -0.030625000000000013,
+          "normalized": -0.04589645845509688,
+          "wrong": -0.09187500000000004
+        }
+      },
+      "inspection": {
+        "always": {
+          "coverage": -0.05812499999999998,
+          "normalized": 0.043392390218477156,
+          "wrong": -0.040000000000000036
+        },
+        "independent": {
+          "coverage": -0.510625,
+          "normalized": -0.07352508162127729,
+          "wrong": -0.42000000000000004
+        },
+        "joint": {
+          "coverage": -0.43999999999999995,
+          "normalized": -0.09232197666463973,
+          "wrong": -0.42125
+        },
+        "native": {
+          "coverage": 0.01375000000000004,
+          "normalized": 0.0035722361424807003,
+          "wrong": 0.028749999999999942
+        },
+        "passive": {
+          "coverage": 0.19062500000000002,
+          "normalized": 0.023915705037715895,
+          "wrong": 0.17874999999999996
+        },
+        "shadow": {
+          "coverage": -0.43875,
+          "normalized": -0.09250054809321115,
+          "wrong": -0.42000000000000004
+        },
+        "single": {
+          "coverage": -0.19187500000000002,
+          "normalized": 0.00012132672581038895,
+          "wrong": -0.08812500000000001
+        }
+      }
+    },
+    "certified_myopic": {
+      "compound": {
+        "always": {
+          "coverage": -0.11250000000000004,
+          "normalized": 0.03204394111323458,
+          "wrong": -0.050624999999999976
+        },
+        "independent": {
+          "coverage": -0.375625,
+          "normalized": -0.0842826109578827,
+          "wrong": -0.423125
+        },
+        "joint": {
+          "coverage": -0.36875,
+          "normalized": -0.10963364163010902,
+          "wrong": -0.45499999999999996
+        },
+        "native": {
+          "coverage": 0.014375000000000027,
+          "normalized": 0.0009381322934312042,
+          "wrong": 0.015625
+        },
+        "passive": {
+          "coverage": 0.236875,
+          "normalized": 0.045599584111540636,
+          "wrong": 0.244375
+        },
+        "shadow": {
+          "coverage": -0.36687500000000006,
+          "normalized": -0.11039043628472978,
+          "wrong": -0.45187499999999997
+        },
+        "single": {
+          "coverage": -0.31125,
+          "normalized": -0.0576791222817038,
+          "wrong": -0.16999999999999993
+        }
+      },
+      "fork": {
+        "always": {
+          "coverage": -0.009375000000000022,
+          "normalized": 0.038773747506942596,
+          "wrong": -0.0681250000000001
+        },
+        "independent": {
+          "coverage": -0.0675,
+          "normalized": -0.04413757394556879,
+          "wrong": -0.23875000000000007
+        },
+        "joint": {
+          "coverage": -0.06187500000000001,
+          "normalized": -0.08745363398202356,
+          "wrong": -0.26312500000000005
+        },
+        "native": {
+          "coverage": 0.010624999999999996,
+          "normalized": 0.00424717477570738,
+          "wrong": 0.0412499999999999
+        },
+        "passive": {
+          "coverage": 0.03125,
+          "normalized": 0.022847048038409618,
+          "wrong": 0.15625
+        },
+        "shadow": {
+          "coverage": -0.06187500000000001,
+          "normalized": -0.087523078426468,
+          "wrong": -0.26250000000000007
+        },
+        "single": {
+          "coverage": -0.030625000000000013,
+          "normalized": -0.04589645845509688,
+          "wrong": -0.09187500000000004
+        }
+      },
+      "inspection": {
+        "always": {
+          "coverage": -0.05812499999999998,
+          "normalized": 0.04347391195760761,
+          "wrong": -0.040000000000000036
+        },
+        "independent": {
+          "coverage": -0.510625,
+          "normalized": -0.07344355988214683,
+          "wrong": -0.42000000000000004
+        },
+        "joint": {
+          "coverage": -0.43999999999999995,
+          "normalized": -0.09224045492550928,
+          "wrong": -0.42125
+        },
+        "native": {
+          "coverage": 0.01375000000000004,
+          "normalized": 0.0036537578816111527,
+          "wrong": 0.028749999999999942
+        },
+        "passive": {
+          "coverage": 0.19062500000000002,
+          "normalized": 0.023997226776846348,
+          "wrong": 0.17874999999999996
+        },
+        "shadow": {
+          "coverage": -0.43875,
+          "normalized": -0.0924190263540807,
+          "wrong": -0.42000000000000004
+        },
+        "single": {
+          "coverage": -0.19187500000000002,
+          "normalized": 0.0002028484649408413,
+          "wrong": -0.08812500000000001
+        }
+      }
+    },
+    "terminal": {
+      "compound": {
+        "always": {
+          "coverage": -0.12687500000000007,
+          "normalized": 0.031105808819803377,
+          "wrong": -0.06624999999999998
+        },
+        "independent": {
+          "coverage": -0.39,
+          "normalized": -0.0852207432513139,
+          "wrong": -0.43875
+        },
+        "joint": {
+          "coverage": -0.38312500000000005,
+          "normalized": -0.11057177392354023,
+          "wrong": -0.47062499999999996
+        },
+        "native": {
+          "coverage": 0.0,
+          "normalized": 0.0,
+          "wrong": 0.0
+        },
+        "passive": {
+          "coverage": 0.22249999999999998,
+          "normalized": 0.04466145181810943,
+          "wrong": 0.22875
+        },
+        "shadow": {
+          "coverage": -0.3812500000000001,
+          "normalized": -0.11132856857816098,
+          "wrong": -0.46749999999999997
+        },
+        "single": {
+          "coverage": -0.32562500000000005,
+          "normalized": -0.058617254575135,
+          "wrong": -0.18562499999999993
+        }
+      },
+      "fork": {
+        "always": {
+          "coverage": -0.020000000000000018,
+          "normalized": 0.03452657273123522,
+          "wrong": -0.109375
+        },
+        "independent": {
+          "coverage": -0.078125,
+          "normalized": -0.04838474872127617,
+          "wrong": -0.27999999999999997
+        },
+        "joint": {
+          "coverage": -0.07250000000000001,
+          "normalized": -0.09170080875773094,
+          "wrong": -0.30437499999999995
+        },
+        "native": {
+          "coverage": 0.0,
+          "normalized": 0.0,
+          "wrong": 0.0
+        },
+        "passive": {
+          "coverage": 0.020625000000000004,
+          "normalized": 0.018599873262702238,
+          "wrong": 0.1150000000000001
+        },
+        "shadow": {
+          "coverage": -0.07250000000000001,
+          "normalized": -0.09177025320217538,
+          "wrong": -0.30374999999999996
+        },
+        "single": {
+          "coverage": -0.04125000000000001,
+          "normalized": -0.05014363323080426,
+          "wrong": -0.13312499999999994
+        }
+      },
+      "inspection": {
+        "always": {
+          "coverage": -0.07437500000000002,
+          "normalized": 0.0396557724883812,
+          "wrong": -0.07125000000000004
+        },
+        "independent": {
+          "coverage": -0.526875,
+          "normalized": -0.07726169935137324,
+          "wrong": -0.45125000000000004
+        },
+        "joint": {
+          "coverage": -0.45625,
+          "normalized": -0.09605859439473569,
+          "wrong": -0.4525
+        },
+        "native": {
+          "coverage": -0.0025000000000000022,
+          "normalized": -0.00016438158761525323,
+          "wrong": -0.0025000000000000577
+        },
+        "passive": {
+          "coverage": 0.17437499999999997,
+          "normalized": 0.020179087307619942,
+          "wrong": 0.14749999999999996
+        },
+        "shadow": {
+          "coverage": -0.455,
+          "normalized": -0.0962371658233071,
+          "wrong": -0.45125000000000004
+        },
+        "single": {
+          "coverage": -0.20812500000000006,
+          "normalized": -0.0036152910042855646,
+          "wrong": -0.11937500000000001
+        }
+      }
+    }
+  },
+  "counts": {
+    "compound": {
+      "certified": {
+        "asked_first": 411,
+        "asks_second_distinct_type": 1,
+        "attempts": 491,
+        "certified_at_own_budget": 1600,
+        "check_0": 123,
+        "check_1": 15,
+        "check_2": 353,
+        "different_tree_from_native_at_native_budget": 399,
+        "distinct_trees": 34,
+        "erased": 80,
+        "opportunities": 1600,
+        "spent": 967
+      },
+      "certified_myopic": {
+        "asked_first": 412,
+        "asks_second_distinct_type": 1,
+        "attempts": 492,
+        "certified_at_own_budget": 1600,
+        "check_0": 124,
+        "check_1": 15,
+        "check_2": 353,
+        "different_tree_from_native_at_native_budget": 400,
+        "distinct_trees": 34,
+        "erased": 80,
+        "opportunities": 1600,
+        "spent": 970
+      },
+      "joint": {
+        "asked_first": 268,
+        "asks_second_distinct_type": 9,
+        "attempts": 315,
+        "certified_at_own_budget": 408,
+        "check_0": 212,
+        "check_1": 10,
+        "check_2": 93,
+        "different_tree_from_native_at_native_budget": 1221,
+        "distinct_trees": 36,
+        "erased": 46,
+        "opportunities": 1600,
+        "spent": 616
+      },
+      "native": {
+        "asked_first": 383,
+        "asks_second_distinct_type": 0,
+        "attempts": 457,
+        "certified_at_own_budget": 1600,
+        "check_0": 124,
+        "check_1": 10,
+        "check_2": 323,
+        "different_tree_from_native_at_native_budget": 0,
+        "distinct_trees": 11,
+        "erased": 74,
+        "opportunities": 1600,
+        "spent": 890
+      },
+      "shadow": {
+        "asked_first": 261,
+        "asks_second_distinct_type": 7,
+        "attempts": 305,
+        "certified_at_own_budget": 413,
+        "check_0": 204,
+        "check_1": 8,
+        "check_2": 93,
+        "different_tree_from_native_at_native_budget": 1215,
+        "distinct_trees": 39,
+        "erased": 43,
+        "opportunities": 1600,
+        "spent": 591
+      },
+      "terminal": {
+        "asked_first": 383,
+        "asks_second_distinct_type": 0,
+        "attempts": 457,
+        "certified_at_own_budget": 1600,
+        "check_0": 124,
+        "check_1": 10,
+        "check_2": 323,
+        "different_tree_from_native_at_native_budget": 363,
+        "distinct_trees": 20,
+        "erased": 74,
+        "opportunities": 1600,
+        "spent": 890
+      }
+    },
+    "fork": {
+      "certified": {
+        "asked_first": 352,
+        "asks_second_distinct_type": 1,
+        "attempts": 452,
+        "certified_at_own_budget": 1600,
+        "check_0": 193,
+        "check_1": 56,
+        "check_2": 203,
+        "different_tree_from_native_at_native_budget": 347,
+        "distinct_trees": 34,
+        "erased": 99,
+        "opportunities": 1600,
+        "spent": 825
+      },
+      "certified_myopic": {
+        "asked_first": 352,
+        "asks_second_distinct_type": 1,
+        "attempts": 452,
+        "certified_at_own_budget": 1600,
+        "check_0": 193,
+        "check_1": 56,
+        "check_2": 203,
+        "different_tree_from_native_at_native_budget": 347,
+        "distinct_trees": 34,
+        "erased": 99,
+        "opportunities": 1600,
+        "spent": 825
+      },
+      "joint": {
+        "asked_first": 111,
+        "asks_second_distinct_type": 1,
+        "attempts": 132,
+        "certified_at_own_budget": 639,
+        "check_0": 82,
+        "check_1": 3,
+        "check_2": 47,
+        "different_tree_from_native_at_native_budget": 983,
+        "distinct_trees": 27,
+        "erased": 21,
+        "opportunities": 1600,
+        "spent": 231
+      },
+      "native": {
+        "asked_first": 236,
+        "asks_second_distinct_type": 0,
+        "attempts": 298,
+        "certified_at_own_budget": 1600,
+        "check_0": 155,
+        "check_1": 21,
+        "check_2": 122,
+        "different_tree_from_native_at_native_budget": 0,
+        "distinct_trees": 14,
+        "erased": 62,
+        "opportunities": 1600,
+        "spent": 500
+      },
+      "shadow": {
+        "asked_first": 108,
+        "asks_second_distinct_type": 1,
+        "attempts": 129,
+        "certified_at_own_budget": 640,
+        "check_0": 79,
+        "check_1": 3,
+        "check_2": 47,
+        "different_tree_from_native_at_native_budget": 981,
+        "distinct_trees": 27,
+        "erased": 21,
+        "opportunities": 1600,
+        "spent": 223
+      },
+      "terminal": {
+        "asked_first": 236,
+        "asks_second_distinct_type": 0,
+        "attempts": 298,
+        "certified_at_own_budget": 1600,
+        "check_0": 155,
+        "check_1": 21,
+        "check_2": 122,
+        "different_tree_from_native_at_native_budget": 230,
+        "distinct_trees": 15,
+        "erased": 62,
+        "opportunities": 1600,
+        "spent": 500
+      }
+    },
+    "inspection": {
+      "certified": {
+        "asked_first": 374,
+        "asks_second_distinct_type": 2,
+        "attempts": 418,
+        "certified_at_own_budget": 1600,
+        "check_0": 3,
+        "check_1": 324,
+        "check_2": 91,
+        "different_tree_from_native_at_native_budget": 359,
+        "distinct_trees": 33,
+        "erased": 43,
+        "opportunities": 1600,
+        "spent": 836
+      },
+      "certified_myopic": {
+        "asked_first": 374,
+        "asks_second_distinct_type": 2,
+        "attempts": 417,
+        "certified_at_own_budget": 1600,
+        "check_0": 3,
+        "check_1": 323,
+        "check_2": 91,
+        "different_tree_from_native_at_native_budget": 359,
+        "distinct_trees": 33,
+        "erased": 42,
+        "opportunities": 1600,
+        "spent": 833
+      },
+      "joint": {
+        "asked_first": 148,
+        "asks_second_distinct_type": 8,
+        "attempts": 187,
+        "certified_at_own_budget": 468,
+        "check_0": 101,
+        "check_1": 70,
+        "check_2": 16,
+        "different_tree_from_native_at_native_budget": 1138,
+        "distinct_trees": 25,
+        "erased": 35,
+        "opportunities": 1600,
+        "spent": 386
+      },
+      "native": {
+        "asked_first": 306,
+        "asks_second_distinct_type": 0,
+        "attempts": 348,
+        "certified_at_own_budget": 1600,
+        "check_0": 1,
+        "check_1": 264,
+        "check_2": 83,
+        "different_tree_from_native_at_native_budget": 0,
+        "distinct_trees": 10,
+        "erased": 42,
+        "opportunities": 1600,
+        "spent": 682
+      },
+      "shadow": {
+        "asked_first": 145,
+        "asks_second_distinct_type": 8,
+        "attempts": 181,
+        "certified_at_own_budget": 469,
+        "check_0": 96,
+        "check_1": 69,
+        "check_2": 16,
+        "different_tree_from_native_at_native_budget": 1136,
+        "distinct_trees": 27,
+        "erased": 34,
+        "opportunities": 1600,
+        "spent": 372
+      },
+      "terminal": {
+        "asked_first": 306,
+        "asks_second_distinct_type": 0,
+        "attempts": 348,
+        "certified_at_own_budget": 1600,
+        "check_0": 1,
+        "check_1": 264,
+        "check_2": 83,
+        "different_tree_from_native_at_native_budget": 286,
+        "distinct_trees": 16,
+        "erased": 42,
+        "opportunities": 1600,
+        "spent": 682
+      }
+    }
+  },
+  "distinct_native_certification_requests": 4984,
+  "levels": {
+    "compound": {
+      "always": {
+        "coverage": 0.69625,
+        "normalized": 0.1823278348915577,
+        "wrong": 0.493125
+      },
+      "certified": {
+        "coverage": 0.58375,
+        "normalized": 0.15028389377832313,
+        "wrong": 0.544375
+      },
+      "certified_myopic": {
+        "coverage": 0.58375,
+        "normalized": 0.15028389377832313,
+        "wrong": 0.54375
+      },
+      "independent": {
+        "coverage": 0.959375,
+        "normalized": 0.06600128282044043,
+        "wrong": 0.120625
+      },
+      "joint": {
+        "coverage": 0.9525,
+        "normalized": 0.040650252148214105,
+        "wrong": 0.08875
+      },
+      "native": {
+        "coverage": 0.569375,
+        "normalized": 0.15122202607175433,
+        "wrong": 0.559375
+      },
+      "passive": {
+        "coverage": 0.346875,
+        "normalized": 0.19588347788986377,
+        "wrong": 0.788125
+      },
+      "perfect": {
+        "coverage": 0.96625,
+        "normalized": 0.0,
+        "wrong": 0.0
+      },
+      "shadow": {
+        "coverage": 0.950625,
+        "normalized": 0.03989345749359336,
+        "wrong": 0.091875
+      },
+      "single": {
+        "coverage": 0.895,
+        "normalized": 0.09260477149661933,
+        "wrong": 0.37375
+      },
+      "terminal": {
+        "coverage": 0.569375,
+        "normalized": 0.15122202607175433,
+        "wrong": 0.559375
+      }
+    },
+    "fork": {
+      "always": {
+        "coverage": 0.90375,
+        "normalized": 0.1751497143922058,
+        "wrong": 0.5025
+      },
+      "certified": {
+        "coverage": 0.894375,
+        "normalized": 0.1363759668852632,
+        "wrong": 0.570625
+      },
+      "certified_myopic": {
+        "coverage": 0.894375,
+        "normalized": 0.1363759668852632,
+        "wrong": 0.570625
+      },
+      "independent": {
+        "coverage": 0.961875,
+        "normalized": 0.09223839293969442,
+        "wrong": 0.331875
+      },
+      "joint": {
+        "coverage": 0.95625,
+        "normalized": 0.04892233290323965,
+        "wrong": 0.3075
+      },
+      "native": {
+        "coverage": 0.88375,
+        "normalized": 0.1406231416609706,
+        "wrong": 0.611875
+      },
+      "passive": {
+        "coverage": 0.863125,
+        "normalized": 0.15922301492367283,
+        "wrong": 0.726875
+      },
+      "perfect": {
+        "coverage": 0.96625,
+        "normalized": 0.0,
+        "wrong": 0.0
+      },
+      "shadow": {
+        "coverage": 0.95625,
+        "normalized": 0.048852888458795214,
+        "wrong": 0.308125
+      },
+      "single": {
+        "coverage": 0.925,
+        "normalized": 0.09047950843016633,
+        "wrong": 0.47875
+      },
+      "terminal": {
+        "coverage": 0.88375,
+        "normalized": 0.1406231416609706,
+        "wrong": 0.611875
+      }
+    },
+    "inspection": {
+      "always": {
+        "coverage": 0.385,
+        "normalized": 0.17744000623470732,
+        "wrong": 0.563125
+      },
+      "certified": {
+        "coverage": 0.326875,
+        "normalized": 0.13404761601623016,
+        "wrong": 0.603125
+      },
+      "certified_myopic": {
+        "coverage": 0.326875,
+        "normalized": 0.1339660942770997,
+        "wrong": 0.603125
+      },
+      "independent": {
+        "coverage": 0.8375,
+        "normalized": 0.06052253439495288,
+        "wrong": 0.183125
+      },
+      "joint": {
+        "coverage": 0.766875,
+        "normalized": 0.04172563935159044,
+        "wrong": 0.181875
+      },
+      "native": {
+        "coverage": 0.313125,
+        "normalized": 0.13761985215871086,
+        "wrong": 0.631875
+      },
+      "passive": {
+        "coverage": 0.13625,
+        "normalized": 0.15796332105394606,
+        "wrong": 0.781875
+      },
+      "perfect": {
+        "coverage": 0.865,
+        "normalized": 0.0,
+        "wrong": 0.0
+      },
+      "shadow": {
+        "coverage": 0.765625,
+        "normalized": 0.04154706792301901,
+        "wrong": 0.183125
+      },
+      "single": {
+        "coverage": 0.51875,
+        "normalized": 0.13416894274204055,
+        "wrong": 0.515
+      },
+      "terminal": {
+        "coverage": 0.310625,
+        "normalized": 0.13778423374632612,
+        "wrong": 0.634375
+      }
+    }
+  },
+  "matched_controls": [
+    "joint",
+    "single",
+    "passive",
+    "independent",
+    "always",
+    "shadow"
+  ],
+  "normalized_free_perfect_ceiling_against_joint": {
+    "compound": 0.040650252148214105,
+    "fork": 0.04892233290323965,
+    "inspection": 0.04172563935159044
+  },
+  "public_inputs": "original learned symbols, public packet/losses/groups/replies/prices/clock, original fitted masses and delivery probability, own remaining balance",
+  "ranking": [
+    {
+      "equal_family_normalized_cost": 0.14020865164689536,
+      "variant": "certified_myopic",
+      "worst_signed_margin": -0.500625
+    },
+    {
+      "equal_family_normalized_cost": 0.14023582555993883,
+      "variant": "certified",
+      "worst_signed_margin": -0.500625
+    },
+    {
+      "equal_family_normalized_cost": 0.14320980049301701,
+      "variant": "terminal",
+      "worst_signed_margin": -0.516875
+    }
+  ],
+  "records": 28800,
+  "selected": "certified_myopic",
+  "sources": {
+    "CONTROL_FIT.json": "89f965b88222b6281eedcd8282eb0274e97763a7cb3320f443364d0c75deba37",
+    "contender.py": "b7ca0826b9ba274f799eaaea6fdf89c2c1b7aadc9c355ad40a811e3c917a9e77",
+    "decisions.jsonl.gz": "72118659e8c575cf2d4c6aa3af0adfbb8cd26a198a9f46313a47be93c1c3813c",
+    "development.py": "a258d895c6d973641a9090778da7295fc372ad8aa410e728cfcb76ac9f279c8a",
+    "policy.py": "2fb537b3d37fb61526af8200980e9f0b31c0faaab7609044d8cb26cce4b60e41"
+  },
+  "split": "released D2 only, 100 layouts/family, 4 primary cells \u00d7 4 fixed depths per layout",
+  "traces_sha256": "f2f01172925dfafbc6014aa59788fc384c8d4fd85f9740646f512318e5e5f88a"
+}

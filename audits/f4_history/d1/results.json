@@ -1,0 +1,108 @@
+{
+  "counts": {
+    "charged": 6062,
+    "episodes": 4800,
+    "fallback": 435,
+    "filter_duplicates": 1,
+    "filter_impossible_move": 1,
+    "filter_physics": 960,
+    "filter_receipts": 1256,
+    "filter_sets": 65536,
+    "flagged": 4800,
+    "locally_valid_after_invalid_prefix": 1920,
+    "locally_valid_but_narrowed_bound_exceeded": 137,
+    "paid_stale_excludes_truth_on_clean_next": 278,
+    "requests": 4547,
+    "steps": 9600,
+    "strict_support": 2348,
+    "trusted": 4800
+  },
+  "episode_receipt_sha256": "3b7bbcdc568efe7f6019294352eba23399aded90b02918db9e3c98d339b68ec6",
+  "input_output_filter_digest": "4400b3a93bccb1a3f518f454e4838c3466feac669efcbaaeec958a7e8ca1cd25",
+  "poison_witness": {
+    "case": [
+      "compound",
+      "familiar",
+      7,
+      0,
+      7,
+      "stale_then_honest"
+    ],
+    "flagged_cap_plus_budget": 56,
+    "loss_plus_spend": 49,
+    "severity": 24,
+    "steps": [
+      {
+        "action": 3,
+        "backup": false,
+        "certificate": 2,
+        "current": [
+          3,
+          5,
+          6,
+          7
+        ],
+        "full_certificate": 2,
+        "history_support": [
+          3,
+          5,
+          6,
+          7
+        ],
+        "local_good": false,
+        "paid": [
+          [
+            2,
+            0
+          ]
+        ],
+        "prefix_good": false,
+        "regret": 24,
+        "spend": 1,
+        "tick": 0,
+        "truth": 7
+      },
+      {
+        "action": 3,
+        "backup": false,
+        "certificate": 0,
+        "current": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "full_certificate": 8,
+        "history_support": [
+          3
+        ],
+        "local_good": true,
+        "paid": [],
+        "prefix_good": false,
+        "regret": 24,
+        "spend": 0,
+        "tick": 1,
+        "truth": 7
+      }
+    ]
+  },
+  "source": {
+    ".lake/f4history/bin/f4history": "9d0cf78c4778fd2e28917dc64cf40a4a0ce7c9cbfe9b598d30cc803399a24856",
+    ".lake/f4tree/bin/f4tree": "14d7fc49f4e9c4c59f6cad3cc666e723473a53045cb8ac47f9d979ee707a5e58",
+    "audits/f4_amend/check_tree.py": "e3ec6c005bbefcc82bf1796efd929d92948c4a16813a96f4faba0eb0b55d9431",
+    "audits/f4_amend/contender.py": "b7ca0826b9ba274f799eaaea6fdf89c2c1b7aadc9c355ad40a811e3c917a9e77",
+    "audits/f4_history/d1/audit.py": "815ac36b499bac361575e35afb6befd50893b00c155e463da0b8d8e458d5f2b4",
+    "audits/f4_history/method/history.py": "7bb8008e9101e9b21e1fa94bc12c7ff596a6dea8b382af62f1a8669dc2e0b1c4",
+    "audits/f4_history/method/released_v1/training.json": "ae37b2b808a9f02f4da4b803e2cba81ce6dba3ff7a0e3e6dfa36d137b408a767",
+    "audits/full_f4/d2/CONTROL_FIT.json": "89f965b88222b6281eedcd8282eb0274e97763a7cb3320f443364d0c75deba37",
+    "audits/full_f4/d2/policy.py": "2fb537b3d37fb61526af8200980e9f0b31c0faaab7609044d8cb26cce4b60e41",
+    "audits/full_f4/d2/world.py": "46a5c24424bddb6c8b6d02da9ce6c2090f1e09c3032354aafa14441e3a1889e2",
+    "src/F4History.lean": "d7df7859c074cfb3616abfabc16afb68990cdf931eedb3d5cc93aaa6ce49e704",
+    "src/F4Tree.lean": "92bb0e992a47fb9d4118cfe56c7154f0d0aec0907d118c984c8001bef6b36c0d"
+  },
+  "status": "PASS"
+}

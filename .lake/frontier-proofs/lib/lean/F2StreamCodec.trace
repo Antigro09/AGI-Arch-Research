@@ -1,0 +1,33 @@
+{"synthetic": false,
+ "schemaVersion": "2025-09-10",
+ "outputs":
+ {"o": ["b9de4e77fdc7f13f.olean"],
+  "m": false,
+  "i": "6c951b1d5a714904.ilean",
+  "c": "56f461343859e597.c"},
+ "log":
+ [{"message":
+   ".> LEAN_PATH=/Users/anthonycavero/Documents/Research/AGI/.lake/frontier-proofs/lib/lean /Users/anthonycavero/.elan/toolchains/leanprover--lean4---v4.34.0/bin/lean /Users/anthonycavero/Documents/Research/AGI/src/F2StreamCodec.lean -o /Users/anthonycavero/Documents/Research/AGI/.lake/frontier-proofs/lib/lean/F2StreamCodec.olean -i /Users/anthonycavero/Documents/Research/AGI/.lake/frontier-proofs/lib/lean/F2StreamCodec.ilean -c /Users/anthonycavero/Documents/Research/AGI/.lake/frontier-proofs/ir/F2StreamCodec.c --setup /Users/anthonycavero/Documents/Research/AGI/.lake/frontier-proofs/ir/F2StreamCodec.setup.json --json",
+   "level": "trace"}],
+ "inputs":
+ [["deps",
+   [["agiBlueprint/FrontierProofs:extraDep",
+     [["@agiBlueprint:extraDep", "00000000000006bb"]]],
+    ["imports",
+     [["F2OnlineSketch transitive imports (legacy)", "e73677a16fda762d"],
+      ["F2OnlineSketch:importAllArts", "c5bd22c0c6abb11b"]]]]],
+  ["libs",
+   [["import dynlibs", "00000000000006bb"],
+    ["package external libraries", "00000000000006bb"],
+    ["module dynlibs", "00000000000006bb"],
+    ["module plugins", "00000000000006bb"]]],
+  ["Lean 4.34.0, commit 293d5d0c0c3f3dded4688b3ccd6a33939ac5102b",
+   "a1c6c7aa3e9abfe7"],
+  ["/Users/anthonycavero/Documents/Research/AGI/src/F2StreamCodec.lean",
+   "9344f4786826492d"],
+  ["options", "00000000000006bb"],
+  ["isModule: false", "feefd2a0d3a1847e"],
+  ["Module.name: F2StreamCodec", "dee48d327f72599d"],
+  ["Package.id?: (some agiBlueprint)", "594f2645c743b7a8"],
+  ["Module.leanArgs: #[]", "00000000000006bb"]],
+ "depHash": "adf171ad448ec343"}

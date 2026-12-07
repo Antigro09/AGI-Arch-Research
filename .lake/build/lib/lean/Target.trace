@@ -1,0 +1,34 @@
+{"synthetic": false,
+ "schemaVersion": "2025-09-10",
+ "outputs":
+ {"o": ["fd8c2c00d3caf08d.olean"],
+  "m": false,
+  "i": "51e0ccb1e69c050b.ilean",
+  "c": "18c6cfe783de7c00.c"},
+ "log":
+ [{"message":
+   ".> LEAN_PATH=/Users/anthonycavero/Documents/Research/AGI/.lake/build/lib/lean /Users/anthonycavero/.elan/toolchains/leanprover--lean4---v4.34.0/bin/lean /Users/anthonycavero/Documents/Research/AGI/src/Target.lean -o /Users/anthonycavero/Documents/Research/AGI/.lake/build/lib/lean/Target.olean -i /Users/anthonycavero/Documents/Research/AGI/.lake/build/lib/lean/Target.ilean -c /Users/anthonycavero/Documents/Research/AGI/.lake/build/ir/Target.c --setup /Users/anthonycavero/Documents/Research/AGI/.lake/build/ir/Target.setup.json --json",
+   "level": "trace"},
+  {"message":
+   "src/Target.lean:124:0: 'ArchitectureBlueprint.checkpointed_scoped_online_adaptation' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "level": "info"}],
+ "inputs":
+ [["deps",
+   [["agiBlueprint/Target:extraDep",
+     [["@agiBlueprint:extraDep", "00000000000006bb"]]],
+    ["imports", "00000000000006bb"]]],
+  ["libs",
+   [["import dynlibs", "00000000000006bb"],
+    ["package external libraries", "00000000000006bb"],
+    ["module dynlibs", "00000000000006bb"],
+    ["module plugins", "00000000000006bb"]]],
+  ["Lean 4.34.0, commit 293d5d0c0c3f3dded4688b3ccd6a33939ac5102b",
+   "a1c6c7aa3e9abfe7"],
+  ["/Users/anthonycavero/Documents/Research/AGI/src/Target.lean",
+   "1636fd4a4c02e35e"],
+  ["options", "00000000000006bb"],
+  ["isModule: false", "feefd2a0d3a1847e"],
+  ["Module.name: Target", "35221657579ae98e"],
+  ["Package.id?: (some agiBlueprint)", "594f2645c743b7a8"],
+  ["Module.leanArgs: #[]", "00000000000006bb"]],
+ "depHash": "1b653245c5948ef1"}

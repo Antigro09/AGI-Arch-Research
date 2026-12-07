@@ -1,0 +1,26 @@
+{
+  "files": {
+    ".lake/build/bin/f1audit": "f9e6a2db0f430a31bd67a7d47b9ffe9a14cbabf6260b605c9850b95e63d6dfe2",
+    "audits/full_f1/WINDOW_PROTOCOL.md": "3cff97254c0c96cda9d584718e533fd26e8865c93d09b84e3e2a3876a1823f8e",
+    "audits/full_f1/window_audit.py": "37bc41c5a6e4ff5766a0f243de467fa2d220829fcb2264ae4b3b55dc198e82a8",
+    "audits/full_f1/window_controls.py": "329a6deb4efa88a5c50f5fc8ae0d4fe7566fd9ad50246ec416cb6702d8ad145d",
+    "audits/full_f1/window_native.py": "fc32e75007895d25fe8533a4aeb66807d45c51f302301994f17be435797bbf9e",
+    "audits/full_f1/window_reference.py": "5fd5df031ae3af8685536b6cf27c76e00b602f40bf6a85737de37857192906fe",
+    "audits/full_f1/window_score.py": "27ffe92b6903272d323ce57c67f820c544170138e03a4330270dc6d37d69573e",
+    "lake-manifest.json": "73612dda0859d0b9e3264810b45d1f188d348b591fc2624b3030b2892ba0290f",
+    "lakefile.toml": "21e63b0e74f04a845d66126fa3227cef52d8c699f0ce215ec201e5a8d8b29e15",
+    "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
+    "src/F1AuditMain.lean": "865aad9769be994580ed9989e4f2a9c1c9e147d76f8f674121e1c83b5c2a8568",
+    "src/Target.lean": "65643a3d4e829266c39c1459380f94188198048b33cd837bf435f30b01e9b2db"
+  },
+  "locked_at": "2026-12-05T07:00:43.292709+00:00",
+  "platform": "macOS-26.7.3-arm64-arm-64bit",
+  "python": "3.9.6 (default, Oct 19 2026, 19:18:13) \n[Clang 21.0.0 (clang-2100.4.1.1)]",
+  "reproduce": "lake build f1audit; python3 -B audits/full_f1/window_audit.py run --lock audits/full_f1/WINDOW_LOCK.json --openings audits/full_f1/WINDOW_OPENINGS.json --out <new-directory>",
+  "seed_commitments": {
+    "erasures": "6e8223f2180398b77841b1a140965d2eb62b94396fe5f8cf01b04ff1365b467d",
+    "initial": "a8c61a83ec9babbb21e0042cc93555a7fb53b09f5a7356a7bbfcf13bb4a45f52",
+    "order": "bb9fb6e314dcdd26f4d7f4f58b45ebc6598b368fe1632e508f47974e1164e33b",
+    "truth": "821fe4b53bc277a6933e08f83a1aac77188ba71884431e24f4e030bbdaacff4f"
+  }
+}

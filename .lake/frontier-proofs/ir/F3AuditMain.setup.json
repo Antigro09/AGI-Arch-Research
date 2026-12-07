@@ -1,0 +1,21 @@
+{"plugins": [],
+ "package": "agiBlueprint",
+ "options": {},
+ "name": "F3AuditMain",
+ "isModule": false,
+ "importArts":
+ {"Target":
+  [["/Users/anthonycavero/Documents/Research/AGI/.lake/frontier-proofs/lib/lean/Target.olean"]],
+  "F3Warm":
+  [["/Users/anthonycavero/Documents/Research/AGI/.lake/frontier-proofs/lib/lean/F3Warm.olean"]],
+  "F3SparseUpper":
+  [["/Users/anthonycavero/Documents/Research/AGI/.lake/frontier-proofs/lib/lean/F3SparseUpper.olean"]],
+  "F3Source":
+  [["/Users/anthonycavero/Documents/Research/AGI/.lake/frontier-proofs/lib/lean/F3Source.olean"]],
+  "F3Parity":
+  [["/Users/anthonycavero/Documents/Research/AGI/.lake/frontier-proofs/lib/lean/F3Parity.olean"]],
+  "F2WordCode":
+  [["/Users/anthonycavero/Documents/Research/AGI/.lake/frontier-proofs/lib/lean/F2WordCode.olean"]],
+  "F2Upper":
+  [["/Users/anthonycavero/Documents/Research/AGI/.lake/frontier-proofs/lib/lean/F2Upper.olean"]]},
+ "dynlibs": []}

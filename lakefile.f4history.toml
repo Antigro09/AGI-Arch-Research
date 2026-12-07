@@ -1,0 +1,15 @@
+name = "agiBlueprint"
+version = "0.1.0"
+buildDir = ".lake/f4history"
+defaultTargets = ["F4HistoryProof", "f4history"]
+
+[[lean_lib]]
+name = "F4HistoryProof"
+srcDir = "src"
+roots = ["Target", "F4Target", "F4Minimax", "F4Candidates", "F4Delivery", "F4Step", "F4Episode", "F4Tree", "F4History"]
+
+[[lean_exe]]
+name = "f4history"
+root = "F4History"
+srcDir = "src"
+

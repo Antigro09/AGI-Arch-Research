@@ -1,0 +1,9 @@
+{"plugins": [],
+ "package": "agiBlueprint",
+ "options": {},
+ "name": "F3Source",
+ "isModule": false,
+ "importArts":
+ {"Target":
+  [["/Users/anthonycavero/Documents/Research/AGI/.lake/frontier-proofs/lib/lean/Target.olean"]]},
+ "dynlibs": []}

@@ -1,0 +1,15 @@
+{
+  "admitted": 80,
+  "inputs": {
+    "PROTOCOL.md": "f959b6e7fe72087136f21d3d2961319481f14c63fef9269f18a35fe577713c9b",
+    "manifests.json": "4315ce6ebc780962ad8cc4374bd89a356a918db9fe55fc2f79cdbf752cb0b0d6",
+    "public_keys.json": "2e5c5c2f950f41da08a463fcd6bfe0c7f432783b0c0021d1080d8b247af1c53c",
+    "summary.json": "b7bb65ef1dfdb6059d500235d2bdfc13e877c40114834fedfb4ad2efdb9d37e4"
+  },
+  "lower_admission_probability": 0.9549359649323077,
+  "public_keys": 80,
+  "recreated_layouts": 24000,
+  "status": "PASS",
+  "upper_conditional": 0.04459026239889649,
+  "upper_unconditional": 0.042580845250475015
+}

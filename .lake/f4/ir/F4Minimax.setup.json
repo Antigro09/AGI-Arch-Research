@@ -1,0 +1,11 @@
+{"plugins": [],
+ "package": "agiBlueprint",
+ "options": {},
+ "name": "F4Minimax",
+ "isModule": false,
+ "importArts":
+ {"Target":
+  [["/Users/anthonycavero/Documents/Research/AGI/.lake/f4/lib/lean/Target.olean"]],
+  "F4Target":
+  [["/Users/anthonycavero/Documents/Research/AGI/.lake/f4/lib/lean/F4Target.olean"]]},
+ "dynlibs": []}

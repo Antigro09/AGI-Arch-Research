@@ -1,0 +1,23 @@
+{"plugins": [],
+ "package": "agiBlueprint",
+ "options": {},
+ "name": "F4TreeMain",
+ "isModule": false,
+ "importArts":
+ {"Target":
+  [["/Users/anthonycavero/Documents/Research/AGI/.lake/f4tree/lib/lean/Target.olean"]],
+  "F4Tree":
+  [["/Users/anthonycavero/Documents/Research/AGI/.lake/f4tree/lib/lean/F4Tree.olean"]],
+  "F4Target":
+  [["/Users/anthonycavero/Documents/Research/AGI/.lake/f4tree/lib/lean/F4Target.olean"]],
+  "F4Step":
+  [["/Users/anthonycavero/Documents/Research/AGI/.lake/f4tree/lib/lean/F4Step.olean"]],
+  "F4Minimax":
+  [["/Users/anthonycavero/Documents/Research/AGI/.lake/f4tree/lib/lean/F4Minimax.olean"]],
+  "F4Episode":
+  [["/Users/anthonycavero/Documents/Research/AGI/.lake/f4tree/lib/lean/F4Episode.olean"]],
+  "F4Delivery":
+  [["/Users/anthonycavero/Documents/Research/AGI/.lake/f4tree/lib/lean/F4Delivery.olean"]],
+  "F4Candidates":
+  [["/Users/anthonycavero/Documents/Research/AGI/.lake/f4tree/lib/lean/F4Candidates.olean"]]},
+ "dynlibs": []}

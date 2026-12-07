@@ -1,0 +1,1303 @@
+{
+  "checks_and_budget": {
+    "joint": {
+      "attempts_by_check": {
+        "0": 395,
+        "1": 83,
+        "2": 156
+      },
+      "end_episode_budget": {
+        "0": 28,
+        "1": 1,
+        "2": 47,
+        "3": 13,
+        "4": 74,
+        "5": 25,
+        "6": 127,
+        "7": 30,
+        "8": 855
+      },
+      "first_check": {
+        "0": 334,
+        "1": 63,
+        "2": 130,
+        "stop": 4273
+      },
+      "legal_opportunities_by_check": {
+        "0": 4508,
+        "1": 3660,
+        "2": 4800,
+        "3": 4800
+      },
+      "tick": [
+        {
+          "attempts": 172,
+          "end_budget_mean": 7.7125,
+          "no_affordable_legal_single_attempt": 0,
+          "opportunities": 1200,
+          "spend": 345,
+          "start_budget_mean": 8,
+          "start_budget_zero": 0,
+          "tick": 0
+        },
+        {
+          "attempts": 161,
+          "end_budget_mean": 7.453333333333333,
+          "no_affordable_legal_single_attempt": 0,
+          "opportunities": 1200,
+          "spend": 311,
+          "start_budget_mean": 7.7125,
+          "start_budget_zero": 0,
+          "tick": 1
+        },
+        {
+          "attempts": 164,
+          "end_budget_mean": 7.181666666666667,
+          "no_affordable_legal_single_attempt": 4,
+          "opportunities": 1200,
+          "spend": 326,
+          "start_budget_mean": 7.453333333333333,
+          "start_budget_zero": 4,
+          "tick": 2
+        },
+        {
+          "attempts": 137,
+          "end_budget_mean": 6.9725,
+          "no_affordable_legal_single_attempt": 12,
+          "opportunities": 1200,
+          "spend": 251,
+          "start_budget_mean": 7.181666666666667,
+          "start_budget_zero": 12,
+          "tick": 3
+        }
+      ],
+      "two_attempt_patterns": {
+        "after_delivery": 18,
+        "after_erasure": 89,
+        "same": 89,
+        "switch": 18
+      }
+    },
+    "native": {
+      "attempts_by_check": {
+        "0": 280,
+        "1": 295,
+        "2": 528
+      },
+      "end_episode_budget": {
+        "0": 25,
+        "1": 4,
+        "2": 105,
+        "3": 15,
+        "4": 139,
+        "5": 53,
+        "6": 199,
+        "7": 26,
+        "8": 634
+      },
+      "first_check": {
+        "0": 227,
+        "1": 255,
+        "2": 443,
+        "stop": 3875
+      },
+      "legal_opportunities_by_check": {
+        "0": 4508,
+        "1": 3660,
+        "2": 4800,
+        "3": 4800
+      },
+      "tick": [
+        {
+          "attempts": 289,
+          "end_budget_mean": 7.531666666666666,
+          "no_affordable_legal_single_attempt": 0,
+          "opportunities": 1200,
+          "spend": 562,
+          "start_budget_mean": 8,
+          "start_budget_zero": 0,
+          "tick": 0
+        },
+        {
+          "attempts": 292,
+          "end_budget_mean": 7.074166666666667,
+          "no_affordable_legal_single_attempt": 0,
+          "opportunities": 1200,
+          "spend": 549,
+          "start_budget_mean": 7.531666666666666,
+          "start_budget_zero": 0,
+          "tick": 1
+        },
+        {
+          "attempts": 245,
+          "end_budget_mean": 6.689166666666667,
+          "no_affordable_legal_single_attempt": 3,
+          "opportunities": 1200,
+          "spend": 462,
+          "start_budget_mean": 7.074166666666667,
+          "start_budget_zero": 3,
+          "tick": 2
+        },
+        {
+          "attempts": 277,
+          "end_budget_mean": 6.273333333333333,
+          "no_affordable_legal_single_attempt": 10,
+          "opportunities": 1200,
+          "spend": 499,
+          "start_budget_mean": 6.689166666666667,
+          "start_budget_zero": 10,
+          "tick": 3
+        }
+      ],
+      "two_attempt_patterns": {
+        "after_erasure": 178,
+        "same": 178
+      }
+    }
+  },
+  "checks_and_budget_by_family": {
+    "compound": {
+      "joint": {
+        "attempts_by_check": {
+          "0": 212,
+          "1": 10,
+          "2": 93
+        },
+        "end_episode_budget": {
+          "0": 15,
+          "1": 1,
+          "2": 25,
+          "3": 7,
+          "4": 33,
+          "5": 16,
+          "6": 56,
+          "7": 12,
+          "8": 235
+        },
+        "first_check": {
+          "0": 186,
+          "1": 6,
+          "2": 76,
+          "stop": 1332
+        },
+        "legal_opportunities_by_check": {
+          "0": 1512,
+          "1": 1222,
+          "2": 1600,
+          "3": 1600
+        },
+        "tick": [
+          {
+            "attempts": 89,
+            "end_budget_mean": 7.5675,
+            "no_affordable_legal_single_attempt": 0,
+            "opportunities": 400,
+            "spend": 173,
+            "start_budget_mean": 8,
+            "start_budget_zero": 0,
+            "tick": 0
+          },
+          {
+            "attempts": 62,
+            "end_budget_mean": 7.2525,
+            "no_affordable_legal_single_attempt": 0,
+            "opportunities": 400,
+            "spend": 126,
+            "start_budget_mean": 7.5675,
+            "start_budget_zero": 0,
+            "tick": 1
+          },
+          {
+            "attempts": 79,
+            "end_budget_mean": 6.86,
+            "no_affordable_legal_single_attempt": 0,
+            "opportunities": 400,
+            "spend": 157,
+            "start_budget_mean": 7.2525,
+            "start_budget_zero": 0,
+            "tick": 2
+          },
+          {
+            "attempts": 85,
+            "end_budget_mean": 6.46,
+            "no_affordable_legal_single_attempt": 3,
+            "opportunities": 400,
+            "spend": 160,
+            "start_budget_mean": 6.86,
+            "start_budget_zero": 3,
+            "tick": 3
+          }
+        ],
+        "two_attempt_patterns": {
+          "after_delivery": 9,
+          "after_erasure": 38,
+          "same": 38,
+          "switch": 9
+        }
+      },
+      "native": {
+        "attempts_by_check": {
+          "0": 124,
+          "1": 10,
+          "2": 323
+        },
+        "end_episode_budget": {
+          "0": 8,
+          "1": 2,
+          "2": 54,
+          "3": 8,
+          "4": 50,
+          "5": 28,
+          "6": 76,
+          "7": 12,
+          "8": 162
+        },
+        "first_check": {
+          "0": 100,
+          "1": 9,
+          "2": 274,
+          "stop": 1217
+        },
+        "legal_opportunities_by_check": {
+          "0": 1512,
+          "1": 1222,
+          "2": 1600,
+          "3": 1600
+        },
+        "tick": [
+          {
+            "attempts": 128,
+            "end_budget_mean": 7.3625,
+            "no_affordable_legal_single_attempt": 0,
+            "opportunities": 400,
+            "spend": 255,
+            "start_budget_mean": 8,
+            "start_budget_zero": 0,
+            "tick": 0
+          },
+          {
+            "attempts": 115,
+            "end_budget_mean": 6.7925,
+            "no_affordable_legal_single_attempt": 0,
+            "opportunities": 400,
+            "spend": 228,
+            "start_budget_mean": 7.3625,
+            "start_budget_zero": 0,
+            "tick": 1
+          },
+          {
+            "attempts": 109,
+            "end_budget_mean": 6.265,
+            "no_affordable_legal_single_attempt": 0,
+            "opportunities": 400,
+            "spend": 211,
+            "start_budget_mean": 6.7925,
+            "start_budget_zero": 0,
+            "tick": 2
+          },
+          {
+            "attempts": 105,
+            "end_budget_mean": 5.775,
+            "no_affordable_legal_single_attempt": 0,
+            "opportunities": 400,
+            "spend": 196,
+            "start_budget_mean": 6.265,
+            "start_budget_zero": 0,
+            "tick": 3
+          }
+        ],
+        "two_attempt_patterns": {
+          "after_erasure": 74,
+          "same": 74
+        }
+      }
+    },
+    "fork": {
+      "joint": {
+        "attempts_by_check": {
+          "0": 82,
+          "1": 3,
+          "2": 47
+        },
+        "end_episode_budget": {
+          "0": 3,
+          "2": 6,
+          "4": 17,
+          "5": 3,
+          "6": 39,
+          "7": 16,
+          "8": 316
+        },
+        "first_check": {
+          "0": 65,
+          "1": 3,
+          "2": 43,
+          "stop": 1489
+        },
+        "legal_opportunities_by_check": {
+          "0": 1510,
+          "1": 1278,
+          "2": 1600,
+          "3": 1600
+        },
+        "tick": [
+          {
+            "attempts": 30,
+            "end_budget_mean": 7.845,
+            "no_affordable_legal_single_attempt": 0,
+            "opportunities": 400,
+            "spend": 62,
+            "start_budget_mean": 8,
+            "start_budget_zero": 0,
+            "tick": 0
+          },
+          {
+            "attempts": 49,
+            "end_budget_mean": 7.65,
+            "no_affordable_legal_single_attempt": 0,
+            "opportunities": 400,
+            "spend": 78,
+            "start_budget_mean": 7.845,
+            "start_budget_zero": 0,
+            "tick": 1
+          },
+          {
+            "attempts": 29,
+            "end_budget_mean": 7.515,
+            "no_affordable_legal_single_attempt": 1,
+            "opportunities": 400,
+            "spend": 54,
+            "start_budget_mean": 7.65,
+            "start_budget_zero": 1,
+            "tick": 2
+          },
+          {
+            "attempts": 24,
+            "end_budget_mean": 7.4225,
+            "no_affordable_legal_single_attempt": 2,
+            "opportunities": 400,
+            "spend": 37,
+            "start_budget_mean": 7.515,
+            "start_budget_zero": 2,
+            "tick": 3
+          }
+        ],
+        "two_attempt_patterns": {
+          "after_delivery": 1,
+          "after_erasure": 20,
+          "same": 20,
+          "switch": 1
+        }
+      },
+      "native": {
+        "attempts_by_check": {
+          "0": 155,
+          "1": 21,
+          "2": 122
+        },
+        "end_episode_budget": {
+          "0": 11,
+          "2": 18,
+          "3": 5,
+          "4": 30,
+          "5": 17,
+          "6": 49,
+          "7": 10,
+          "8": 260
+        },
+        "first_check": {
+          "0": 126,
+          "1": 12,
+          "2": 98,
+          "stop": 1364
+        },
+        "legal_opportunities_by_check": {
+          "0": 1510,
+          "1": 1278,
+          "2": 1600,
+          "3": 1600
+        },
+        "tick": [
+          {
+            "attempts": 68,
+            "end_budget_mean": 7.7125,
+            "no_affordable_legal_single_attempt": 0,
+            "opportunities": 400,
+            "spend": 115,
+            "start_budget_mean": 8,
+            "start_budget_zero": 0,
+            "tick": 0
+          },
+          {
+            "attempts": 93,
+            "end_budget_mean": 7.31,
+            "no_affordable_legal_single_attempt": 0,
+            "opportunities": 400,
+            "spend": 161,
+            "start_budget_mean": 7.7125,
+            "start_budget_zero": 0,
+            "tick": 1
+          },
+          {
+            "attempts": 69,
+            "end_budget_mean": 7.015,
+            "no_affordable_legal_single_attempt": 2,
+            "opportunities": 400,
+            "spend": 118,
+            "start_budget_mean": 7.31,
+            "start_budget_zero": 2,
+            "tick": 2
+          },
+          {
+            "attempts": 68,
+            "end_budget_mean": 6.75,
+            "no_affordable_legal_single_attempt": 6,
+            "opportunities": 400,
+            "spend": 106,
+            "start_budget_mean": 7.015,
+            "start_budget_zero": 6,
+            "tick": 3
+          }
+        ],
+        "two_attempt_patterns": {
+          "after_erasure": 62,
+          "same": 62
+        }
+      }
+    },
+    "inspection": {
+      "joint": {
+        "attempts_by_check": {
+          "0": 101,
+          "1": 70,
+          "2": 16
+        },
+        "end_episode_budget": {
+          "0": 10,
+          "2": 16,
+          "3": 6,
+          "4": 24,
+          "5": 6,
+          "6": 32,
+          "7": 2,
+          "8": 304
+        },
+        "first_check": {
+          "0": 83,
+          "1": 54,
+          "2": 11,
+          "stop": 1452
+        },
+        "legal_opportunities_by_check": {
+          "0": 1486,
+          "1": 1160,
+          "2": 1600,
+          "3": 1600
+        },
+        "tick": [
+          {
+            "attempts": 53,
+            "end_budget_mean": 7.725,
+            "no_affordable_legal_single_attempt": 0,
+            "opportunities": 400,
+            "spend": 110,
+            "start_budget_mean": 8,
+            "start_budget_zero": 0,
+            "tick": 0
+          },
+          {
+            "attempts": 50,
+            "end_budget_mean": 7.4575,
+            "no_affordable_legal_single_attempt": 0,
+            "opportunities": 400,
+            "spend": 107,
+            "start_budget_mean": 7.725,
+            "start_budget_zero": 0,
+            "tick": 1
+          },
+          {
+            "attempts": 56,
+            "end_budget_mean": 7.17,
+            "no_affordable_legal_single_attempt": 3,
+            "opportunities": 400,
+            "spend": 115,
+            "start_budget_mean": 7.4575,
+            "start_budget_zero": 3,
+            "tick": 2
+          },
+          {
+            "attempts": 28,
+            "end_budget_mean": 7.035,
+            "no_affordable_legal_single_attempt": 7,
+            "opportunities": 400,
+            "spend": 54,
+            "start_budget_mean": 7.17,
+            "start_budget_zero": 7,
+            "tick": 3
+          }
+        ],
+        "two_attempt_patterns": {
+          "after_delivery": 8,
+          "after_erasure": 31,
+          "same": 31,
+          "switch": 8
+        }
+      },
+      "native": {
+        "attempts_by_check": {
+          "0": 1,
+          "1": 264,
+          "2": 83
+        },
+        "end_episode_budget": {
+          "0": 6,
+          "1": 2,
+          "2": 33,
+          "3": 2,
+          "4": 59,
+          "5": 8,
+          "6": 74,
+          "7": 4,
+          "8": 212
+        },
+        "first_check": {
+          "0": 1,
+          "1": 234,
+          "2": 71,
+          "stop": 1294
+        },
+        "legal_opportunities_by_check": {
+          "0": 1486,
+          "1": 1160,
+          "2": 1600,
+          "3": 1600
+        },
+        "tick": [
+          {
+            "attempts": 93,
+            "end_budget_mean": 7.52,
+            "no_affordable_legal_single_attempt": 0,
+            "opportunities": 400,
+            "spend": 192,
+            "start_budget_mean": 8,
+            "start_budget_zero": 0,
+            "tick": 0
+          },
+          {
+            "attempts": 84,
+            "end_budget_mean": 7.12,
+            "no_affordable_legal_single_attempt": 0,
+            "opportunities": 400,
+            "spend": 160,
+            "start_budget_mean": 7.52,
+            "start_budget_zero": 0,
+            "tick": 1
+          },
+          {
+            "attempts": 67,
+            "end_budget_mean": 6.7875,
+            "no_affordable_legal_single_attempt": 1,
+            "opportunities": 400,
+            "spend": 133,
+            "start_budget_mean": 7.12,
+            "start_budget_zero": 1,
+            "tick": 2
+          },
+          {
+            "attempts": 104,
+            "end_budget_mean": 6.295,
+            "no_affordable_legal_single_attempt": 4,
+            "opportunities": 400,
+            "spend": 197,
+            "start_budget_mean": 6.7875,
+            "start_budget_zero": 4,
+            "tick": 3
+          }
+        ],
+        "two_attempt_patterns": {
+          "after_erasure": 42,
+          "same": 42
+        }
+      }
+    }
+  },
+  "cost_benefit_ceiling_against_joint": {
+    "compound": 0.040650252148214105,
+    "fork": 0.04892233290323965,
+    "inspection": 0.04172563935159044
+  },
+  "first_native_then_joint": {
+    "0->0": 53,
+    "0->2": 1,
+    "0->stop": 173,
+    "1->1": 7,
+    "1->stop": 248,
+    "2->0": 2,
+    "2->1": 1,
+    "2->2": 22,
+    "2->stop": 418,
+    "stop->0": 279,
+    "stop->1": 55,
+    "stop->2": 107,
+    "stop->stop": 3434
+  },
+  "input_sha256": {
+    "CONTROL_FIT.json": "89f965b88222b6281eedcd8282eb0274e97763a7cb3320f443364d0c75deba37",
+    "decisions.jsonl.gz": "72118659e8c575cf2d4c6aa3af0adfbb8cd26a198a9f46313a47be93c1c3813c",
+    "policy.py": "2fb537b3d37fb61526af8200980e9f0b31c0faaab7609044d8cb26cce4b60e41"
+  },
+  "pairs_same_base_evidence": 4800,
+  "pairs_same_first_check_or_stop": 3516,
+  "pairs_same_start_budget": 3347,
+  "perfect_observed_zero_scores": 4800,
+  "summaries": {
+    "all": {
+      "acquisition_contribution": -0.0006657979227844788,
+      "action_changes": 2427,
+      "decision_contribution": 0.10005472975224834,
+      "joint_checks_minimax_decision": 0.16786130229102197,
+      "joint_commit": 4281,
+      "joint_cost_benefit": 0.09938893182946386,
+      "joint_price": 1233,
+      "joint_score": 0.04376607480101473,
+      "joint_wrong": 925,
+      "n": 4800,
+      "native_checks_joint_decision": 0.06714077461598915,
+      "native_commit": 2826,
+      "native_price": 2072,
+      "native_score": 0.1431550066304786,
+      "native_wrong": 2885,
+      "normalized_spend_difference": 0.008148446138413243
+    },
+    "cell/compound/changed/fresh": {
+      "acquisition_contribution": -0.00683835204650422,
+      "action_changes": 236,
+      "decision_contribution": 0.15168486766856332,
+      "joint_checks_minimax_decision": 0.19368243694711085,
+      "joint_commit": 384,
+      "joint_cost_benefit": 0.1448465156220591,
+      "joint_price": 48,
+      "joint_score": 0.013568320809625157,
+      "joint_wrong": 14,
+      "n": 400,
+      "native_checks_joint_decision": 0.03515921723204332,
+      "native_commit": 220,
+      "native_price": 154,
+      "native_score": 0.15841483643168425,
+      "native_wrong": 239,
+      "normalized_spend_difference": 0.01171620462870463
+    },
+    "cell/compound/changed/stale": {
+      "acquisition_contribution": 0.0027985584162214597,
+      "action_changes": 228,
+      "decision_contribution": 0.08827428395879483,
+      "joint_checks_minimax_decision": 0.20629983313787661,
+      "joint_commit": 376,
+      "joint_cost_benefit": 0.09107284237501628,
+      "joint_price": 265,
+      "joint_score": 0.08044319014319014,
+      "joint_wrong": 73,
+      "n": 400,
+      "native_checks_joint_decision": 0.12082410759530325,
+      "native_commit": 204,
+      "native_price": 156,
+      "native_score": 0.17151603251820643,
+      "native_wrong": 253,
+      "normalized_spend_difference": -0.011708581635755548
+    },
+    "cell/compound/familiar/fresh": {
+      "acquisition_contribution": -0.009273905894829808,
+      "action_changes": 193,
+      "decision_contribution": 0.12642261606147476,
+      "joint_checks_minimax_decision": 0.17907314279922976,
+      "joint_commit": 385,
+      "joint_cost_benefit": 0.11714871016664495,
+      "joint_price": 53,
+      "joint_score": 0.008154085407346277,
+      "joint_wrong": 6,
+      "n": 400,
+      "native_checks_joint_decision": 0.04337662084292519,
+      "native_commit": 250,
+      "native_price": 274,
+      "native_score": 0.12530279557399124,
+      "native_wrong": 197,
+      "normalized_spend_difference": 0.024066754803167847
+    },
+    "cell/compound/familiar/stale": {
+      "acquisition_contribution": 0.004436591307243481,
+      "action_changes": 188,
+      "decision_contribution": 0.08478243622319709,
+      "joint_checks_minimax_decision": 0.1796194644123992,
+      "joint_commit": 379,
+      "joint_cost_benefit": 0.08921902753044057,
+      "joint_price": 250,
+      "joint_score": 0.06043541223269484,
+      "joint_wrong": 49,
+      "n": 400,
+      "native_checks_joint_decision": 0.09927361949644559,
+      "native_commit": 237,
+      "native_price": 306,
+      "native_score": 0.14965443976313542,
+      "native_wrong": 206,
+      "normalized_spend_difference": 0.0060605050746355095
+    },
+    "cell/fork/changed/fresh": {
+      "acquisition_contribution": 0.0011794590643274855,
+      "action_changes": 223,
+      "decision_contribution": 0.12045837605377079,
+      "joint_checks_minimax_decision": 0.16130481506797295,
+      "joint_commit": 388,
+      "joint_cost_benefit": 0.12163783511809827,
+      "joint_price": 17,
+      "joint_score": 0.03305148287385129,
+      "joint_wrong": 118,
+      "n": 400,
+      "native_checks_joint_decision": 0.042025898078529654,
+      "native_commit": 349,
+      "native_price": 55,
+      "native_score": 0.15468931799194957,
+      "native_wrong": 279,
+      "normalized_spend_difference": 0.005067982456140351
+    },
+    "cell/fork/changed/stale": {
+      "acquisition_contribution": 0.00016489139515455327,
+      "action_changes": 184,
+      "decision_contribution": 0.08532485363606644,
+      "joint_checks_minimax_decision": 0.16281895078605604,
+      "joint_commit": 380,
+      "joint_cost_benefit": 0.085489745031221,
+      "joint_price": 16,
+      "joint_score": 0.07009131937221182,
+      "joint_wrong": 181,
+      "n": 400,
+      "native_checks_joint_decision": 0.07765898854514415,
+      "native_commit": 351,
+      "native_price": 53,
+      "native_score": 0.1555810644034328,
+      "native_wrong": 280,
+      "normalized_spend_difference": 0.004994569757727652
+    },
+    "cell/fork/familiar/fresh": {
+      "acquisition_contribution": -0.0014876015797068425,
+      "action_changes": 171,
+      "decision_contribution": 0.10474905065694538,
+      "joint_checks_minimax_decision": 0.14654259702286018,
+      "joint_commit": 380,
+      "joint_cost_benefit": 0.10326144907723855,
+      "joint_price": 48,
+      "joint_score": 0.01794402673350042,
+      "joint_wrong": 53,
+      "n": 400,
+      "native_checks_joint_decision": 0.04030594478620794,
+      "native_commit": 358,
+      "native_price": 198,
+      "native_score": 0.12120547581073897,
+      "native_wrong": 205,
+      "normalized_spend_difference": 0.019489111035163667
+    },
+    "cell/fork/familiar/stale": {
+      "acquisition_contribution": -0.00030396540593909013,
+      "action_changes": 176,
+      "decision_contribution": 0.05671817121030508,
+      "joint_checks_minimax_decision": 0.14820032087795246,
+      "joint_commit": 382,
+      "joint_cost_benefit": 0.056414205804365986,
+      "joint_price": 150,
+      "joint_score": 0.07460250263339507,
+      "joint_wrong": 140,
+      "n": 400,
+      "native_checks_joint_decision": 0.09117818426170829,
+      "native_commit": 356,
+      "native_price": 194,
+      "native_score": 0.13101670843776106,
+      "native_wrong": 215,
+      "normalized_spend_difference": 0.005787669932406775
+    },
+    "cell/inspection/changed/fresh": {
+      "acquisition_contribution": -0.0013571566115044376,
+      "action_changes": 209,
+      "decision_contribution": 0.11669596924814316,
+      "joint_checks_minimax_decision": 0.16211332109919066,
+      "joint_commit": 319,
+      "joint_cost_benefit": 0.11533881263663873,
+      "joint_price": 51,
+      "joint_score": 0.02178113462624332,
+      "joint_wrong": 58,
+      "n": 400,
+      "native_checks_joint_decision": 0.04406019523954306,
+      "native_commit": 132,
+      "native_price": 165,
+      "native_score": 0.13711994726288204,
+      "native_wrong": 256,
+      "normalized_spend_difference": 0.012593619243075765
+    },
+    "cell/inspection/changed/stale": {
+      "acquisition_contribution": 0.0029991302176084786,
+      "action_changes": 215,
+      "decision_contribution": 0.07105057514948819,
+      "joint_checks_minimax_decision": 0.15792108290260465,
+      "joint_commit": 307,
+      "joint_cost_benefit": 0.07404970536709667,
+      "joint_price": 168,
+      "joint_score": 0.06740074002084871,
+      "joint_wrong": 97,
+      "n": 400,
+      "native_checks_joint_decision": 0.08986963797072493,
+      "native_commit": 117,
+      "native_price": 150,
+      "native_score": 0.14145044538794538,
+      "native_wrong": 266,
+      "normalized_spend_difference": -0.002126839826839827
+    },
+    "cell/inspection/familiar/fresh": {
+      "acquisition_contribution": -0.0023690893345784648,
+      "action_changes": 214,
+      "decision_contribution": 0.11922968851800374,
+      "joint_checks_minimax_decision": 0.15773880449260883,
+      "joint_commit": 314,
+      "joint_cost_benefit": 0.11686059918342527,
+      "joint_price": 30,
+      "joint_score": 0.01849843308865048,
+      "joint_wrong": 45,
+      "n": 400,
+      "native_checks_joint_decision": 0.03614002664002664,
+      "native_commit": 129,
+      "native_price": 180,
+      "native_score": 0.13535903227207574,
+      "native_wrong": 242,
+      "normalized_spend_difference": 0.016354126489452576
+    },
+    "cell/inspection/familiar/stale": {
+      "acquisition_contribution": 0.00206186539909366,
+      "action_changes": 190,
+      "decision_contribution": 0.07526586864222734,
+      "joint_checks_minimax_decision": 0.15902085794640142,
+      "joint_commit": 287,
+      "joint_cost_benefit": 0.077327734041321,
+      "joint_price": 137,
+      "joint_score": 0.05922224967061923,
+      "joint_wrong": 91,
+      "n": 400,
+      "native_checks_joint_decision": 0.08581685470326775,
+      "native_commit": 123,
+      "native_price": 187,
+      "native_score": 0.13654998371194024,
+      "native_wrong": 247,
+      "normalized_spend_difference": 0.005486231703079529
+    },
+    "family/compound": {
+      "acquisition_contribution": -0.0022192770544672722,
+      "action_changes": 845,
+      "decision_contribution": 0.1127910509780075,
+      "joint_checks_minimax_decision": 0.1896687193241541,
+      "joint_commit": 1524,
+      "joint_cost_benefit": 0.11057177392354023,
+      "joint_price": 616,
+      "joint_score": 0.040650252148214105,
+      "joint_wrong": 142,
+      "n": 1600,
+      "native_checks_joint_decision": 0.07465839129167934,
+      "native_commit": 911,
+      "native_price": 890,
+      "native_score": 0.15122202607175433,
+      "native_wrong": 895,
+      "normalized_spend_difference": 0.007533720717688108
+    },
+    "family/fork": {
+      "acquisition_contribution": -0.00011180413154097346,
+      "action_changes": 754,
+      "decision_contribution": 0.09181261288927192,
+      "joint_checks_minimax_decision": 0.15471667093871042,
+      "joint_commit": 1530,
+      "joint_cost_benefit": 0.09170080875773096,
+      "joint_price": 231,
+      "joint_score": 0.04892233290323965,
+      "joint_wrong": 492,
+      "n": 1600,
+      "native_checks_joint_decision": 0.06279225391789751,
+      "native_commit": 1414,
+      "native_price": 500,
+      "native_score": 0.1406231416609706,
+      "native_wrong": 979,
+      "normalized_spend_difference": 0.00883483329535961
+    },
+    "family/inspection": {
+      "acquisition_contribution": 0.0003336874176548091,
+      "action_changes": 828,
+      "decision_contribution": 0.0955605253894656,
+      "joint_checks_minimax_decision": 0.1591985166102014,
+      "joint_commit": 1227,
+      "joint_cost_benefit": 0.09589421280712042,
+      "joint_price": 386,
+      "joint_score": 0.04172563935159044,
+      "joint_wrong": 291,
+      "n": 1600,
+      "native_checks_joint_decision": 0.0639716786383906,
+      "native_commit": 501,
+      "native_price": 682,
+      "native_score": 0.13761985215871086,
+      "native_wrong": 1011,
+      "normalized_spend_difference": 0.00807678440219201
+    },
+    "family_transcript/compound/different": {
+      "acquisition_contribution": -0.0063749430648970115,
+      "action_changes": 207,
+      "decision_contribution": 0.10234807460902223,
+      "joint_checks_minimax_decision": 0.261216797149199,
+      "joint_commit": 540,
+      "joint_cost_benefit": 0.09597313154412522,
+      "joint_price": 529,
+      "joint_score": 0.054804331307336536,
+      "joint_wrong": 34,
+      "n": 557,
+      "native_checks_joint_decision": 0.15249377947527976,
+      "native_commit": 412,
+      "native_price": 803,
+      "native_score": 0.15077746285146176,
+      "native_wrong": 219,
+      "normalized_spend_difference": 0.021640849458350042
+    },
+    "family_transcript/compound/same_free": {
+      "acquisition_contribution": 0.0,
+      "action_changes": 636,
+      "decision_contribution": 0.12341892757702638,
+      "joint_checks_minimax_decision": 0.1534622261796175,
+      "joint_commit": 939,
+      "joint_cost_benefit": 0.12341892757702638,
+      "joint_price": 0,
+      "joint_score": 0.0300432986025911,
+      "joint_wrong": 104,
+      "n": 998,
+      "native_checks_joint_decision": 0.0300432986025911,
+      "native_commit": 454,
+      "native_price": 0,
+      "native_score": 0.1534622261796175,
+      "native_wrong": 670,
+      "normalized_spend_difference": 0.0
+    },
+    "family_transcript/compound/same_paid": {
+      "acquisition_contribution": 0.0,
+      "action_changes": 2,
+      "decision_contribution": 0.006349206349206349,
+      "joint_checks_minimax_decision": 0.1070420706507663,
+      "joint_commit": 45,
+      "joint_cost_benefit": 0.006349206349206349,
+      "joint_price": 87,
+      "joint_score": 0.10069286430155995,
+      "joint_wrong": 4,
+      "n": 45,
+      "native_checks_joint_decision": 0.10069286430155995,
+      "native_commit": 45,
+      "native_price": 87,
+      "native_score": 0.1070420706507663,
+      "native_wrong": 6,
+      "normalized_spend_difference": 0.0
+    },
+    "family_transcript/fork/different": {
+      "acquisition_contribution": -0.000618984811299507,
+      "action_changes": 87,
+      "decision_contribution": 0.0879533030962643,
+      "joint_checks_minimax_decision": 0.22372872781723627,
+      "joint_commit": 286,
+      "joint_cost_benefit": 0.0873343182849648,
+      "joint_price": 161,
+      "joint_score": 0.05836794986312378,
+      "joint_wrong": 68,
+      "n": 289,
+      "native_checks_joint_decision": 0.13515643990967247,
+      "native_commit": 270,
+      "native_price": 430,
+      "native_score": 0.14570226814808857,
+      "native_wrong": 100,
+      "normalized_spend_difference": 0.04891257187742345
+    },
+    "family_transcript/fork/same_free": {
+      "acquisition_contribution": 0.0,
+      "action_changes": 666,
+      "decision_contribution": 0.09488266050300842,
+      "joint_checks_minimax_decision": 0.13958949517698183,
+      "joint_commit": 1218,
+      "joint_cost_benefit": 0.09488266050300842,
+      "joint_price": 0,
+      "joint_score": 0.044706834673973406,
+      "joint_wrong": 420,
+      "n": 1282,
+      "native_checks_joint_decision": 0.044706834673973406,
+      "native_commit": 1118,
+      "native_price": 0,
+      "native_score": 0.13958949517698183,
+      "native_wrong": 876,
+      "normalized_spend_difference": 0.0
+    },
+    "family_transcript/fork/same_paid": {
+      "acquisition_contribution": 0.0,
+      "action_changes": 1,
+      "decision_contribution": -0.0054446460980036296,
+      "joint_checks_minimax_decision": 0.13570132227119522,
+      "joint_commit": 26,
+      "joint_cost_benefit": -0.0054446460980036296,
+      "joint_price": 70,
+      "joint_score": 0.14114596836919885,
+      "joint_wrong": 4,
+      "n": 29,
+      "native_checks_joint_decision": 0.14114596836919885,
+      "native_commit": 26,
+      "native_price": 70,
+      "native_score": 0.13570132227119522,
+      "native_wrong": 3,
+      "normalized_spend_difference": 0.0
+    },
+    "family_transcript/inspection/different": {
+      "acquisition_contribution": 0.0012161728206097826,
+      "action_changes": 134,
+      "decision_contribution": 0.0835994573911777,
+      "joint_checks_minimax_decision": 0.22321586340106692,
+      "joint_commit": 399,
+      "joint_cost_benefit": 0.08481563021178748,
+      "joint_price": 372,
+      "joint_score": 0.059753620154234195,
+      "joint_wrong": 67,
+      "n": 439,
+      "native_checks_joint_decision": 0.14083257883049902,
+      "native_commit": 291,
+      "native_price": 668,
+      "native_score": 0.1445692503660217,
+      "native_wrong": 179,
+      "normalized_spend_difference": 0.029437027433957215
+    },
+    "family_transcript/inspection/same_free": {
+      "acquisition_contribution": 0.0,
+      "action_changes": 692,
+      "decision_contribution": 0.10104486112435777,
+      "joint_checks_minimax_decision": 0.13528579024020213,
+      "joint_commit": 823,
+      "joint_cost_benefit": 0.10104486112435777,
+      "joint_price": 0,
+      "joint_score": 0.034240929115844344,
+      "joint_wrong": 222,
+      "n": 1154,
+      "native_checks_joint_decision": 0.034240929115844344,
+      "native_commit": 203,
+      "native_price": 0,
+      "native_score": 0.13528579024020213,
+      "native_wrong": 832,
+      "normalized_spend_difference": 0.0
+    },
+    "family_transcript/inspection/same_paid": {
+      "acquisition_contribution": 0.0,
+      "action_changes": 2,
+      "decision_contribution": -0.05844155844155845,
+      "joint_checks_minimax_decision": 0.08658008658008658,
+      "joint_commit": 5,
+      "joint_cost_benefit": -0.05844155844155845,
+      "joint_price": 14,
+      "joint_score": 0.14502164502164502,
+      "joint_wrong": 2,
+      "n": 7,
+      "native_checks_joint_decision": 0.14502164502164502,
+      "native_commit": 7,
+      "native_price": 14,
+      "native_score": 0.08658008658008658,
+      "native_wrong": 0,
+      "normalized_spend_difference": 0.0
+    },
+    "identical_budget_and_transcript/same_free": {
+      "acquisition_contribution": 0.0,
+      "action_changes": 1465,
+      "decision_contribution": 0.10362880104999049,
+      "joint_checks_minimax_decision": 0.13971632320396005,
+      "joint_commit": 2206,
+      "joint_cost_benefit": 0.10362880104999049,
+      "joint_price": 0,
+      "joint_score": 0.036087522153969556,
+      "joint_wrong": 582,
+      "n": 2559,
+      "native_checks_joint_decision": 0.036087522153969556,
+      "native_commit": 1382,
+      "native_price": 0,
+      "native_score": 0.13971632320396005,
+      "native_wrong": 1767,
+      "normalized_spend_difference": 0.0
+    },
+    "identical_budget_and_transcript/same_paid": {
+      "acquisition_contribution": 0.0,
+      "action_changes": 3,
+      "decision_contribution": 0.0026085622218812335,
+      "joint_checks_minimax_decision": 0.11199462298210722,
+      "joint_commit": 47,
+      "joint_cost_benefit": 0.0026085622218812335,
+      "joint_price": 105,
+      "joint_score": 0.10938606076022599,
+      "joint_wrong": 3,
+      "n": 49,
+      "native_checks_joint_decision": 0.10938606076022599,
+      "native_commit": 47,
+      "native_price": 105,
+      "native_score": 0.11199462298210722,
+      "native_wrong": 4,
+      "normalized_spend_difference": 0.0
+    },
+    "same_budget/False": {
+      "acquisition_contribution": -0.0007821757989602943,
+      "action_changes": 726,
+      "decision_contribution": 0.09873278236012718,
+      "joint_checks_minimax_decision": 0.18209355917120645,
+      "joint_commit": 1318,
+      "joint_cost_benefit": 0.09795060656116689,
+      "joint_price": 540,
+      "joint_score": 0.0513057777316842,
+      "joint_wrong": 246,
+      "n": 1453,
+      "native_checks_joint_decision": 0.08257860101211897,
+      "native_commit": 818,
+      "native_price": 843,
+      "native_score": 0.1492563842928511,
+      "native_wrong": 837,
+      "normalized_spend_difference": 0.009919465000257364
+    },
+    "same_budget/True": {
+      "acquisition_contribution": -0.0006152759466615449,
+      "action_changes": 1701,
+      "decision_contribution": 0.10062861369630333,
+      "joint_checks_minimax_decision": 0.16168279340338884,
+      "joint_commit": 2963,
+      "joint_cost_benefit": 0.10001333774964179,
+      "joint_price": 693,
+      "joint_score": 0.04049293815378953,
+      "joint_wrong": 679,
+      "n": 3347,
+      "native_checks_joint_decision": 0.06043890376042397,
+      "native_commit": 2008,
+      "native_price": 1229,
+      "native_score": 0.14050627590343132,
+      "native_wrong": 2048,
+      "normalized_spend_difference": 0.007379611239620442
+    },
+    "tick/0": {
+      "acquisition_contribution": -0.0012460506106530135,
+      "action_changes": 578,
+      "decision_contribution": 0.09851484706019889,
+      "joint_checks_minimax_decision": 0.1671177836253923,
+      "joint_commit": 1068,
+      "joint_cost_benefit": 0.09726879644954588,
+      "joint_price": 345,
+      "joint_score": 0.04384503599417787,
+      "joint_wrong": 245,
+      "n": 1200,
+      "native_checks_joint_decision": 0.06735688595454041,
+      "native_commit": 760,
+      "native_price": 562,
+      "native_score": 0.14111383244372375,
+      "native_wrong": 703,
+      "normalized_spend_difference": 0.00815956705702129
+    },
+    "tick/1": {
+      "acquisition_contribution": -0.002717063664575106,
+      "action_changes": 606,
+      "decision_contribution": 0.10324689692670241,
+      "joint_checks_minimax_decision": 0.17141085224843805,
+      "joint_commit": 1086,
+      "joint_cost_benefit": 0.1005298332621273,
+      "joint_price": 311,
+      "joint_score": 0.04278251890600289,
+      "joint_wrong": 222,
+      "n": 1200,
+      "native_checks_joint_decision": 0.06544689165716054,
+      "native_commit": 687,
+      "native_price": 549,
+      "native_score": 0.1433123521681302,
+      "native_wrong": 714,
+      "normalized_spend_difference": 0.009245789009490383
+    },
+    "tick/2": {
+      "acquisition_contribution": 0.0013357008382752088,
+      "action_changes": 604,
+      "decision_contribution": 0.09585383979314185,
+      "joint_checks_minimax_decision": 0.16496003578906895,
+      "joint_commit": 1046,
+      "joint_cost_benefit": 0.09718954063141706,
+      "joint_price": 326,
+      "joint_score": 0.04459384304990712,
+      "joint_wrong": 234,
+      "n": 1200,
+      "native_checks_joint_decision": 0.07044189683420232,
+      "native_commit": 666,
+      "native_price": 462,
+      "native_score": 0.14178338368132418,
+      "native_wrong": 726,
+      "normalized_spend_difference": 0.0054844352793151415
+    },
+    "tick/3": {
+      "acquisition_contribution": -3.577825418500477e-05,
+      "action_changes": 639,
+      "decision_contribution": 0.10260333522895021,
+      "joint_checks_minimax_decision": 0.16795653750118852,
+      "joint_commit": 1081,
+      "joint_cost_benefit": 0.10256755697476522,
+      "joint_price": 251,
+      "joint_score": 0.04384290125397105,
+      "joint_wrong": 224,
+      "n": 1200,
+      "native_checks_joint_decision": 0.06531742401805331,
+      "native_commit": 713,
+      "native_price": 499,
+      "native_score": 0.14641045822873625,
+      "native_wrong": 742,
+      "normalized_spend_difference": 0.00970399320782616
+    },
+    "transcript/different": {
+      "acquisition_contribution": -0.0024870272602066134,
+      "action_changes": 428,
+      "decision_contribution": 0.0927054816706403,
+      "joint_checks_minimax_decision": 0.23980320808120895,
+      "joint_commit": 1225,
+      "joint_cost_benefit": 0.09021845441043368,
+      "joint_price": 1062,
+      "joint_score": 0.05729664536680003,
+      "joint_wrong": 169,
+      "n": 1285,
+      "native_checks_joint_decision": 0.14461069915036204,
+      "native_commit": 973,
+      "native_price": 1901,
+      "native_score": 0.1475150997772337,
+      "native_wrong": 498,
+      "normalized_spend_difference": 0.030437775458664256
+    },
+    "transcript/same_free": {
+      "acquisition_contribution": 0.0,
+      "action_changes": 1994,
+      "decision_contribution": 0.10524677641940536,
+      "joint_checks_minimax_decision": 0.14217496694273216,
+      "joint_commit": 2980,
+      "joint_cost_benefit": 0.10524677641940536,
+      "joint_price": 0,
+      "joint_score": 0.03692819052332679,
+      "joint_wrong": 746,
+      "n": 3434,
+      "native_checks_joint_decision": 0.03692819052332679,
+      "native_commit": 1775,
+      "native_price": 0,
+      "native_score": 0.14217496694273216,
+      "native_wrong": 2378,
+      "normalized_spend_difference": 0.0
+    },
+    "transcript/same_paid": {
+      "acquisition_contribution": 0.0,
+      "action_changes": 5,
+      "decision_contribution": -0.0034724859286262805,
+      "joint_checks_minimax_decision": 0.11553447075567594,
+      "joint_commit": 76,
+      "joint_cost_benefit": -0.0034724859286262805,
+      "joint_price": 171,
+      "joint_score": 0.11900695668430222,
+      "joint_wrong": 10,
+      "n": 81,
+      "native_checks_joint_decision": 0.11900695668430222,
+      "native_commit": 78,
+      "native_price": 171,
+      "native_score": 0.11553447075567594,
+      "native_wrong": 9,
+      "normalized_spend_difference": 0.0
+    }
+  }
+}

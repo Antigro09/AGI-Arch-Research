@@ -1,0 +1,15 @@
+{"plugins": [],
+ "package": "agiBlueprint",
+ "options": {},
+ "name": "F2StreamCodec",
+ "isModule": false,
+ "importArts":
+ {"Target":
+  [["/Users/anthonycavero/Documents/Research/AGI/.lake/frontier-proofs/lib/lean/Target.olean"]],
+  "F2WordCode":
+  [["/Users/anthonycavero/Documents/Research/AGI/.lake/frontier-proofs/lib/lean/F2WordCode.olean"]],
+  "F2Upper":
+  [["/Users/anthonycavero/Documents/Research/AGI/.lake/frontier-proofs/lib/lean/F2Upper.olean"]],
+  "F2OnlineSketch":
+  [["/Users/anthonycavero/Documents/Research/AGI/.lake/frontier-proofs/lib/lean/F2OnlineSketch.olean"]]},
+ "dynlibs": []}

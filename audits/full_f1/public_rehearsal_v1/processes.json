@@ -1,0 +1,1442 @@
+[
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454009778698000,
+    "exchanges": 2112,
+    "exit_code": 0,
+    "label": "public/exhaustive",
+    "pid": 62903,
+    "started_ns": 1796454009751511000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454009784070000,
+    "exchanges": 15,
+    "exit_code": 0,
+    "label": "public/witness/0/0/continuous/0-14",
+    "pid": 62904,
+    "started_ns": 1796454009780427000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454009788475000,
+    "exchanges": 2,
+    "exit_code": 0,
+    "label": "public/witness/0/0/reset/0-1",
+    "pid": 62905,
+    "started_ns": 1796454009785364000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454009792540000,
+    "exchanges": 3,
+    "exit_code": 0,
+    "label": "public/witness/0/0/reset/1-3",
+    "pid": 62906,
+    "started_ns": 1796454009789464000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454009796661000,
+    "exchanges": 3,
+    "exit_code": 0,
+    "label": "public/witness/0/0/reset/3-5",
+    "pid": 62907,
+    "started_ns": 1796454009793552000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454009800766000,
+    "exchanges": 3,
+    "exit_code": 0,
+    "label": "public/witness/0/0/reset/5-7",
+    "pid": 62908,
+    "started_ns": 1796454009797677000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454009804968000,
+    "exchanges": 4,
+    "exit_code": 0,
+    "label": "public/witness/0/0/reset/7-10",
+    "pid": 62909,
+    "started_ns": 1796454009801708000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454009809067000,
+    "exchanges": 5,
+    "exit_code": 0,
+    "label": "public/witness/0/0/reset/10-14",
+    "pid": 62910,
+    "started_ns": 1796454009806122000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454009813437000,
+    "exchanges": 3,
+    "exit_code": 0,
+    "label": "public/witness/0/0/weights-only-forward",
+    "pid": 62911,
+    "started_ns": 1796454009810208000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454009817854000,
+    "exchanges": 15,
+    "exit_code": 0,
+    "label": "public/witness/0/1/continuous/0-14",
+    "pid": 62912,
+    "started_ns": 1796454009814590000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454009822111000,
+    "exchanges": 2,
+    "exit_code": 0,
+    "label": "public/witness/0/1/reset/0-1",
+    "pid": 62913,
+    "started_ns": 1796454009818961000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454009826306000,
+    "exchanges": 3,
+    "exit_code": 0,
+    "label": "public/witness/0/1/reset/1-3",
+    "pid": 62914,
+    "started_ns": 1796454009823221000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454009830681000,
+    "exchanges": 3,
+    "exit_code": 0,
+    "label": "public/witness/0/1/reset/3-5",
+    "pid": 62915,
+    "started_ns": 1796454009827475000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454009834918000,
+    "exchanges": 3,
+    "exit_code": 0,
+    "label": "public/witness/0/1/reset/5-7",
+    "pid": 62916,
+    "started_ns": 1796454009831835000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454009839251000,
+    "exchanges": 4,
+    "exit_code": 0,
+    "label": "public/witness/0/1/reset/7-10",
+    "pid": 62917,
+    "started_ns": 1796454009836035000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454009843712000,
+    "exchanges": 5,
+    "exit_code": 0,
+    "label": "public/witness/0/1/reset/10-14",
+    "pid": 62918,
+    "started_ns": 1796454009840387000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454009847909000,
+    "exchanges": 3,
+    "exit_code": 0,
+    "label": "public/witness/0/1/weights-only-forward",
+    "pid": 62919,
+    "started_ns": 1796454009844794000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454009852257000,
+    "exchanges": 15,
+    "exit_code": 0,
+    "label": "public/witness/1/0/continuous/0-14",
+    "pid": 62920,
+    "started_ns": 1796454009848961000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454009856297000,
+    "exchanges": 2,
+    "exit_code": 0,
+    "label": "public/witness/1/0/reset/0-1",
+    "pid": 62921,
+    "started_ns": 1796454009853296000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454009860246000,
+    "exchanges": 3,
+    "exit_code": 0,
+    "label": "public/witness/1/0/reset/1-3",
+    "pid": 62922,
+    "started_ns": 1796454009857298000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454009864217000,
+    "exchanges": 3,
+    "exit_code": 0,
+    "label": "public/witness/1/0/reset/3-5",
+    "pid": 62923,
+    "started_ns": 1796454009861281000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454009868139000,
+    "exchanges": 3,
+    "exit_code": 0,
+    "label": "public/witness/1/0/reset/5-7",
+    "pid": 62924,
+    "started_ns": 1796454009865187000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454009871994000,
+    "exchanges": 4,
+    "exit_code": 0,
+    "label": "public/witness/1/0/reset/7-10",
+    "pid": 62925,
+    "started_ns": 1796454009869003000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454009876257000,
+    "exchanges": 5,
+    "exit_code": 0,
+    "label": "public/witness/1/0/reset/10-14",
+    "pid": 62926,
+    "started_ns": 1796454009873137000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454009880464000,
+    "exchanges": 3,
+    "exit_code": 0,
+    "label": "public/witness/1/0/weights-only-forward",
+    "pid": 62927,
+    "started_ns": 1796454009877468000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454009884723000,
+    "exchanges": 15,
+    "exit_code": 0,
+    "label": "public/witness/1/1/continuous/0-14",
+    "pid": 62928,
+    "started_ns": 1796454009881516000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454009888676000,
+    "exchanges": 2,
+    "exit_code": 0,
+    "label": "public/witness/1/1/reset/0-1",
+    "pid": 62929,
+    "started_ns": 1796454009885752000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454009892745000,
+    "exchanges": 3,
+    "exit_code": 0,
+    "label": "public/witness/1/1/reset/1-3",
+    "pid": 62930,
+    "started_ns": 1796454009889729000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454009896605000,
+    "exchanges": 3,
+    "exit_code": 0,
+    "label": "public/witness/1/1/reset/3-5",
+    "pid": 62931,
+    "started_ns": 1796454009893677000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454009900470000,
+    "exchanges": 3,
+    "exit_code": 0,
+    "label": "public/witness/1/1/reset/5-7",
+    "pid": 62932,
+    "started_ns": 1796454009897526000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454009904422000,
+    "exchanges": 4,
+    "exit_code": 0,
+    "label": "public/witness/1/1/reset/7-10",
+    "pid": 62933,
+    "started_ns": 1796454009901455000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454009908481000,
+    "exchanges": 5,
+    "exit_code": 0,
+    "label": "public/witness/1/1/reset/10-14",
+    "pid": 62934,
+    "started_ns": 1796454009905422000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454009912609000,
+    "exchanges": 3,
+    "exit_code": 0,
+    "label": "public/witness/1/1/weights-only-forward",
+    "pid": 62935,
+    "started_ns": 1796454009909544000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454009916776000,
+    "exchanges": 3,
+    "exit_code": 0,
+    "label": "public/preserve-window/0-2",
+    "pid": 62936,
+    "started_ns": 1796454009913658000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454009920938000,
+    "exchanges": 3,
+    "exit_code": 0,
+    "label": "public/wipe-window/0-2",
+    "pid": 62937,
+    "started_ns": 1796454009917875000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454009924908000,
+    "exchanges": 3,
+    "exit_code": 0,
+    "label": "public/causal-0/0-2",
+    "pid": 62938,
+    "started_ns": 1796454009921965000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454009928892000,
+    "exchanges": 3,
+    "exit_code": 0,
+    "label": "public/causal-0/2-4",
+    "pid": 62939,
+    "started_ns": 1796454009925911000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454009932884000,
+    "exchanges": 3,
+    "exit_code": 0,
+    "label": "public/causal-1/0-2",
+    "pid": 62940,
+    "started_ns": 1796454009929960000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454009936828000,
+    "exchanges": 3,
+    "exit_code": 0,
+    "label": "public/causal-1/2-4",
+    "pid": 62941,
+    "started_ns": 1796454009933858000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454009940660000,
+    "exchanges": 2,
+    "exit_code": 0,
+    "label": "public/tie",
+    "pid": 62942,
+    "started_ns": 1796454009937746000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454009946420000,
+    "exchanges": 129,
+    "exit_code": 0,
+    "label": "primary/stream-1/0-128",
+    "pid": 62943,
+    "started_ns": 1796454009942043000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454009950789000,
+    "exchanges": 33,
+    "exit_code": 0,
+    "label": "primary/stream-1/reset/0-32",
+    "pid": 62944,
+    "started_ns": 1796454009947508000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454009955008000,
+    "exchanges": 33,
+    "exit_code": 0,
+    "label": "primary/stream-1/reset/32-64",
+    "pid": 62945,
+    "started_ns": 1796454009951758000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454009959181000,
+    "exchanges": 33,
+    "exit_code": 0,
+    "label": "primary/stream-1/reset/64-96",
+    "pid": 62946,
+    "started_ns": 1796454009955905000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454009963349000,
+    "exchanges": 33,
+    "exit_code": 0,
+    "label": "primary/stream-1/reset/96-128",
+    "pid": 62947,
+    "started_ns": 1796454009960100000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454009971263000,
+    "exchanges": 129,
+    "exit_code": 0,
+    "label": "primary/stream-5/0-128",
+    "pid": 62948,
+    "started_ns": 1796454009966941000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454009975564000,
+    "exchanges": 33,
+    "exit_code": 0,
+    "label": "primary/stream-5/reset/0-32",
+    "pid": 62949,
+    "started_ns": 1796454009972226000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454009980023000,
+    "exchanges": 33,
+    "exit_code": 0,
+    "label": "primary/stream-5/reset/32-64",
+    "pid": 62950,
+    "started_ns": 1796454009976634000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454009984460000,
+    "exchanges": 33,
+    "exit_code": 0,
+    "label": "primary/stream-5/reset/64-96",
+    "pid": 62951,
+    "started_ns": 1796454009981043000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454009988754000,
+    "exchanges": 33,
+    "exit_code": 0,
+    "label": "primary/stream-5/reset/96-128",
+    "pid": 62952,
+    "started_ns": 1796454009985436000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454009996445000,
+    "exchanges": 129,
+    "exit_code": 0,
+    "label": "primary/stream-0/0-128",
+    "pid": 62953,
+    "started_ns": 1796454009992268000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454010000714000,
+    "exchanges": 33,
+    "exit_code": 0,
+    "label": "primary/stream-0/reset/0-32",
+    "pid": 62954,
+    "started_ns": 1796454009997467000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454010005129000,
+    "exchanges": 33,
+    "exit_code": 0,
+    "label": "primary/stream-0/reset/32-64",
+    "pid": 62955,
+    "started_ns": 1796454010001747000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454010009598000,
+    "exchanges": 33,
+    "exit_code": 0,
+    "label": "primary/stream-0/reset/64-96",
+    "pid": 62956,
+    "started_ns": 1796454010006169000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454010013924000,
+    "exchanges": 33,
+    "exit_code": 0,
+    "label": "primary/stream-0/reset/96-128",
+    "pid": 62957,
+    "started_ns": 1796454010010603000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454010021792000,
+    "exchanges": 129,
+    "exit_code": 0,
+    "label": "primary/stream-7/0-128",
+    "pid": 62958,
+    "started_ns": 1796454010017631000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454010025985000,
+    "exchanges": 33,
+    "exit_code": 0,
+    "label": "primary/stream-7/reset/0-32",
+    "pid": 62959,
+    "started_ns": 1796454010022669000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454010030258000,
+    "exchanges": 33,
+    "exit_code": 0,
+    "label": "primary/stream-7/reset/32-64",
+    "pid": 62960,
+    "started_ns": 1796454010026962000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454010034575000,
+    "exchanges": 33,
+    "exit_code": 0,
+    "label": "primary/stream-7/reset/64-96",
+    "pid": 62961,
+    "started_ns": 1796454010031264000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454010038933000,
+    "exchanges": 33,
+    "exit_code": 0,
+    "label": "primary/stream-7/reset/96-128",
+    "pid": 62962,
+    "started_ns": 1796454010035601000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454010047361000,
+    "exchanges": 129,
+    "exit_code": 0,
+    "label": "primary/stream-4/0-128",
+    "pid": 62963,
+    "started_ns": 1796454010042939000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454010051870000,
+    "exchanges": 33,
+    "exit_code": 0,
+    "label": "primary/stream-4/reset/0-32",
+    "pid": 62964,
+    "started_ns": 1796454010048413000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454010056196000,
+    "exchanges": 33,
+    "exit_code": 0,
+    "label": "primary/stream-4/reset/32-64",
+    "pid": 62965,
+    "started_ns": 1796454010052808000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454010060539000,
+    "exchanges": 33,
+    "exit_code": 0,
+    "label": "primary/stream-4/reset/64-96",
+    "pid": 62966,
+    "started_ns": 1796454010057231000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454010065064000,
+    "exchanges": 33,
+    "exit_code": 0,
+    "label": "primary/stream-4/reset/96-128",
+    "pid": 62967,
+    "started_ns": 1796454010061728000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454010072917000,
+    "exchanges": 129,
+    "exit_code": 0,
+    "label": "primary/stream-2/0-128",
+    "pid": 62968,
+    "started_ns": 1796454010068619000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454010077540000,
+    "exchanges": 33,
+    "exit_code": 0,
+    "label": "primary/stream-2/reset/0-32",
+    "pid": 62969,
+    "started_ns": 1796454010074090000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454010082419000,
+    "exchanges": 33,
+    "exit_code": 0,
+    "label": "primary/stream-2/reset/32-64",
+    "pid": 62970,
+    "started_ns": 1796454010078956000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454010086810000,
+    "exchanges": 33,
+    "exit_code": 0,
+    "label": "primary/stream-2/reset/64-96",
+    "pid": 62971,
+    "started_ns": 1796454010083486000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454010091095000,
+    "exchanges": 33,
+    "exit_code": 0,
+    "label": "primary/stream-2/reset/96-128",
+    "pid": 62972,
+    "started_ns": 1796454010087783000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454010099026000,
+    "exchanges": 129,
+    "exit_code": 0,
+    "label": "primary/stream-6/0-128",
+    "pid": 62973,
+    "started_ns": 1796454010094554000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454010103428000,
+    "exchanges": 33,
+    "exit_code": 0,
+    "label": "primary/stream-6/reset/0-32",
+    "pid": 62974,
+    "started_ns": 1796454010100150000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454010107985000,
+    "exchanges": 33,
+    "exit_code": 0,
+    "label": "primary/stream-6/reset/32-64",
+    "pid": 62975,
+    "started_ns": 1796454010104525000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454010112605000,
+    "exchanges": 33,
+    "exit_code": 0,
+    "label": "primary/stream-6/reset/64-96",
+    "pid": 62976,
+    "started_ns": 1796454010109295000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454010117115000,
+    "exchanges": 33,
+    "exit_code": 0,
+    "label": "primary/stream-6/reset/96-128",
+    "pid": 62977,
+    "started_ns": 1796454010113729000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454010125456000,
+    "exchanges": 129,
+    "exit_code": 0,
+    "label": "primary/stream-3/0-128",
+    "pid": 62978,
+    "started_ns": 1796454010120943000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454010129939000,
+    "exchanges": 33,
+    "exit_code": 0,
+    "label": "primary/stream-3/reset/0-32",
+    "pid": 62979,
+    "started_ns": 1796454010126563000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454010134315000,
+    "exchanges": 33,
+    "exit_code": 0,
+    "label": "primary/stream-3/reset/32-64",
+    "pid": 62980,
+    "started_ns": 1796454010130971000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454010138772000,
+    "exchanges": 33,
+    "exit_code": 0,
+    "label": "primary/stream-3/reset/64-96",
+    "pid": 62981,
+    "started_ns": 1796454010135399000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454010143259000,
+    "exchanges": 33,
+    "exit_code": 0,
+    "label": "primary/stream-3/reset/96-128",
+    "pid": 62982,
+    "started_ns": 1796454010139868000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454010151644000,
+    "exchanges": 129,
+    "exit_code": 0,
+    "label": "free/stream-1/0-128",
+    "pid": 62983,
+    "started_ns": 1796454010147189000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454010159612000,
+    "exchanges": 129,
+    "exit_code": 0,
+    "label": "free/stream-5/0-128",
+    "pid": 62984,
+    "started_ns": 1796454010155161000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454010167472000,
+    "exchanges": 129,
+    "exit_code": 0,
+    "label": "free/stream-0/0-128",
+    "pid": 62985,
+    "started_ns": 1796454010163127000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454010175556000,
+    "exchanges": 129,
+    "exit_code": 0,
+    "label": "free/stream-7/0-128",
+    "pid": 62986,
+    "started_ns": 1796454010171132000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454010183540000,
+    "exchanges": 129,
+    "exit_code": 0,
+    "label": "free/stream-4/0-128",
+    "pid": 62987,
+    "started_ns": 1796454010179068000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454010191743000,
+    "exchanges": 129,
+    "exit_code": 0,
+    "label": "free/stream-2/0-128",
+    "pid": 62988,
+    "started_ns": 1796454010187316000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454010199934000,
+    "exchanges": 129,
+    "exit_code": 0,
+    "label": "free/stream-6/0-128",
+    "pid": 62989,
+    "started_ns": 1796454010195485000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454010207908000,
+    "exchanges": 129,
+    "exit_code": 0,
+    "label": "free/stream-3/0-128",
+    "pid": 62990,
+    "started_ns": 1796454010203400000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454010215953000,
+    "exchanges": 129,
+    "exit_code": 0,
+    "label": "expensive/stream-1/0-128",
+    "pid": 62991,
+    "started_ns": 1796454010211490000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454010224092000,
+    "exchanges": 129,
+    "exit_code": 0,
+    "label": "expensive/stream-5/0-128",
+    "pid": 62992,
+    "started_ns": 1796454010219624000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454010232756000,
+    "exchanges": 129,
+    "exit_code": 0,
+    "label": "expensive/stream-0/0-128",
+    "pid": 62993,
+    "started_ns": 1796454010227908000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454010241605000,
+    "exchanges": 129,
+    "exit_code": 0,
+    "label": "expensive/stream-7/0-128",
+    "pid": 62994,
+    "started_ns": 1796454010236743000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454010250890000,
+    "exchanges": 129,
+    "exit_code": 0,
+    "label": "expensive/stream-4/0-128",
+    "pid": 62995,
+    "started_ns": 1796454010246075000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454010259801000,
+    "exchanges": 129,
+    "exit_code": 0,
+    "label": "expensive/stream-2/0-128",
+    "pid": 62996,
+    "started_ns": 1796454010254880000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454010268633000,
+    "exchanges": 129,
+    "exit_code": 0,
+    "label": "expensive/stream-6/0-128",
+    "pid": 62997,
+    "started_ns": 1796454010263593000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454010277340000,
+    "exchanges": 129,
+    "exit_code": 0,
+    "label": "expensive/stream-3/0-128",
+    "pid": 62998,
+    "started_ns": 1796454010272602000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454010285892000,
+    "exchanges": 129,
+    "exit_code": 0,
+    "label": "thin_delayed/stream-1/0-128",
+    "pid": 62999,
+    "started_ns": 1796454010281244000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454010293874000,
+    "exchanges": 129,
+    "exit_code": 0,
+    "label": "thin_delayed/stream-5/0-128",
+    "pid": 63000,
+    "started_ns": 1796454010289271000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454010301889000,
+    "exchanges": 129,
+    "exit_code": 0,
+    "label": "thin_delayed/stream-0/0-128",
+    "pid": 63001,
+    "started_ns": 1796454010297332000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454010309805000,
+    "exchanges": 129,
+    "exit_code": 0,
+    "label": "thin_delayed/stream-7/0-128",
+    "pid": 63002,
+    "started_ns": 1796454010305270000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454010317731000,
+    "exchanges": 129,
+    "exit_code": 0,
+    "label": "thin_delayed/stream-4/0-128",
+    "pid": 63003,
+    "started_ns": 1796454010313138000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454010325653000,
+    "exchanges": 129,
+    "exit_code": 0,
+    "label": "thin_delayed/stream-2/0-128",
+    "pid": 63004,
+    "started_ns": 1796454010321127000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454010333407000,
+    "exchanges": 129,
+    "exit_code": 0,
+    "label": "thin_delayed/stream-6/0-128",
+    "pid": 63005,
+    "started_ns": 1796454010328938000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454010340893000,
+    "exchanges": 129,
+    "exit_code": 0,
+    "label": "thin_delayed/stream-3/0-128",
+    "pid": 63006,
+    "started_ns": 1796454010336529000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454010349247000,
+    "exchanges": 129,
+    "exit_code": 0,
+    "label": "width_one/stream-1/0-128",
+    "pid": 63007,
+    "started_ns": 1796454010344630000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454010357794000,
+    "exchanges": 129,
+    "exit_code": 0,
+    "label": "width_one/stream-5/0-128",
+    "pid": 63008,
+    "started_ns": 1796454010353132000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454010366257000,
+    "exchanges": 129,
+    "exit_code": 0,
+    "label": "width_one/stream-0/0-128",
+    "pid": 63009,
+    "started_ns": 1796454010361535000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454010374512000,
+    "exchanges": 129,
+    "exit_code": 0,
+    "label": "width_one/stream-7/0-128",
+    "pid": 63010,
+    "started_ns": 1796454010369828000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454010382646000,
+    "exchanges": 129,
+    "exit_code": 0,
+    "label": "width_one/stream-4/0-128",
+    "pid": 63011,
+    "started_ns": 1796454010378216000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454010390985000,
+    "exchanges": 129,
+    "exit_code": 0,
+    "label": "width_one/stream-2/0-128",
+    "pid": 63012,
+    "started_ns": 1796454010386444000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454010399053000,
+    "exchanges": 129,
+    "exit_code": 0,
+    "label": "width_one/stream-6/0-128",
+    "pid": 63013,
+    "started_ns": 1796454010394664000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454010406825000,
+    "exchanges": 129,
+    "exit_code": 0,
+    "label": "width_one/stream-3/0-128",
+    "pid": 63014,
+    "started_ns": 1796454010402384000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454010414646000,
+    "exchanges": 129,
+    "exit_code": 0,
+    "label": "clean/stream-1/0-128",
+    "pid": 63015,
+    "started_ns": 1796454010410433000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454010422951000,
+    "exchanges": 129,
+    "exit_code": 0,
+    "label": "clean/stream-5/0-128",
+    "pid": 63016,
+    "started_ns": 1796454010418400000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454010430861000,
+    "exchanges": 129,
+    "exit_code": 0,
+    "label": "clean/stream-0/0-128",
+    "pid": 63017,
+    "started_ns": 1796454010426488000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454010438813000,
+    "exchanges": 129,
+    "exit_code": 0,
+    "label": "clean/stream-7/0-128",
+    "pid": 63018,
+    "started_ns": 1796454010434387000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454010447054000,
+    "exchanges": 129,
+    "exit_code": 0,
+    "label": "clean/stream-4/0-128",
+    "pid": 63019,
+    "started_ns": 1796454010442427000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454010459126000,
+    "exchanges": 129,
+    "exit_code": 0,
+    "label": "clean/stream-2/0-128",
+    "pid": 63020,
+    "started_ns": 1796454010454345000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454010467049000,
+    "exchanges": 129,
+    "exit_code": 0,
+    "label": "clean/stream-6/0-128",
+    "pid": 63021,
+    "started_ns": 1796454010462591000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454010474838000,
+    "exchanges": 129,
+    "exit_code": 0,
+    "label": "clean/stream-3/0-128",
+    "pid": 63022,
+    "started_ns": 1796454010470376000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454010483290000,
+    "exchanges": 129,
+    "exit_code": 0,
+    "label": "erasure/stream-1/0-128",
+    "pid": 63023,
+    "started_ns": 1796454010478830000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454010491847000,
+    "exchanges": 129,
+    "exit_code": 0,
+    "label": "erasure/stream-5/0-128",
+    "pid": 63024,
+    "started_ns": 1796454010487171000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454010499902000,
+    "exchanges": 129,
+    "exit_code": 0,
+    "label": "erasure/stream-0/0-128",
+    "pid": 63025,
+    "started_ns": 1796454010495434000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454010507925000,
+    "exchanges": 129,
+    "exit_code": 0,
+    "label": "erasure/stream-7/0-128",
+    "pid": 63026,
+    "started_ns": 1796454010503225000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454010515903000,
+    "exchanges": 129,
+    "exit_code": 0,
+    "label": "erasure/stream-4/0-128",
+    "pid": 63027,
+    "started_ns": 1796454010511483000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454010524233000,
+    "exchanges": 129,
+    "exit_code": 0,
+    "label": "erasure/stream-2/0-128",
+    "pid": 63028,
+    "started_ns": 1796454010519716000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454010532144000,
+    "exchanges": 129,
+    "exit_code": 0,
+    "label": "erasure/stream-6/0-128",
+    "pid": 63029,
+    "started_ns": 1796454010527626000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454010540451000,
+    "exchanges": 129,
+    "exit_code": 0,
+    "label": "erasure/stream-3/0-128",
+    "pid": 63030,
+    "started_ns": 1796454010535890000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454010548524000,
+    "exchanges": 129,
+    "exit_code": 0,
+    "label": "shock/stream-1/0-128",
+    "pid": 63031,
+    "started_ns": 1796454010544069000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454010556771000,
+    "exchanges": 129,
+    "exit_code": 0,
+    "label": "shock/stream-5/0-128",
+    "pid": 63032,
+    "started_ns": 1796454010552206000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454010564644000,
+    "exchanges": 129,
+    "exit_code": 0,
+    "label": "shock/stream-0/0-128",
+    "pid": 63033,
+    "started_ns": 1796454010560222000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454010572744000,
+    "exchanges": 129,
+    "exit_code": 0,
+    "label": "shock/stream-7/0-128",
+    "pid": 63034,
+    "started_ns": 1796454010568217000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454010581210000,
+    "exchanges": 129,
+    "exit_code": 0,
+    "label": "shock/stream-4/0-128",
+    "pid": 63035,
+    "started_ns": 1796454010576774000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454010589437000,
+    "exchanges": 129,
+    "exit_code": 0,
+    "label": "shock/stream-2/0-128",
+    "pid": 63036,
+    "started_ns": 1796454010584982000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454010597227000,
+    "exchanges": 129,
+    "exit_code": 0,
+    "label": "shock/stream-6/0-128",
+    "pid": 63037,
+    "started_ns": 1796454010592823000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454010604993000,
+    "exchanges": 129,
+    "exit_code": 0,
+    "label": "shock/stream-3/0-128",
+    "pid": 63038,
+    "started_ns": 1796454010600645000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454010613459000,
+    "exchanges": 129,
+    "exit_code": 0,
+    "label": "stale/stream-1/0-128",
+    "pid": 63039,
+    "started_ns": 1796454010608797000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454010621694000,
+    "exchanges": 129,
+    "exit_code": 0,
+    "label": "stale/stream-5/0-128",
+    "pid": 63040,
+    "started_ns": 1796454010617237000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454010629998000,
+    "exchanges": 129,
+    "exit_code": 0,
+    "label": "stale/stream-0/0-128",
+    "pid": 63041,
+    "started_ns": 1796454010625518000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454010638037000,
+    "exchanges": 129,
+    "exit_code": 0,
+    "label": "stale/stream-7/0-128",
+    "pid": 63042,
+    "started_ns": 1796454010633589000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454010646284000,
+    "exchanges": 129,
+    "exit_code": 0,
+    "label": "stale/stream-4/0-128",
+    "pid": 63043,
+    "started_ns": 1796454010641561000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454010654492000,
+    "exchanges": 129,
+    "exit_code": 0,
+    "label": "stale/stream-2/0-128",
+    "pid": 63044,
+    "started_ns": 1796454010650116000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454010662291000,
+    "exchanges": 129,
+    "exit_code": 0,
+    "label": "stale/stream-6/0-128",
+    "pid": 63045,
+    "started_ns": 1796454010657892000,
+    "stderr": ""
+  },
+  {
+    "cwd_initially_empty": true,
+    "ended_ns": 1796454010670131000,
+    "exchanges": 129,
+    "exit_code": 0,
+    "label": "stale/stream-3/0-128",
+    "pid": 63046,
+    "started_ns": 1796454010665714000,
+    "stderr": ""
+  }
+]

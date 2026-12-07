@@ -1,0 +1,33 @@
+{"synthetic": false,
+ "schemaVersion": "2025-09-10",
+ "outputs":
+ {"o": ["339c48e92c872cfa.olean"],
+  "m": false,
+  "i": "dc3f5c3625fed6b6.ilean",
+  "c": "c9c10ac17693bb91.c"},
+ "log":
+ [{"message":
+   ".> LEAN_PATH=/Users/anthonycavero/Documents/Research/AGI/.lake/build/lib/lean /Users/anthonycavero/.elan/toolchains/leanprover--lean4---v4.34.0/bin/lean /Users/anthonycavero/Documents/Research/AGI/src/F2OnlineSketch.lean -o /Users/anthonycavero/Documents/Research/AGI/.lake/build/lib/lean/F2OnlineSketch.olean -i /Users/anthonycavero/Documents/Research/AGI/.lake/build/lib/lean/F2OnlineSketch.ilean -c /Users/anthonycavero/Documents/Research/AGI/.lake/build/ir/F2OnlineSketch.c --setup /Users/anthonycavero/Documents/Research/AGI/.lake/build/ir/F2OnlineSketch.setup.json --json",
+   "level": "trace"}],
+ "inputs":
+ [["deps",
+   [["agiBlueprint/F2OnlineSketch:extraDep",
+     [["@agiBlueprint:extraDep", "00000000000006bb"]]],
+    ["imports",
+     [["F2Upper transitive imports (legacy)", "6c5dd8e8f343d43f"],
+      ["F2Upper:importAllArts", "2a6b73222f57744d"]]]]],
+  ["libs",
+   [["import dynlibs", "00000000000006bb"],
+    ["package external libraries", "00000000000006bb"],
+    ["module dynlibs", "00000000000006bb"],
+    ["module plugins", "00000000000006bb"]]],
+  ["Lean 4.34.0, commit 293d5d0c0c3f3dded4688b3ccd6a33939ac5102b",
+   "a1c6c7aa3e9abfe7"],
+  ["/Users/anthonycavero/Documents/Research/AGI/src/F2OnlineSketch.lean",
+   "1340d86891197898"],
+  ["options", "00000000000006bb"],
+  ["isModule: false", "feefd2a0d3a1847e"],
+  ["Module.name: F2OnlineSketch", "99065264ebfb0754"],
+  ["Package.id?: (some agiBlueprint)", "594f2645c743b7a8"],
+  ["Module.leanArgs: #[]", "00000000000006bb"]],
+ "depHash": "1bc63a227eeff0b9"}

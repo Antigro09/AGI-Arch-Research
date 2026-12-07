@@ -1,0 +1,25 @@
+{
+  "native_chain_cases": 128,
+  "illegal_cases": 30,
+  "sha256": {
+    ".lake/build/bin/f2audit": "e5b8cc72b6a28534d2907f4c6cb7c562f86e4fdc22ef00c49aa39545f1ea6e47",
+    "audits/full_f2/PROTOCOL.md": "56849211a8c817627c9656648b8b31bc017d9a35fb79224dbaaf8d27edaa6587",
+    "audits/full_f2/audit.py": "55edef917a73226f81a060585ac5c23294063eed562ed3fffb31406da3050f62",
+    "audits/full_f2/oracle.py": "bf6365b02d1e2020b13290e2f6ede90ad2057249de0c430a93b80b59f2b548ce",
+    "src/F2AuditMain.lean": "7fe1ccbd34c4ff5e45341b0d0b8f7892aef807b73ac9240fdd5702df1fd54613",
+    "src/F2Upper.lean": "17d463ab04cdc695b192365eff51b0055600643de3d7cf595e82b3e2b1a97591",
+    "src/Target.lean": "65643a3d4e829266c39c1459380f94188198048b33cd837bf435f30b01e9b2db",
+    "audits/full_f2/results/rows.csv": "92f1e67ecb004b9ee44ee64e94a003622cf579295684c927574f189feb70ba8d"
+  },
+  "single_goal_flips": 34,
+  "excluded_schedule_parameters": 17,
+  "settings": 1013,
+  "native_cases": 95756,
+  "distinct_information_history_checks": 34704,
+  "checkpoint_consistency_observations": 95756,
+  "small_encoder_partitions": {
+    "n1": 2,
+    "n2": 15,
+    "n3": 4140
+  }
+}

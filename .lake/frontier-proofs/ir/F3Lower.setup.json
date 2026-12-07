@@ -1,0 +1,13 @@
+{"plugins": [],
+ "package": "agiBlueprint",
+ "options": {},
+ "name": "F3Lower",
+ "isModule": false,
+ "importArts":
+ {"Target":
+  [["/Users/anthonycavero/Documents/Research/AGI/.lake/frontier-proofs/lib/lean/Target.olean"]],
+  "F3TreeLower":
+  [["/Users/anthonycavero/Documents/Research/AGI/.lake/frontier-proofs/lib/lean/F3TreeLower.olean"]],
+  "F2WordCode":
+  [["/Users/anthonycavero/Documents/Research/AGI/.lake/frontier-proofs/lib/lean/F2WordCode.olean"]]},
+ "dynlibs": []}

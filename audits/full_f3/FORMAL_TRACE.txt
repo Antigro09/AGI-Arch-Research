@@ -1,0 +1,122 @@
+$ lake --wfail build
+ℹ [2/26] Replayed Target
+info: src/Target.lean:124:0: 'ArchitectureBlueprint.checkpointed_scoped_online_adaptation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (26 jobs).
+EXIT_CODE 0
+
+$ lake -f lakefile.proofs.toml --wfail build
+ℹ [2/34] Replayed Target
+info: src/Target.lean:124:0: 'ArchitectureBlueprint.checkpointed_scoped_online_adaptation' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [28/34] Built F3Warm (271ms)
+✔ [30/34] Built F3Proof (266ms)
+✔ [32/34] Built F3AuditMain (292ms)
+Build completed successfully (34 jobs).
+EXIT_CODE 0
+
+$ grep -rnE \b(sorry|admit)\b src/
+EXIT_CODE 1
+
+import F3Proof
+import F3Calibration
+#check (FullFrontier.f3SparseParityTransfer : FrontierBlueprint.F3SparseParityTransferTarget)
+#print axioms FullFrontier.f3SparseParityTransfer
+#check (FullFrontier.f3SourceBudget : FullFrontier.F3SourceBudgetTarget)
+#print axioms FullFrontier.f3SourceBudget
+#check (FullFrontier.f3SourceDiscovery : FullFrontier.F3SourceDiscoveryTarget)
+#print axioms FullFrontier.f3SourceDiscovery
+#check (FullFrontier.f3WarmTransfer : FullFrontier.F3WarmTransferTarget)
+#print axioms FullFrontier.f3WarmTransfer
+#check (FullFrontier.f3WarmLower : FullFrontier.F3WarmLowerTarget)
+#print axioms FullFrontier.f3WarmLower
+#check (FullFrontier.f3ColdLower : FullFrontier.F3ColdLowerTarget)
+#print axioms FullFrontier.f3ColdLower
+#check (FullFrontier.f3FullModel : FullFrontier.F3FullModelTarget)
+#print axioms FullFrontier.f3FullModel
+#check FullFrontier.f3ParityFlip
+#print axioms FullFrontier.f3ParityFlip
+#check FullFrontier.f3ParityDifference
+#print axioms FullFrontier.f3ParityDifference
+#check FullFrontier.f3SyndromeCorrect
+#print axioms FullFrontier.f3SyndromeCorrect
+#check FullFrontier.f3SparseWarm
+#print axioms FullFrontier.f3SparseWarm
+#check FullFrontier.binaryTreeExactBound
+#print axioms FullFrontier.binaryTreeExactBound
+#check FullFrontier.f3SparseCold
+#print axioms FullFrontier.f3SparseCold
+#check FullFrontier.f3SparseGrowingGap
+#print axioms FullFrontier.f3SparseGrowingGap
+
+$ lake -f lakefile.proofs.toml env lean -DwarningAsError=true --stdin
+FullFrontier.f3SparseParityTransfer : FrontierBlueprint.F3SparseParityTransferTarget
+'FullFrontier.f3SparseParityTransfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullFrontier.f3SourceBudget : FullFrontier.F3SourceBudgetTarget
+'FullFrontier.f3SourceBudget' depends on axioms: [propext, Quot.sound]
+FullFrontier.f3SourceDiscovery : FullFrontier.F3SourceDiscoveryTarget
+'FullFrontier.f3SourceDiscovery' depends on axioms: [propext, Quot.sound]
+FullFrontier.f3WarmTransfer : FullFrontier.F3WarmTransferTarget
+'FullFrontier.f3WarmTransfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullFrontier.f3WarmLower : FullFrontier.F3WarmLowerTarget
+'FullFrontier.f3WarmLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullFrontier.f3ColdLower : FullFrontier.F3ColdLowerTarget
+'FullFrontier.f3ColdLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullFrontier.f3FullModel : FullFrontier.F3FullModelTarget
+'FullFrontier.f3FullModel' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullFrontier.f3ParityFlip {n : Nat} (old current mask : FrontierBlueprint.MechanismWord n) (changed : Fin n)
+  (flip : ∀ (i : Fin n), current i = if i = changed then !old i else old i) :
+  (FrontierBlueprint.mechanismParity current mask ^^ FrontierBlueprint.mechanismParity old mask) = mask changed
+'FullFrontier.f3ParityFlip' depends on axioms: [propext, Quot.sound]
+FullFrontier.f3ParityDifference {n : Nat} (old current mask : FrontierBlueprint.MechanismWord n) (changed : Fin n)
+  (away : ∀ (i : Fin n), i ≠ changed → (current i && mask i) = (old i && mask i)) :
+  (FrontierBlueprint.mechanismParity current mask ^^ FrontierBlueprint.mechanismParity old mask) =
+    (current changed && mask changed ^^ old changed && mask changed)
+'FullFrontier.f3ParityDifference' depends on axioms: [propext, Quot.sound]
+FullFrontier.f3SyndromeCorrect {n budget : Nat} (old target : FrontierBlueprint.MechanismWord n) (label : Fin n → Nat)
+  (representative : FrontierBlueprint.MechanismWord n) (changed : Nat) (hlabel : ∀ (x : Fin n), label x < 2 ^ budget)
+  (hchanged : changed < 2 ^ budget) (effects : ∀ (x : Fin n), target x = if label x = changed then !old x else old x)
+  (response :
+    ∀ (h : Nat),
+      (FrontierBlueprint.mechanismParity target (FullFrontier.f3Mask label representative h) ^^
+          FrontierBlueprint.mechanismParity old (FullFrontier.f3Mask label representative h)) =
+        changed.testBit h) :
+  FrontierBlueprint.runProbe (FrontierBlueprint.parityMechanismProblem n) target () budget
+      (FullFrontier.f3SyndromeTree budget old label representative) =
+    some 0
+'FullFrontier.f3SyndromeCorrect' depends on axioms: [propext, Quot.sound]
+FullFrontier.f3SparseWarm (n budget : Nat) :
+  n + 1 ≤ 2 ^ budget →
+    ∃ warm,
+      ∀ (source target : FrontierBlueprint.MechanismWord n),
+        FrontierBlueprint.withinOneChange source target →
+          FrontierBlueprint.runProbe (FrontierBlueprint.parityMechanismProblem n) target () budget (warm source) =
+            some 0
+'FullFrontier.f3SparseWarm' depends on axioms: [propext, Quot.sound]
+FullFrontier.binaryTreeExactBound {n count : Nat} (budget : Nat)
+  (tree : FrontierBlueprint.ProbeTree (FrontierBlueprint.MechanismWord n) Bool Unit (FrontierBlueprint.MechanismWord n))
+  (worlds : Fin count → FrontierBlueprint.MechanismWord n) (distinct : Function.Injective worlds)
+  (allExact :
+    ∀ (i : Fin count),
+      FrontierBlueprint.runProbe (FrontierBlueprint.parityMechanismProblem n) (worlds i) () budget tree = some 0) :
+  count ≤ 2 ^ budget
+'FullFrontier.binaryTreeExactBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullFrontier.f3SparseCold (n budget : Nat) (short : budget < n)
+  (cold :
+    FrontierBlueprint.ProbeTree (FrontierBlueprint.MechanismWord n) Bool Unit (FrontierBlueprint.MechanismWord n)) :
+  ∃ w, FrontierBlueprint.runProbe (FrontierBlueprint.parityMechanismProblem n) w () budget cold ≠ some 0
+'FullFrontier.f3SparseCold' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullFrontier.f3SparseGrowingGap (m : Nat) :
+  have n := 2 ^ (m + 3) - 1;
+  m + 4 < n ∧
+    (∃ warm,
+        ∀ (source target : FrontierBlueprint.MechanismWord n),
+          FrontierBlueprint.withinOneChange source target →
+            FrontierBlueprint.runProbe (FrontierBlueprint.parityMechanismProblem n) target () (m + 3) (warm source) =
+              some 0) ∧
+      ∀
+        (cold :
+          FrontierBlueprint.ProbeTree (FrontierBlueprint.MechanismWord n) Bool Unit
+            (FrontierBlueprint.MechanismWord n)),
+        ∃ w, FrontierBlueprint.runProbe (FrontierBlueprint.parityMechanismProblem n) w () (m + 4) cold ≠ some 0
+'FullFrontier.f3SparseGrowingGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT_CODE 0
+PASS F3 (14 named declarations)

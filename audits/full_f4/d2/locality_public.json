@@ -1,0 +1,21 @@
+{
+  "constant_query_worlds": 8,
+  "counts": {
+    "erasure_attempts": 3792,
+    "fixed_contact_fibers": 1493,
+    "legal_world_contacts": 16176,
+    "position_tape_mechanic_strata": 288,
+    "private_world_variants": 4608,
+    "stale_successes": 3376,
+    "successful_attempts": 28560
+  },
+  "legal_by_query": {
+    "0": 4320,
+    "1": 2640,
+    "2": 4608,
+    "3": 4608
+  },
+  "result": "PASS",
+  "scope": "Local sensor, delivery flags, declared price and timing, static public catalog/requests with common sensor evidence.",
+  "source_split": "public calibration"
+}

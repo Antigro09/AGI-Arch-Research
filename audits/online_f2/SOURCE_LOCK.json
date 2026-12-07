@@ -1,0 +1,13 @@
+{
+  ".lake/build/bin/f2online": "ef265bfcfc04a674d332c2b3291de2d85f5b0667cf1b4509084c2c811e379a2c",
+  "audits/online_f2/PROTOCOL.md": "78c87f6a7c4bd44896ed51a955e5f85819bfffcac06f57fa46dddf866806ccba",
+  "audits/online_f2/benchmark.py": "b81949bfdeff704d44ff69e67fc62f9bf54e3d1969c82af7d5fcf25a8c03d0f0",
+  "lake-manifest.json": "73612dda0859d0b9e3264810b45d1f188d348b591fc2624b3030b2892ba0290f",
+  "lakefile.toml": "a5575f56f3ad536e06146fafbcfa1d19ecb118eecad0c0936002ab90b4d991a0",
+  "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
+  "src/F2OnlineMain.lean": "b18f8e367370a5ba04ea76b8cae844274a05397602fd170a8b01dd23315d4811",
+  "src/F2OnlineSketch.lean": "4ad9a4d7f762a6b41214560d44b73f82a0bb15889b5ef3481a54750fd85b4892",
+  "src/F2Upper.lean": "17d463ab04cdc695b192365eff51b0055600643de3d7cf595e82b3e2b1a97591",
+  "src/F2WordCode.lean": "fb8d0f5073e36fa2c3dcd369a8fe7e0688a5c6a46964f1462fb87e9dbd1e76cc",
+  "src/Target.lean": "65643a3d4e829266c39c1459380f94188198048b33cd837bf435f30b01e9b2db"
+}

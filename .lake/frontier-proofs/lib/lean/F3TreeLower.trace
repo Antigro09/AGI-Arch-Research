@@ -1,0 +1,33 @@
+{"synthetic": false,
+ "schemaVersion": "2025-09-10",
+ "outputs":
+ {"o": ["a8e93885f7c2390d.olean"],
+  "m": false,
+  "i": "18c572d271359a34.ilean",
+  "c": "a258dd412433edf8.c"},
+ "log":
+ [{"message":
+   ".> LEAN_PATH=/Users/anthonycavero/Documents/Research/AGI/.lake/frontier-proofs/lib/lean /Users/anthonycavero/.elan/toolchains/leanprover--lean4---v4.34.0/bin/lean /Users/anthonycavero/Documents/Research/AGI/src/F3TreeLower.lean -o /Users/anthonycavero/Documents/Research/AGI/.lake/frontier-proofs/lib/lean/F3TreeLower.olean -i /Users/anthonycavero/Documents/Research/AGI/.lake/frontier-proofs/lib/lean/F3TreeLower.ilean -c /Users/anthonycavero/Documents/Research/AGI/.lake/frontier-proofs/ir/F3TreeLower.c --setup /Users/anthonycavero/Documents/Research/AGI/.lake/frontier-proofs/ir/F3TreeLower.setup.json --json",
+   "level": "trace"}],
+ "inputs":
+ [["deps",
+   [["agiBlueprint/FrontierProofs:extraDep",
+     [["@agiBlueprint:extraDep", "00000000000006bb"]]],
+    ["imports",
+     [["F2WordCode transitive imports (legacy)", "e9da4c7aca4a3234"],
+      ["F2WordCode:importAllArts", "4c6352fb48feea67"]]]]],
+  ["libs",
+   [["import dynlibs", "00000000000006bb"],
+    ["package external libraries", "00000000000006bb"],
+    ["module dynlibs", "00000000000006bb"],
+    ["module plugins", "00000000000006bb"]]],
+  ["Lean 4.34.0, commit 293d5d0c0c3f3dded4688b3ccd6a33939ac5102b",
+   "a1c6c7aa3e9abfe7"],
+  ["/Users/anthonycavero/Documents/Research/AGI/src/F3TreeLower.lean",
+   "16ee2ff33d7c10fb"],
+  ["options", "00000000000006bb"],
+  ["isModule: false", "feefd2a0d3a1847e"],
+  ["Module.name: F3TreeLower", "f6ba0f843bf91e04"],
+  ["Package.id?: (some agiBlueprint)", "594f2645c743b7a8"],
+  ["Module.leanArgs: #[]", "00000000000006bb"]],
+ "depHash": "0ffb54fda40e4c32"}

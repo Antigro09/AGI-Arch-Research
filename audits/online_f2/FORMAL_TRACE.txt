@@ -1,0 +1,77 @@
+$ lake --wfail build
+ℹ [2/26] Replayed Target
+info: src/Target.lean:124:0: 'ArchitectureBlueprint.checkpointed_scoped_online_adaptation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (26 jobs).
+EXIT_CODE 0
+
+$ lake -f lakefile.proofs.toml --wfail build
+ℹ [2/16] Replayed Target
+info: src/Target.lean:124:0: 'ArchitectureBlueprint.checkpointed_scoped_online_adaptation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (16 jobs).
+EXIT_CODE 0
+
+$ grep -rnE \b(sorry|admit)\b src/
+EXIT_CODE 1
+
+import F2Proof
+import F2StreamProof
+#check (FullFrontier.f2NoTargetLeak : FullFrontier.F2NoTargetLeakTarget)
+#print axioms FullFrontier.f2NoTargetLeak
+#check (FullFrontier.f2Achievability : FullFrontier.F2AchievabilityTarget)
+#print axioms FullFrontier.f2Achievability
+#check (FullFrontier.f2LowerBound : FullFrontier.F2LowerBoundTarget)
+#print axioms FullFrontier.f2LowerBound
+#check (FullFrontier.f2FullModel : FullFrontier.F2FullModelTarget)
+#print axioms FullFrontier.f2FullModel
+#check (F2OnlineSketch.causalFold : F2OnlineSketch.CausalFoldTarget)
+#print axioms F2OnlineSketch.causalFold
+#check (F2OnlineSketch.nativeCodec : F2OnlineSketch.NativeCodecTarget)
+#print axioms F2OnlineSketch.nativeCodec
+#check (F2OnlineSketch.continuedLearning : F2OnlineSketch.ContinuedLearningTarget)
+#print axioms F2OnlineSketch.continuedLearning
+#check (F2OnlineSketch.streamingCode : F2OnlineSketch.StreamingCodeTarget)
+#print axioms F2OnlineSketch.streamingCode
+#check (F2OnlineSketch.frontierUpper : F2OnlineSketch.FrontierUpperTarget)
+#print axioms F2OnlineSketch.frontierUpper
+#check (F2OnlineSketch.exactRecovery : F2OnlineSketch.ExactRecoveryTarget)
+#print axioms F2OnlineSketch.exactRecovery
+#check (F2OnlineSketch.reachableWords : F2OnlineSketch.ReachableWordsTarget)
+#print axioms F2OnlineSketch.reachableWords
+#check (F2OnlineSketch.commonGoalCollision : F2OnlineSketch.CommonGoalCollisionTarget)
+#print axioms F2OnlineSketch.commonGoalCollision
+#check (F2OnlineSketch.frontierLower : F2OnlineSketch.FrontierLowerTarget)
+#print axioms F2OnlineSketch.frontierLower
+#check (F2OnlineSketch.onlineSketch : F2OnlineSketch.OnlineSketchTarget)
+#print axioms F2OnlineSketch.onlineSketch
+
+$ lake -f lakefile.proofs.toml env lean -DwarningAsError=true --stdin
+FullFrontier.f2NoTargetLeak : FullFrontier.F2NoTargetLeakTarget
+'FullFrontier.f2NoTargetLeak' depends on axioms: [propext, Quot.sound]
+FullFrontier.f2Achievability : FullFrontier.F2AchievabilityTarget
+'FullFrontier.f2Achievability' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullFrontier.f2LowerBound : FullFrontier.F2LowerBoundTarget
+'FullFrontier.f2LowerBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullFrontier.f2FullModel : FullFrontier.F2FullModelTarget
+'FullFrontier.f2FullModel' depends on axioms: [propext, Classical.choice, Quot.sound]
+F2OnlineSketch.causalFold : F2OnlineSketch.CausalFoldTarget
+'F2OnlineSketch.causalFold' depends on axioms: [propext, Quot.sound]
+F2OnlineSketch.nativeCodec : F2OnlineSketch.NativeCodecTarget
+'F2OnlineSketch.nativeCodec' depends on axioms: [propext, Quot.sound]
+F2OnlineSketch.continuedLearning : F2OnlineSketch.ContinuedLearningTarget
+'F2OnlineSketch.continuedLearning' depends on axioms: [propext, Quot.sound]
+F2OnlineSketch.streamingCode : F2OnlineSketch.StreamingCodeTarget
+'F2OnlineSketch.streamingCode' depends on axioms: [propext, Quot.sound]
+F2OnlineSketch.frontierUpper : F2OnlineSketch.FrontierUpperTarget
+'F2OnlineSketch.frontierUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
+F2OnlineSketch.exactRecovery : F2OnlineSketch.ExactRecoveryTarget
+'F2OnlineSketch.exactRecovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+F2OnlineSketch.reachableWords : F2OnlineSketch.ReachableWordsTarget
+'F2OnlineSketch.reachableWords' depends on axioms: [propext, Classical.choice, Quot.sound]
+F2OnlineSketch.commonGoalCollision : F2OnlineSketch.CommonGoalCollisionTarget
+'F2OnlineSketch.commonGoalCollision' depends on axioms: [propext, Classical.choice, Quot.sound]
+F2OnlineSketch.frontierLower : F2OnlineSketch.FrontierLowerTarget
+'F2OnlineSketch.frontierLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+F2OnlineSketch.onlineSketch : F2OnlineSketch.OnlineSketchTarget
+'F2OnlineSketch.onlineSketch' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT_CODE 0
+PASS F2 (14 named declarations)

@@ -1,0 +1,384 @@
+{
+  "arm_records": {
+    "aligned_static": 4800,
+    "history_aligned": 4800,
+    "history_certified": 4800,
+    "history_no_paid_memory": 4800,
+    "history_support_only": 4800,
+    "motion_joint": 4800
+  },
+  "checks": {
+    "exclusions": 0,
+    "native_certified_tree_risks": 9600
+  },
+  "digests": {
+    "decisions.jsonl.gz": "72118659e8c575cf2d4c6aa3af0adfbb8cd26a198a9f46313a47be93c1c3813c",
+    "summary.json": "b7143b5a8b110fc0d2771476dba112a0e78e86f44259d3e9cb64d7fce3eddfc6",
+    "traces.jsonl.gz": "ef480faf37095aadfe0b6d945bd3ed20dcfaafa650b7513a0e6f89bb2fb095f1",
+    "training.json": "ae37b2b808a9f02f4da4b803e2cba81ce6dba3ff7a0e3e6dfa36d137b408a767"
+  },
+  "means_by_depth": {
+    "compound|aligned_static|0": {
+      "coverage": 0.975,
+      "normalized": 0.029847502316524055,
+      "wrong": 0.05
+    },
+    "compound|aligned_static|1": {
+      "coverage": 0.9625,
+      "normalized": 0.036658424546468026,
+      "wrong": 0.065
+    },
+    "compound|aligned_static|2": {
+      "coverage": 0.9425,
+      "normalized": 0.03427580101058362,
+      "wrong": 0.075
+    },
+    "compound|aligned_static|3": {
+      "coverage": 0.9375,
+      "normalized": 0.04864136189897059,
+      "wrong": 0.1225
+    },
+    "compound|history_aligned|0": {
+      "coverage": 0.975,
+      "normalized": 0.029847502316524055,
+      "wrong": 0.05
+    },
+    "compound|history_aligned|1": {
+      "coverage": 0.9625,
+      "normalized": 0.023909709131448263,
+      "wrong": 0.0325
+    },
+    "compound|history_aligned|2": {
+      "coverage": 0.945,
+      "normalized": 0.01906490212685865,
+      "wrong": 0.035
+    },
+    "compound|history_aligned|3": {
+      "coverage": 0.955,
+      "normalized": 0.028959462638810465,
+      "wrong": 0.045
+    },
+    "compound|history_certified|0": {
+      "coverage": 0.7225,
+      "normalized": 0.13952210108731847,
+      "wrong": 0.505
+    },
+    "compound|history_certified|1": {
+      "coverage": 0.745,
+      "normalized": 0.09171354334071725,
+      "wrong": 0.305
+    },
+    "compound|history_certified|2": {
+      "coverage": 0.695,
+      "normalized": 0.10150258364823582,
+      "wrong": 0.3525
+    },
+    "compound|history_certified|3": {
+      "coverage": 0.6775,
+      "normalized": 0.10995119282891022,
+      "wrong": 0.4025
+    },
+    "compound|history_no_paid_memory|0": {
+      "coverage": 0.975,
+      "normalized": 0.029847502316524055,
+      "wrong": 0.05
+    },
+    "compound|history_no_paid_memory|1": {
+      "coverage": 0.9625,
+      "normalized": 0.024779274348839565,
+      "wrong": 0.0325
+    },
+    "compound|history_no_paid_memory|2": {
+      "coverage": 0.945,
+      "normalized": 0.02040877564464521,
+      "wrong": 0.035
+    },
+    "compound|history_no_paid_memory|3": {
+      "coverage": 0.9525,
+      "normalized": 0.03065485130811218,
+      "wrong": 0.0475
+    },
+    "compound|history_support_only|0": {
+      "coverage": 0.7225,
+      "normalized": 0.13952210108731847,
+      "wrong": 0.505
+    },
+    "compound|history_support_only|1": {
+      "coverage": 0.745,
+      "normalized": 0.09171354334071725,
+      "wrong": 0.305
+    },
+    "compound|history_support_only|2": {
+      "coverage": 0.695,
+      "normalized": 0.10174067888633107,
+      "wrong": 0.355
+    },
+    "compound|history_support_only|3": {
+      "coverage": 0.6775,
+      "normalized": 0.10995119282891022,
+      "wrong": 0.4025
+    },
+    "compound|motion_joint|0": {
+      "coverage": 0.9775,
+      "normalized": 0.03871810273060273,
+      "wrong": 0.075
+    },
+    "compound|motion_joint|1": {
+      "coverage": 0.955,
+      "normalized": 0.02732552176084785,
+      "wrong": 0.0525
+    },
+    "compound|motion_joint|2": {
+      "coverage": 0.945,
+      "normalized": 0.02209355825334086,
+      "wrong": 0.0475
+    },
+    "compound|motion_joint|3": {
+      "coverage": 0.9575,
+      "normalized": 0.0314276773950687,
+      "wrong": 0.0625
+    },
+    "fork|aligned_static|0": {
+      "coverage": 0.9475,
+      "normalized": 0.039526524644945694,
+      "wrong": 0.225
+    },
+    "fork|aligned_static|1": {
+      "coverage": 0.9675,
+      "normalized": 0.044561811726285414,
+      "wrong": 0.195
+    },
+    "fork|aligned_static|2": {
+      "coverage": 0.945,
+      "normalized": 0.031859440267335004,
+      "wrong": 0.2
+    },
+    "fork|aligned_static|3": {
+      "coverage": 0.965,
+      "normalized": 0.033080096073517126,
+      "wrong": 0.1975
+    },
+    "fork|history_aligned|0": {
+      "coverage": 0.9475,
+      "normalized": 0.039526524644945694,
+      "wrong": 0.225
+    },
+    "fork|history_aligned|1": {
+      "coverage": 0.97,
+      "normalized": 0.03747743411559201,
+      "wrong": 0.1675
+    },
+    "fork|history_aligned|2": {
+      "coverage": 0.9575,
+      "normalized": 0.023007101086048455,
+      "wrong": 0.1725
+    },
+    "fork|history_aligned|3": {
+      "coverage": 0.9675,
+      "normalized": 0.023666979949874687,
+      "wrong": 0.145
+    },
+    "fork|history_certified|0": {
+      "coverage": 0.8775,
+      "normalized": 0.13321631730842257,
+      "wrong": 0.5675
+    },
+    "fork|history_certified|1": {
+      "coverage": 0.925,
+      "normalized": 0.11465357522594365,
+      "wrong": 0.4625
+    },
+    "fork|history_certified|2": {
+      "coverage": 0.92,
+      "normalized": 0.10285380116959064,
+      "wrong": 0.4675
+    },
+    "fork|history_certified|3": {
+      "coverage": 0.945,
+      "normalized": 0.089437447786132,
+      "wrong": 0.5
+    },
+    "fork|history_no_paid_memory|0": {
+      "coverage": 0.9475,
+      "normalized": 0.039526524644945694,
+      "wrong": 0.225
+    },
+    "fork|history_no_paid_memory|1": {
+      "coverage": 0.97,
+      "normalized": 0.03771552935368725,
+      "wrong": 0.1675
+    },
+    "fork|history_no_paid_memory|2": {
+      "coverage": 0.955,
+      "normalized": 0.024128654970760235,
+      "wrong": 0.175
+    },
+    "fork|history_no_paid_memory|3": {
+      "coverage": 0.9675,
+      "normalized": 0.023666979949874687,
+      "wrong": 0.145
+    },
+    "fork|history_support_only|0": {
+      "coverage": 0.8775,
+      "normalized": 0.13321631730842257,
+      "wrong": 0.5675
+    },
+    "fork|history_support_only|1": {
+      "coverage": 0.925,
+      "normalized": 0.11493135300372143,
+      "wrong": 0.4625
+    },
+    "fork|history_support_only|2": {
+      "coverage": 0.92,
+      "normalized": 0.10427571192473939,
+      "wrong": 0.4675
+    },
+    "fork|history_support_only|3": {
+      "coverage": 0.945,
+      "normalized": 0.089437447786132,
+      "wrong": 0.5
+    },
+    "fork|motion_joint|0": {
+      "coverage": 0.945,
+      "normalized": 0.04860035505430242,
+      "wrong": 0.3125
+    },
+    "fork|motion_joint|1": {
+      "coverage": 0.9725,
+      "normalized": 0.0392303580922002,
+      "wrong": 0.1925
+    },
+    "fork|motion_joint|2": {
+      "coverage": 0.9575,
+      "normalized": 0.028935686135628927,
+      "wrong": 0.2025
+    },
+    "fork|motion_joint|3": {
+      "coverage": 0.97,
+      "normalized": 0.025812447786131995,
+      "wrong": 0.17
+    },
+    "inspection|aligned_static|0": {
+      "coverage": 0.8425,
+      "normalized": 0.023758817993600603,
+      "wrong": 0.0975
+    },
+    "inspection|aligned_static|1": {
+      "coverage": 0.825,
+      "normalized": 0.03510001646903821,
+      "wrong": 0.1175
+    },
+    "inspection|aligned_static|2": {
+      "coverage": 0.8025,
+      "normalized": 0.03534006211180124,
+      "wrong": 0.105
+    },
+    "inspection|aligned_static|3": {
+      "coverage": 0.84,
+      "normalized": 0.0350799763642155,
+      "wrong": 0.1275
+    },
+    "inspection|history_aligned|0": {
+      "coverage": 0.8425,
+      "normalized": 0.023758817993600603,
+      "wrong": 0.0975
+    },
+    "inspection|history_aligned|1": {
+      "coverage": 0.8475,
+      "normalized": 0.020498891869000564,
+      "wrong": 0.0825
+    },
+    "inspection|history_aligned|2": {
+      "coverage": 0.825,
+      "normalized": 0.018582877810595203,
+      "wrong": 0.065
+    },
+    "inspection|history_aligned|3": {
+      "coverage": 0.87,
+      "normalized": 0.021630543369673804,
+      "wrong": 0.08
+    },
+    "inspection|history_certified|0": {
+      "coverage": 0.365,
+      "normalized": 0.13694500010858707,
+      "wrong": 0.5875
+    },
+    "inspection|history_certified|1": {
+      "coverage": 0.5525,
+      "normalized": 0.09457701157538113,
+      "wrong": 0.3725
+    },
+    "inspection|history_certified|2": {
+      "coverage": 0.57,
+      "normalized": 0.08368622374002808,
+      "wrong": 0.3625
+    },
+    "inspection|history_certified|3": {
+      "coverage": 0.5775,
+      "normalized": 0.10336891405695754,
+      "wrong": 0.41
+    },
+    "inspection|history_no_paid_memory|0": {
+      "coverage": 0.8425,
+      "normalized": 0.023758817993600603,
+      "wrong": 0.0975
+    },
+    "inspection|history_no_paid_memory|1": {
+      "coverage": 0.8475,
+      "normalized": 0.02136845708639187,
+      "wrong": 0.0825
+    },
+    "inspection|history_no_paid_memory|2": {
+      "coverage": 0.8225,
+      "normalized": 0.01989710705960706,
+      "wrong": 0.0675
+    },
+    "inspection|history_no_paid_memory|3": {
+      "coverage": 0.8675,
+      "normalized": 0.023320941920398443,
+      "wrong": 0.0825
+    },
+    "inspection|history_support_only|0": {
+      "coverage": 0.365,
+      "normalized": 0.13694500010858707,
+      "wrong": 0.5875
+    },
+    "inspection|history_support_only|1": {
+      "coverage": 0.55,
+      "normalized": 0.09448643186523621,
+      "wrong": 0.375
+    },
+    "inspection|history_support_only|2": {
+      "coverage": 0.5675,
+      "normalized": 0.08431122374002809,
+      "wrong": 0.365
+    },
+    "inspection|history_support_only|3": {
+      "coverage": 0.5775,
+      "normalized": 0.10357724739029087,
+      "wrong": 0.41
+    },
+    "inspection|motion_joint|0": {
+      "coverage": 0.7475,
+      "normalized": 0.04421665019762846,
+      "wrong": 0.225
+    },
+    "inspection|motion_joint|1": {
+      "coverage": 0.8175,
+      "normalized": 0.023706599378881987,
+      "wrong": 0.11
+    },
+    "inspection|motion_joint|2": {
+      "coverage": 0.82,
+      "normalized": 0.01756464785214785,
+      "wrong": 0.0675
+    },
+    "inspection|motion_joint|3": {
+      "coverage": 0.865,
+      "normalized": 0.022805148112756808,
+      "wrong": 0.0875
+    }
+  },
+  "status": "PASS",
+  "total_records": 28800
+}

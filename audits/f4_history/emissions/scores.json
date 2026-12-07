@@ -1,0 +1,216 @@
+{
+  "counts": {
+    "fallbacks": 0,
+    "native_verified": 4800
+  },
+  "episodes": 1200,
+  "metrics": {
+    "compound": {
+      "aligned_certified": {
+        "checks": 0.268125,
+        "coverage": 0.710625,
+        "normalized": 0.11075758249902272,
+        "spend": 0.546875,
+        "wrong": 0.391875
+      },
+      "aligned_groups": {
+        "checks": 0.159375,
+        "coverage": 0.9575,
+        "normalized": 0.033470609327266934,
+        "spend": 0.334375,
+        "wrong": 0.07
+      },
+      "always": {
+        "checks": 0.894375,
+        "coverage": 0.69625,
+        "normalized": 0.1823278348915577,
+        "spend": 1.505,
+        "wrong": 0.493125
+      },
+      "independent": {
+        "checks": 0.133125,
+        "coverage": 0.959375,
+        "normalized": 0.06600128282044043,
+        "spend": 0.26875,
+        "wrong": 0.120625
+      },
+      "joint": {
+        "checks": 0.196875,
+        "coverage": 0.9525,
+        "normalized": 0.040650252148214105,
+        "spend": 0.385,
+        "wrong": 0.08875
+      },
+      "native": {
+        "checks": 0.285625,
+        "coverage": 0.569375,
+        "normalized": 0.15122202607175433,
+        "spend": 0.55625,
+        "wrong": 0.559375
+      },
+      "passive": {
+        "checks": 0.0,
+        "coverage": 0.346875,
+        "normalized": 0.19588347788986377,
+        "spend": 0.0,
+        "wrong": 0.788125
+      },
+      "pooled": {
+        "checks": 0.210625,
+        "coverage": 0.958125,
+        "normalized": 0.06412181464368964,
+        "spend": 0.453125,
+        "wrong": 0.11125
+      },
+      "single": {
+        "checks": 0.115,
+        "coverage": 0.895,
+        "normalized": 0.09260477149661932,
+        "spend": 0.21375,
+        "wrong": 0.37375
+      }
+    },
+    "fork": {
+      "aligned_certified": {
+        "checks": 0.215625,
+        "coverage": 0.916875,
+        "normalized": 0.11004028537252221,
+        "spend": 0.416875,
+        "wrong": 0.499375
+      },
+      "aligned_groups": {
+        "checks": 0.06125,
+        "coverage": 0.958125,
+        "normalized": 0.03644482655502392,
+        "spend": 0.11875,
+        "wrong": 0.21125
+      },
+      "always": {
+        "checks": 0.8625,
+        "coverage": 0.90375,
+        "normalized": 0.1751497143922058,
+        "spend": 1.5475,
+        "wrong": 0.5025
+      },
+      "independent": {
+        "checks": 0.02,
+        "coverage": 0.961875,
+        "normalized": 0.09223839293969442,
+        "spend": 0.03375,
+        "wrong": 0.331875
+      },
+      "joint": {
+        "checks": 0.0825,
+        "coverage": 0.95625,
+        "normalized": 0.048922332903239656,
+        "spend": 0.144375,
+        "wrong": 0.3075
+      },
+      "native": {
+        "checks": 0.18625,
+        "coverage": 0.88375,
+        "normalized": 0.14062314166097062,
+        "spend": 0.3125,
+        "wrong": 0.611875
+      },
+      "passive": {
+        "checks": 0.0,
+        "coverage": 0.863125,
+        "normalized": 0.15922301492367283,
+        "spend": 0.0,
+        "wrong": 0.726875
+      },
+      "pooled": {
+        "checks": 0.064375,
+        "coverage": 0.953125,
+        "normalized": 0.06839363426269891,
+        "spend": 0.12125,
+        "wrong": 0.39
+      },
+      "single": {
+        "checks": 0.1375,
+        "coverage": 0.925,
+        "normalized": 0.09047950843016632,
+        "spend": 0.2625,
+        "wrong": 0.47875
+      }
+    },
+    "inspection": {
+      "aligned_certified": {
+        "checks": 0.246875,
+        "coverage": 0.516875,
+        "normalized": 0.10454012070357178,
+        "spend": 0.51625,
+        "wrong": 0.4325
+      },
+      "aligned_groups": {
+        "checks": 0.106875,
+        "coverage": 0.8325,
+        "normalized": 0.029435199447291838,
+        "spend": 0.23375,
+        "wrong": 0.10625
+      },
+      "always": {
+        "checks": 0.900625,
+        "coverage": 0.385,
+        "normalized": 0.17744000623470732,
+        "spend": 1.555625,
+        "wrong": 0.563125
+      },
+      "independent": {
+        "checks": 0.0675,
+        "coverage": 0.8375,
+        "normalized": 0.06052253439495287,
+        "spend": 0.144375,
+        "wrong": 0.183125
+      },
+      "joint": {
+        "checks": 0.116875,
+        "coverage": 0.766875,
+        "normalized": 0.04172563935159044,
+        "spend": 0.24125,
+        "wrong": 0.181875
+      },
+      "native": {
+        "checks": 0.2175,
+        "coverage": 0.313125,
+        "normalized": 0.13761985215871086,
+        "spend": 0.42625,
+        "wrong": 0.631875
+      },
+      "passive": {
+        "checks": 0.0,
+        "coverage": 0.13625,
+        "normalized": 0.15796332105394606,
+        "spend": 0.0,
+        "wrong": 0.781875
+      },
+      "pooled": {
+        "checks": 0.1675,
+        "coverage": 0.8025,
+        "normalized": 0.052949491133866135,
+        "spend": 0.34875,
+        "wrong": 0.195
+      },
+      "single": {
+        "checks": 0.37125,
+        "coverage": 0.51875,
+        "normalized": 0.13416894274204058,
+        "spend": 0.78125,
+        "wrong": 0.515
+      }
+    }
+  },
+  "policy_decisions": 14400,
+  "source_hashes": {
+    ".lake/f4tree/bin/f4tree": "14d7fc49f4e9c4c59f6cad3cc666e723473a53045cb8ac47f9d979ee707a5e58",
+    "audits/f4_amend/contender.py": "b7ca0826b9ba274f799eaaea6fdf89c2c1b7aadc9c355ad40a811e3c917a9e77",
+    "audits/f4_history/emissions/evaluate.py": "391b24fe02fe24b8133fd49dd04c4128b8ceef2617d6599d3c3765c9fe065094",
+    "audits/f4_history/emissions/fit.json": "fb47bba0fc22cfd315a86d9ae6fa4e6565a41e5d1b8a8085110cbb5bd3d015c8",
+    "audits/f4_history/emissions/fit.py": "7435f7088438e1624e32d9610c24486ba162ad8f9f2f91a04173f8199279170a",
+    "audits/f4_history/method/history.py": "7bb8008e9101e9b21e1fa94bc12c7ff596a6dea8b382af62f1a8669dc2e0b1c4",
+    "audits/full_f4/d2/CONTROL_FIT.json": "89f965b88222b6281eedcd8282eb0274e97763a7cb3320f443364d0c75deba37",
+    "audits/full_f4/d2/official/decisions.jsonl.gz": "72118659e8c575cf2d4c6aa3af0adfbb8cd26a198a9f46313a47be93c1c3813c"
+  },
+  "status": "DEVELOPMENT"
+}

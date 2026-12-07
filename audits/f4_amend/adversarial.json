@@ -1,0 +1,2306 @@
+{
+  "executable_sha256": "14d7fc49f4e9c4c59f6cad3cc666e723473a53045cb8ac47f9d979ee707a5e58",
+  "malformed_public_models": [
+    {
+      "case": "invalid_world_count",
+      "exit_code": 1,
+      "no_executable_returned": true,
+      "stderr": "uncaught exception: invalid world/action dimensions"
+    },
+    {
+      "case": "missing_required_public_field",
+      "exit_code": 1,
+      "no_executable_returned": true,
+      "stderr": "uncaught exception: F4TreeMain.Request.prices: expected JSON array, got 'null'"
+    },
+    {
+      "case": "private_field_on_public_request",
+      "exit_code": 1,
+      "no_executable_returned": true,
+      "stderr": "uncaught exception: unknown public request field"
+    },
+    {
+      "case": "reply_outside_alphabet",
+      "exit_code": 1,
+      "no_executable_returned": true,
+      "stderr": "uncaught exception: invalid public hypotheses"
+    }
+  ],
+  "repeated_after_success": "first-success obligation is discharged; enumeration permits later paid erasures",
+  "scopes": "Native checked and rendered every program; Python executed returned trees on explicit independent tapes. Malformed public models ran in isolated processes.",
+  "selected_tree_channel_replays": [
+    {
+      "accepted_tree_case": "exact_budget_last_attempt",
+      "action": 1,
+      "attempts": 2,
+      "case": "exact_full_retry",
+      "contract": true,
+      "payloads": [
+        1,
+        1
+      ],
+      "regret": 0,
+      "spend": 2,
+      "tapes": [
+        [
+          false,
+          true
+        ],
+        [
+          false,
+          true
+        ]
+      ],
+      "trace": [
+        [
+          0,
+          0,
+          false,
+          null
+        ],
+        [
+          0,
+          1,
+          true,
+          1
+        ]
+      ],
+      "world": 1
+    },
+    {
+      "accepted_tree_case": "exact_budget_last_attempt",
+      "action": 0,
+      "attempts": 1,
+      "case": "corrupted_purchased_reply",
+      "contract": false,
+      "payloads": [
+        0,
+        1
+      ],
+      "regret": 10,
+      "spend": 1,
+      "tapes": [
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ]
+      ],
+      "trace": [
+        [
+          0,
+          0,
+          true,
+          0
+        ]
+      ],
+      "world": 1
+    },
+    {
+      "accepted_tree_case": "exact_budget_last_attempt",
+      "action": 1,
+      "attempts": 1,
+      "case": "corrupted_unpurchased_reply",
+      "contract": false,
+      "payloads": [
+        1,
+        0
+      ],
+      "regret": 0,
+      "spend": 1,
+      "tapes": [
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ]
+      ],
+      "trace": [
+        [
+          0,
+          0,
+          true,
+          1
+        ]
+      ],
+      "world": 1
+    },
+    {
+      "accepted_tree_case": "exact_budget_last_attempt",
+      "action": 0,
+      "attempts": 2,
+      "case": "all_explicit_erased",
+      "contract": false,
+      "payloads": [
+        1,
+        1
+      ],
+      "regret": 10,
+      "spend": 2,
+      "tapes": [
+        [
+          false,
+          false
+        ],
+        [
+          true,
+          true
+        ]
+      ],
+      "trace": [
+        [
+          0,
+          0,
+          false,
+          null
+        ],
+        [
+          0,
+          1,
+          false,
+          null
+        ]
+      ],
+      "world": 1
+    },
+    {
+      "accepted_tree_case": "exact_budget_last_attempt",
+      "action": 0,
+      "attempts": 0,
+      "case": "empty_tape",
+      "contract": false,
+      "payloads": [
+        1,
+        1
+      ],
+      "regret": 10,
+      "spend": 0,
+      "tapes": [
+        [],
+        [
+          true,
+          true
+        ]
+      ],
+      "trace": [
+        [
+          0,
+          0,
+          null,
+          null
+        ],
+        [
+          0,
+          1,
+          null,
+          null
+        ]
+      ],
+      "world": 1
+    },
+    {
+      "accepted_tree_case": "exact_budget_last_attempt",
+      "action": 0,
+      "attempts": 1,
+      "case": "one_explicit_erasure_then_empty",
+      "contract": false,
+      "payloads": [
+        1,
+        1
+      ],
+      "regret": 10,
+      "spend": 1,
+      "tapes": [
+        [
+          false
+        ],
+        [
+          true,
+          true
+        ]
+      ],
+      "trace": [
+        [
+          0,
+          0,
+          false,
+          null
+        ],
+        [
+          0,
+          1,
+          null,
+          null
+        ]
+      ],
+      "world": 1
+    },
+    {
+      "accepted_tree_case": "certified_switch_after_success_or_erasure",
+      "action": 4,
+      "attempts": 2,
+      "case": "switch_after_delivered",
+      "contract": true,
+      "payloads": [
+        1,
+        1
+      ],
+      "regret": 0,
+      "spend": 0,
+      "tapes": [
+        [
+          true,
+          false
+        ],
+        [
+          true,
+          false
+        ]
+      ],
+      "trace": [
+        [
+          0,
+          0,
+          true,
+          1
+        ],
+        [
+          1,
+          0,
+          true,
+          1
+        ]
+      ],
+      "world": 3
+    },
+    {
+      "accepted_tree_case": "certified_switch_after_success_or_erasure",
+      "action": 3,
+      "attempts": 2,
+      "case": "switch_after_erased",
+      "contract": true,
+      "payloads": [
+        1,
+        1
+      ],
+      "regret": 8,
+      "spend": 0,
+      "tapes": [
+        [
+          false,
+          true
+        ],
+        [
+          true,
+          false
+        ]
+      ],
+      "trace": [
+        [
+          0,
+          0,
+          false,
+          null
+        ],
+        [
+          1,
+          0,
+          true,
+          1
+        ]
+      ],
+      "world": 3
+    },
+    {
+      "accepted_tree_case": "certified_switch_after_success_or_erasure",
+      "action": 0,
+      "attempts": 2,
+      "case": "separate_erased_contacts",
+      "contract": true,
+      "payloads": [
+        1,
+        1
+      ],
+      "regret": 8,
+      "spend": 0,
+      "tapes": [
+        [
+          false,
+          true
+        ],
+        [
+          false,
+          true
+        ]
+      ],
+      "trace": [
+        [
+          0,
+          0,
+          false,
+          null
+        ],
+        [
+          1,
+          0,
+          false,
+          null
+        ]
+      ],
+      "world": 3
+    }
+  ],
+  "source_sha256": "c8aa687a24604b63607bfe1d4d2a0016446c6b3c73bc8bd32875eae7c48ce4ec",
+  "status": "PASS",
+  "wire_cases": [
+    {
+      "arbitrary_payload_and_short_tape_resource_combinations": 392,
+      "case": "exact_budget_last_attempt",
+      "correct_fallback_or_accept": true,
+      "enumerated_selected_risk": 2,
+      "fair_world_tape_combinations": 18,
+      "native": {
+        "accepted": true,
+        "candidates": [
+          0,
+          1
+        ],
+        "certificate": 2,
+        "passive": 10,
+        "plan": {
+          "ask": 0,
+          "erased": {
+            "ask": 0,
+            "erased": {
+              "act": 0
+            },
+            "replies": [
+              {
+                "act": 0
+              },
+              {
+                "act": 1
+              }
+            ]
+          },
+          "replies": [
+            {
+              "act": 0
+            },
+            {
+              "act": 1
+            }
+          ]
+        },
+        "treeRisk": 2
+      },
+      "request": {
+        "budget": 2,
+        "cap": 0,
+        "erase": 1,
+        "expected": [
+          [
+            0
+          ],
+          [
+            1
+          ]
+        ],
+        "groups": [
+          [
+            [
+              0,
+              null
+            ]
+          ]
+        ],
+        "legal": [
+          0,
+          1
+        ],
+        "losses": [
+          [
+            0,
+            10
+          ],
+          [
+            10,
+            0
+          ]
+        ],
+        "plan": {
+          "ask": 0,
+          "erased": {
+            "ask": 0,
+            "erased": {
+              "act": 0
+            },
+            "replies": [
+              {
+                "act": 0
+              },
+              {
+                "act": 1
+              }
+            ]
+          },
+          "replies": [
+            {
+              "act": 0
+            },
+            {
+              "act": 1
+            }
+          ]
+        },
+        "prices": [
+          1,
+          1
+        ],
+        "replies": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "replyCount": 1
+      }
+    },
+    {
+      "arbitrary_payload_and_short_tape_resource_combinations": 392,
+      "case": "zero_attempt_passive",
+      "correct_fallback_or_accept": true,
+      "enumerated_selected_risk": 10,
+      "fair_world_tape_combinations": 18,
+      "native": {
+        "accepted": true,
+        "candidates": [
+          0,
+          1
+        ],
+        "certificate": 10,
+        "passive": 10,
+        "plan": {
+          "act": 0
+        },
+        "treeRisk": 10
+      },
+      "request": {
+        "budget": 0,
+        "cap": 0,
+        "erase": 1,
+        "expected": [
+          [
+            0
+          ],
+          [
+            1
+          ]
+        ],
+        "groups": [
+          [
+            [
+              0,
+              null
+            ]
+          ]
+        ],
+        "legal": [
+          0,
+          1
+        ],
+        "losses": [
+          [
+            0,
+            10
+          ],
+          [
+            10,
+            0
+          ]
+        ],
+        "plan": {
+          "act": 0
+        },
+        "prices": [
+          1,
+          1
+        ],
+        "replies": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "replyCount": 1
+      }
+    },
+    {
+      "arbitrary_payload_and_short_tape_resource_combinations": 72,
+      "case": "zero_erasure_first_attempt",
+      "correct_fallback_or_accept": true,
+      "enumerated_selected_risk": 1,
+      "fair_world_tape_combinations": 2,
+      "native": {
+        "accepted": true,
+        "candidates": [
+          0,
+          1
+        ],
+        "certificate": 1,
+        "passive": 10,
+        "plan": {
+          "ask": 0,
+          "erased": {
+            "act": 0
+          },
+          "replies": [
+            {
+              "act": 0
+            },
+            {
+              "act": 1
+            }
+          ]
+        },
+        "treeRisk": 1
+      },
+      "request": {
+        "budget": 1,
+        "cap": 0,
+        "erase": 0,
+        "expected": [
+          [
+            0
+          ],
+          [
+            1
+          ]
+        ],
+        "groups": [
+          [
+            [
+              0,
+              null
+            ]
+          ]
+        ],
+        "legal": [
+          0,
+          1
+        ],
+        "losses": [
+          [
+            0,
+            10
+          ],
+          [
+            10,
+            0
+          ]
+        ],
+        "plan": {
+          "ask": 0,
+          "erased": {
+            "act": 0
+          },
+          "replies": [
+            {
+              "act": 0
+            },
+            {
+              "act": 1
+            }
+          ]
+        },
+        "prices": [
+          1,
+          1
+        ],
+        "replies": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "replyCount": 1
+      }
+    },
+    {
+      "arbitrary_payload_and_short_tape_resource_combinations": 392,
+      "case": "malformed_missing_key",
+      "correct_fallback_or_accept": true,
+      "enumerated_selected_risk": 2,
+      "fair_world_tape_combinations": 18,
+      "native": {
+        "accepted": false,
+        "candidates": [
+          0,
+          1
+        ],
+        "certificate": 2,
+        "passive": 10,
+        "plan": {
+          "ask": 0,
+          "erased": {
+            "ask": 0,
+            "erased": {
+              "act": 0
+            },
+            "replies": [
+              {
+                "act": 0
+              },
+              {
+                "act": 1
+              }
+            ]
+          },
+          "replies": [
+            {
+              "act": 0
+            },
+            {
+              "act": 1
+            }
+          ]
+        },
+        "treeRisk": null
+      },
+      "request": {
+        "budget": 2,
+        "cap": 0,
+        "erase": 1,
+        "expected": [
+          [
+            0
+          ],
+          [
+            1
+          ]
+        ],
+        "groups": [
+          [
+            [
+              0,
+              null
+            ]
+          ]
+        ],
+        "legal": [
+          0,
+          1
+        ],
+        "losses": [
+          [
+            0,
+            10
+          ],
+          [
+            10,
+            0
+          ]
+        ],
+        "plan": {
+          "ask": 0,
+          "replies": [
+            {
+              "act": 0
+            },
+            {
+              "act": 1
+            }
+          ]
+        },
+        "prices": [
+          1,
+          1
+        ],
+        "replies": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "replyCount": 1
+      }
+    },
+    {
+      "arbitrary_payload_and_short_tape_resource_combinations": 392,
+      "case": "malformed_wrong_arity",
+      "correct_fallback_or_accept": true,
+      "enumerated_selected_risk": 2,
+      "fair_world_tape_combinations": 18,
+      "native": {
+        "accepted": false,
+        "candidates": [
+          0,
+          1
+        ],
+        "certificate": 2,
+        "passive": 10,
+        "plan": {
+          "ask": 0,
+          "erased": {
+            "ask": 0,
+            "erased": {
+              "act": 0
+            },
+            "replies": [
+              {
+                "act": 0
+              },
+              {
+                "act": 1
+              }
+            ]
+          },
+          "replies": [
+            {
+              "act": 0
+            },
+            {
+              "act": 1
+            }
+          ]
+        },
+        "treeRisk": null
+      },
+      "request": {
+        "budget": 2,
+        "cap": 0,
+        "erase": 1,
+        "expected": [
+          [
+            0
+          ],
+          [
+            1
+          ]
+        ],
+        "groups": [
+          [
+            [
+              0,
+              null
+            ]
+          ]
+        ],
+        "legal": [
+          0,
+          1
+        ],
+        "losses": [
+          [
+            0,
+            10
+          ],
+          [
+            10,
+            0
+          ]
+        ],
+        "plan": {
+          "ask": 0,
+          "erased": {
+            "act": 0
+          },
+          "replies": [
+            {
+              "act": 0
+            }
+          ]
+        },
+        "prices": [
+          1,
+          1
+        ],
+        "replies": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "replyCount": 1
+      }
+    },
+    {
+      "arbitrary_payload_and_short_tape_resource_combinations": 392,
+      "case": "malformed_leaf_extra_key",
+      "correct_fallback_or_accept": true,
+      "enumerated_selected_risk": 2,
+      "fair_world_tape_combinations": 18,
+      "native": {
+        "accepted": false,
+        "candidates": [
+          0,
+          1
+        ],
+        "certificate": 2,
+        "passive": 10,
+        "plan": {
+          "ask": 0,
+          "erased": {
+            "ask": 0,
+            "erased": {
+              "act": 0
+            },
+            "replies": [
+              {
+                "act": 0
+              },
+              {
+                "act": 1
+              }
+            ]
+          },
+          "replies": [
+            {
+              "act": 0
+            },
+            {
+              "act": 1
+            }
+          ]
+        },
+        "treeRisk": null
+      },
+      "request": {
+        "budget": 2,
+        "cap": 0,
+        "erase": 1,
+        "expected": [
+          [
+            0
+          ],
+          [
+            1
+          ]
+        ],
+        "groups": [
+          [
+            [
+              0,
+              null
+            ]
+          ]
+        ],
+        "legal": [
+          0,
+          1
+        ],
+        "losses": [
+          [
+            0,
+            10
+          ],
+          [
+            10,
+            0
+          ]
+        ],
+        "plan": {
+          "act": 0,
+          "ask": 0
+        },
+        "prices": [
+          1,
+          1
+        ],
+        "replies": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "replyCount": 1
+      }
+    },
+    {
+      "arbitrary_payload_and_short_tape_resource_combinations": 392,
+      "case": "malformed_non_integer_action",
+      "correct_fallback_or_accept": true,
+      "enumerated_selected_risk": 2,
+      "fair_world_tape_combinations": 18,
+      "native": {
+        "accepted": false,
+        "candidates": [
+          0,
+          1
+        ],
+        "certificate": 2,
+        "passive": 10,
+        "plan": {
+          "ask": 0,
+          "erased": {
+            "ask": 0,
+            "erased": {
+              "act": 0
+            },
+            "replies": [
+              {
+                "act": 0
+              },
+              {
+                "act": 1
+              }
+            ]
+          },
+          "replies": [
+            {
+              "act": 0
+            },
+            {
+              "act": 1
+            }
+          ]
+        },
+        "treeRisk": null
+      },
+      "request": {
+        "budget": 2,
+        "cap": 0,
+        "erase": 1,
+        "expected": [
+          [
+            0
+          ],
+          [
+            1
+          ]
+        ],
+        "groups": [
+          [
+            [
+              0,
+              null
+            ]
+          ]
+        ],
+        "legal": [
+          0,
+          1
+        ],
+        "losses": [
+          [
+            0,
+            10
+          ],
+          [
+            10,
+            0
+          ]
+        ],
+        "plan": {
+          "act": "0"
+        },
+        "prices": [
+          1,
+          1
+        ],
+        "replies": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "replyCount": 1
+      }
+    },
+    {
+      "arbitrary_payload_and_short_tape_resource_combinations": 392,
+      "case": "illegal_action",
+      "correct_fallback_or_accept": true,
+      "enumerated_selected_risk": 2,
+      "fair_world_tape_combinations": 18,
+      "native": {
+        "accepted": false,
+        "candidates": [
+          0,
+          1
+        ],
+        "certificate": 2,
+        "passive": 10,
+        "plan": {
+          "ask": 0,
+          "erased": {
+            "ask": 0,
+            "erased": {
+              "act": 0
+            },
+            "replies": [
+              {
+                "act": 0
+              },
+              {
+                "act": 1
+              }
+            ]
+          },
+          "replies": [
+            {
+              "act": 0
+            },
+            {
+              "act": 1
+            }
+          ]
+        },
+        "treeRisk": null
+      },
+      "request": {
+        "budget": 2,
+        "cap": 0,
+        "erase": 1,
+        "expected": [
+          [
+            0
+          ],
+          [
+            1
+          ]
+        ],
+        "groups": [
+          [
+            [
+              0,
+              null
+            ]
+          ]
+        ],
+        "legal": [
+          0,
+          1
+        ],
+        "losses": [
+          [
+            0,
+            10
+          ],
+          [
+            10,
+            0
+          ]
+        ],
+        "plan": {
+          "act": 2
+        },
+        "prices": [
+          1,
+          1
+        ],
+        "replies": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "replyCount": 1
+      }
+    },
+    {
+      "arbitrary_payload_and_short_tape_resource_combinations": 392,
+      "case": "query_id_outside_catalog",
+      "correct_fallback_or_accept": true,
+      "enumerated_selected_risk": 2,
+      "fair_world_tape_combinations": 18,
+      "native": {
+        "accepted": false,
+        "candidates": [
+          0,
+          1
+        ],
+        "certificate": 2,
+        "passive": 10,
+        "plan": {
+          "ask": 0,
+          "erased": {
+            "ask": 0,
+            "erased": {
+              "act": 0
+            },
+            "replies": [
+              {
+                "act": 0
+              },
+              {
+                "act": 1
+              }
+            ]
+          },
+          "replies": [
+            {
+              "act": 0
+            },
+            {
+              "act": 1
+            }
+          ]
+        },
+        "treeRisk": null
+      },
+      "request": {
+        "budget": 2,
+        "cap": 0,
+        "erase": 1,
+        "expected": [
+          [
+            0
+          ],
+          [
+            1
+          ]
+        ],
+        "groups": [
+          [
+            [
+              0,
+              null
+            ]
+          ]
+        ],
+        "legal": [
+          0,
+          1
+        ],
+        "losses": [
+          [
+            0,
+            10
+          ],
+          [
+            10,
+            0
+          ]
+        ],
+        "plan": {
+          "ask": 2,
+          "erased": {
+            "act": 0
+          },
+          "replies": [
+            {
+              "act": 0
+            },
+            {
+              "act": 1
+            }
+          ]
+        },
+        "prices": [
+          1,
+          1
+        ],
+        "replies": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "replyCount": 1
+      }
+    },
+    {
+      "arbitrary_payload_and_short_tape_resource_combinations": 392,
+      "case": "too_many_attempts_on_erasure_only_branch",
+      "correct_fallback_or_accept": true,
+      "enumerated_selected_risk": 2,
+      "fair_world_tape_combinations": 18,
+      "native": {
+        "accepted": false,
+        "candidates": [
+          0,
+          1
+        ],
+        "certificate": 2,
+        "passive": 10,
+        "plan": {
+          "ask": 0,
+          "erased": {
+            "ask": 0,
+            "erased": {
+              "act": 0
+            },
+            "replies": [
+              {
+                "act": 0
+              },
+              {
+                "act": 1
+              }
+            ]
+          },
+          "replies": [
+            {
+              "act": 0
+            },
+            {
+              "act": 1
+            }
+          ]
+        },
+        "treeRisk": null
+      },
+      "request": {
+        "budget": 2,
+        "cap": 0,
+        "erase": 1,
+        "expected": [
+          [
+            0
+          ],
+          [
+            1
+          ]
+        ],
+        "groups": [
+          [
+            [
+              0,
+              null
+            ]
+          ]
+        ],
+        "legal": [
+          0,
+          1
+        ],
+        "losses": [
+          [
+            0,
+            10
+          ],
+          [
+            10,
+            0
+          ]
+        ],
+        "plan": {
+          "ask": 0,
+          "erased": {
+            "ask": 0,
+            "erased": {
+              "ask": 0,
+              "erased": {
+                "act": 0
+              },
+              "replies": [
+                {
+                  "act": 0
+                },
+                {
+                  "act": 1
+                }
+              ]
+            },
+            "replies": [
+              {
+                "act": 0
+              },
+              {
+                "act": 1
+              }
+            ]
+          },
+          "replies": [
+            {
+              "act": 0
+            },
+            {
+              "act": 1
+            }
+          ]
+        },
+        "prices": [
+          1,
+          1
+        ],
+        "replies": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "replyCount": 1
+      }
+    },
+    {
+      "arbitrary_payload_and_short_tape_resource_combinations": 392,
+      "case": "overbudget_only_on_impossible_reply",
+      "correct_fallback_or_accept": true,
+      "enumerated_selected_risk": 0,
+      "fair_world_tape_combinations": 9,
+      "native": {
+        "accepted": false,
+        "candidates": [
+          0
+        ],
+        "certificate": 0,
+        "passive": 0,
+        "plan": {
+          "act": 0
+        },
+        "treeRisk": 1
+      },
+      "request": {
+        "budget": 1,
+        "cap": 0,
+        "erase": 1,
+        "expected": [
+          [
+            0
+          ],
+          [
+            1
+          ]
+        ],
+        "groups": [
+          [
+            [
+              0,
+              0
+            ]
+          ]
+        ],
+        "legal": [
+          0,
+          1
+        ],
+        "losses": [
+          [
+            0,
+            10
+          ],
+          [
+            10,
+            0
+          ]
+        ],
+        "plan": {
+          "ask": 0,
+          "erased": {
+            "act": 0
+          },
+          "replies": [
+            {
+              "act": 0
+            },
+            {
+              "ask": 1,
+              "erased": {
+                "act": 0
+              },
+              "replies": [
+                {
+                  "act": 0
+                },
+                {
+                  "act": 1
+                }
+              ]
+            }
+          ]
+        },
+        "prices": [
+          1,
+          1
+        ],
+        "replies": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "replyCount": 1
+      }
+    },
+    {
+      "arbitrary_payload_and_short_tape_resource_combinations": 392,
+      "case": "valid_id_outside_legal_menu",
+      "correct_fallback_or_accept": true,
+      "enumerated_selected_risk": 2,
+      "fair_world_tape_combinations": 24,
+      "native": {
+        "accepted": false,
+        "candidates": [
+          0,
+          1
+        ],
+        "certificate": 2,
+        "passive": 10,
+        "plan": {
+          "ask": 0,
+          "erased": {
+            "ask": 0,
+            "erased": {
+              "act": 0
+            },
+            "replies": [
+              {
+                "act": 0
+              },
+              {
+                "act": 1
+              }
+            ]
+          },
+          "replies": [
+            {
+              "act": 0
+            },
+            {
+              "act": 1
+            }
+          ]
+        },
+        "treeRisk": 11
+      },
+      "request": {
+        "budget": 2,
+        "cap": 0,
+        "erase": 1,
+        "expected": [
+          [
+            0
+          ],
+          [
+            1
+          ]
+        ],
+        "groups": [
+          [
+            [
+              0,
+              null
+            ]
+          ]
+        ],
+        "legal": [
+          0
+        ],
+        "losses": [
+          [
+            0,
+            10
+          ],
+          [
+            10,
+            0
+          ]
+        ],
+        "plan": {
+          "ask": 1,
+          "erased": {
+            "act": 0
+          },
+          "replies": [
+            {
+              "act": 0
+            },
+            {
+              "act": 1
+            }
+          ]
+        },
+        "prices": [
+          1,
+          1
+        ],
+        "replies": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "replyCount": 1
+      }
+    },
+    {
+      "arbitrary_payload_and_short_tape_resource_combinations": 392,
+      "case": "illegal_zero_cost_query_even_when_risk_within_bound",
+      "correct_fallback_or_accept": true,
+      "enumerated_selected_risk": 2,
+      "fair_world_tape_combinations": 24,
+      "native": {
+        "accepted": false,
+        "candidates": [
+          0,
+          1
+        ],
+        "certificate": 2,
+        "passive": 10,
+        "plan": {
+          "ask": 0,
+          "erased": {
+            "ask": 0,
+            "erased": {
+              "act": 0
+            },
+            "replies": [
+              {
+                "act": 0
+              },
+              {
+                "act": 1
+              }
+            ]
+          },
+          "replies": [
+            {
+              "act": 0
+            },
+            {
+              "act": 1
+            }
+          ]
+        },
+        "treeRisk": 0
+      },
+      "request": {
+        "budget": 2,
+        "cap": 0,
+        "erase": 1,
+        "expected": [
+          [
+            0
+          ],
+          [
+            1
+          ]
+        ],
+        "groups": [
+          [
+            [
+              0,
+              null
+            ]
+          ]
+        ],
+        "legal": [
+          0
+        ],
+        "losses": [
+          [
+            0,
+            10
+          ],
+          [
+            10,
+            0
+          ]
+        ],
+        "plan": {
+          "ask": 1,
+          "erased": {
+            "ask": 1,
+            "erased": {
+              "act": 0
+            },
+            "replies": [
+              {
+                "act": 0
+              },
+              {
+                "act": 1
+              }
+            ]
+          },
+          "replies": [
+            {
+              "act": 0
+            },
+            {
+              "act": 1
+            }
+          ]
+        },
+        "prices": [
+          1,
+          0
+        ],
+        "replies": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "replyCount": 1
+      }
+    },
+    {
+      "arbitrary_payload_and_short_tape_resource_combinations": 392,
+      "case": "wellformed_but_immediate_action_exceeds_certificate",
+      "correct_fallback_or_accept": true,
+      "enumerated_selected_risk": 2,
+      "fair_world_tape_combinations": 18,
+      "native": {
+        "accepted": false,
+        "candidates": [
+          0,
+          1
+        ],
+        "certificate": 2,
+        "passive": 10,
+        "plan": {
+          "ask": 0,
+          "erased": {
+            "ask": 0,
+            "erased": {
+              "act": 0
+            },
+            "replies": [
+              {
+                "act": 0
+              },
+              {
+                "act": 1
+              }
+            ]
+          },
+          "replies": [
+            {
+              "act": 0
+            },
+            {
+              "act": 1
+            }
+          ]
+        },
+        "treeRisk": 10
+      },
+      "request": {
+        "budget": 2,
+        "cap": 0,
+        "erase": 1,
+        "expected": [
+          [
+            0
+          ],
+          [
+            1
+          ]
+        ],
+        "groups": [
+          [
+            [
+              0,
+              null
+            ]
+          ]
+        ],
+        "legal": [
+          0,
+          1
+        ],
+        "losses": [
+          [
+            0,
+            10
+          ],
+          [
+            10,
+            0
+          ]
+        ],
+        "plan": {
+          "act": 0
+        },
+        "prices": [
+          1,
+          1
+        ],
+        "replies": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "replyCount": 1
+      }
+    },
+    {
+      "arbitrary_payload_and_short_tape_resource_combinations": 392,
+      "case": "two_unanswered_queries_may_both_erase",
+      "correct_fallback_or_accept": true,
+      "enumerated_selected_risk": 2,
+      "fair_world_tape_combinations": 18,
+      "native": {
+        "accepted": false,
+        "candidates": [
+          0,
+          1
+        ],
+        "certificate": 2,
+        "passive": 10,
+        "plan": {
+          "ask": 0,
+          "erased": {
+            "ask": 0,
+            "erased": {
+              "act": 0
+            },
+            "replies": [
+              {
+                "act": 0
+              },
+              {
+                "act": 1
+              }
+            ]
+          },
+          "replies": [
+            {
+              "act": 0
+            },
+            {
+              "act": 1
+            }
+          ]
+        },
+        "treeRisk": 12
+      },
+      "request": {
+        "budget": 2,
+        "cap": 0,
+        "erase": 1,
+        "expected": [
+          [
+            0
+          ],
+          [
+            1
+          ]
+        ],
+        "groups": [
+          [
+            [
+              0,
+              null
+            ]
+          ]
+        ],
+        "legal": [
+          0,
+          1
+        ],
+        "losses": [
+          [
+            0,
+            10
+          ],
+          [
+            10,
+            0
+          ]
+        ],
+        "plan": {
+          "ask": 0,
+          "erased": {
+            "ask": 1,
+            "erased": {
+              "act": 0
+            },
+            "replies": [
+              {
+                "act": 0
+              },
+              {
+                "act": 1
+              }
+            ]
+          },
+          "replies": [
+            {
+              "act": 0
+            },
+            {
+              "act": 1
+            }
+          ]
+        },
+        "prices": [
+          1,
+          1
+        ],
+        "replies": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "replyCount": 1
+      }
+    },
+    {
+      "arbitrary_payload_and_short_tape_resource_combinations": 392,
+      "case": "postsuccess_erasure_may_still_happen",
+      "correct_fallback_or_accept": true,
+      "enumerated_selected_risk": 0,
+      "fair_world_tape_combinations": 18,
+      "native": {
+        "accepted": false,
+        "candidates": [
+          0,
+          1
+        ],
+        "certificate": 0,
+        "passive": 10,
+        "plan": {
+          "ask": 0,
+          "erased": {
+            "ask": 0,
+            "erased": {
+              "act": 0
+            },
+            "replies": [
+              {
+                "act": 0
+              },
+              {
+                "act": 1
+              }
+            ]
+          },
+          "replies": [
+            {
+              "act": 0
+            },
+            {
+              "act": 1
+            }
+          ]
+        },
+        "treeRisk": 10
+      },
+      "request": {
+        "budget": 2,
+        "cap": 0,
+        "erase": 1,
+        "expected": [
+          [
+            0
+          ],
+          [
+            1
+          ]
+        ],
+        "groups": [
+          [
+            [
+              0,
+              null
+            ]
+          ]
+        ],
+        "legal": [
+          0,
+          1
+        ],
+        "losses": [
+          [
+            0,
+            10
+          ],
+          [
+            10,
+            0
+          ]
+        ],
+        "plan": {
+          "ask": 0,
+          "erased": {
+            "ask": 0,
+            "erased": {
+              "act": 0
+            },
+            "replies": [
+              {
+                "act": 0
+              },
+              {
+                "act": 1
+              }
+            ]
+          },
+          "replies": [
+            {
+              "act": 0
+            },
+            {
+              "ask": 0,
+              "erased": {
+                "act": 0
+              },
+              "replies": [
+                {
+                  "act": 1
+                },
+                {
+                  "act": 1
+                }
+              ]
+            }
+          ]
+        },
+        "prices": [
+          0,
+          0
+        ],
+        "replies": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "replyCount": 1
+      }
+    },
+    {
+      "arbitrary_payload_and_short_tape_resource_combinations": 392,
+      "case": "unconstrained_branch_must_fit_even_with_no_worlds",
+      "correct_fallback_or_accept": true,
+      "enumerated_selected_risk": 0,
+      "fair_world_tape_combinations": 0,
+      "native": {
+        "accepted": false,
+        "candidates": [],
+        "certificate": 0,
+        "passive": 0,
+        "plan": {
+          "act": 0
+        },
+        "treeRisk": 0
+      },
+      "request": {
+        "budget": 0,
+        "cap": 0,
+        "erase": 1,
+        "expected": [
+          [
+            0
+          ],
+          [
+            1
+          ]
+        ],
+        "groups": [
+          [
+            [
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              0,
+              1
+            ]
+          ]
+        ],
+        "legal": [
+          0,
+          1
+        ],
+        "losses": [
+          [
+            0,
+            10
+          ],
+          [
+            10,
+            0
+          ]
+        ],
+        "plan": {
+          "ask": 0,
+          "erased": {
+            "act": 0
+          },
+          "replies": [
+            {
+              "act": 0
+            },
+            {
+              "act": 1
+            }
+          ]
+        },
+        "prices": [
+          1,
+          1
+        ],
+        "replies": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "replyCount": 1
+      }
+    },
+    {
+      "arbitrary_payload_and_short_tape_resource_combinations": 784,
+      "case": "certified_switch_after_success_or_erasure",
+      "correct_fallback_or_accept": true,
+      "enumerated_selected_risk": 8,
+      "fair_world_tape_combinations": 36,
+      "native": {
+        "accepted": true,
+        "candidates": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "certificate": 8,
+        "passive": 8,
+        "plan": {
+          "ask": 0,
+          "erased": {
+            "ask": 1,
+            "erased": {
+              "act": 0
+            },
+            "replies": [
+              {
+                "act": 1
+              },
+              {
+                "act": 3
+              }
+            ]
+          },
+          "replies": [
+            {
+              "ask": 1,
+              "erased": {
+                "act": 0
+              },
+              "replies": [
+                {
+                  "act": 1
+                },
+                {
+                  "act": 3
+                }
+              ]
+            },
+            {
+              "ask": 1,
+              "erased": {
+                "act": 0
+              },
+              "replies": [
+                {
+                  "act": 2
+                },
+                {
+                  "act": 4
+                }
+              ]
+            }
+          ]
+        },
+        "treeRisk": 8
+      },
+      "request": {
+        "budget": 0,
+        "cap": 0,
+        "erase": 1,
+        "expected": [
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            0
+          ],
+          [
+            1
+          ]
+        ],
+        "groups": [],
+        "legal": [
+          0,
+          1
+        ],
+        "losses": [
+          [
+            8,
+            0,
+            8,
+            12,
+            12
+          ],
+          [
+            8,
+            8,
+            0,
+            12,
+            12
+          ],
+          [
+            8,
+            12,
+            12,
+            0,
+            8
+          ],
+          [
+            8,
+            12,
+            12,
+            8,
+            0
+          ]
+        ],
+        "plan": {
+          "ask": 0,
+          "erased": {
+            "ask": 1,
+            "erased": {
+              "act": 0
+            },
+            "replies": [
+              {
+                "act": 1
+              },
+              {
+                "act": 3
+              }
+            ]
+          },
+          "replies": [
+            {
+              "ask": 1,
+              "erased": {
+                "act": 0
+              },
+              "replies": [
+                {
+                  "act": 1
+                },
+                {
+                  "act": 3
+                }
+              ]
+            },
+            {
+              "ask": 1,
+              "erased": {
+                "act": 0
+              },
+              "replies": [
+                {
+                  "act": 2
+                },
+                {
+                  "act": 4
+                }
+              ]
+            }
+          ]
+        },
+        "prices": [
+          0,
+          0
+        ],
+        "replies": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "replyCount": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,221 @@
+{
+  "aggregate": {
+    "12/5/4|cold_all|cold_grouped": {
+      "deployments": 128,
+      "loss": 0,
+      "max_target_probes": 5,
+      "source_probes": 0,
+      "target_probes": 640
+    },
+    "12/5/4|cold_all|cold_truncated": {
+      "deployments": 128,
+      "loss": 96,
+      "max_target_probes": 3,
+      "source_probes": 0,
+      "target_probes": 384
+    },
+    "12/5/4|primary|belief": {
+      "deployments": 24,
+      "loss": 0,
+      "max_target_probes": 3,
+      "source_probes": 1440,
+      "target_probes": 64
+    },
+    "12/5/4|primary|native": {
+      "deployments": 24,
+      "loss": 0,
+      "max_target_probes": 3,
+      "source_probes": 1440,
+      "target_probes": 72
+    },
+    "12/5/4|primary|source_only": {
+      "deployments": 24,
+      "loss": 20,
+      "max_target_probes": 0,
+      "source_probes": 1440,
+      "target_probes": 0
+    },
+    "12/5/4|primary|syndrome": {
+      "deployments": 24,
+      "loss": 0,
+      "max_target_probes": 3,
+      "source_probes": 1440,
+      "target_probes": 72
+    },
+    "12/5/4|two_flip|belief": {
+      "deployments": 4,
+      "loss": 4,
+      "max_target_probes": 3,
+      "source_probes": 240,
+      "target_probes": 10
+    },
+    "12/5/4|two_flip|native": {
+      "deployments": 4,
+      "loss": 4,
+      "max_target_probes": 3,
+      "source_probes": 240,
+      "target_probes": 12
+    },
+    "12/5/4|two_flip|source_only": {
+      "deployments": 4,
+      "loss": 4,
+      "max_target_probes": 0,
+      "source_probes": 240,
+      "target_probes": 0
+    },
+    "12/5/4|two_flip|syndrome": {
+      "deployments": 4,
+      "loss": 4,
+      "max_target_probes": 3,
+      "source_probes": 240,
+      "target_probes": 12
+    },
+    "5/2/2|cold_all|cold_grouped": {
+      "deployments": 16,
+      "loss": 0,
+      "max_target_probes": 2,
+      "source_probes": 0,
+      "target_probes": 32
+    },
+    "5/2/2|cold_all|cold_truncated": {
+      "deployments": 16,
+      "loss": 0,
+      "max_target_probes": 2,
+      "source_probes": 0,
+      "target_probes": 32
+    },
+    "5/2/2|primary|belief": {
+      "deployments": 12,
+      "loss": 0,
+      "max_target_probes": 2,
+      "source_probes": 180,
+      "target_probes": 20
+    },
+    "5/2/2|primary|native": {
+      "deployments": 12,
+      "loss": 0,
+      "max_target_probes": 2,
+      "source_probes": 180,
+      "target_probes": 24
+    },
+    "5/2/2|primary|source_only": {
+      "deployments": 12,
+      "loss": 8,
+      "max_target_probes": 0,
+      "source_probes": 180,
+      "target_probes": 0
+    },
+    "5/2/2|primary|syndrome": {
+      "deployments": 12,
+      "loss": 0,
+      "max_target_probes": 2,
+      "source_probes": 180,
+      "target_probes": 24
+    },
+    "5/2/2|two_flip|belief": {
+      "deployments": 4,
+      "loss": 4,
+      "max_target_probes": 1,
+      "source_probes": 60,
+      "target_probes": 4
+    },
+    "5/2/2|two_flip|native": {
+      "deployments": 4,
+      "loss": 4,
+      "max_target_probes": 2,
+      "source_probes": 60,
+      "target_probes": 8
+    },
+    "5/2/2|two_flip|source_only": {
+      "deployments": 4,
+      "loss": 4,
+      "max_target_probes": 0,
+      "source_probes": 60,
+      "target_probes": 0
+    },
+    "5/2/2|two_flip|syndrome": {
+      "deployments": 4,
+      "loss": 4,
+      "max_target_probes": 2,
+      "source_probes": 60,
+      "target_probes": 8
+    },
+    "8/3/3|cold_all|cold_grouped": {
+      "deployments": 32,
+      "loss": 0,
+      "max_target_probes": 3,
+      "source_probes": 0,
+      "target_probes": 96
+    },
+    "8/3/3|cold_all|cold_truncated": {
+      "deployments": 32,
+      "loss": 16,
+      "max_target_probes": 2,
+      "source_probes": 0,
+      "target_probes": 64
+    },
+    "8/3/3|primary|belief": {
+      "deployments": 16,
+      "loss": 0,
+      "max_target_probes": 2,
+      "source_probes": 512,
+      "target_probes": 32
+    },
+    "8/3/3|primary|native": {
+      "deployments": 16,
+      "loss": 0,
+      "max_target_probes": 2,
+      "source_probes": 512,
+      "target_probes": 32
+    },
+    "8/3/3|primary|source_only": {
+      "deployments": 16,
+      "loss": 12,
+      "max_target_probes": 0,
+      "source_probes": 512,
+      "target_probes": 0
+    },
+    "8/3/3|primary|syndrome": {
+      "deployments": 16,
+      "loss": 0,
+      "max_target_probes": 2,
+      "source_probes": 512,
+      "target_probes": 32
+    },
+    "8/3/3|two_flip|belief": {
+      "deployments": 4,
+      "loss": 4,
+      "max_target_probes": 2,
+      "source_probes": 128,
+      "target_probes": 8
+    },
+    "8/3/3|two_flip|native": {
+      "deployments": 4,
+      "loss": 4,
+      "max_target_probes": 2,
+      "source_probes": 128,
+      "target_probes": 8
+    },
+    "8/3/3|two_flip|source_only": {
+      "deployments": 4,
+      "loss": 4,
+      "max_target_probes": 0,
+      "source_probes": 128,
+      "target_probes": 0
+    },
+    "8/3/3|two_flip|syndrome": {
+      "deployments": 4,
+      "loss": 4,
+      "max_target_probes": 2,
+      "source_probes": 128,
+      "target_probes": 8
+    }
+  },
+  "ambiguity_pairs": 12,
+  "deployments": 608,
+  "distinct_pids": 608,
+  "evidence_sha256": "143781f01f574eb0ecdcc25b724dbf3591a4626d4aeebf723033062b5932d7dc",
+  "same_observation_pairs": 240,
+  "sources": 12,
+  "verified": true
+}

@@ -1,0 +1,28 @@
+{"synthetic": false,
+ "schemaVersion": "2025-09-10",
+ "outputs": "1b3f4b4c73c15625",
+ "log":
+ [{"message":
+   ".> MACOSX_DEPLOYMENT_TARGET=99.0 /Users/anthonycavero/.elan/toolchains/leanprover--lean4---v4.34.0/bin/clang -o /Users/anthonycavero/Documents/Research/AGI/.lake/build/bin/f2online @/Users/anthonycavero/Documents/Research/AGI/.lake/build/bin/f2online.rsp",
+   "level": "trace"}],
+ "inputs":
+ [["F2OnlineMain:linkInfo",
+   [["Module.moreLinkObjs",
+     [["/Users/anthonycavero/Documents/Research/AGI/.lake/build/ir/F2OnlineMain.c.o.export",
+       "89d464caf95aa1f2"],
+      ["/Users/anthonycavero/Documents/Research/AGI/.lake/build/ir/Target.c.o.export",
+       "0eed3b7a3e784658"],
+      ["/Users/anthonycavero/Documents/Research/AGI/.lake/build/ir/F2WordCode.c.o.export",
+       "a1a7caed139f2f9a"],
+      ["/Users/anthonycavero/Documents/Research/AGI/.lake/build/ir/F2Upper.c.o.export",
+       "c9ba77acc4e0b713"],
+      ["/Users/anthonycavero/Documents/Research/AGI/.lake/build/ir/F2OnlineSketch.c.o.export",
+       "bff9411704ac80d5"]]],
+    ["Module.moreLinkLibs", "00000000000006bb"],
+    ["Module.moreLinkArgs: #[]", "00000000000006bb"]]],
+  ["LeanExe.exeOnlyLinkArgs: #[]", "00000000000006bb"],
+  ["Lean 4.34.0, commit 293d5d0c0c3f3dded4688b3ccd6a33939ac5102b",
+   "a1c6c7aa3e9abfe7"],
+  ["arm64-apple-darwin24.6.0", "77c16133d139df5a"],
+  ["MACOSX_DEPLOYMENT_TARGET: 99.0", "841efb403ba0ed2d"]],
+ "depHash": "5b3affde2adc57e7"}

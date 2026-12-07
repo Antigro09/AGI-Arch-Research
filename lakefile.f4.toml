@@ -1,0 +1,20 @@
+name = "agiBlueprint"
+version = "0.1.0"
+buildDir = ".lake/f4"
+defaultTargets = ["F4Blueprint"]
+
+[[lean_lib]]
+name = "F4Blueprint"
+srcDir = "src"
+roots = ["Target", "F4Target", "F4Candidates", "F4Minimax", "F4Delivery",
+         "F4Witness", "F4Step", "F4Episode", "F4Proof"]
+
+[[lean_exe]]
+name = "f4policy"
+root = "F4PolicyMain"
+srcDir = "src"
+
+[[lean_exe]]
+name = "f4D1"
+root = "F4D1Main"
+srcDir = "src"

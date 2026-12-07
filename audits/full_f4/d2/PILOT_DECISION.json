@@ -1,0 +1,59 @@
+{
+  "episode_budget": 8,
+  "familywise_bootstrap_reps": 2500,
+  "horizon": 4,
+  "layout_n_per_family": 100,
+  "matched_controls": [
+    "joint",
+    "single",
+    "passive",
+    "independent",
+    "always"
+  ],
+  "post_pilot_changes": "Official-only novel cross-lock rule reserved after public wiring capability exposure; no change to calibration, policy, fixed or closed-loop scorer, primary margin or arms.",
+  "primary_practical_margin": 0.05,
+  "projection": {
+    "normalized_halfwidth_range_at_n100": [
+      0.0045342671274710405,
+      0.027466151420797752
+    ],
+    "official_decisions": 120000,
+    "official_layouts_per_family": 100,
+    "projected_run_seconds": 47.20678515625,
+    "runtime_includes": "data generation only"
+  },
+  "public_layouts_per_family": 8,
+  "public_max_t_critical": 2.9764702249476644,
+  "public_run": {
+    "child_cpu_s": 0.062337,
+    "counts": {
+      "arm_episodes": 960,
+      "decisions": 3840,
+      "layouts": 24
+    },
+    "cpu_s": 0.8028190000000001,
+    "digests": {
+      "decisions.jsonl.gz": "9e7c5ffc756e703c00d84dfa2abe2453904bb05e6cb536e3072e2cbd72d584a5",
+      "frames.jsonl.gz": "3cb8cfb1ad9d8a43662db3a120d8d3849987acaeb22877439294bbfd08bf1f25",
+      "layouts.jsonl.gz": "105e970a5fc301075812da0aab4187295380481808bfbf226949b84aad33693b"
+    },
+    "frame_count": 209,
+    "max_child_rss_native_units": 38027264,
+    "max_process_rss_native_units": 22822912,
+    "native_distinct_requests": 478,
+    "native_input_bytes": 188907,
+    "native_output_bytes": 45950,
+    "platform": "macOS-26.7.3-arm64-arm-64bit",
+    "public_manifest_cardinalities": {
+      "asset_alias_sha256": 107,
+      "generator_id": 144,
+      "geometry_sha256": 144,
+      "mechanic_instance_sha256": 144
+    },
+    "public_pilot": true,
+    "wall_s": 1.510617125
+  },
+  "quality_and_coverage_noninferiority_margin": 0.01,
+  "reason": "Public learned-system timing and paired layout dispersion support the prospective sample of 100 per family; no held-out measurements used.",
+  "status": "PUBLIC PILOT PASS"
+}

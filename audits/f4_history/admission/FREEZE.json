@@ -1,0 +1,21 @@
+{
+  "count": 80,
+  "files": {
+    "audits/f4_amend/LOCK.json": "f5b5edb86654ff441590a474ccc389c0e4774f37e2d66c5f2a9a02bb64abea0f",
+    "audits/f4_amend/cohort.py": "20d7246410b66e595a1ed45d8114dd93333d5b86efd5beb465940b92f5b051e9",
+    "audits/f4_amend/experiment.py": "c099e887edfa5025af12ce29337b161cec5b1ae35191c5a6c6bd4eb72c5830dd",
+    "audits/f4_amend/pilot/layouts.jsonl.gz": "d01d23fb9cf04e6c4ffdba43b048fa0a6070541f24c92d9fce9f94ec82d3a84d",
+    "audits/f4_history/admission/PROTOCOL.md": "f959b6e7fe72087136f21d3d2961319481f14c63fef9269f18a35fe577713c9b",
+    "audits/f4_history/admission/study.py": "44ae8ebd8ea836511482ed31689f09aec7d4ae365947f67159a025dda878a92c",
+    "audits/f4_history/headroom/FREEZE.json": "df1c90a94d0caba131ffd833a2f2b88ae458a81a0f23c0094d2fd0898197cc3a",
+    "audits/f4_history/headroom/layout_scores.jsonl.gz": "7cd71aef29d37fc6ff6736f04a8061aa5a845410427711a47f81c4f2841c3fb5",
+    "audits/f4_history/headroom/verification.json": "5cb3e30c5aa54ce26f00c0d6773d4396b117654cf319e8af07fd74c5a720ad15",
+    "audits/full_f4/d2/CONTROL_FIT.json": "89f965b88222b6281eedcd8282eb0274e97763a7cb3320f443364d0c75deba37",
+    "audits/full_f4/d2/encoder_pilot_v1.json": "2a8a6296d973b8a63e3e60609a6023cc7af103e383e0724214064add8bc621cd",
+    "audits/full_f4/d2/official/layouts.jsonl.gz": "f458f310a7909e6abfe038181d856b7df1efeee1a26c249933ab184615229241",
+    "audits/full_f4/d2/public_pilot/layouts.jsonl.gz": "105e970a5fc301075812da0aab4187295380481808bfbf226949b84aad33693b",
+    "audits/full_f4/d2/world.py": "46a5c24424bddb6c8b6d02da9ce6c2090f1e09c3032354aafa14441e3a1889e2"
+  },
+  "keys": "2e5c5c2f950f41da08a463fcd6bfe0c7f432783b0c0021d1080d8b247af1c53c",
+  "utc": "2026-12-05T16:46:01.813093+00:00"
+}

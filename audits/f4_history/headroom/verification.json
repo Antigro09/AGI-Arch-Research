@@ -1,0 +1,12 @@
+{
+  "checked_attempts": 13551,
+  "decisions": 65536,
+  "exact_mean": "1724895253/43109580800",
+  "layouts": 4096,
+  "mean": 0.04001187719737697,
+  "pairs": 2048,
+  "raw_sha256": "7cd71aef29d37fc6ff6736f04a8061aa5a845410427711a47f81c4f2841c3fb5",
+  "scores_sha256": "4fb91b77af158a132753750cd297368f6704029436ab019b405f592e90cbc0a7",
+  "status": "PASS",
+  "upper95": 0.04215719893335094
+}

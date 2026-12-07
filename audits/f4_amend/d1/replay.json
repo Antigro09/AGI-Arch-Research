@@ -1,0 +1,18 @@
+{
+  "counts": {
+    "accepted": 72126,
+    "charged": 57299,
+    "different_program": 10506,
+    "episodes": 70626,
+    "erased": 12632,
+    "flagged": 41822,
+    "in_contract": 30304,
+    "mixed": 540,
+    "requests": 32457,
+    "rounds": 72126,
+    "stale_deliveries": 5534
+  },
+  "raw_sha256": "c0087fd4eebffa71dd809e0a3279547655de893310a067e0e683b93d3b03a5d8",
+  "status": "PASS",
+  "variant": "certified_myopic"
+}

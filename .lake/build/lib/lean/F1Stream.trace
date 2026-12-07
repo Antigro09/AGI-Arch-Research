@@ -1,0 +1,33 @@
+{"synthetic": false,
+ "schemaVersion": "2025-09-10",
+ "outputs":
+ {"o": ["e03ffe02ca868504.olean"],
+  "m": false,
+  "i": "cb85b53ea79ff89f.ilean",
+  "c": "9620aa0c04cbeacb.c"},
+ "log":
+ [{"message":
+   ".> LEAN_PATH=/Users/anthonycavero/Documents/Research/AGI/.lake/build/lib/lean /Users/anthonycavero/.elan/toolchains/leanprover--lean4---v4.34.0/bin/lean /Users/anthonycavero/Documents/Research/AGI/src/F1Stream.lean -o /Users/anthonycavero/Documents/Research/AGI/.lake/build/lib/lean/F1Stream.olean -i /Users/anthonycavero/Documents/Research/AGI/.lake/build/lib/lean/F1Stream.ilean -c /Users/anthonycavero/Documents/Research/AGI/.lake/build/ir/F1Stream.c --setup /Users/anthonycavero/Documents/Research/AGI/.lake/build/ir/F1Stream.setup.json --json",
+   "level": "trace"}],
+ "inputs":
+ [["deps",
+   [["agiBlueprint/FullF1:extraDep",
+     [["@agiBlueprint:extraDep", "00000000000006bb"]]],
+    ["imports",
+     [["Target transitive imports (legacy)", "00000000000006bb"],
+      ["Target:importAllArts", "52f75e7b0e6cafd6"]]]]],
+  ["libs",
+   [["import dynlibs", "00000000000006bb"],
+    ["package external libraries", "00000000000006bb"],
+    ["module dynlibs", "00000000000006bb"],
+    ["module plugins", "00000000000006bb"]]],
+  ["Lean 4.34.0, commit 293d5d0c0c3f3dded4688b3ccd6a33939ac5102b",
+   "a1c6c7aa3e9abfe7"],
+  ["/Users/anthonycavero/Documents/Research/AGI/src/F1Stream.lean",
+   "c7e70ca215f111a8"],
+  ["options", "00000000000006bb"],
+  ["isModule: false", "feefd2a0d3a1847e"],
+  ["Module.name: F1Stream", "b0dcf3ab9e7f7b08"],
+  ["Package.id?: (some agiBlueprint)", "594f2645c743b7a8"],
+  ["Module.leanArgs: #[]", "00000000000006bb"]],
+ "depHash": "e300b4c28dc65195"}

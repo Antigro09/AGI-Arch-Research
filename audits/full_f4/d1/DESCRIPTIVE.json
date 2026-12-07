@@ -1,0 +1,85 @@
+{
+  "by_round_contract": {
+    "flagged": {
+      "attempts": 17050,
+      "chosen": 11294,
+      "cost_plus_oracle_excess": 396758,
+      "excess_only": 371832,
+      "net_ties": 30528,
+      "opportunities": 41822,
+      "passive_oracle_excess": 362112,
+      "passive_wrong_actions": 30176,
+      "price": 24926,
+      "strict_net_losses": 10420,
+      "strict_net_wins": 874,
+      "wrong_actions": 30986
+    },
+    "in_contract": {
+      "attempts": 10047,
+      "chosen": 7479,
+      "cost_plus_oracle_excess": 225037,
+      "excess_only": 199920,
+      "net_ties": 22825,
+      "opportunities": 30304,
+      "passive_oracle_excess": 266664,
+      "passive_wrong_actions": 22222,
+      "price": 25117,
+      "strict_net_losses": 1917,
+      "strict_net_wins": 5562,
+      "wrong_actions": 16660
+    }
+  },
+  "examples": {
+    "flagged_finite_bound": {
+      "actual_spend": 3,
+      "case": [
+        "episodes",
+        253
+      ],
+      "flagged_bound": 39,
+      "flags": [
+        [],
+        [],
+        [
+          "unseen_truth",
+          "too_many_fault_groups"
+        ]
+      ],
+      "initial_budget": 3,
+      "native_certificate": 15,
+      "total_cost_plus_excess": 27
+    },
+    "last_retry": {
+      "action": 0,
+      "attempts": 3,
+      "case": [
+        "channels",
+        1876,
+        0
+      ],
+      "certificate": 9,
+      "query": 3,
+      "regret": 0,
+      "spend": 9
+    },
+    "selected_stale_failure": {
+      "action": 1,
+      "attempts": 1,
+      "case": [
+        "channels",
+        111,
+        0
+      ],
+      "certificate": 3,
+      "declared_reply": 0,
+      "delivered": 1,
+      "query": 3,
+      "reasons": [
+        "payload_violation"
+      ],
+      "regret": 12,
+      "spend": 3,
+      "truth": 0
+    }
+  }
+}

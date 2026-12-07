@@ -1,0 +1,11 @@
+{"plugins": [],
+ "package": "agiBlueprint",
+ "options": {},
+ "name": "F2Lower",
+ "isModule": false,
+ "importArts":
+ {"Target":
+  [["/Users/anthonycavero/Documents/Research/AGI/.lake/build/lib/lean/Target.olean"]],
+  "F2WordCode":
+  [["/Users/anthonycavero/Documents/Research/AGI/.lake/build/lib/lean/F2WordCode.olean"]]},
+ "dynlibs": []}

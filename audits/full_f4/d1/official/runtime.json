@@ -1,0 +1,19 @@
+{
+  "argv": [
+    "audits/full_f4/d1/run.py",
+    "official"
+  ],
+  "batch_size": 512,
+  "binary": ".lake/f4/bin/f4D1",
+  "driver_ru_maxrss": 25427968,
+  "elapsed_seconds": 13.990914292000001,
+  "end_utc": "2026-12-05T07:58:21.343211+00:00",
+  "max_child_ru_maxrss": 5750784,
+  "maxrss_units": "bytes",
+  "platform": "macOS-26.7.3-arm64-arm-64bit",
+  "python": "3.9.6",
+  "source_lock_sha256": "52a3c8d1def05402519035a4e71cd0e25ff76c5089cf999ce1d4647040c2cd77",
+  "start_utc": "2026-12-05T07:58:07.352252+00:00",
+  "stdin_sha256": "53e8280b1904fd0238cb6009d10a147cbfc116509ef4def8a0d473ed230d43cb",
+  "stdout_sha256": "3da920c9f43d96bbbcade044af0ff6b8ec13cfa8f4df457b902f494cc6c4904f"
+}

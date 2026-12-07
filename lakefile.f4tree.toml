@@ -1,0 +1,14 @@
+name = "agiBlueprint"
+version = "0.1.0"
+buildDir = ".lake/f4tree"
+defaultTargets = ["F4TreeProof", "f4tree"]
+
+[[lean_lib]]
+name = "F4TreeProof"
+srcDir = "src"
+roots = ["Target", "F4Target", "F4Minimax", "F4Candidates", "F4Delivery", "F4Step", "F4Episode", "F4Tree"]
+
+[[lean_exe]]
+name = "f4tree"
+root = "F4TreeMain"
+srcDir = "src"
