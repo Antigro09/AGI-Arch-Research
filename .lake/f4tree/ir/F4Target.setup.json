@@ -1,9 +1,0 @@
-{"plugins": [],
- "package": "agiBlueprint",
- "options": {},
- "name": "F4Target",
- "isModule": false,
- "importArts":
- {"Target":
-  [["/Users/anthonycavero/Documents/Research/AGI/.lake/f4tree/lib/lean/Target.olean"]]},
- "dynlibs": []}
