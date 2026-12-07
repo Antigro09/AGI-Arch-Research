@@ -1339,3 +1339,17 @@ An exhaustive calculation on the first released D2 traces measured the best poss
 **Overall F4 remains OPEN; F5 remains gated.** New full-prefix support preserves station lock pairs, observed common physical-door bits and fixed dispenser constraints. The exploratory Python method and replay are in [persistent.py](audits/f4_history/method/persistent.py); the explicit AND/OR proof DAG, experimental scope and receipt hashes are in [PERSISTENT_RESULTS.md](audits/f4_history/method/PERSISTENT_RESULTS.md). Formal obligations P1–P6 and confirmatory obligation P7 are OPEN. The separate development replay verified 14,400 decisions, including 9,600 independently enumerated prefix supports and 4,800 constrained tree-risk checks, with zero constrained truth exclusions on the primary released sample. Against seven matched controls, only 2/21 constrained and 7/21 unrestricted family/control comparisons cleared all three development limits. No formal pass is asserted for this new behavior.
 
 The original frozen +0.05 gate is blocked by nonnegative cost: the amended fixed-opportunity compound and inspection joint means (0.0373947730 and 0.0411581043) are already below the required margin. The archived public headroom and admission statistics were independently rechecked arithmetically against locked sources; the admission-adjusted 95% upper bound is 0.04459026239889649 under the original generator assumptions. No further holdout was opened, no thresholds or weights were changed, and the existing proof and audit locks remain intact. A different task distribution would require a prospectively justified new benchmark and error-control design rather than reinterpretation of the failed frozen gate.
+
+### Prospective F4 continuation · persistent causal grounding
+
+**F4 OPEN; F5 gated.** The [causal-grounding handoff](audits/f4_history/CAUSAL_GROUNDING_HANDOFF.md) is a separate proposed development lane, not a revision of the frozen case or a pass. It tests undisclosed action-relevant rules, costed probes, reuse across new contexts, and sensitivity to stale evidence against equally informed memory-aware planners.
+
+| AND node | Depends on | Strategy A | Strategy B | Status |
+|---|---|---|---|---|
+| CG1: public decision reversal and admissible cost headroom | — | Exact small fixture | Runnable simulator with a scoped oracle floor | OPEN |
+| CG2: actual public gain from one matched candidate | CG1 | Persistent causal hypotheses | Learned proposal with a verified gate | OPEN |
+| CG3: method-specific Lean guarantee | CG2 | Inductive support and budget bounds | Verified refinement where applicable | OPEN |
+| CG4: native D1 and independent replay | CG3 | Exhaustive small cases | Independent trace reconstruction | OPEN |
+| CG5: prospectively frozen D2 and superiority | CG2–CG4 | Paired locked family comparisons | Public redesign if qualification fails | OPEN |
+
+Start with **CG1 on public development data**. Run the contradiction/reset regression before trusting any recovered history certificate. Do not open a holdout before qualification and freeze. The historical miss and all three superiority thresholds are unchanged.
