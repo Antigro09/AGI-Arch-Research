@@ -1,0 +1,96 @@
+{
+  "status": "CG1_PILOT_C_INDEPENDENT_CPP_REPLICATION_REJECTED",
+  "historical_f4": "OPEN",
+  "f5": "GATED",
+  "holdout_opened": false,
+  "counts": {
+    "decisions": 46080,
+    "episodes": 1920,
+    "attempts": 6030,
+    "erasures": 1469,
+    "paid": 12060,
+    "posterior_terminal_checks": 46080,
+    "transfer_decisions": 15360
+  },
+  "graph_replay": {
+    "layouts": 192,
+    "subsets_including_cycles": 65767872,
+    "status": "PASS"
+  },
+  "exact_replay": {
+    "layouts": 128,
+    "integer_dp_states": 3113740,
+    "status": "PASS"
+  },
+  "expected_policy_replay": {
+    "layouts": 128,
+    "policy_trees": 384,
+    "branch_nodes": 76984,
+    "query_nodes": 4671,
+    "terminal_nodes": 72313,
+    "status": "PASS"
+  },
+  "families": {
+    "persistent": {
+      "beam_realized": 0.27890625,
+      "candidate_realized": 0.3026041666666667,
+      "benefit": -0.023697916666666666,
+      "simultaneous_lower": -0.06723315492581534,
+      "graph_relaxed_floor": 0.11901041666666667,
+      "beam_exact_expected": 0.2992589314778646,
+      "bayes_optimal_expected": 0.2688799540201823,
+      "maximum_expected_benefit": 0.03037897745768231,
+      "exact_policy_realized": 0.253125
+    },
+    "transfer": {
+      "beam_realized": 0.35885416666666664,
+      "candidate_realized": 0.38359375,
+      "benefit": -0.02473958333333334,
+      "simultaneous_lower": -0.057113085756375234,
+      "graph_relaxed_floor": 0.21497395833333333,
+      "beam_exact_expected": 0.3711161295572917,
+      "bayes_optimal_expected": 0.3346173604329427,
+      "maximum_expected_benefit": 0.03649876912434896,
+      "exact_policy_realized": 0.345703125
+    },
+    "switch": {
+      "beam_realized": 0.37864583333333335,
+      "candidate_realized": 0.3930989583333333,
+      "benefit": -0.014453125,
+      "simultaneous_lower": -0.04977745364094596,
+      "graph_relaxed_floor": 0.12532552083333334,
+      "beam_exact_expected": null,
+      "bayes_optimal_expected": null
+    }
+  },
+  "comparisons_cleared": 8,
+  "comparisons_total": 24,
+  "sha256": {
+    "network_bound_replay.cpp": "4bcf95c3295cfcffeb4465bdef680cc925f707b7e8a7c608b3af2aabd8f70ffc",
+    "network_exact.cpp": "ee5518878b8d3dae6545e2b61f23d260b0ea18309f1d102269b6b336949ec004",
+    "network_exact_replay.cpp": "3f5126eb7ab98b41e942b2d9f3f36a2d2c710abd1c413ce8035c81a211ed2b69",
+    "network_expected_replay.py": "59d9ebf84cfaa63e4cb02ea62027086928d2b22fa7f6cbf4cf5f18cebf08c21b",
+    "network_expected_tree.cpp": "957b8e55902ac286ae7121e288a399b06cf24b0fae635cdf382b6799dea6b71c",
+    "network_pilot.cpp": "81e70130fcaf108a0c68f337ca84b6a95fbd4cc66a542d1e87d2e6a6119f377b",
+    "network_replay.py": "d1a458100a0fb33074035c55a3c6054f3e3bcbcfb33230efa894bc7e66690c80",
+    "exact_0.tsv": "cc69989ee7870f60b2059fe7c45ee0a46d240ef25da2e08b4d1871fb98f54e67",
+    "exact_1.tsv": "c3fcb8082558a9d4910811b8231b5f7d7ff27e56aaf5c6c690b4546f4c15574f",
+    "expected_tree_0.tsv": "6e61c1055d762479270bbc79191d598bb706ab24f78755aa6f2612ba5b83712c",
+    "expected_tree_1.tsv": "2de903149083752795f13d6c37b998f6ed88a3e371beb13ef500e863ba1a8bf1",
+    "run/bounds_0.tsv": "072131a20737e1d70b101a5d0d2b86e7528cdaf75cd6217feb13132714315ee2",
+    "run/bounds_1.tsv": "c50b18ea9588c7f7df7f4ad47ae8c37ece58e3d559252d524eda57b98b589948",
+    "run/bounds_2.tsv": "e8af529d1bc8257aefc1b9a36208607389a48c1171c40a828c21dac4ff372db9",
+    "run/episodes_0.tsv": "dacaf4445e9f746502a004619e069fc37957dc525b6ea6d4bc45bb76a091d07d",
+    "run/episodes_1.tsv": "0ddd7d20acc65a10f1c7bf8c3a690ae4b2eb96d88ae51dd18b590c0a592d7cf6",
+    "run/episodes_2.tsv": "1491fcc76d22ffb930da1e12ec310ec661272330ceb0a0849408da6e9a46bac0",
+    "run/traces_0.tsv": "9e263315d06ba9cff29b3d8b9962cf8c487b5cbfff46801cf8fae6bdbb042b34",
+    "run/traces_1.tsv": "c45c18935d44e615462ef4ad3350c7ea5a46a5375738ef212528dd9b97260714",
+    "run/traces_2.tsv": "218497d59c298c3ac456b7cc00819baf8c036627d642e1345a9fdf9f1891e349",
+    "summary.json": "2d3d86c9b828f28e58c9d0c0176410f566db38e5ec89b04596fe8051c6056a34",
+    "bound_replay.json": "6e9ec188c6b4f2566d66c0be5b86866f4669642455b8e15fe900c0055d72e776",
+    "exact_replay_0.json": "5538762724a3ed688b067d2d252faa7d410f34f61030dcc22bb05491f8c037cb",
+    "exact_replay_1.json": "108232bfa973576505e5d46e53dd2d467f6f4a039dba1bac11016ab582ad22ba",
+    "expected_replay.json": "960029ae4f43c1c2e77499e706974027444ae5de4863b30fdd6c11381489df70"
+  },
+  "scope": "Distinct C++ public replication; not the prior JavaScript C/D sample. Preserve both; no confirmatory conclusion. Exact stationary expectation, not full switch optimum or D1."
+}
