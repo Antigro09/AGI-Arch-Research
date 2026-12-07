@@ -1,0 +1,3 @@
+$ rg -n \b(sorry|admit)\b src/
+
+EXIT_CODE 1

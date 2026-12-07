@@ -1,0 +1,444 @@
+{
+  "utc": "2026-12-07T08:05:19.349824+00:00",
+  "repository_commit": "573ffc490daea879681fecf6fb47026cf4d48fd4",
+  "runtime_directory": "/workspace/scratch/49b0f36510b3/lean-runtime/lean-4.34.0-linux",
+  "builds": [
+    {
+      "receipt": "f2online-native-build.txt",
+      "command": [
+        "lake",
+        "--wfail",
+        "build",
+        "f2online"
+      ],
+      "exit_code": 0,
+      "output": "\u2139 [2/12] Built Target (2.4s)\ninfo: src/Target.lean:124:0: 'ArchitectureBlueprint.checkpointed_scoped_online_adaptation' depends on axioms: [propext, Classical.choice, Quot.sound]\n\u2714 [3/12] Built F2WordCode (530ms)\n\u2714 [4/12] Built F2WordCode:c.o (82ms)\n\u2714 [5/12] Built Target:c.o (930ms)\n\u2714 [6/12] Built F2Upper (656ms)\n\u2714 [7/12] Built F2Upper:c.o (203ms)\n\u2714 [8/12] Built F2OnlineSketch (538ms)\n\u2714 [9/12] Built F2OnlineSketch:c.o (240ms)\n\u2714 [10/12] Built F2OnlineMain (640ms)\n\u2714 [11/12] Built F2OnlineMain:c.o (592ms)\n\u2714 [12/12] Built f2online:exe (390ms)\nBuild completed successfully (12 jobs).\n"
+    },
+    {
+      "receipt": "f3audit-native-build.txt",
+      "command": [
+        "lake",
+        "-f",
+        "lakefile.proofs.toml",
+        "--wfail",
+        "build",
+        "f3audit"
+      ],
+      "exit_code": 0,
+      "output": "\u2139 [2/18] Built Target (2.3s)\ninfo: src/Target.lean:124:0: 'ArchitectureBlueprint.checkpointed_scoped_online_adaptation' depends on axioms: [propext, Classical.choice, Quot.sound]\n\u2714 [3/18] Built F3Source (509ms)\n\u2714 [4/18] Built F2WordCode (654ms)\n\u2714 [5/18] Built F3Source:c.o (95ms)\n\u2714 [6/18] Built F2WordCode:c.o (100ms)\n\u2714 [7/18] Built Target:c.o (857ms)\n\u2714 [8/18] Built F2Upper (755ms)\n\u2714 [9/18] Built F2Upper:c.o (239ms)\n\u2714 [10/18] Built F3Parity (479ms)\n\u2714 [11/18] Built F3Parity:c.o (48ms)\n\u2714 [12/18] Built F3SparseUpper (602ms)\n\u2714 [13/18] Built F3SparseUpper:c.o (142ms)\n\u2714 [14/18] Built F3Warm (464ms)\n\u2714 [15/18] Built F3Warm:c.o (104ms)\n\u2714 [16/18] Built F3AuditMain (466ms)\n\u2714 [17/18] Built F3AuditMain:c.o (279ms)\n\u2714 [18/18] Built f3audit:exe (344ms)\nBuild completed successfully (18 jobs).\n"
+    },
+    {
+      "receipt": "f4tree-strict-build.txt",
+      "command": [
+        "lake",
+        "-f",
+        "lakefile.f4tree.toml",
+        "--wfail",
+        "build"
+      ],
+      "exit_code": 0,
+      "output": "\u2139 [2/21] Built Target (2.4s)\ninfo: src/Target.lean:124:0: 'ArchitectureBlueprint.checkpointed_scoped_online_adaptation' depends on axioms: [propext, Classical.choice, Quot.sound]\n\u2714 [3/21] Built F4Target (953ms)\n\u2714 [4/21] Built Target:c.o (885ms)\n\u2714 [5/21] Built F4Candidates (467ms)\n\u2714 [6/21] Built F4Target:c.o (461ms)\n\u2714 [7/21] Built F4Delivery (564ms)\n\u2714 [8/21] Built F4Candidates:c.o (64ms)\n\u2714 [9/21] Built F4Delivery:c.o (89ms)\n\u2714 [10/21] Built F4Minimax (470ms)\n\u2714 [11/21] Built F4Minimax:c.o (119ms)\n\u2714 [12/21] Built F4Step (494ms)\n\u2714 [13/21] Built F4Step:c.o (78ms)\n\u2714 [14/21] Built F4Episode (676ms)\n\u2714 [15/21] Built F4Episode:c.o (109ms)\n\u2714 [16/21] Built F4Tree (1.7s)\n\u2714 [18/21] Built F4Tree:c.o (504ms)\n\u2714 [19/21] Built F4TreeMain (764ms)\n\u2714 [20/21] Built F4TreeMain:c.o (1.2s)\n\u2714 [21/21] Built f4tree:exe (988ms)\nBuild completed successfully (21 jobs).\n"
+    },
+    {
+      "receipt": "f4history-strict-build.txt",
+      "command": [
+        "lake",
+        "-f",
+        "lakefile.f4history.toml",
+        "--wfail",
+        "build"
+      ],
+      "exit_code": 0,
+      "output": "\u2139 [2/21] Built Target (2.4s)\ninfo: src/Target.lean:124:0: 'ArchitectureBlueprint.checkpointed_scoped_online_adaptation' depends on axioms: [propext, Classical.choice, Quot.sound]\n\u2714 [3/21] Built Target:c.o (773ms)\n\u2714 [4/21] Built F4Target (1.0s)\n\u2714 [5/21] Built F4Target:c.o (387ms)\n\u2714 [6/21] Built F4Candidates (508ms)\n\u2714 [7/21] Built F4Delivery (593ms)\n\u2714 [8/21] Built F4Candidates:c.o (94ms)\n\u2714 [9/21] Built F4Delivery:c.o (78ms)\n\u2714 [10/21] Built F4Minimax (559ms)\n\u2714 [11/21] Built F4Minimax:c.o (58ms)\n\u2714 [12/21] Built F4Step (423ms)\n\u2714 [13/21] Built F4Step:c.o (83ms)\n\u2714 [14/21] Built F4Episode (668ms)\n\u2714 [15/21] Built F4Episode:c.o (72ms)\n\u2714 [16/21] Built F4Tree (1.7s)\n\u2714 [17/21] Built F4Tree:c.o (472ms)\n\u2714 [18/21] Built F4History (1.6s)\n\u2714 [20/21] Built F4History:c.o (750ms)\n\u2714 [21/21] Built f4history:exe (918ms)\nBuild completed successfully (21 jobs).\n"
+    }
+  ],
+  "original_f4_native_adapter_build": {
+    "command": [
+      "lake",
+      "-f",
+      "lakefile.f4.toml",
+      "--wfail",
+      "build",
+      "f4D1",
+      "f4policy"
+    ],
+    "exit_code": 0,
+    "receipt": "original-f4-native-build.txt"
+  },
+  "type_and_axiom_checks": [
+    {
+      "module": "F4Tree",
+      "declarations": 15,
+      "exit_code": 0,
+      "axioms": {
+        "F4Grounding.Adaptive.safe_sound": [
+          "propext",
+          "Quot.sound"
+        ],
+        "F4Grounding.Adaptive.advanced_trust": [
+          "propext",
+          "Quot.sound"
+        ],
+        "F4Grounding.Adaptive.worldCost_sound": [
+          "propext",
+          "Quot.sound"
+        ],
+        "F4Grounding.Adaptive.worldCost_attained": [
+          "propext",
+          "Quot.sound"
+        ],
+        "F4Grounding.Adaptive.resources": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "F4Grounding.Adaptive.certified": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "F4Grounding.Adaptive.retry_execution": [
+          "propext",
+          "Quot.sound"
+        ],
+        "F4Grounding.Adaptive.legacy_exact": [
+          "propext",
+          "Quot.sound"
+        ],
+        "F4Grounding.Adaptive.selected_exact": [
+          "propext",
+          "Quot.sound"
+        ],
+        "F4Grounding.Adaptive.legal_audit": [
+          "propext",
+          "Quot.sound"
+        ],
+        "F4Grounding.Adaptive.episode_certified": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "F4Grounding.Adaptive.mixed_episode": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "F4Grounding.Adaptive.switch_witness": [
+          "propext"
+        ],
+        "F4Grounding.Adaptive.exact_risk": [
+          "propext",
+          "Quot.sound"
+        ],
+        "F4Grounding.Adaptive.method_verified": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "module": "F4History",
+      "declarations": 31,
+      "exit_code": 0,
+      "axioms": {
+        "F4Grounding.History.in_catalog": [
+          "propext"
+        ],
+        "F4Grounding.History.pack_key": [
+          "propext"
+        ],
+        "F4Grounding.History.movement_sound": [
+          "propext",
+          "Quot.sound"
+        ],
+        "F4Grounding.History.consistent_of_honest": [
+          "propext",
+          "Quot.sound"
+        ],
+        "F4Grounding.History.update_subset": [
+          "propext"
+        ],
+        "F4Grounding.History.update_sound": [
+          "propext",
+          "Quot.sound"
+        ],
+        "F4Grounding.History.honest_receipts": [
+          "propext",
+          "Quot.sound"
+        ],
+        "F4Grounding.History.restricted_candidates": [
+          "propext"
+        ],
+        "F4Grounding.History.restricted_offer": [
+          "propext",
+          "Quot.sound"
+        ],
+        "F4Grounding.History.trace_sound": [
+          "propext",
+          "Quot.sound"
+        ],
+        "F4Grounding.History.active_subset": [
+          "propext"
+        ],
+        "F4Grounding.History.solve_resources": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "F4Grounding.History.solve_certified": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "F4Grounding.History.HistoryRound.current_sound": [
+          "propext",
+          "Quot.sound"
+        ],
+        "F4Grounding.History.HistoryRound.round_verified": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "F4Grounding.History.prefix_episode": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "F4Grounding.History.row_offer": [
+          "propext",
+          "Quot.sound"
+        ],
+        "F4Grounding.History.native_refinement": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "F4Grounding.History.native_safe": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "F4Grounding.History.native_bounded": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "F4Grounding.History.native_prefix_episode": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "F4Grounding.History.native_clean_episode": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "F4Grounding.History.strict_history_witness": [
+          "propext"
+        ],
+        "F4Grounding.History.stale_prefix_witness": [
+          "propext"
+        ],
+        "F4Grounding.History.pack_bits": [
+          "propext"
+        ],
+        "F4Grounding.History.possible_exact": [
+          "propext",
+          "Quot.sound"
+        ],
+        "F4Grounding.History.native_paid_observations": [
+          "propext",
+          "Quot.sound"
+        ],
+        "F4Grounding.History.native_legal": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "F4Grounding.History.history_verified": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "F4Grounding.History.recover_empty": [
+          "propext"
+        ],
+        "F4Grounding.History.native_empty": [
+          "propext"
+        ]
+      },
+      "status": "PASS"
+    }
+  ],
+  "placeholder_scan_exit_code": 1,
+  "placeholder_matches": [],
+  "lock_comparisons": [
+    {
+      "lock_or_snapshot": "audits/online_f2/SOURCE_LOCK.json",
+      "nonbinary_matches": 10,
+      "nonbinary_mismatches": [],
+      "binary_mismatches": [
+        {
+          "path": ".lake/build/bin/f2online",
+          "kind": "binary",
+          "expected_sha256": "ef265bfcfc04a674d332c2b3291de2d85f5b0667cf1b4509084c2c811e379a2c",
+          "actual_sha256": "8844dcbd4e147d4f03c08494cfe82ae84f326aa6997d3dddee359352076bb9d8",
+          "status": "MISMATCH"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "lock_or_snapshot": "audits/full_f3/SOURCE_LOCK.json",
+      "nonbinary_matches": 21,
+      "nonbinary_mismatches": [],
+      "binary_mismatches": [
+        {
+          "path": ".lake/frontier-proofs/bin/f3audit",
+          "kind": "binary",
+          "expected_sha256": "e534787e1593affc33aa014e51c192f88d9ac1b7a6436e17216c48270b207d67",
+          "actual_sha256": "33ac3c3bad88e31feaed450de4836d7431ee02ca0bfc1b5f0de75edbfd40bf62",
+          "status": "MISMATCH"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "lock_or_snapshot": "audits/full_f4/d1/SOURCE_LOCK.json",
+      "nonbinary_matches": 9,
+      "nonbinary_mismatches": [],
+      "binary_mismatches": [
+        {
+          "path": ".lake/f4/bin/f4D1",
+          "kind": "binary",
+          "expected_sha256": "4b89ba4f95af1418393e4108a0c00c92ae2b50d68761c70e62f91722697cca9f",
+          "actual_sha256": "11607dcf0ebcf40752fa212fbfaf5f413066ca2338e46924295b0287bf65298b",
+          "status": "MISMATCH"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "lock_or_snapshot": "audits/full_f4/d2/SOURCE_LOCK.json",
+      "nonbinary_matches": 42,
+      "nonbinary_mismatches": [],
+      "binary_mismatches": [
+        {
+          "path": ".lake/f4/bin/f4policy",
+          "kind": "binary",
+          "expected_sha256": "9daf9f09cb85c894298ccbfec591bb43aaaf2f7edfc5fe88cb5d1c7986086afe",
+          "actual_sha256": "10cfa42990b4746656b6f5ff7fc08d9e303e134b8369c6dd76ea62fb1ada551a",
+          "status": "MISMATCH"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "lock_or_snapshot": "audits/f4_amend/LOCK.json",
+      "nonbinary_matches": 105,
+      "nonbinary_mismatches": [],
+      "binary_mismatches": [
+        {
+          "path": ".lake/f4/bin/f4D1",
+          "kind": "binary",
+          "expected_sha256": "4b89ba4f95af1418393e4108a0c00c92ae2b50d68761c70e62f91722697cca9f",
+          "actual_sha256": "11607dcf0ebcf40752fa212fbfaf5f413066ca2338e46924295b0287bf65298b",
+          "status": "MISMATCH"
+        },
+        {
+          "path": ".lake/f4/bin/f4policy",
+          "kind": "binary",
+          "expected_sha256": "9daf9f09cb85c894298ccbfec591bb43aaaf2f7edfc5fe88cb5d1c7986086afe",
+          "actual_sha256": "10cfa42990b4746656b6f5ff7fc08d9e303e134b8369c6dd76ea62fb1ada551a",
+          "status": "MISMATCH"
+        },
+        {
+          "path": ".lake/f4tree/bin/f4tree",
+          "kind": "binary",
+          "expected_sha256": "14d7fc49f4e9c4c59f6cad3cc666e723473a53045cb8ac47f9d979ee707a5e58",
+          "actual_sha256": "9113ee27c850e1b1a49040c15d197df3ad7c88a11d92ca10c2a78eef80b3d12b",
+          "status": "MISMATCH"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "lock_or_snapshot": "audits/f4_history/d1/results.json",
+      "nonbinary_matches": 9,
+      "nonbinary_mismatches": [
+        {
+          "path": "src/F4History.lean",
+          "kind": "nonbinary",
+          "expected_sha256": "d7df7859c074cfb3616abfabc16afb68990cdf931eedb3d5cc93aaa6ce49e704",
+          "actual_sha256": "6a19c0ee7a060944acd8e1467306b4966ce3edbc0d45f2d8e66f2ae08b7363cd",
+          "status": "MISMATCH"
+        }
+      ],
+      "binary_mismatches": [
+        {
+          "path": ".lake/f4history/bin/f4history",
+          "kind": "binary",
+          "expected_sha256": "9d0cf78c4778fd2e28917dc64cf40a4a0ce7c9cbfe9b598d30cc803399a24856",
+          "actual_sha256": "e57c9dd3a4e91d57a629e5770adec5a9538ccd54f78697c08a64a7d9059b5c9e",
+          "status": "MISMATCH"
+        },
+        {
+          "path": ".lake/f4tree/bin/f4tree",
+          "kind": "binary",
+          "expected_sha256": "14d7fc49f4e9c4c59f6cad3cc666e723473a53045cb8ac47f9d979ee707a5e58",
+          "actual_sha256": "9113ee27c850e1b1a49040c15d197df3ad7c88a11d92ca10c2a78eef80b3d12b",
+          "status": "MISMATCH"
+        }
+      ],
+      "missing": []
+    }
+  ],
+  "native_binaries": {
+    ".lake/build/bin/f2online": {
+      "sha256": "8844dcbd4e147d4f03c08494cfe82ae84f326aa6997d3dddee359352076bb9d8",
+      "file": "ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 2.6.32, with debug_info, not stripped"
+    },
+    ".lake/f4/bin/f4D1": {
+      "sha256": "11607dcf0ebcf40752fa212fbfaf5f413066ca2338e46924295b0287bf65298b",
+      "file": "ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 2.6.32, with debug_info, not stripped"
+    },
+    ".lake/f4/bin/f4policy": {
+      "sha256": "10cfa42990b4746656b6f5ff7fc08d9e303e134b8369c6dd76ea62fb1ada551a",
+      "file": "ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 2.6.32, with debug_info, not stripped"
+    },
+    ".lake/f4history/bin/f4history": {
+      "sha256": "e57c9dd3a4e91d57a629e5770adec5a9538ccd54f78697c08a64a7d9059b5c9e",
+      "file": "ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 2.6.32, with debug_info, not stripped"
+    },
+    ".lake/f4tree/bin/f4tree": {
+      "sha256": "9113ee27c850e1b1a49040c15d197df3ad7c88a11d92ca10c2a78eef80b3d12b",
+      "file": "ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 2.6.32, with debug_info, not stripped"
+    },
+    ".lake/frontier-proofs/bin/f3audit": {
+      "sha256": "33ac3c3bad88e31feaed450de4836d7431ee02ca0bfc1b5f0de75edbfd40bf62",
+      "file": "ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 2.6.32, with debug_info, not stripped"
+    }
+  },
+  "protected_tracked_changes_since_HEAD": [],
+  "verifier_after_native_build": {
+    "original_f4": {
+      "exit_code": 1,
+      "reason": "historical lock mismatch: .lake/build/bin/f2online",
+      "receipt": "historical-verifier-after-native-build.txt"
+    },
+    "amended_f4": {
+      "exit_code": 1,
+      "reason": "original lock mismatch .lake/build/bin/f2online",
+      "receipt": "amended-verifier-after-native-build.txt"
+    }
+  },
+  "historical_snapshot_qualification": {
+    "history_d1_results_is_earlier_snapshot": true,
+    "current_F4History_source_mismatch_was_preexisting": true,
+    "later_source_update_documented_in": "audits/f4_history/d1/RESULTS.md",
+    "referenced_final_replay_present": false
+  },
+  "scope": "Runtime preparation and existing historical source/build/axiom verification only. No new contender was formalized or verified. No D1 benchmark replay, D2, or CG3 passage. All locked tracked files preserved."
+}

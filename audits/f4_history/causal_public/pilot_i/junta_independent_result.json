@@ -1,0 +1,112 @@
+{
+  "candidate_comparison": "pending external independent comparison",
+  "conflicting_source_id_rejected": true,
+  "contradiction_reset": {
+    "budget_overrun_rejected": true,
+    "closed_segments": [
+      {
+        "contradictory": true,
+        "epoch": 0,
+        "support": []
+      }
+    ],
+    "duplicate_charge_rejected": true,
+    "final_spend": 8,
+    "paid_attempts": 4,
+    "scope": "Independent public state-machine regression; not a Lean theorem.",
+    "states": [
+      {
+        "epoch": 0,
+        "spent": 0,
+        "support": [
+          0
+        ],
+        "violated_epochs": []
+      },
+      {
+        "epoch": 0,
+        "spent": 2,
+        "support": [],
+        "violated_epochs": [
+          0
+        ]
+      },
+      {
+        "epoch": 0,
+        "spent": 2,
+        "support": [],
+        "violated_epochs": [
+          0
+        ]
+      },
+      {
+        "epoch": 1,
+        "spent": 4,
+        "support": [
+          1
+        ],
+        "violated_epochs": [
+          0
+        ]
+      },
+      {
+        "epoch": 1,
+        "spent": 6,
+        "support": [
+          1
+        ],
+        "violated_epochs": [
+          0
+        ]
+      }
+    ],
+    "violation_history": [
+      0
+    ]
+  },
+  "contradictory_full_prefix_has_zero_models": true,
+  "decision_reversal": {
+    "outcomes": {
+      "coordinate_0": {
+        "action": 2,
+        "compatible_models": 640,
+        "paid_reply": 1,
+        "posterior_target_probability": 1
+      },
+      "coordinate_1": {
+        "action": 1,
+        "compatible_models": 1920,
+        "paid_reply": 0,
+        "posterior_target_probability": 0
+      }
+    },
+    "prior_target_probability": 0.25,
+    "probe": 1,
+    "probe_price": 2,
+    "scope": "Known-class decision reversal; exact Bayesian control has same information.",
+    "shared_current_observation": {
+      "label": 0,
+      "source_id": "shared:0",
+      "timestamp": 0,
+      "x": 0
+    },
+    "shared_target": 1
+  },
+  "fixtures_sha256": "3933a3f4a55dcd2ea4aaa30f429bd18423af6e6235eda85ee43d3d9bcf1c67f1",
+  "history_checks": {
+    "charged_units": 400,
+    "conditional_target_checks": 6400,
+    "duplicate_rows": 525,
+    "erasures": 25,
+    "histories": 100,
+    "paid_attempts": 200
+  },
+  "models_enumerated": 5120,
+  "partial_table_checks": {
+    "conditional_count_checks": 52488,
+    "partial_tables": 6561
+  },
+  "scope": "public development regression only; no D1/D2/formal/F4 PASS",
+  "source_sha256": "f7116160d1fe8fbfec3607eba5ea89fc68112453cb12228b6832e6a4b2a2662e",
+  "status": "passed"
+}

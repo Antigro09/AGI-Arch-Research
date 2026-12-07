@@ -1,0 +1,77 @@
+{
+  "source_commit": "573ffc490daea879681fecf6fb47026cf4d48fd4",
+  "copied_files": {
+    "environment-build-receipt.json": {
+      "bytes": 3591,
+      "sha256": "dab542b0b221349936504ccce645bf381e8137d7c1c7b0cd2de4c7187d2c3675"
+    },
+    "extended-environment-build-receipt.json": {
+      "bytes": 17436,
+      "sha256": "0b3bcd0a85c3cf9d37153f9c1ada1404e84a0d8b09c9c7a87fdccf9dc7cd7e83"
+    },
+    "official-release.json": {
+      "bytes": 421,
+      "sha256": "2adb005a9c895115181269dd50207bc20af9d1835ce74c0b1d0bedf39480152a"
+    },
+    "f4-strict-build.txt": {
+      "bytes": 554,
+      "sha256": "76fea997c77e7d861ea0e28f4e7e4e066ae1871ea677fad52fb38599e16c045d"
+    },
+    "f4-placeholder-scan.txt": {
+      "bytes": 44,
+      "sha256": "b19884c31a4471377ac3d217589d814b01c1727cc300f0c291e33c4361f348d6"
+    },
+    "f4-falsifier.txt": {
+      "bytes": 133,
+      "sha256": "43a31b63fc194163090f66a31732861f4c621e41f8319eb21a2a3d789f064bc9"
+    },
+    "f4-declarations-axioms.txt": {
+      "bytes": 6462,
+      "sha256": "1b17c0647efee4c4864fcc6715e9be630f7d5ec16b748f5bf8c621e5e24f4cf2"
+    },
+    "historical-verifier.txt": {
+      "bytes": 1018,
+      "sha256": "befe47af473b002ddc034e36ac727b0227704300f578372561d173b3cfca828a"
+    },
+    "f4tree-strict-build.txt": {
+      "bytes": 945,
+      "sha256": "0f59b123d5d0080dffde72c958899b7865dea3cb3b8f324bc8b5735ef7b6c273"
+    },
+    "f4tree-declarations-axioms.txt": {
+      "bytes": 11387,
+      "sha256": "d5ad52b65702dd143904931241e39a7770fdd5759fba67da3c14cfa2d055c0c0"
+    },
+    "f4history-strict-build.txt": {
+      "bytes": 946,
+      "sha256": "d79ab2cd8f88a616f9d4744be72e2e1aaa19731d0be63929e42d16a0d4ea952a"
+    },
+    "f4history-declarations-axioms.txt": {
+      "bytes": 19381,
+      "sha256": "8faf187ec128f12106294586c990074146b4e218f701fdf7744ff35fe49f1296"
+    },
+    "f2online-native-build.txt": {
+      "bytes": 650,
+      "sha256": "b95961611f4997f9cb682f29da234cbb306e01b6974fa65eed2cdd83566face0"
+    },
+    "f3audit-native-build.txt": {
+      "bytes": 885,
+      "sha256": "100666c9e84a7b24a8e21eeb0535930bc59ba9cbf7410a1e084c727a96e41fda"
+    },
+    "original-f4-native-build.txt": {
+      "bytes": 584,
+      "sha256": "a3f44450b2f18b0a3f298054622ecc882c76919c3131dc61ee57734d7ceb6fcc"
+    },
+    "historical-verifier-after-native-build.txt": {
+      "bytes": 109,
+      "sha256": "949ebd604f8b906f8b690901e496cab8f8c5f0b7a327d370e1a9870645139962"
+    },
+    "amended-verifier-after-native-build.txt": {
+      "bytes": 740,
+      "sha256": "a59819a81d3a628835f9885ce29a724d7f80d28fc3838cfbec378e0e1b97b698"
+    },
+    "extended-placeholder-scan.txt": {
+      "bytes": 44,
+      "sha256": "b19884c31a4471377ac3d217589d814b01c1727cc300f0c291e33c4361f348d6"
+    }
+  }
+}

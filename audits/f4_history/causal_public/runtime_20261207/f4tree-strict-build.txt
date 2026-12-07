@@ -1,0 +1,24 @@
+$ lake -f lakefile.f4tree.toml --wfail build
+ℹ [2/21] Built Target (2.4s)
+info: src/Target.lean:124:0: 'ArchitectureBlueprint.checkpointed_scoped_online_adaptation' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3/21] Built F4Target (953ms)
+✔ [4/21] Built Target:c.o (885ms)
+✔ [5/21] Built F4Candidates (467ms)
+✔ [6/21] Built F4Target:c.o (461ms)
+✔ [7/21] Built F4Delivery (564ms)
+✔ [8/21] Built F4Candidates:c.o (64ms)
+✔ [9/21] Built F4Delivery:c.o (89ms)
+✔ [10/21] Built F4Minimax (470ms)
+✔ [11/21] Built F4Minimax:c.o (119ms)
+✔ [12/21] Built F4Step (494ms)
+✔ [13/21] Built F4Step:c.o (78ms)
+✔ [14/21] Built F4Episode (676ms)
+✔ [15/21] Built F4Episode:c.o (109ms)
+✔ [16/21] Built F4Tree (1.7s)
+✔ [18/21] Built F4Tree:c.o (504ms)
+✔ [19/21] Built F4TreeMain (764ms)
+✔ [20/21] Built F4TreeMain:c.o (1.2s)
+✔ [21/21] Built f4tree:exe (988ms)
+Build completed successfully (21 jobs).
+
+EXIT_CODE 0

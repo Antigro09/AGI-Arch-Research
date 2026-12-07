@@ -1,0 +1,137 @@
+{
+  "aggregate": [
+    {
+      "arm": "exact",
+      "cost": 0.08828124999999998,
+      "coverage": 1.0,
+      "episodes": 32,
+      "family": "persistent",
+      "quality": 0.95703125
+    },
+    {
+      "arm": "candidate",
+      "cost": 0.08828124999999998,
+      "coverage": 1.0,
+      "episodes": 32,
+      "family": "persistent",
+      "quality": 0.95703125
+    },
+    {
+      "arm": "candidate_masked",
+      "cost": 0.5062500000000002,
+      "coverage": 1.0,
+      "episodes": 32,
+      "family": "persistent",
+      "quality": 0.5390625
+    },
+    {
+      "arm": "no_probe",
+      "cost": 0.4609375,
+      "coverage": 1.0,
+      "episodes": 32,
+      "family": "persistent",
+      "quality": 0.5390625
+    },
+    {
+      "arm": "exact",
+      "cost": 0.08828124999999998,
+      "coverage": 1.0,
+      "episodes": 32,
+      "family": "transfer",
+      "quality": 0.95703125
+    },
+    {
+      "arm": "candidate",
+      "cost": 0.08828124999999998,
+      "coverage": 1.0,
+      "episodes": 32,
+      "family": "transfer",
+      "quality": 0.95703125
+    },
+    {
+      "arm": "candidate_masked",
+      "cost": 0.5062500000000002,
+      "coverage": 1.0,
+      "episodes": 32,
+      "family": "transfer",
+      "quality": 0.5390625
+    },
+    {
+      "arm": "no_probe",
+      "cost": 0.4609375,
+      "coverage": 1.0,
+      "episodes": 32,
+      "family": "transfer",
+      "quality": 0.5390625
+    },
+    {
+      "arm": "exact",
+      "cost": 0.29218750000000004,
+      "coverage": 0.9609375,
+      "episodes": 32,
+      "family": "switch",
+      "quality": 0.73828125
+    },
+    {
+      "arm": "candidate",
+      "cost": 0.28046875,
+      "coverage": 1.0,
+      "episodes": 32,
+      "family": "switch",
+      "quality": 0.76953125
+    },
+    {
+      "arm": "candidate_masked",
+      "cost": 0.5031250000000003,
+      "coverage": 1.0,
+      "episodes": 32,
+      "family": "switch",
+      "quality": 0.546875
+    },
+    {
+      "arm": "no_probe",
+      "cost": 0.453125,
+      "coverage": 1.0,
+      "episodes": 32,
+      "family": "switch",
+      "quality": 0.546875
+    }
+  ],
+  "all_episode_and_aggregate_scores_match": true,
+  "all_masked_schedules_match_candidate_charges": true,
+  "censored_terminal_waits_checked": 20,
+  "charged_units": 2160,
+  "complete_terminal_posteriors_checked": 3052,
+  "decision_rows": 6144,
+  "decisions_sha256": "a98af71ba6b7d2d338f5904d866bb40178476422e403fc6f39442444b52d24de",
+  "dependent_copy_rows": 6192,
+  "elapsed_seconds": 0.6538455379995867,
+  "episodes": 384,
+  "erased_wrapper_rows": 1308,
+  "exact_reference_distinct_constraint_sets": 58,
+  "full_prior_models": 10665984,
+  "limitations": [
+    "Observed paid choices checked for legality/accounting, not independently reoptimized acquisition.",
+    "Declared inference operation counts and cap exhaustion not independently reproduced.",
+    "Shares the specified Python random.Random RNG, independently reproduces its draw order.",
+    "Physical motion, original control portability, total compute/memory matching and holdout qualification remain outside this screen."
+  ],
+  "manifest_sha256": "2ea75008f29c7aaa6d682227a59d73b6a4ace2fc3dc662dcca7c73f4f51b4d4a",
+  "masked_or_no_probe_prior_decisions_checked": 3072,
+  "maximum_probability_error": 1.1102230246251565e-16,
+  "observation_wrapper_rows": 19152,
+  "paid_attempts": 1080,
+  "parent_sets_per_reference": 41664,
+  "peak_rss_kib": 77948,
+  "reference_method": "Independent NumPy packed projection; integer complete-table masses; exact five-boundary mixture.",
+  "replay_implementation_corrections": [
+    "First invocation rejected before any rows: family/mode/seed tuple was passed to a family/seed/mode signature; corrected generator parameter order without changing pilot evidence."
+  ],
+  "replay_source_sha256": "48db3c7ae3c3c3df2802ba99e80d4263a94684c755c644118f7443e90220b934",
+  "scope": "Independent public I-v2 regeneration/scoring and full finite posterior checks; no D1/D2/Lean/F4 PASS.",
+  "scoring_checks": 6144,
+  "screen_source_sha256": "6478e2b93e4ad111ca317b9abcc886e837ca83606826a7823cc08af0653718f8",
+  "stale_replayed_packets": 48,
+  "status": "passed",
+  "summary_sha256": "892d6a11fe298aad0dc5b3176a33c99750ae8879ce74cd6ce32d3da6a0e03f60"
+}

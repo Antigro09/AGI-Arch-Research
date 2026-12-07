@@ -1,0 +1,12 @@
+{
+  "source_sha256": "48854b96f7ccff4b886d1b21093f620af73eaf7b2b4fdccb586712c153c78002",
+  "fixture_sha256": "3933a3f4a55dcd2ea4aaa30f429bd18423af6e6235eda85ee43d3d9bcf1c67f1",
+  "cases": 100,
+  "targets_per_case": 64,
+  "methods": [
+    "exact",
+    "candidate"
+  ],
+  "failures": [],
+  "max_probability_error": 0.0
+}

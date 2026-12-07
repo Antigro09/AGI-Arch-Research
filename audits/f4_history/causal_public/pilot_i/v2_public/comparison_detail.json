@@ -1,0 +1,608 @@
+{
+  "cluster_unit": "seed; four sensor modes are correlated within seed; all families paired",
+  "clusters": [
+    {
+      "family": "persistent",
+      "seed": 0,
+      "cost_benefit": 0.0,
+      "quality_benefit": 0.0,
+      "coverage_benefit": 0.0
+    },
+    {
+      "family": "persistent",
+      "seed": 1,
+      "cost_benefit": 0.0,
+      "quality_benefit": 0.0,
+      "coverage_benefit": 0.0
+    },
+    {
+      "family": "persistent",
+      "seed": 2,
+      "cost_benefit": 0.0,
+      "quality_benefit": 0.0,
+      "coverage_benefit": 0.0
+    },
+    {
+      "family": "persistent",
+      "seed": 3,
+      "cost_benefit": 0.0,
+      "quality_benefit": 0.0,
+      "coverage_benefit": 0.0
+    },
+    {
+      "family": "persistent",
+      "seed": 4,
+      "cost_benefit": 0.0,
+      "quality_benefit": 0.0,
+      "coverage_benefit": 0.0
+    },
+    {
+      "family": "persistent",
+      "seed": 5,
+      "cost_benefit": 0.0,
+      "quality_benefit": 0.0,
+      "coverage_benefit": 0.0
+    },
+    {
+      "family": "persistent",
+      "seed": 6,
+      "cost_benefit": 0.0,
+      "quality_benefit": 0.0,
+      "coverage_benefit": 0.0
+    },
+    {
+      "family": "persistent",
+      "seed": 7,
+      "cost_benefit": 0.0,
+      "quality_benefit": 0.0,
+      "coverage_benefit": 0.0
+    },
+    {
+      "family": "transfer",
+      "seed": 0,
+      "cost_benefit": 0.0,
+      "quality_benefit": 0.0,
+      "coverage_benefit": 0.0
+    },
+    {
+      "family": "transfer",
+      "seed": 1,
+      "cost_benefit": 0.0,
+      "quality_benefit": 0.0,
+      "coverage_benefit": 0.0
+    },
+    {
+      "family": "transfer",
+      "seed": 2,
+      "cost_benefit": 0.0,
+      "quality_benefit": 0.0,
+      "coverage_benefit": 0.0
+    },
+    {
+      "family": "transfer",
+      "seed": 3,
+      "cost_benefit": 0.0,
+      "quality_benefit": 0.0,
+      "coverage_benefit": 0.0
+    },
+    {
+      "family": "transfer",
+      "seed": 4,
+      "cost_benefit": 0.0,
+      "quality_benefit": 0.0,
+      "coverage_benefit": 0.0
+    },
+    {
+      "family": "transfer",
+      "seed": 5,
+      "cost_benefit": 0.0,
+      "quality_benefit": 0.0,
+      "coverage_benefit": 0.0
+    },
+    {
+      "family": "transfer",
+      "seed": 6,
+      "cost_benefit": 0.0,
+      "quality_benefit": 0.0,
+      "coverage_benefit": 0.0
+    },
+    {
+      "family": "transfer",
+      "seed": 7,
+      "cost_benefit": 0.0,
+      "quality_benefit": 0.0,
+      "coverage_benefit": 0.0
+    },
+    {
+      "family": "switch",
+      "seed": 0,
+      "cost_benefit": 0.0,
+      "quality_benefit": 0.0,
+      "coverage_benefit": 0.0
+    },
+    {
+      "family": "switch",
+      "seed": 1,
+      "cost_benefit": 0.0,
+      "quality_benefit": 0.0,
+      "coverage_benefit": 0.0
+    },
+    {
+      "family": "switch",
+      "seed": 2,
+      "cost_benefit": 0.0,
+      "quality_benefit": 0.0,
+      "coverage_benefit": 0.0
+    },
+    {
+      "family": "switch",
+      "seed": 3,
+      "cost_benefit": 0.0,
+      "quality_benefit": 0.0,
+      "coverage_benefit": 0.0
+    },
+    {
+      "family": "switch",
+      "seed": 4,
+      "cost_benefit": 0.09375,
+      "quality_benefit": 0.25,
+      "coverage_benefit": 0.3125
+    },
+    {
+      "family": "switch",
+      "seed": 5,
+      "cost_benefit": 0.0,
+      "quality_benefit": 0.0,
+      "coverage_benefit": 0.0
+    },
+    {
+      "family": "switch",
+      "seed": 6,
+      "cost_benefit": 0.0,
+      "quality_benefit": 0.0,
+      "coverage_benefit": 0.0
+    },
+    {
+      "family": "switch",
+      "seed": 7,
+      "cost_benefit": 0.0,
+      "quality_benefit": 0.0,
+      "coverage_benefit": 0.0
+    }
+  ],
+  "counts": [
+    {
+      "family": "persistent",
+      "arm": "candidate",
+      "metric": "attempts",
+      "value": 116
+    },
+    {
+      "family": "persistent",
+      "arm": "candidate",
+      "metric": "charged_units",
+      "value": 232
+    },
+    {
+      "family": "persistent",
+      "arm": "candidate",
+      "metric": "correct",
+      "value": 490
+    },
+    {
+      "family": "persistent",
+      "arm": "candidate",
+      "metric": "incorrect",
+      "value": 22
+    },
+    {
+      "family": "persistent",
+      "arm": "candidate",
+      "metric": "rows",
+      "value": 512
+    },
+    {
+      "family": "persistent",
+      "arm": "candidate",
+      "metric": "waits",
+      "value": 0
+    },
+    {
+      "family": "persistent",
+      "arm": "candidate_masked",
+      "metric": "attempts",
+      "value": 116
+    },
+    {
+      "family": "persistent",
+      "arm": "candidate_masked",
+      "metric": "charged_units",
+      "value": 232
+    },
+    {
+      "family": "persistent",
+      "arm": "candidate_masked",
+      "metric": "correct",
+      "value": 276
+    },
+    {
+      "family": "persistent",
+      "arm": "candidate_masked",
+      "metric": "incorrect",
+      "value": 236
+    },
+    {
+      "family": "persistent",
+      "arm": "candidate_masked",
+      "metric": "rows",
+      "value": 512
+    },
+    {
+      "family": "persistent",
+      "arm": "candidate_masked",
+      "metric": "waits",
+      "value": 0
+    },
+    {
+      "family": "persistent",
+      "arm": "exact",
+      "metric": "attempts",
+      "value": 116
+    },
+    {
+      "family": "persistent",
+      "arm": "exact",
+      "metric": "charged_units",
+      "value": 232
+    },
+    {
+      "family": "persistent",
+      "arm": "exact",
+      "metric": "correct",
+      "value": 490
+    },
+    {
+      "family": "persistent",
+      "arm": "exact",
+      "metric": "incorrect",
+      "value": 22
+    },
+    {
+      "family": "persistent",
+      "arm": "exact",
+      "metric": "rows",
+      "value": 512
+    },
+    {
+      "family": "persistent",
+      "arm": "exact",
+      "metric": "waits",
+      "value": 0
+    },
+    {
+      "family": "persistent",
+      "arm": "no_probe",
+      "metric": "attempts",
+      "value": 0
+    },
+    {
+      "family": "persistent",
+      "arm": "no_probe",
+      "metric": "charged_units",
+      "value": 0
+    },
+    {
+      "family": "persistent",
+      "arm": "no_probe",
+      "metric": "correct",
+      "value": 276
+    },
+    {
+      "family": "persistent",
+      "arm": "no_probe",
+      "metric": "incorrect",
+      "value": 236
+    },
+    {
+      "family": "persistent",
+      "arm": "no_probe",
+      "metric": "rows",
+      "value": 512
+    },
+    {
+      "family": "persistent",
+      "arm": "no_probe",
+      "metric": "waits",
+      "value": 0
+    },
+    {
+      "family": "switch",
+      "arm": "candidate",
+      "metric": "attempts",
+      "value": 128
+    },
+    {
+      "family": "switch",
+      "arm": "candidate",
+      "metric": "charged_units",
+      "value": 256
+    },
+    {
+      "family": "switch",
+      "arm": "candidate",
+      "metric": "correct",
+      "value": 394
+    },
+    {
+      "family": "switch",
+      "arm": "candidate",
+      "metric": "incorrect",
+      "value": 118
+    },
+    {
+      "family": "switch",
+      "arm": "candidate",
+      "metric": "rows",
+      "value": 512
+    },
+    {
+      "family": "switch",
+      "arm": "candidate",
+      "metric": "waits",
+      "value": 0
+    },
+    {
+      "family": "switch",
+      "arm": "candidate_masked",
+      "metric": "attempts",
+      "value": 128
+    },
+    {
+      "family": "switch",
+      "arm": "candidate_masked",
+      "metric": "charged_units",
+      "value": 256
+    },
+    {
+      "family": "switch",
+      "arm": "candidate_masked",
+      "metric": "correct",
+      "value": 280
+    },
+    {
+      "family": "switch",
+      "arm": "candidate_masked",
+      "metric": "incorrect",
+      "value": 232
+    },
+    {
+      "family": "switch",
+      "arm": "candidate_masked",
+      "metric": "rows",
+      "value": 512
+    },
+    {
+      "family": "switch",
+      "arm": "candidate_masked",
+      "metric": "waits",
+      "value": 0
+    },
+    {
+      "family": "switch",
+      "arm": "exact",
+      "metric": "attempts",
+      "value": 128
+    },
+    {
+      "family": "switch",
+      "arm": "exact",
+      "metric": "charged_units",
+      "value": 256
+    },
+    {
+      "family": "switch",
+      "arm": "exact",
+      "metric": "correct",
+      "value": 378
+    },
+    {
+      "family": "switch",
+      "arm": "exact",
+      "metric": "incorrect",
+      "value": 114
+    },
+    {
+      "family": "switch",
+      "arm": "exact",
+      "metric": "rows",
+      "value": 512
+    },
+    {
+      "family": "switch",
+      "arm": "exact",
+      "metric": "waits",
+      "value": 20
+    },
+    {
+      "family": "switch",
+      "arm": "no_probe",
+      "metric": "attempts",
+      "value": 0
+    },
+    {
+      "family": "switch",
+      "arm": "no_probe",
+      "metric": "charged_units",
+      "value": 0
+    },
+    {
+      "family": "switch",
+      "arm": "no_probe",
+      "metric": "correct",
+      "value": 280
+    },
+    {
+      "family": "switch",
+      "arm": "no_probe",
+      "metric": "incorrect",
+      "value": 232
+    },
+    {
+      "family": "switch",
+      "arm": "no_probe",
+      "metric": "rows",
+      "value": 512
+    },
+    {
+      "family": "switch",
+      "arm": "no_probe",
+      "metric": "waits",
+      "value": 0
+    },
+    {
+      "family": "transfer",
+      "arm": "candidate",
+      "metric": "attempts",
+      "value": 116
+    },
+    {
+      "family": "transfer",
+      "arm": "candidate",
+      "metric": "charged_units",
+      "value": 232
+    },
+    {
+      "family": "transfer",
+      "arm": "candidate",
+      "metric": "correct",
+      "value": 490
+    },
+    {
+      "family": "transfer",
+      "arm": "candidate",
+      "metric": "incorrect",
+      "value": 22
+    },
+    {
+      "family": "transfer",
+      "arm": "candidate",
+      "metric": "rows",
+      "value": 512
+    },
+    {
+      "family": "transfer",
+      "arm": "candidate",
+      "metric": "waits",
+      "value": 0
+    },
+    {
+      "family": "transfer",
+      "arm": "candidate_masked",
+      "metric": "attempts",
+      "value": 116
+    },
+    {
+      "family": "transfer",
+      "arm": "candidate_masked",
+      "metric": "charged_units",
+      "value": 232
+    },
+    {
+      "family": "transfer",
+      "arm": "candidate_masked",
+      "metric": "correct",
+      "value": 276
+    },
+    {
+      "family": "transfer",
+      "arm": "candidate_masked",
+      "metric": "incorrect",
+      "value": 236
+    },
+    {
+      "family": "transfer",
+      "arm": "candidate_masked",
+      "metric": "rows",
+      "value": 512
+    },
+    {
+      "family": "transfer",
+      "arm": "candidate_masked",
+      "metric": "waits",
+      "value": 0
+    },
+    {
+      "family": "transfer",
+      "arm": "exact",
+      "metric": "attempts",
+      "value": 116
+    },
+    {
+      "family": "transfer",
+      "arm": "exact",
+      "metric": "charged_units",
+      "value": 232
+    },
+    {
+      "family": "transfer",
+      "arm": "exact",
+      "metric": "correct",
+      "value": 490
+    },
+    {
+      "family": "transfer",
+      "arm": "exact",
+      "metric": "incorrect",
+      "value": 22
+    },
+    {
+      "family": "transfer",
+      "arm": "exact",
+      "metric": "rows",
+      "value": 512
+    },
+    {
+      "family": "transfer",
+      "arm": "exact",
+      "metric": "waits",
+      "value": 0
+    },
+    {
+      "family": "transfer",
+      "arm": "no_probe",
+      "metric": "attempts",
+      "value": 0
+    },
+    {
+      "family": "transfer",
+      "arm": "no_probe",
+      "metric": "charged_units",
+      "value": 0
+    },
+    {
+      "family": "transfer",
+      "arm": "no_probe",
+      "metric": "correct",
+      "value": 276
+    },
+    {
+      "family": "transfer",
+      "arm": "no_probe",
+      "metric": "incorrect",
+      "value": 236
+    },
+    {
+      "family": "transfer",
+      "arm": "no_probe",
+      "metric": "rows",
+      "value": 512
+    },
+    {
+      "family": "transfer",
+      "arm": "no_probe",
+      "metric": "waits",
+      "value": 0
+    }
+  ],
+  "interpretation": "All family point estimates fail strict cost benefit >.05; no confidence calculation can turn the observed point estimate into a public point-estimate pass. Candidate timing advantage is not part of task cost."
+}

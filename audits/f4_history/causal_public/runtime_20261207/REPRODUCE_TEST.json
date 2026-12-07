@@ -1,0 +1,351 @@
+{
+  "command": [
+    "python3",
+    "-B",
+    "audits/f4_history/causal_public/runtime_20261207/reproduce.py",
+    "--output",
+    "/workspace/scratch/49b0f36510b3/lean-runtime/reproduce-validation-20261207",
+    "--lean-bin",
+    "/workspace/scratch/49b0f36510b3/lean-runtime/lean-4.34.0-linux/bin"
+  ],
+  "report_sha256": {
+    "amended-verifier-after-native-build.txt": "e0f15b860128b10c0182883d969ef399e533ce6e9c94e40c3a585800e635974f",
+    "f2online-native-build.txt": "bea15d062a33811ace84fa8762d87e6e87192af7b5b64a980a4eac7d501733a5",
+    "f3audit-native-build.txt": "fce89737805f3a9f629eafef06915e9840b0ff63da46d222e5a7b6a279acad30",
+    "f4-declarations-axioms.txt": "4d1176c05308cfa6cd3543fd6e5f6d84f26be2df806724d3273e128c641be496",
+    "f4-falsifier.txt": "43a31b63fc194163090f66a31732861f4c621e41f8319eb21a2a3d789f064bc9",
+    "f4-strict-build.txt": "75b316804d0f8958b292413892dd668415a28131db728802b003ce5b213c33b1",
+    "f4history-declarations-axioms.txt": "8faf187ec128f12106294586c990074146b4e218f701fdf7744ff35fe49f1296",
+    "f4history-strict-build.txt": "3254da631bfb3cb4016605041c22d830d0684a55f7ee28a6cddada2b0634a3c6",
+    "f4tree-declarations-axioms.txt": "d5ad52b65702dd143904931241e39a7770fdd5759fba67da3c14cfa2d055c0c0",
+    "f4tree-strict-build.txt": "f21a011ef8122655e2215518c78bb8b032eb94a8b35f2b885b3e25ad1ad07b5b",
+    "historical-verifier-after-native-build.txt": "716afa40486fd7e3ff9691843158abbde16318a5fd4aa7ea2618192887d2b704",
+    "initial-historical-verifier.txt": "a172fde6611cc18dfe318cf1179286f2aeea50d4886829c46be76b22d21f693b",
+    "lake-version.txt": "ca9f0b4044867c429a146139d5b2d2b858c013b0bf6f73190eb3fc923bfef65d",
+    "lean-version.txt": "ed8da88f3d7d96c893321516d96cdddef3e28103785fd872d8489162f1853bc4",
+    "named-declarations.json": "0c575008ef2680ae98dbdc86193ecb790a31da8ed16321da7d640e8372467612",
+    "original-f4-native-build.txt": "bd2a7e8ab9e7cf8a5d4f9d9e88829112cb0fe881ef3dfb8640b64e10536b6d61",
+    "placeholder-scan.json": "4251e94de351574a4487d7528327a800a4d3248e404061c85d8bf656cd8d128e",
+    "rebuilt-inventory.json": "4ab99105b75be32534c537e4a9993e2870d439f288820e10544818c46a3f1bc2",
+    "repository-inventory-after.json": "4ab99105b75be32534c537e4a9993e2870d439f288820e10544818c46a3f1bc2",
+    "repository-inventory-before.json": "4ab99105b75be32534c537e4a9993e2870d439f288820e10544818c46a3f1bc2",
+    "source-after.json": "7b423ff4e0297feee53761f047ccbcbdbf00d6471002e84eed6aacef72f6dea5",
+    "source-before.json": "7b423ff4e0297feee53761f047ccbcbdbf00d6471002e84eed6aacef72f6dea5",
+    "summary.json": "7e66473382ce1a692212e1719551fd7300220a931bfab8288ed12fa6b27453f4"
+  },
+  "script_sha256": "00d2ad64ae58efdfa6442852803b2e4b2072f76b507ef429478a44a64a4644d6",
+  "summary": {
+    "commands": [
+      {
+        "argv": [
+          "/workspace/scratch/49b0f36510b3/lean-runtime/lean-4.34.0-linux/bin/lean",
+          "--version"
+        ],
+        "exit_code": 0,
+        "finished": "2026-12-07T08:15:42.216051+00:00",
+        "label": "lean-version",
+        "started": "2026-12-07T08:15:42.017875+00:00"
+      },
+      {
+        "argv": [
+          "/workspace/scratch/49b0f36510b3/lean-runtime/lean-4.34.0-linux/bin/lake",
+          "--version"
+        ],
+        "exit_code": 0,
+        "finished": "2026-12-07T08:15:42.286987+00:00",
+        "label": "lake-version",
+        "started": "2026-12-07T08:15:42.216103+00:00"
+      },
+      {
+        "argv": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "-B",
+          "audits/full_f4/verify_formal.py"
+        ],
+        "exit_code": 1,
+        "finished": "2026-12-07T08:15:42.977942+00:00",
+        "label": "initial-historical-verifier",
+        "started": "2026-12-07T08:15:42.935079+00:00"
+      },
+      {
+        "argv": [
+          "lake",
+          "-f",
+          "lakefile.f4.toml",
+          "--wfail",
+          "build"
+        ],
+        "exit_code": 0,
+        "finished": "2026-12-07T08:15:49.532874+00:00",
+        "label": "f4-strict-build",
+        "started": "2026-12-07T08:15:42.977983+00:00"
+      },
+      {
+        "argv": [
+          "lake",
+          "-f",
+          "lakefile.f4tree.toml",
+          "--wfail",
+          "build"
+        ],
+        "exit_code": 0,
+        "finished": "2026-12-07T08:15:58.205252+00:00",
+        "label": "f4tree-strict-build",
+        "started": "2026-12-07T08:15:49.532918+00:00"
+      },
+      {
+        "argv": [
+          "lake",
+          "-f",
+          "lakefile.f4history.toml",
+          "--wfail",
+          "build"
+        ],
+        "exit_code": 0,
+        "finished": "2026-12-07T08:16:06.607134+00:00",
+        "label": "f4history-strict-build",
+        "started": "2026-12-07T08:15:58.205342+00:00"
+      },
+      {
+        "argv": [
+          "lake",
+          "--wfail",
+          "build",
+          "f2online"
+        ],
+        "exit_code": 0,
+        "finished": "2026-12-07T08:16:11.065640+00:00",
+        "label": "f2online-native-build",
+        "started": "2026-12-07T08:16:06.607250+00:00"
+      },
+      {
+        "argv": [
+          "lake",
+          "-f",
+          "lakefile.proofs.toml",
+          "--wfail",
+          "build",
+          "f3audit"
+        ],
+        "exit_code": 0,
+        "finished": "2026-12-07T08:16:16.116753+00:00",
+        "label": "f3audit-native-build",
+        "started": "2026-12-07T08:16:11.065680+00:00"
+      },
+      {
+        "argv": [
+          "lake",
+          "-f",
+          "lakefile.f4.toml",
+          "--wfail",
+          "build",
+          "f4D1",
+          "f4policy"
+        ],
+        "exit_code": 0,
+        "finished": "2026-12-07T08:16:18.444393+00:00",
+        "label": "original-f4-native-build",
+        "started": "2026-12-07T08:16:16.116790+00:00"
+      },
+      {
+        "argv": [
+          "lake",
+          "-f",
+          "lakefile.f4.toml",
+          "env",
+          "lean",
+          "-DwarningAsError=true",
+          "audits/full_f4/formal/Falsifier.lean"
+        ],
+        "exit_code": 0,
+        "finished": "2026-12-07T08:16:20.093948+00:00",
+        "label": "f4-falsifier",
+        "started": "2026-12-07T08:16:18.452774+00:00"
+      },
+      {
+        "argv": [
+          "lake",
+          "-f",
+          "lakefile.f4.toml",
+          "env",
+          "lean",
+          "-DwarningAsError=true",
+          "--stdin"
+        ],
+        "exit_code": 0,
+        "finished": "2026-12-07T08:16:20.579198+00:00",
+        "label": "f4-declarations-axioms",
+        "started": "2026-12-07T08:16:20.094016+00:00"
+      },
+      {
+        "argv": [
+          "lake",
+          "-f",
+          "lakefile.f4tree.toml",
+          "env",
+          "lean",
+          "-DwarningAsError=true",
+          "--stdin"
+        ],
+        "exit_code": 0,
+        "finished": "2026-12-07T08:16:20.946202+00:00",
+        "label": "f4tree-declarations-axioms",
+        "started": "2026-12-07T08:16:20.580774+00:00"
+      },
+      {
+        "argv": [
+          "lake",
+          "-f",
+          "lakefile.f4history.toml",
+          "env",
+          "lean",
+          "-DwarningAsError=true",
+          "--stdin"
+        ],
+        "exit_code": 0,
+        "finished": "2026-12-07T08:16:21.412921+00:00",
+        "label": "f4history-declarations-axioms",
+        "started": "2026-12-07T08:16:20.947830+00:00"
+      },
+      {
+        "argv": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "-B",
+          "audits/full_f4/verify_formal.py"
+        ],
+        "exit_code": 1,
+        "finished": "2026-12-07T08:16:22.053982+00:00",
+        "label": "historical-verifier-after-native-build",
+        "started": "2026-12-07T08:16:22.007427+00:00"
+      },
+      {
+        "argv": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "-B",
+          "audits/f4_amend/verify_formal.py"
+        ],
+        "exit_code": 1,
+        "finished": "2026-12-07T08:16:22.114204+00:00",
+        "label": "amended-verifier-after-native-build",
+        "started": "2026-12-07T08:16:22.054015+00:00"
+      }
+    ],
+    "compiler": {
+      "lake": "Lake version 5.0.0-src+293d5d0 (Lean version 4.34.0)",
+      "lean": "Lean (version 4.34.0, x86_64-unknown-linux-gnu, commit 293d5d0c0c3f3dded4688b3ccd6a33939ac5102b, Release)"
+    },
+    "earlier_history_d1_snapshot": {
+      "differences": [
+        {
+          "actual_sha256": "e57c9dd3a4e91d57a629e5770adec5a9538ccd54f78697c08a64a7d9059b5c9e",
+          "expected_sha256": "9d0cf78c4778fd2e28917dc64cf40a4a0ce7c9cbfe9b598d30cc803399a24856",
+          "kind": "binary",
+          "path": ".lake/f4history/bin/f4history",
+          "status": "MISMATCH"
+        },
+        {
+          "actual_sha256": "9113ee27c850e1b1a49040c15d197df3ad7c88a11d92ca10c2a78eef80b3d12b",
+          "expected_sha256": "14d7fc49f4e9c4c59f6cad3cc666e723473a53045cb8ac47f9d979ee707a5e58",
+          "kind": "binary",
+          "path": ".lake/f4tree/bin/f4tree",
+          "status": "MISMATCH"
+        },
+        {
+          "actual_sha256": "6a19c0ee7a060944acd8e1467306b4966ce3edbc0d45f2d8e66f2ae08b7363cd",
+          "expected_sha256": "d7df7859c074cfb3616abfabc16afb68990cdf931eedb3d5cc93aaa6ce49e704",
+          "kind": "nonbinary",
+          "path": "src/F4History.lean",
+          "status": "MISMATCH"
+        }
+      ],
+      "documented_later_proof_update": "audits/f4_history/d1/RESULTS.md",
+      "interpretation": "Earlier snapshot, separate from immutable original/amended lock checks.",
+      "referenced_final_replay_present": false
+    },
+    "exit_code": 2,
+    "finished": "2026-12-07T08:16:22.815276+00:00",
+    "frozen_rebuilt_artifact_identity": "BINARY_MISMATCH",
+    "frozen_rebuilt_differences": [
+      {
+        "actual_sha256": "8844dcbd4e147d4f03c08494cfe82ae84f326aa6997d3dddee359352076bb9d8",
+        "expected_sha256": "ef265bfcfc04a674d332c2b3291de2d85f5b0667cf1b4509084c2c811e379a2c",
+        "kind": "binary",
+        "path": ".lake/build/bin/f2online",
+        "status": "MISMATCH"
+      },
+      {
+        "actual_sha256": "33ac3c3bad88e31feaed450de4836d7431ee02ca0bfc1b5f0de75edbfd40bf62",
+        "expected_sha256": "e534787e1593affc33aa014e51c192f88d9ac1b7a6436e17216c48270b207d67",
+        "kind": "binary",
+        "path": ".lake/frontier-proofs/bin/f3audit",
+        "status": "MISMATCH"
+      },
+      {
+        "actual_sha256": "11607dcf0ebcf40752fa212fbfaf5f413066ca2338e46924295b0287bf65298b",
+        "expected_sha256": "4b89ba4f95af1418393e4108a0c00c92ae2b50d68761c70e62f91722697cca9f",
+        "kind": "binary",
+        "path": ".lake/f4/bin/f4D1",
+        "status": "MISMATCH"
+      },
+      {
+        "actual_sha256": "10cfa42990b4746656b6f5ff7fc08d9e303e134b8369c6dd76ea62fb1ada551a",
+        "expected_sha256": "9daf9f09cb85c894298ccbfec591bb43aaaf2f7edfc5fe88cb5d1c7986086afe",
+        "kind": "binary",
+        "path": ".lake/f4/bin/f4policy",
+        "status": "MISMATCH"
+      },
+      {
+        "actual_sha256": "11607dcf0ebcf40752fa212fbfaf5f413066ca2338e46924295b0287bf65298b",
+        "expected_sha256": "4b89ba4f95af1418393e4108a0c00c92ae2b50d68761c70e62f91722697cca9f",
+        "kind": "binary",
+        "path": ".lake/f4/bin/f4D1",
+        "status": "MISMATCH"
+      },
+      {
+        "actual_sha256": "10cfa42990b4746656b6f5ff7fc08d9e303e134b8369c6dd76ea62fb1ada551a",
+        "expected_sha256": "9daf9f09cb85c894298ccbfec591bb43aaaf2f7edfc5fe88cb5d1c7986086afe",
+        "kind": "binary",
+        "path": ".lake/f4/bin/f4policy",
+        "status": "MISMATCH"
+      },
+      {
+        "actual_sha256": "9113ee27c850e1b1a49040c15d197df3ad7c88a11d92ca10c2a78eef80b3d12b",
+        "expected_sha256": "14d7fc49f4e9c4c59f6cad3cc666e723473a53045cb8ac47f9d979ee707a5e58",
+        "kind": "binary",
+        "path": ".lake/f4tree/bin/f4tree",
+        "status": "MISMATCH"
+      }
+    ],
+    "isolated_checkout": {
+      "files": 436,
+      "source_bytes": 70977223,
+      "source_commit": "573ffc490daea879681fecf6fb47026cf4d48fd4"
+    },
+    "named_declaration_counts": {
+      "F4History": 31,
+      "F4Proof": 13,
+      "F4Tree": 15
+    },
+    "output": "/workspace/scratch/49b0f36510b3/lean-runtime/reproduce-validation-20261207",
+    "protected_sources_unchanged": true,
+    "repository": "/workspace/scratch/49b0f36510b3/AGI-Arch-Research",
+    "repository_archived_artifacts_unchanged": true,
+    "scope": "Historical runtime/source checks only; no CG3, D1/D2 run, or gate change.",
+    "source_commit": "573ffc490daea879681fecf6fb47026cf4d48fd4",
+    "started": "2026-12-07T08:15:40.843784+00:00",
+    "status": "COMPLETED_WITH_ARCHIVE_DIFFERENCES",
+    "strict_historical_checks": "PASS",
+    "unmodified_full_verifiers": [
+      {
+        "binary_lock_rejection": true,
+        "exit_code": 1,
+        "script": "audits/full_f4/verify_formal.py"
+      },
+      {
+        "binary_lock_rejection": true,
+        "exit_code": 1,
+        "script": "audits/f4_amend/verify_formal.py"
+      }
+    ]
+  }
+}

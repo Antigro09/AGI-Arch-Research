@@ -1,0 +1,8 @@
+{
+  "cases": 100,
+  "methods": 2,
+  "failures": [],
+  "max_probability_error": 0.0,
+  "source_sha256": "6478e2b93e4ad111ca317b9abcc886e837ca83606826a7823cc08af0653718f8",
+  "fixture_sha256": "3933a3f4a55dcd2ea4aaa30f429bd18423af6e6235eda85ee43d3d9bcf1c67f1"
+}

@@ -1,0 +1,14 @@
+{
+  "junta_screen_v1.py": "48854b96f7ccff4b886d1b21093f620af73eaf7b2b4fdccb586712c153c78002",
+  "junta_screen_v2.py": "6478e2b93e4ad111ca317b9abcc886e837ca83606826a7823cc08af0653718f8",
+  "pilot_i_fixture_comparison_v2.json": "2b1d881153dec9f442bf340500e64a2be6a90269abc8d030ce57a89ba55e4c15",
+  "pilot_i_small_fixtures.json": "3933a3f4a55dcd2ea4aaa30f429bd18423af6e6235eda85ee43d3d9bcf1c67f1",
+  "pilot_i_stationary/decisions.jsonl": "4cf3ebe7c6bf7ec78fa33ff103dae0902a30ac5f9cb808cd74501a143d0ec47a",
+  "pilot_i_stationary/fixture_comparison_v1.json": "ef138af42cb8f7e21cbb7f90e8f7402b3b26feb021356300df15b23d67477eaa",
+  "pilot_i_stationary/manifest.json": "6f4e6fe47c8a51869473154302f5250d5f5a285693963709a453b6cb96d80684",
+  "pilot_i_stationary/summary.json": "e18f78edb1ed4f271d1816bb41a0a986dd2b6093f51933989f59809ee7a9d7d1",
+  "pilot_i_v2/comparison_detail.json": "c2b2c7c0489b7b0ef6374cad78faf933f6531571a48e4fad55646003466ec6f0",
+  "pilot_i_v2/decisions.jsonl": "a98af71ba6b7d2d338f5904d866bb40178476422e403fc6f39442444b52d24de",
+  "pilot_i_v2/manifest.json": "2ea75008f29c7aaa6d682227a59d73b6a4ace2fc3dc662dcca7c73f4f51b4d4a",
+  "pilot_i_v2/summary.json": "892d6a11fe298aad0dc5b3176a33c99750ae8879ce74cd6ce32d3da6a0e03f60"
+}

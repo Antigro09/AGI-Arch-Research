@@ -1,0 +1,4 @@
+$ lake -f lakefile.f4.toml env lean -DwarningAsError=true audits/full_f4/formal/Falsifier.lean
+(15, 15, 14, 7, 2160, 0)
+
+EXIT_CODE 0

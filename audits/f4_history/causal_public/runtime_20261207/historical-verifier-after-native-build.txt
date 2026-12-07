@@ -1,0 +1,4 @@
+$ python3 -B audits/full_f4/verify_formal.py
+historical lock mismatch: .lake/build/bin/f2online
+
+EXIT_CODE 1

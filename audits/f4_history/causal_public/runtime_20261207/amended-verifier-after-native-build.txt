@@ -1,0 +1,13 @@
+$ python3 -B audits/f4_amend/verify_formal.py
+Traceback (most recent call last):
+  File "/workspace/scratch/49b0f36510b3/AGI-Arch-Research/audits/f4_amend/verify_formal.py", line 36, in <module>
+    if __name__=="__main__":main()
+                            ^^^^^^
+  File "/workspace/scratch/49b0f36510b3/AGI-Arch-Research/audits/f4_amend/verify_formal.py", line 20, in main
+    old_locks()
+  File "/workspace/scratch/49b0f36510b3/AGI-Arch-Research/audits/f4_amend/freeze.py", line 18, in old_locks
+    if sha(ROOT/name)!=expected: raise ValueError(f"original lock mismatch {name}")
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: original lock mismatch .lake/build/bin/f2online
+
+EXIT_CODE 1

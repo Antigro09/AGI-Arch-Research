@@ -1,0 +1,98 @@
+{
+  "utc": "2026-12-07T08:02:09.359870+00:00",
+  "repository_commit": "573ffc490daea879681fecf6fb47026cf4d48fd4",
+  "repository_branch": "research/f4-cg-public-qualification",
+  "runtime_directory": "/workspace/scratch/49b0f36510b3/lean-runtime/lean-4.34.0-linux",
+  "runtime_platform": "x86_64",
+  "lean_version": "Lean (version 4.34.0, x86_64-unknown-linux-gnu, commit 293d5d0c0c3f3dded4688b3ccd6a33939ac5102b, Release)",
+  "lake_version": "Lake version 5.0.0-src+293d5d0 (Lean version 4.34.0)",
+  "official_release": {
+    "release_url": "https://github.com/leanprover/lean4/releases/tag/v4.34.0",
+    "tag_name": "v4.34.0",
+    "published_at": "2026-09-14T14:04:36Z",
+    "asset_name": "lean-4.34.0-linux.tar.zst",
+    "asset_size": 580367391,
+    "asset_digest": "sha256:caaa98356098c85dc0fcbbd28e1ec66f39eb6551829972b752ff20e1286b646b",
+    "download_url": "https://github.com/leanprover/lean4/releases/download/v4.34.0/lean-4.34.0-linux.tar.zst"
+  },
+  "archive_digest_verified": true,
+  "historical_full_verifier": {
+    "command": "python3 -B audits/full_f4/verify_formal.py",
+    "exit_code": 1,
+    "status": "BLOCKED",
+    "reason": "Missing frozen native F2 executable .lake/build/bin/f2online; script fails before any compilation. No locks skipped or replaced in that invocation."
+  },
+  "historical_original_f4_strict_build": {
+    "command": "lake -f lakefile.f4.toml --wfail build",
+    "exit_code": 0,
+    "jobs": 11,
+    "status": "PASS"
+  },
+  "historical_original_f4_substeps": {
+    "placeholder_scan_matches": 0,
+    "lean_falsifier_exit_code": 0,
+    "lean_falsifier_tuple": [
+      15,
+      15,
+      14,
+      7,
+      2160,
+      0
+    ],
+    "named_declarations_checked": 13,
+    "axiom_allowlist": [
+      "Classical.choice",
+      "propext",
+      "Quot.sound"
+    ],
+    "status": "PASS"
+  },
+  "historical_locks": [
+    {
+      "lock": "audits/online_f2/SOURCE_LOCK.json",
+      "present_matching": 10,
+      "missing": [
+        ".lake/build/bin/f2online"
+      ],
+      "mismatched": [],
+      "changed_since_prebuild": []
+    },
+    {
+      "lock": "audits/full_f3/SOURCE_LOCK.json",
+      "present_matching": 21,
+      "missing": [
+        ".lake/frontier-proofs/bin/f3audit"
+      ],
+      "mismatched": [],
+      "changed_since_prebuild": []
+    },
+    {
+      "lock": "audits/full_f4/d1/SOURCE_LOCK.json",
+      "present_matching": 9,
+      "missing": [
+        ".lake/f4/bin/f4D1"
+      ],
+      "mismatched": [],
+      "changed_since_prebuild": []
+    },
+    {
+      "lock": "audits/full_f4/d2/SOURCE_LOCK.json",
+      "present_matching": 42,
+      "missing": [
+        ".lake/f4/bin/f4policy"
+      ],
+      "mismatched": [],
+      "changed_since_prebuild": []
+    }
+  ],
+  "checked_source_diff_from_HEAD": [],
+  "formal_scope": "Historical original F4 source only. This does not prove a new persistent-history/controller method or change CG1\u2013CG5, F4 D2, or F5 gates.",
+  "data_scope": "Existing deterministic formal falsifier was rerun. No new benchmark data, public qualification data, holdout/confirmatory D2, or F5 work was run.",
+  "receipts": {
+    "f4-declarations-axioms.txt": "1b17c0647efee4c4864fcc6715e9be630f7d5ec16b748f5bf8c621e5e24f4cf2",
+    "f4-falsifier.txt": "43a31b63fc194163090f66a31732861f4c621e41f8319eb21a2a3d789f064bc9",
+    "f4-placeholder-scan.txt": "b19884c31a4471377ac3d217589d814b01c1727cc300f0c291e33c4361f348d6",
+    "f4-strict-build.txt": "76fea997c77e7d861ea0e28f4e7e4e066ae1871ea677fad52fb38599e16c045d",
+    "historical-verifier.txt": "befe47af473b002ddc034e36ac727b0227704300f578372561d173b3cfca828a"
+  }
+}

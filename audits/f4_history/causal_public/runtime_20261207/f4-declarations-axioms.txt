@@ -1,0 +1,107 @@
+$ lake -f lakefile.f4.toml env lean -DwarningAsError=true --stdin
+import F4Proof
+open F4Grounding
+#check (F4Grounding.candidateExact : F4Grounding.F4CandidateTarget)
+#print axioms F4Grounding.candidateExact
+#check (F4Grounding.duplicateInvariant : F4Grounding.F4DuplicateTarget)
+#print axioms F4Grounding.duplicateInvariant
+#check (F4Grounding.minimaxAction : F4Grounding.F4MinimaxActionTarget)
+#print axioms F4Grounding.minimaxAction
+#check (F4Grounding.offerOptimal : F4Grounding.F4OfferTarget)
+#print axioms F4Grounding.offerOptimal
+#check (F4Grounding.replyCellSound : F4Grounding.F4ReplyCellTarget)
+#print axioms F4Grounding.replyCellSound
+#check (F4Grounding.retryDelivery : F4Grounding.F4DeliveryTarget)
+#print axioms F4Grounding.retryDelivery
+#check (F4Grounding.stepResources : F4Grounding.F4UnconditionalResourceTarget)
+#print axioms F4Grounding.stepResources
+#check (F4Grounding.stepCertified : F4Grounding.F4StepTarget)
+#print axioms F4Grounding.stepCertified
+#check (F4Grounding.episodeCertified : F4Grounding.F4EpisodeTarget)
+#print axioms F4Grounding.episodeCertified
+#check (F4Grounding.passiveLower : F4Grounding.F4PassiveLowerTarget)
+#print axioms F4Grounding.passiveLower
+#check (F4Grounding.strictWitness : F4Grounding.F4StrictWitnessTarget)
+#print axioms F4Grounding.strictWitness
+#check (F4Grounding.violationBound : F4Grounding.F4ViolationBoundTarget)
+#print axioms F4Grounding.violationBound
+#check (F4Grounding.f4FullModel : F4Grounding.F4FullModelTarget)
+#print axioms F4Grounding.f4FullModel
+fun {W A S G} [DecidableEq S] =>
+  candidateExact : ∀ {W A S G : Type} [inst : DecidableEq S] (m : Model W A S G) (p : Packet S G) (w : W),
+  w ∈ candidates m p ↔ w ∈ m.worlds ∧ badGroups m p w ≤ p.faultCap
+'F4Grounding.candidateExact' depends on axioms: [propext]
+fun {W A S G} [DecidableEq S] =>
+  duplicateInvariant : ∀ {W A S G : Type} [inst : DecidableEq S] (m : Model W A S G) (epoch : Nat) (w : W)
+  (reading : Nat × Option S) (rs : List (Nat × Option S)),
+  mismatch m epoch w (reading :: reading :: rs) = mismatch m epoch w (reading :: rs)
+'F4Grounding.duplicateInvariant' depends on axioms: [propext, Quot.sound]
+fun {W A S G} =>
+  minimaxAction : ∀ {W A S G : Type} (m : Model W A S G) (g : G) (ws : List W),
+  bestAction m g ws ∈ actions m ∧
+    (∀ (w : W), w ∈ ws → m.regret w g (bestAction m g ws) ≤ robustRisk m g ws (bestAction m g ws)) ∧
+      ∀ (a : A), a ∈ actions m → robustRisk m g ws (bestAction m g ws) ≤ robustRisk m g ws a
+'F4Grounding.minimaxAction' depends on axioms: [propext, Quot.sound]
+fun {W A S G} [DecidableEq S] =>
+  offerOptimal : ∀ {W A S G : Type} [inst : DecidableEq S] (m : Model W A S G) (p : Packet S G) (b : Nat),
+  (∀ (q : Fin m.queryCount),
+      choose m p b = some q → q ∈ legalQueries m p ∧ reserve m p q ≤ b ∧ checkRisk m p q < passiveRisk m p) ∧
+    offerRisk m p (choose m p b) ≤ passiveRisk m p ∧
+      ∀ (q : Fin m.queryCount), q ∈ admissibleChecks m p b → offerRisk m p (choose m p b) ≤ checkRisk m p q
+'F4Grounding.offerOptimal' depends on axioms: [propext, Quot.sound]
+fun {W A S G} [DecidableEq S] =>
+  replyCellSound : ∀ {W A S G : Type} [inst : DecidableEq S] (m : Model W A S G) (p : Packet S G) (q : Fin m.queryCount)
+  (w : W),
+  w ∈ candidates m p →
+    have ws := answerCell m (candidates m p) q (m.reply w q);
+    w ∈ ws ∧ m.regret w p.goal (bestAction m p.goal ws) ≤ postRisk m p q
+'F4Grounding.replyCellSound' depends on axioms: [propext, Quot.sound]
+retryDelivery : F4DeliveryTarget
+'F4Grounding.retryDelivery' depends on axioms: [propext, Classical.choice, Quot.sound]
+fun {W A S G} [DecidableEq S] =>
+  stepResources : ∀ {W A S G : Type} [inst : DecidableEq S] (m : Model W A S G) (p : Packet S G) (b : Nat)
+  (tape : Channel m),
+  have o := runStep m p b tape;
+  o.spend ≤ b ∧ o.attempts ≤ p.eraseCap + 1 ∧ o.action ∈ actions m
+'F4Grounding.stepResources' depends on axioms: [propext, Classical.choice, Quot.sound]
+fun {W A S G} [DecidableEq S] =>
+  stepCertified : ∀ {W A S G : Type} [inst : DecidableEq S] (m : Model W A S G) (p : Packet S G) (b : Nat) (w : W)
+  (tape : Channel m),
+  InContract m p w tape →
+    have o := runStep m p b tape;
+    o.spend ≤ b ∧
+      o.attempts ≤ p.eraseCap + 1 ∧
+        o.action ∈ actions m ∧ m.regret w p.goal o.action + o.spend ≤ offerRisk m p (choose m p b)
+'F4Grounding.stepCertified' depends on axioms: [propext, Classical.choice, Quot.sound]
+fun {W A S G} [DecidableEq S] =>
+  episodeCertified : ∀ {W A S G : Type} [inst : DecidableEq S] (m : Model W A S G) (b : Nat) (rs : List (Round m)),
+  (∀ (r : Round m), r ∈ rs → InContract m r.fst r.snd.fst r.snd.snd) →
+    match runEpisode m b rs with
+    | (loss, spend) =>
+      spend ≤ b ∧
+        loss ≤ episodeCertificate m b rs ∧ episodeCertificate m b rs ≤ (List.map (fun r => passiveRisk m r.fst) rs).sum
+'F4Grounding.episodeCertified' depends on axioms: [propext, Classical.choice, Quot.sound]
+fun {W A S G} [DecidableEq S] =>
+  passiveLower : ∀ {W A S G : Type} [inst : DecidableEq S] (m : Model W A S G) (p : Packet S G) (u v : W) (gap : Nat),
+  u ∈ candidates m p →
+    v ∈ candidates m p →
+      (∀ (a : A), a ∈ actions m → gap ≤ m.regret u p.goal a ∨ gap ≤ m.regret v p.goal a) →
+        ∀ (policy : Packet S G → A), policy p ∈ actions m → ∃ w, w ∈ candidates m p ∧ gap ≤ m.regret w p.goal (policy p)
+'F4Grounding.passiveLower' does not depend on any axioms
+strictWitness : F4StrictWitnessTarget
+'F4Grounding.strictWitness' depends on axioms: [propext]
+fun {W A S G} [DecidableEq S] =>
+  violationBound : ∀ {W A S G : Type} [inst : DecidableEq S] (m : Model W A S G) (b : Nat) (rs : List (Round m))
+  (flag : Round m → Bool) (L : Nat),
+  (∀ (r : Round m), r ∈ rs → flag r = false → InContract m r.fst r.snd.fst r.snd.snd) →
+    (∀ (r : Round m), r ∈ rs → ∀ (a : A), a ∈ actions m → m.regret r.snd.fst r.fst.goal a ≤ L) →
+      match runEpisode m b rs with
+      | (loss, spend) =>
+        spend ≤ b ∧
+          loss = runRegret m b rs + spend ∧
+            loss ≤ (List.map (fun r => if flag r = true then L else passiveRisk m r.fst) rs).sum + b
+'F4Grounding.violationBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+f4FullModel : F4FullModelTarget
+'F4Grounding.f4FullModel' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+EXIT_CODE 0

@@ -1,0 +1,16 @@
+$ lake --wfail build f2online
+ℹ [2/12] Built Target (2.4s)
+info: src/Target.lean:124:0: 'ArchitectureBlueprint.checkpointed_scoped_online_adaptation' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3/12] Built F2WordCode (530ms)
+✔ [4/12] Built F2WordCode:c.o (82ms)
+✔ [5/12] Built Target:c.o (930ms)
+✔ [6/12] Built F2Upper (656ms)
+✔ [7/12] Built F2Upper:c.o (203ms)
+✔ [8/12] Built F2OnlineSketch (538ms)
+✔ [9/12] Built F2OnlineSketch:c.o (240ms)
+✔ [10/12] Built F2OnlineMain (640ms)
+✔ [11/12] Built F2OnlineMain:c.o (592ms)
+✔ [12/12] Built f2online:exe (390ms)
+Build completed successfully (12 jobs).
+
+EXIT_CODE 0

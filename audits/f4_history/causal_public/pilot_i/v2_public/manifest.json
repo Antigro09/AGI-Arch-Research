@@ -1,0 +1,52 @@
+{
+  "run_tag": "PUBLIC_REJECTION_SCREEN_NOT_QUALIFIED",
+  "source_sha256": "6478e2b93e4ad111ca317b9abcc886e837ca83606826a7823cc08af0653718f8",
+  "source_version": "v2 interface/accounting correction; v1 evidence preserved",
+  "dimensions": 64,
+  "parents": 3,
+  "truth_tables": 256,
+  "horizon": 16,
+  "probe_price": 2,
+  "budget": 8,
+  "attempts_per_tick": 2,
+  "rows_per_probe": 12,
+  "fits_operation_cap": 2000000,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "families": [
+    "persistent",
+    "transfer",
+    "switch"
+  ],
+  "modes": [
+    "clean",
+    "duplicate",
+    "erasure",
+    "stale"
+  ],
+  "arms": [
+    "exact",
+    "candidate",
+    "candidate_masked",
+    "no_probe"
+  ],
+  "prior": "Uniform support and independently uniform truth table; switch uniform6..10.",
+  "acquisition": "Buy if10*remaining_ticks*mean predictive Bayes risk on32 public unlabeled calibration inputs >2.",
+  "qualification_blockers": [
+    "Cheap public rejection screen only; original five controls not ported.",
+    "Estimated word operations and wall time are logged; total compute fairness not established.",
+    "Noise/conflicting-source likelihood and hidden source identity not covered.",
+    "Known-label coordinate permutation tests layout transfer, not unknown symbol alignment.",
+    "Actions affect own evidence and budget; no physical motion/bank transition is modeled.",
+    "Fixed disclosed finite grammar; structure identification is not out-of-class rule invention.",
+    "No held-out data, Lean root, D1 or D2 claims."
+  ]
+}

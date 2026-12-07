@@ -1388,3 +1388,41 @@ CG1 qualification still OPEN; CG2 UNMET. CG3–CG5 remain gated. Preserve origin
 - G now has all 36,864 decision records across 12 public cells, with replayed accounting. Candidate benefits against strongest tested controls are −.02604167, −.00651042 and +.00377604; simultaneous cost lower limits −.06715035, −.04640670 and −.03207570. Only 6/60 descriptive comparisons clear all three strict margins; none against strongest controls. No qualified gain.
 - H/H2 tests hidden sparse signed actuator mechanisms and priced noisy interventions. All 30,720 decisions on 96 public layouts independently replayed for observations, trajectories, accounting and scoring. Stronger matched acquisition controls reach costs .040625 and .03828125 on persistent and transfer; even zero contender cost cannot achieve +.05 on these fixed opportunities. H/H2 retired as superiority designs. Small exact posterior reversal verified; no full-class optimality or fully matched compute claim.
 - Original historical evidence, objectives, thresholds and locks unchanged. No new holdout, Lean root, or F5 work. Do not advance CG1 solely on decision reversal or loose oracle headroom.
+
+### CG1/CG2 continuation · nonlinear rules and restored native verification
+
+**CG1 qualification OPEN; CG2 UNMET; CG3–CG5 gated; F4 OPEN; F5 gated.**
+The [I public screen](audits/f4_history/causal_public/pilot_i/RESULTS.md) tests a
+uniform three-parent Boolean mechanism with the same full prior and immediate
+acquisition for both incremental conflict search and exact memory-aware inference.
+The corrected run generated 6,144 decisions in 384 arm episodes; the earlier
+3,072-row execution and its interface/censoring corrections are preserved
+separately. These are public records on shared seed clusters, not independent
+samples or D1/D2.
+
+| AND sub-obligation | Observation | Status |
+|---|---|---|
+| I.1 exact small posterior and decision reversal | All 5,120 complete models; 100 histories, 64 targets; both methods match | Public regression PASS |
+| I.2 contradiction/reset and charging | Empty full-prefix support stays empty; spend and violation survive trusted reset | Public regression PASS |
+| I.3 actual cost advantage | Benefits 0, 0 and +0.01171875 in persistent, transfer and switch | UNMET; design rejected |
+| I.4 independent replay | All 6,144 rows; 3,052 complete posteriors; max discrepancy 1.11e-16 | Public replay PASS, not native D1 |
+
+The small switch difference comes from 20 operation-cap waits in one seed
+cluster, not a different complete posterior. A separate vectorized exact
+reference is fast enough to be another strong counterstrategy. Full resource
+matching, original control portability and physical probe dynamics are not
+established. Do not scale I or promote these checks to CG1/CG2 qualification.
+
+The pinned native Lean 4.34.0 runtime is now available and all three historical
+F4 proof libraries pass strict builds, with 59 named declaration/type/axiom
+checks and zero source placeholders. The [runtime receipt and complete
+reproducer](audits/f4_history/causal_public/runtime_20261207/README.md) distinguish
+these successful source checks from frozen executable identity: rebuilt Linux
+binaries do not match old native hashes, so the unmodified complete historical
+verifiers correctly reject those artifact identities. All available nonbinary
+entries in the original/amended immutable locks match. No lock is weakened and
+no historical proof is claimed for a new candidate.
+
+The separately declared [J noisy-posterior necessary screen](audits/f4_history/causal_public/PUBLIC_PROTOCOL_J_POSTERIOR.md)
+is the next public inference experiment. It cannot close CG1/CG2 without the
+full grounding/control/resource requirements, and it authorizes no holdout.

@@ -1,0 +1,22 @@
+$ lake -f lakefile.proofs.toml --wfail build f3audit
+ℹ [2/18] Built Target (2.3s)
+info: src/Target.lean:124:0: 'ArchitectureBlueprint.checkpointed_scoped_online_adaptation' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3/18] Built F3Source (509ms)
+✔ [4/18] Built F2WordCode (654ms)
+✔ [5/18] Built F3Source:c.o (95ms)
+✔ [6/18] Built F2WordCode:c.o (100ms)
+✔ [7/18] Built Target:c.o (857ms)
+✔ [8/18] Built F2Upper (755ms)
+✔ [9/18] Built F2Upper:c.o (239ms)
+✔ [10/18] Built F3Parity (479ms)
+✔ [11/18] Built F3Parity:c.o (48ms)
+✔ [12/18] Built F3SparseUpper (602ms)
+✔ [13/18] Built F3SparseUpper:c.o (142ms)
+✔ [14/18] Built F3Warm (464ms)
+✔ [15/18] Built F3Warm:c.o (104ms)
+✔ [16/18] Built F3AuditMain (466ms)
+✔ [17/18] Built F3AuditMain:c.o (279ms)
+✔ [18/18] Built f3audit:exe (344ms)
+Build completed successfully (18 jobs).
+
+EXIT_CODE 0

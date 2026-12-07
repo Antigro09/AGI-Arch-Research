@@ -1,0 +1,14 @@
+$ lake -f lakefile.f4.toml --wfail build
+ℹ [2/11] Built Target (1.7s)
+info: src/Target.lean:124:0: 'ArchitectureBlueprint.checkpointed_scoped_online_adaptation' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3/11] Built F4Target (635ms)
+✔ [4/11] Built F4Candidates (418ms)
+✔ [5/11] Built F4Minimax (461ms)
+✔ [6/11] Built F4Delivery (461ms)
+✔ [7/11] Built F4Witness (453ms)
+✔ [8/11] Built F4Step (404ms)
+✔ [9/11] Built F4Episode (612ms)
+✔ [10/11] Built F4Proof (347ms)
+Build completed successfully (11 jobs).
+
+EXIT_CODE 0

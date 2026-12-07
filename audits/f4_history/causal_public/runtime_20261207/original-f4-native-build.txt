@@ -1,0 +1,14 @@
+$ lake -f lakefile.f4.toml --wfail build f4D1 f4policy
+ℹ [2/11] Replayed Target
+info: src/Target.lean:124:0: 'ArchitectureBlueprint.checkpointed_scoped_online_adaptation' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [4/11] Built F4Target:c.o (463ms)
+✔ [5/11] Built F4D1Main (649ms)
+✔ [6/11] Built Target:c.o (756ms)
+✔ [7/11] Built F4PolicyMain (766ms)
+✔ [8/11] Built F4D1Main:c.o (672ms)
+✔ [9/11] Built F4PolicyMain:c.o (672ms)
+✔ [10/11] Built f4D1:exe (405ms)
+✔ [11/11] Built f4policy:exe (1.1s)
+Build completed successfully (11 jobs).
+
+EXIT_CODE 0

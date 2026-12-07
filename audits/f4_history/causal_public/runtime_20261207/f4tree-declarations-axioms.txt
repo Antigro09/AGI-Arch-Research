@@ -1,0 +1,161 @@
+$ lake -f lakefile.f4tree.toml env lean -DwarningAsError=true --stdin
+import F4Tree
+#check F4Grounding.Adaptive.safe_sound
+#print axioms F4Grounding.Adaptive.safe_sound
+#check F4Grounding.Adaptive.advanced_trust
+#print axioms F4Grounding.Adaptive.advanced_trust
+#check F4Grounding.Adaptive.worldCost_sound
+#print axioms F4Grounding.Adaptive.worldCost_sound
+#check F4Grounding.Adaptive.worldCost_attained
+#print axioms F4Grounding.Adaptive.worldCost_attained
+#check F4Grounding.Adaptive.resources
+#print axioms F4Grounding.Adaptive.resources
+#check F4Grounding.Adaptive.certified
+#print axioms F4Grounding.Adaptive.certified
+#check F4Grounding.Adaptive.retry_execution
+#print axioms F4Grounding.Adaptive.retry_execution
+#check F4Grounding.Adaptive.legacy_exact
+#print axioms F4Grounding.Adaptive.legacy_exact
+#check F4Grounding.Adaptive.selected_exact
+#print axioms F4Grounding.Adaptive.selected_exact
+#check F4Grounding.Adaptive.legal_audit
+#print axioms F4Grounding.Adaptive.legal_audit
+#check F4Grounding.Adaptive.episode_certified
+#print axioms F4Grounding.Adaptive.episode_certified
+#check F4Grounding.Adaptive.mixed_episode
+#print axioms F4Grounding.Adaptive.mixed_episode
+#check F4Grounding.Adaptive.switch_witness
+#print axioms F4Grounding.Adaptive.switch_witness
+#check F4Grounding.Adaptive.exact_risk
+#print axioms F4Grounding.Adaptive.exact_risk
+#check F4Grounding.Adaptive.method_verified
+#print axioms F4Grounding.Adaptive.method_verified
+F4Grounding.Adaptive.safe_sound {W A S G : Type} (m : F4Grounding.Model W A S G) [DecidableEq A]
+  (p : F4Grounding.Packet S G) (t : F4Grounding.Adaptive.Plan m) (b f : Nat) (tape : F4Grounding.Channel m)
+  (h : F4Grounding.Adaptive.safe m p t b f = true) :
+  (F4Grounding.Adaptive.execute m t tape).spend ≤ b ∧
+    (F4Grounding.Adaptive.execute m t tape).attempts ≤ f ∧
+      (F4Grounding.Adaptive.execute m t tape).action ∈ F4Grounding.actions m ∧
+        ∀ (q : Fin m.queryCount), q ∈ F4Grounding.Adaptive.queries m t tape → q ∈ F4Grounding.legalQueries m p
+'F4Grounding.Adaptive.safe_sound' depends on axioms: [propext, Quot.sound]
+F4Grounding.Adaptive.advanced_trust {W A S G : Type} (m : F4Grounding.Model W A S G) (p : F4Grounding.Packet S G)
+  (w : W) (tape : F4Grounding.Channel m) (credit : F4Grounding.Adaptive.Credits m) (q : Fin m.queryCount)
+  (legal : q ∈ F4Grounding.legalQueries m p) (h : F4Grounding.Adaptive.Trusted m p w tape credit) :
+  have ready := (tape q).fst.headD false;
+  (ready = false → F4Grounding.Adaptive.canErase (credit q) = true) ∧
+    F4Grounding.Adaptive.Trusted m p w (F4Grounding.Adaptive.consume m tape q)
+      (F4Grounding.Adaptive.update credit q (if ready = true then none else F4Grounding.Adaptive.remaining (credit q)))
+'F4Grounding.Adaptive.advanced_trust' depends on axioms: [propext, Quot.sound]
+F4Grounding.Adaptive.worldCost_sound {W A S G : Type} (m : F4Grounding.Model W A S G) [DecidableEq A]
+  (p : F4Grounding.Packet S G) (w : W) (t : F4Grounding.Adaptive.Plan m) (b f : Nat) (tape : F4Grounding.Channel m)
+  (credit : F4Grounding.Adaptive.Credits m) (safeTree : F4Grounding.Adaptive.safe m p t b f = true)
+  (h : F4Grounding.Adaptive.Trusted m p w tape credit) :
+  m.regret w p.goal (F4Grounding.Adaptive.execute m t tape).action + (F4Grounding.Adaptive.execute m t tape).spend ≤
+    F4Grounding.Adaptive.worldCost m p w t credit
+'F4Grounding.Adaptive.worldCost_sound' depends on axioms: [propext, Quot.sound]
+F4Grounding.Adaptive.worldCost_attained {W A S G : Type} (m : F4Grounding.Model W A S G) [DecidableEq A]
+  (p : F4Grounding.Packet S G) (w : W) (t : F4Grounding.Adaptive.Plan m) (b f : Nat)
+  (credit : F4Grounding.Adaptive.Credits m) (h : F4Grounding.Adaptive.safe m p t b f = true) :
+  ∃ tape,
+    F4Grounding.Adaptive.Trusted m p w tape credit ∧
+      m.regret w p.goal (F4Grounding.Adaptive.execute m t tape).action + (F4Grounding.Adaptive.execute m t tape).spend =
+        F4Grounding.Adaptive.worldCost m p w t credit
+'F4Grounding.Adaptive.worldCost_attained' depends on axioms: [propext, Quot.sound]
+F4Grounding.Adaptive.resources {W A S G : Type} (m : F4Grounding.Model W A S G) [DecidableEq S] [DecidableEq A]
+  (p : F4Grounding.Packet S G) (b : Nat) (t : F4Grounding.Adaptive.Plan m) (tape : F4Grounding.Channel m) :
+  have o := F4Grounding.Adaptive.run m p b t tape;
+  o.spend ≤ b ∧ o.attempts ≤ p.eraseCap + 1 ∧ o.action ∈ F4Grounding.actions m
+'F4Grounding.Adaptive.resources' depends on axioms: [propext, Classical.choice, Quot.sound]
+F4Grounding.Adaptive.certified {W A S G : Type} (m : F4Grounding.Model W A S G) [DecidableEq S] [DecidableEq A]
+  (p : F4Grounding.Packet S G) (b : Nat) (t : F4Grounding.Adaptive.Plan m) (w : W) (tape : F4Grounding.Channel m)
+  (hc : F4Grounding.InContract m p w tape) :
+  have o := F4Grounding.Adaptive.run m p b t tape;
+  m.regret w p.goal o.action + o.spend ≤ F4Grounding.offerRisk m p (F4Grounding.choose m p b)
+'F4Grounding.Adaptive.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+F4Grounding.Adaptive.retry_execution {W A S G : Type} (m : F4Grounding.Model W A S G) (q : Fin m.queryCount) (a : A)
+  (after : Fin (m.replyCount + 1) → A) (f : Nat) (tape : F4Grounding.Channel m) :
+  F4Grounding.Adaptive.execute m (F4Grounding.Adaptive.retries m q a after f) tape =
+    match F4Grounding.firstDelivery (tape q).fst f with
+    | none =>
+      { action := a, attempts := min (tape q).fst.length f, spend := min (tape q).fst.length f * m.queryPrice q }
+    | some k => { action := after (tape q).snd, attempts := k, spend := k * m.queryPrice q }
+'F4Grounding.Adaptive.retry_execution' depends on axioms: [propext, Quot.sound]
+F4Grounding.Adaptive.legacy_exact {W A S G : Type} (m : F4Grounding.Model W A S G) [DecidableEq S]
+  (p : F4Grounding.Packet S G) (b : Nat) (tape : F4Grounding.Channel m) :
+  F4Grounding.Adaptive.execute m (F4Grounding.Adaptive.legacy m p b) tape = F4Grounding.runStep m p b tape
+'F4Grounding.Adaptive.legacy_exact' depends on axioms: [propext, Quot.sound]
+F4Grounding.Adaptive.selected_exact {W A S G : Type} (m : F4Grounding.Model W A S G) [DecidableEq S] [DecidableEq A]
+  (p : F4Grounding.Packet S G) (b : Nat) (t : F4Grounding.Adaptive.Plan m) (tape : F4Grounding.Channel m) :
+  F4Grounding.Adaptive.execute m (F4Grounding.Adaptive.selected m p b t) tape = F4Grounding.Adaptive.run m p b t tape
+'F4Grounding.Adaptive.selected_exact' depends on axioms: [propext, Quot.sound]
+F4Grounding.Adaptive.legal_audit {W A S G : Type} (m : F4Grounding.Model W A S G) [DecidableEq S] [DecidableEq A]
+  (p : F4Grounding.Packet S G) (b : Nat) (t : F4Grounding.Adaptive.Plan m) (tape : F4Grounding.Channel m)
+  (q : Fin m.queryCount) :
+  q ∈ F4Grounding.Adaptive.queries m (F4Grounding.Adaptive.selected m p b t) tape → q ∈ F4Grounding.legalQueries m p
+'F4Grounding.Adaptive.legal_audit' depends on axioms: [propext, Quot.sound]
+F4Grounding.Adaptive.episode_certified {W A S G : Type} [DecidableEq S] [DecidableEq A] (b : Nat)
+  (rs : List (F4Grounding.Adaptive.Opportunity W A S G))
+  (h : ∀ (r : F4Grounding.Adaptive.Opportunity W A S G), r ∈ rs → r.contract) :
+  have t := F4Grounding.Adaptive.episode b rs;
+  t.spend ≤ b ∧ t.loss ≤ t.certificate ∧ t.certificate ≤ (List.map F4Grounding.Adaptive.Opportunity.passive rs).sum
+'F4Grounding.Adaptive.episode_certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+F4Grounding.Adaptive.mixed_episode {W A S G : Type} [DecidableEq S] [DecidableEq A] (b : Nat)
+  (rs : List (F4Grounding.Adaptive.Opportunity W A S G)) (flag : F4Grounding.Adaptive.Opportunity W A S G → Bool)
+  (L : Nat) (h : ∀ (r : F4Grounding.Adaptive.Opportunity W A S G), r ∈ rs → flag r = false → r.contract)
+  (cap : ∀ (r : F4Grounding.Adaptive.Opportunity W A S G), r ∈ rs → r.capped L) :
+  have t := F4Grounding.Adaptive.episode b rs;
+  t.spend ≤ b ∧
+    t.loss = t.regret + t.spend ∧ t.loss ≤ (List.map (fun r => if flag r = true then L else r.passive) rs).sum + b
+'F4Grounding.Adaptive.mixed_episode' depends on axioms: [propext, Classical.choice, Quot.sound]
+F4Grounding.Adaptive.switch_witness :
+  F4Grounding.Adaptive.accepted F4Grounding.Adaptive.switchModel F4Grounding.Adaptive.switchPacket 1
+        F4Grounding.Adaptive.switchTree =
+      true ∧
+    F4Grounding.Adaptive.treeRisk F4Grounding.Adaptive.switchModel F4Grounding.Adaptive.switchPacket
+          F4Grounding.Adaptive.switchTree =
+        8 ∧
+      F4Grounding.offerRisk F4Grounding.Adaptive.switchModel F4Grounding.Adaptive.switchPacket
+            (F4Grounding.choose F4Grounding.Adaptive.switchModel F4Grounding.Adaptive.switchPacket 1) =
+          8 ∧
+        List.map Fin.val
+              (F4Grounding.Adaptive.queries F4Grounding.Adaptive.switchModel
+                (F4Grounding.Adaptive.selected F4Grounding.Adaptive.switchModel F4Grounding.Adaptive.switchPacket 1
+                  F4Grounding.Adaptive.switchTree)
+                F4Grounding.Adaptive.switchTape) =
+            [0, 1] ∧
+          (F4Grounding.Adaptive.run F4Grounding.Adaptive.switchModel F4Grounding.Adaptive.switchPacket 1
+                  F4Grounding.Adaptive.switchTree F4Grounding.Adaptive.switchTape).spend =
+              1 ∧
+            (F4Grounding.Adaptive.run F4Grounding.Adaptive.switchModel F4Grounding.Adaptive.switchPacket 1
+                    F4Grounding.Adaptive.switchTree F4Grounding.Adaptive.switchTape).action =
+                1 ∧
+              (F4Grounding.runStep F4Grounding.Adaptive.switchModel F4Grounding.Adaptive.switchPacket 1
+                      F4Grounding.Adaptive.switchTape).action =
+                  0 ∧
+                F4Grounding.Adaptive.switchModel.regret 1 () 1 + 1 < F4Grounding.Adaptive.switchModel.regret 1 () 0
+'F4Grounding.Adaptive.switch_witness' depends on axioms: [propext]
+F4Grounding.Adaptive.exact_risk {W A S G : Type} (m : F4Grounding.Model W A S G) [DecidableEq S] [DecidableEq A]
+  (p : F4Grounding.Packet S G) (t : F4Grounding.Adaptive.Plan m) (b f L : Nat)
+  (safeTree : F4Grounding.Adaptive.safe m p t b f = true) :
+  F4Grounding.Adaptive.treeRisk m p t ≤ L ↔
+    ∀ (w : W) (tape : F4Grounding.Channel m),
+      F4Grounding.InContract m p w tape →
+        m.regret w p.goal (F4Grounding.Adaptive.execute m t tape).action +
+            (F4Grounding.Adaptive.execute m t tape).spend ≤
+          L
+'F4Grounding.Adaptive.exact_risk' depends on axioms: [propext, Quot.sound]
+F4Grounding.Adaptive.method_verified {W A S G : Type} (m : F4Grounding.Model W A S G) [DecidableEq S] [DecidableEq A]
+  (p : F4Grounding.Packet S G) (b : Nat) (proposed : F4Grounding.Adaptive.Plan m) (w : W)
+  (tape : F4Grounding.Channel m) :
+  have t := F4Grounding.Adaptive.selected m p b proposed;
+  have o := F4Grounding.Adaptive.execute m t tape;
+  (∀ (q : Fin m.queryCount), q ∈ F4Grounding.Adaptive.queries m t tape → q ∈ F4Grounding.legalQueries m p) ∧
+    o.spend ≤ b ∧
+      o.attempts ≤ p.eraseCap + 1 ∧
+        o.action ∈ F4Grounding.actions m ∧
+          (F4Grounding.InContract m p w tape →
+              m.regret w p.goal o.action + o.spend ≤ F4Grounding.offerRisk m p (F4Grounding.choose m p b)) ∧
+            F4Grounding.offerRisk m p (F4Grounding.choose m p b) ≤ F4Grounding.passiveRisk m p
+'F4Grounding.Adaptive.method_verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+EXIT_CODE 0

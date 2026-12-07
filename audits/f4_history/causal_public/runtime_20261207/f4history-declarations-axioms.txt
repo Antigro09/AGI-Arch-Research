@@ -1,0 +1,284 @@
+$ lake -f lakefile.f4history.toml env lean -DwarningAsError=true --stdin
+import F4History
+#check F4Grounding.History.in_catalog
+#print axioms F4Grounding.History.in_catalog
+#check F4Grounding.History.pack_key
+#print axioms F4Grounding.History.pack_key
+#check F4Grounding.History.movement_sound
+#print axioms F4Grounding.History.movement_sound
+#check F4Grounding.History.consistent_of_honest
+#print axioms F4Grounding.History.consistent_of_honest
+#check F4Grounding.History.update_subset
+#print axioms F4Grounding.History.update_subset
+#check F4Grounding.History.update_sound
+#print axioms F4Grounding.History.update_sound
+#check F4Grounding.History.honest_receipts
+#print axioms F4Grounding.History.honest_receipts
+#check F4Grounding.History.restricted_candidates
+#print axioms F4Grounding.History.restricted_candidates
+#check F4Grounding.History.restricted_offer
+#print axioms F4Grounding.History.restricted_offer
+#check F4Grounding.History.trace_sound
+#print axioms F4Grounding.History.trace_sound
+#check F4Grounding.History.active_subset
+#print axioms F4Grounding.History.active_subset
+#check F4Grounding.History.solve_resources
+#print axioms F4Grounding.History.solve_resources
+#check F4Grounding.History.solve_certified
+#print axioms F4Grounding.History.solve_certified
+#check F4Grounding.History.HistoryRound.current_sound
+#print axioms F4Grounding.History.HistoryRound.current_sound
+#check F4Grounding.History.HistoryRound.round_verified
+#print axioms F4Grounding.History.HistoryRound.round_verified
+#check F4Grounding.History.prefix_episode
+#print axioms F4Grounding.History.prefix_episode
+#check F4Grounding.History.row_offer
+#print axioms F4Grounding.History.row_offer
+#check F4Grounding.History.native_refinement
+#print axioms F4Grounding.History.native_refinement
+#check F4Grounding.History.native_safe
+#print axioms F4Grounding.History.native_safe
+#check F4Grounding.History.native_bounded
+#print axioms F4Grounding.History.native_bounded
+#check F4Grounding.History.native_prefix_episode
+#print axioms F4Grounding.History.native_prefix_episode
+#check F4Grounding.History.native_clean_episode
+#print axioms F4Grounding.History.native_clean_episode
+#check F4Grounding.History.strict_history_witness
+#print axioms F4Grounding.History.strict_history_witness
+#check F4Grounding.History.stale_prefix_witness
+#print axioms F4Grounding.History.stale_prefix_witness
+#check F4Grounding.History.pack_bits
+#print axioms F4Grounding.History.pack_bits
+#check F4Grounding.History.possible_exact
+#print axioms F4Grounding.History.possible_exact
+#check F4Grounding.History.native_paid_observations
+#print axioms F4Grounding.History.native_paid_observations
+#check F4Grounding.History.native_legal
+#print axioms F4Grounding.History.native_legal
+#check F4Grounding.History.history_verified
+#print axioms F4Grounding.History.history_verified
+#check F4Grounding.History.recover_empty
+#print axioms F4Grounding.History.recover_empty
+#check F4Grounding.History.native_empty
+#print axioms F4Grounding.History.native_empty
+F4Grounding.History.in_catalog (w : F4Grounding.History.World) : w ∈ F4Grounding.History.catalog
+'F4Grounding.History.in_catalog' depends on axioms: [propext]
+F4Grounding.History.pack_key (x y k : Bool) : F4Grounding.History.bit (F4Grounding.History.pack x y k) 2 = k
+'F4Grounding.History.pack_key' depends on axioms: [propext]
+F4Grounding.History.movement_sound (f : F4Grounding.History.Family) (r : F4Grounding.History.Rule) (a : Nat)
+  (w : F4Grounding.History.World) (x y refill : Bool) :
+  F4Grounding.History.possible f r a (F4Grounding.History.moved f r a w) w
+      (F4Grounding.History.arrive f r a w x y refill) =
+    true
+'F4Grounding.History.movement_sound' depends on axioms: [propext, Quot.sound]
+F4Grounding.History.consistent_of_honest {w : F4Grounding.History.World} {rs : List F4Grounding.History.Reading}
+  (ok : F4Grounding.History.Honest w rs) : F4Grounding.History.consistent w rs = true
+'F4Grounding.History.consistent_of_honest' depends on axioms: [propext, Quot.sound]
+F4Grounding.History.update_subset (prev : List F4Grounding.History.World) (o : F4Grounding.History.Observation)
+  (current : List F4Grounding.History.World) (v : F4Grounding.History.World) :
+  v ∈ F4Grounding.History.updateSupport prev o current → v ∈ current
+'F4Grounding.History.update_subset' depends on axioms: [propext]
+F4Grounding.History.update_sound {w : F4Grounding.History.World} {prev current : List F4Grounding.History.World}
+  (o : F4Grounding.History.Observation) (x y refill : Bool) (old : w ∈ prev)
+  (paid : F4Grounding.History.Honest w o.receipts)
+  (disp : o.displacement = F4Grounding.History.moved o.family o.rule o.action w)
+  (newPacket : F4Grounding.History.arrive o.family o.rule o.action w x y refill ∈ current) :
+  F4Grounding.History.arrive o.family o.rule o.action w x y refill ∈ F4Grounding.History.updateSupport prev o current
+'F4Grounding.History.update_sound' depends on axioms: [propext, Quot.sound]
+F4Grounding.History.honest_receipts {W A S G : Type} (m : F4Grounding.Model W A S G) (i : W)
+  (w : F4Grounding.History.World) (t : F4Grounding.Adaptive.Plan m) (tape : F4Grounding.Channel m)
+  (menu : List (Fin m.queryCount))
+  (legal : ∀ (q : Fin m.queryCount), q ∈ F4Grounding.Adaptive.queries m t tape → q ∈ menu)
+  (good : ∀ (q : Fin m.queryCount), q ∈ menu → (tape q).snd = m.reply i q)
+  (physical : ∀ (q : Fin m.queryCount), q ∈ menu → ↑(m.reply i q) = F4Grounding.History.contact w ↑q) :
+  F4Grounding.History.Honest w (F4Grounding.History.receipts m t tape)
+'F4Grounding.History.honest_receipts' depends on axioms: [propext, Quot.sound]
+F4Grounding.History.restricted_candidates {A S G : Type} [DecidableEq S]
+  (m : F4Grounding.Model F4Grounding.History.World A S G) (ws : List F4Grounding.History.World)
+  (p : F4Grounding.Packet S G) (sub : ∀ (w : F4Grounding.History.World), w ∈ ws → w ∈ m.worlds)
+  (w : F4Grounding.History.World) :
+  w ∈ F4Grounding.candidates (F4Grounding.History.restrict m ws) p → w ∈ F4Grounding.candidates m p
+'F4Grounding.History.restricted_candidates' depends on axioms: [propext]
+F4Grounding.History.restricted_offer {A S G : Type} [DecidableEq S]
+  (m : F4Grounding.Model F4Grounding.History.World A S G) (ws : List F4Grounding.History.World)
+  (p : F4Grounding.Packet S G) (b : Nat) (sub : ∀ (w : F4Grounding.History.World), w ∈ ws → w ∈ m.worlds) :
+  F4Grounding.offerRisk (F4Grounding.History.restrict m ws) p
+      (F4Grounding.choose (F4Grounding.History.restrict m ws) p b) ≤
+    F4Grounding.offerRisk m p (F4Grounding.choose m p b)
+'F4Grounding.History.restricted_offer' depends on axioms: [propext, Quot.sound]
+F4Grounding.History.trace_sound {A S G : Type} [DecidableEq S] (fs : List (F4Grounding.History.Frame A S G))
+  (initial : F4Grounding.History.Monitor) (w final : F4Grounding.History.World) (zs : List F4Grounding.History.Latent)
+  (start : w ∈ initial.raw ∧ w ∈ initial.saved) (actual : F4Grounding.History.PhysicalTrace w fs zs final) :
+  final ∈ (F4Grounding.History.scan initial fs).raw ∧ final ∈ (F4Grounding.History.scan initial fs).saved
+'F4Grounding.History.trace_sound' depends on axioms: [propext, Quot.sound]
+F4Grounding.History.active_subset {A S G : Type} [DecidableEq S] (m : F4Grounding.Model F4Grounding.History.World A S G)
+  (p : F4Grounding.Packet S G) (h : F4Grounding.History.Monitor) (w : F4Grounding.History.World) :
+  w ∈ F4Grounding.History.active m p h → w ∈ m.worlds
+'F4Grounding.History.active_subset' depends on axioms: [propext]
+F4Grounding.History.solve_resources {A S G : Type} [DecidableEq S] [DecidableEq A]
+  (m : F4Grounding.Model F4Grounding.History.World A S G) (p : F4Grounding.Packet S G)
+  (ws : List F4Grounding.History.World) (b : Nat) (t : F4Grounding.Adaptive.Plan m) (tape : F4Grounding.Channel m) :
+  have o := F4Grounding.History.solve m p ws b t tape;
+  o.spend ≤ b ∧
+    o.attempts ≤ p.eraseCap + 1 ∧
+      o.action ∈ F4Grounding.actions m ∧
+        ∀ (q : Fin m.queryCount), q ∈ F4Grounding.History.checks m p ws b t tape → q ∈ F4Grounding.legalQueries m p
+'F4Grounding.History.solve_resources' depends on axioms: [propext, Classical.choice, Quot.sound]
+F4Grounding.History.solve_certified {A S G : Type} [DecidableEq S] [DecidableEq A]
+  (m : F4Grounding.Model F4Grounding.History.World A S G) (p : F4Grounding.Packet S G)
+  (ws : List F4Grounding.History.World) (b : Nat) (t : F4Grounding.Adaptive.Plan m) (tape : F4Grounding.Channel m)
+  (w : F4Grounding.History.World) (contract : F4Grounding.InContract m p w tape)
+  (sub : ∀ (v : F4Grounding.History.World), v ∈ ws → v ∈ m.worlds) (stored : w ∈ ws) :
+  have o := F4Grounding.History.solve m p ws b t tape;
+  m.regret w p.goal o.action + o.spend ≤
+      F4Grounding.offerRisk (F4Grounding.History.restrict m ws) p
+        (F4Grounding.choose (F4Grounding.History.restrict m ws) p b) ∧
+    F4Grounding.offerRisk (F4Grounding.History.restrict m ws) p
+        (F4Grounding.choose (F4Grounding.History.restrict m ws) p b) ≤
+      F4Grounding.offerRisk m p (F4Grounding.choose m p b)
+'F4Grounding.History.solve_certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+F4Grounding.History.HistoryRound.current_sound {A S G : Type} [DecidableEq S]
+  (r : F4Grounding.History.HistoryRound A S G) (h : r.clean) : r.world ∈ r.current
+'F4Grounding.History.HistoryRound.current_sound' depends on axioms: [propext, Quot.sound]
+F4Grounding.History.HistoryRound.round_verified {A S G : Type} [DecidableEq S] [DecidableEq A]
+  (r : F4Grounding.History.HistoryRound A S G) (b : Nat) :
+  have o := r.go b;
+  o.spend ≤ b ∧
+    o.attempts ≤ r.packet.eraseCap + 1 ∧
+      o.action ∈ F4Grounding.actions r.model ∧
+        (∀ (q : Fin r.model.queryCount),
+            q ∈ F4Grounding.History.checks r.model r.packet r.current b (r.propose b) r.tape →
+              q ∈ F4Grounding.legalQueries r.model r.packet) ∧
+          (r.clean → r.regret b + r.debit b ≤ r.certificate b)
+'F4Grounding.History.HistoryRound.round_verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+F4Grounding.History.prefix_episode {A S G : Type} [DecidableEq S] [DecidableEq A] (b L : Nat)
+  (rs : List (F4Grounding.History.HistoryRound A S G)) (flag : F4Grounding.History.HistoryRound A S G → Bool)
+  (unflagged : ∀ (r : F4Grounding.History.HistoryRound A S G), r ∈ rs → flag r = false → r.clean)
+  (capped : ∀ (r : F4Grounding.History.HistoryRound A S G), r ∈ rs → r.cap L) :
+  have o := F4Grounding.History.episode b rs;
+  o.spend ≤ b ∧
+    o.loss = o.regret + o.spend ∧ o.loss ≤ (List.map (fun r => if flag r = true then L else r.passive) rs).sum + b
+'F4Grounding.History.prefix_episode' depends on axioms: [propext, Classical.choice, Quot.sound]
+F4Grounding.History.row_offer {A S G : Type} [DecidableEq S] (m : F4Grounding.Model F4Grounding.History.World A S G)
+  (ws : List F4Grounding.History.World) (p : F4Grounding.Packet S G) (b : Nat)
+  (subset : ∀ (v : F4Grounding.History.World), v ∈ ws → v ∈ m.worlds) :
+  F4Grounding.offerRisk (F4Grounding.History.rowModel m ws) p
+      (F4Grounding.choose (F4Grounding.History.rowModel m ws) p b) ≤
+    F4Grounding.offerRisk m p (F4Grounding.choose m p b)
+'F4Grounding.History.row_offer' depends on axioms: [propext, Quot.sound]
+F4Grounding.History.native_refinement {A S G : Type} [DecidableEq S] [DecidableEq A]
+  (r : F4Grounding.History.HistoryRound A S G) (b : Nat) (h : r.clean) :
+  let n := F4Grounding.History.rowModel r.model r.current;
+  have o := F4Grounding.Adaptive.execute n (F4Grounding.Adaptive.selected n r.packet b (r.propose b)) r.tape;
+  o.spend ≤ b ∧
+    o.attempts ≤ r.packet.eraseCap + 1 ∧
+      o.action ∈ F4Grounding.actions r.model ∧
+        (∀ (q : Fin n.queryCount),
+            q ∈ F4Grounding.Adaptive.queries n (F4Grounding.Adaptive.selected n r.packet b (r.propose b)) r.tape →
+              q ∈ F4Grounding.legalQueries r.model r.packet) ∧
+          r.model.regret r.world r.packet.goal o.action + o.spend ≤ r.certificate b
+'F4Grounding.History.native_refinement' depends on axioms: [propext, Classical.choice, Quot.sound]
+F4Grounding.History.native_safe {A S G : Type} [DecidableEq S] [DecidableEq A]
+  (r : F4Grounding.History.HistoryRound A S G) (b : Nat) :
+  have o := F4Grounding.History.nativeStep r b;
+  o.spend ≤ b ∧ o.attempts ≤ r.packet.eraseCap + 1 ∧ o.action ∈ F4Grounding.actions r.model
+'F4Grounding.History.native_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+F4Grounding.History.native_bounded {A S G : Type} [DecidableEq S] [DecidableEq A]
+  (r : F4Grounding.History.HistoryRound A S G) (b : Nat) (h : r.clean) :
+  r.model.regret r.world r.packet.goal (F4Grounding.History.nativeStep r b).action +
+      (F4Grounding.History.nativeStep r b).spend ≤
+    r.certificate b
+'F4Grounding.History.native_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+F4Grounding.History.native_prefix_episode {A S G : Type} [DecidableEq S] [DecidableEq A] (b L : Nat)
+  (rs : List (F4Grounding.History.HistoryRound A S G)) (flag : F4Grounding.History.HistoryRound A S G → Bool)
+  (ok : ∀ (r : F4Grounding.History.HistoryRound A S G), r ∈ rs → flag r = false → r.clean)
+  (cap : ∀ (r : F4Grounding.History.HistoryRound A S G), r ∈ rs → r.cap L) :
+  have o := F4Grounding.History.nativeEpisode b rs;
+  o.spend ≤ b ∧
+    o.loss = o.regret + o.spend ∧ o.loss ≤ (List.map (fun r => if flag r = true then L else r.passive) rs).sum + b
+'F4Grounding.History.native_prefix_episode' depends on axioms: [propext, Classical.choice, Quot.sound]
+F4Grounding.History.native_clean_episode {A S G : Type} [DecidableEq S] [DecidableEq A] (b : Nat)
+  (rs : List (F4Grounding.History.HistoryRound A S G))
+  (ok : ∀ (r : F4Grounding.History.HistoryRound A S G), r ∈ rs → r.clean) :
+  have o := F4Grounding.History.nativeEpisode b rs;
+  o.spend ≤ b ∧ o.loss ≤ o.certificate ∧ o.certificate ≤ (List.map F4Grounding.History.HistoryRound.passive rs).sum
+'F4Grounding.History.native_clean_episode' depends on axioms: [propext, Classical.choice, Quot.sound]
+F4Grounding.History.strict_history_witness :
+  have ws :=
+    F4Grounding.History.updateSupport F4Grounding.History.catalog F4Grounding.History.stationaryLocked
+      (F4Grounding.candidates F4Grounding.History.small F4Grounding.History.blank);
+  let m := F4Grounding.History.rowModel F4Grounding.History.small ws;
+  have tape := fun q => ([true], F4Grounding.History.small.reply 1 q);
+  ws = [1, 3, 5, 7] ∧
+    (F4Grounding.runStep F4Grounding.History.small F4Grounding.History.blank 0 tape).action = false ∧
+      (F4Grounding.Adaptive.execute m
+              (F4Grounding.Adaptive.selected m F4Grounding.History.blank 0 (F4Grounding.Adaptive.Tree.act true))
+              tape).action =
+          true ∧
+        F4Grounding.History.small.regret 1 ()
+              (F4Grounding.runStep F4Grounding.History.small F4Grounding.History.blank 0 tape).action =
+            9 ∧
+          F4Grounding.offerRisk m F4Grounding.History.blank (F4Grounding.choose m F4Grounding.History.blank 0) = 0
+'F4Grounding.History.strict_history_witness' depends on axioms: [propext]
+F4Grounding.History.stale_prefix_witness :
+  have o :=
+    { family := F4Grounding.History.Family.fork, rule := F4Grounding.History.Rule.familiar, action := 0,
+      displacement := false, receipts := [(0, some 0)] };
+  have ws :=
+    F4Grounding.History.updateSupport F4Grounding.History.catalog o
+      (F4Grounding.candidates F4Grounding.History.small F4Grounding.History.blank);
+  let m := F4Grounding.History.rowModel F4Grounding.History.small ws;
+  have tape := fun q => ([true], F4Grounding.History.small.reply 1 q);
+  ws = [0, 2, 4, 6] ∧
+    1 ∈ F4Grounding.candidates F4Grounding.History.small F4Grounding.History.blank ∧
+      ¬1 ∈ ws ∧
+        (F4Grounding.Adaptive.execute m
+                (F4Grounding.Adaptive.selected m F4Grounding.History.blank 0 (F4Grounding.Adaptive.Tree.act false))
+                tape).action =
+            false ∧
+          F4Grounding.History.small.regret 1 () false = 9 ∧
+            F4Grounding.offerRisk m F4Grounding.History.blank (F4Grounding.choose m F4Grounding.History.blank 0) = 0
+'F4Grounding.History.stale_prefix_witness' depends on axioms: [propext]
+F4Grounding.History.pack_bits (v : F4Grounding.History.World) :
+  F4Grounding.History.pack (F4Grounding.History.bit v 0) (F4Grounding.History.bit v 1) (F4Grounding.History.bit v 2) = v
+'F4Grounding.History.pack_bits' depends on axioms: [propext]
+F4Grounding.History.possible_exact (f : F4Grounding.History.Family) (r : F4Grounding.History.Rule) (a : Nat)
+  (signal : Bool) (w v : F4Grounding.History.World) :
+  F4Grounding.History.possible f r a signal w v = true ↔
+    signal = F4Grounding.History.moved f r a w ∧ ∃ x y refill, F4Grounding.History.arrive f r a w x y refill = v
+'F4Grounding.History.possible_exact' depends on axioms: [propext, Quot.sound]
+F4Grounding.History.native_paid_observations {A S G : Type} [DecidableEq S] [DecidableEq A]
+  (r : F4Grounding.History.HistoryRound A S G) (b : Nat) (h : r.clean)
+  (physical :
+    ∀ (q : Fin r.model.queryCount),
+      q ∈ F4Grounding.legalQueries r.model r.packet →
+        ↑(r.model.reply r.world q) = F4Grounding.History.contact r.world ↑q) :
+  let m := F4Grounding.History.rowModel r.model r.current;
+  F4Grounding.History.Honest r.world
+    (F4Grounding.History.receipts m (F4Grounding.Adaptive.selected m r.packet b (r.propose b)) r.tape)
+'F4Grounding.History.native_paid_observations' depends on axioms: [propext, Quot.sound]
+F4Grounding.History.native_legal {A S G : Type} [DecidableEq S] [DecidableEq A]
+  (r : F4Grounding.History.HistoryRound A S G) (b : Nat) (q : Fin r.model.queryCount) :
+  q ∈ F4Grounding.History.nativeChecks r b → q ∈ F4Grounding.legalQueries r.model r.packet
+'F4Grounding.History.native_legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+F4Grounding.History.history_verified {A S G : Type} [DecidableEq S] [DecidableEq A]
+  (r : F4Grounding.History.HistoryRound A S G) (b : Nat) :
+  have o := F4Grounding.History.nativeStep r b;
+  o.spend ≤ b ∧
+    o.attempts ≤ r.packet.eraseCap + 1 ∧
+      o.action ∈ F4Grounding.actions r.model ∧
+        (∀ (q : Fin r.model.queryCount),
+            q ∈ F4Grounding.History.nativeChecks r b → q ∈ F4Grounding.legalQueries r.model r.packet) ∧
+          (r.clean → r.model.regret r.world r.packet.goal o.action + o.spend ≤ r.certificate b)
+'F4Grounding.History.history_verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+F4Grounding.History.recover_empty {A S G : Type} [DecidableEq S] (m : F4Grounding.History.Monitor)
+  (frame : F4Grounding.History.Frame A S G) (h : (F4Grounding.History.advance m frame).raw = []) :
+  (F4Grounding.History.advance m frame).saved = F4Grounding.candidates frame.model frame.packet
+'F4Grounding.History.recover_empty' depends on axioms: [propext]
+F4Grounding.History.native_empty {A S G : Type} [DecidableEq S] [DecidableEq A]
+  (r : F4Grounding.History.HistoryRound A S G) (b : Nat) (h : r.current = []) :
+  F4Grounding.History.nativeStep r b = F4Grounding.runStep r.model r.packet b r.tape
+'F4Grounding.History.native_empty' depends on axioms: [propext]
+
+EXIT_CODE 0
