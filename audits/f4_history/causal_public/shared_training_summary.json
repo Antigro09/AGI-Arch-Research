@@ -1,0 +1,1089 @@
+{
+  "status": "PUBLIC_DEVELOPMENT_ONLY",
+  "family": {
+    "persistent": {
+      "stats": {
+        "joint": {
+          "cost": 0.20208333333333334,
+          "quality": 0.8281249999999991,
+          "coverage": 0.9999999999999983,
+          "scores": 468054,
+          "proposals": 161984,
+          "marginal": 52766112
+        },
+        "single0": {
+          "cost": 0.20429687499999996,
+          "quality": 0.8274739583333326,
+          "coverage": 0.9999999999999983,
+          "scores": 377384,
+          "proposals": 130560,
+          "marginal": 42611072
+        },
+        "single2": {
+          "cost": 0.22070312499999994,
+          "quality": 0.8105468749999991,
+          "coverage": 0.9999999999999983,
+          "scores": 417103,
+          "proposals": 144344,
+          "marginal": 47059600
+        },
+        "independent": {
+          "cost": 0.20638020833333334,
+          "quality": 0.8222656249999991,
+          "coverage": 0.9999999999999983,
+          "scores": 539817,
+          "proposals": 186912,
+          "marginal": 60803568
+        },
+        "passive": {
+          "cost": 0.49999999999999917,
+          "quality": 0,
+          "coverage": 0,
+          "scores": 0,
+          "proposals": 0,
+          "marginal": 344064
+        },
+        "always": {
+          "cost": 0.5333333333333331,
+          "quality": 0,
+          "coverage": 0,
+          "scores": 0,
+          "proposals": 2048,
+          "marginal": 1017856
+        },
+        "product_budget": {
+          "cost": 0.18463541666666666,
+          "quality": 0.8463541666666656,
+          "coverage": 0.9999999999999983,
+          "scores": 28685,
+          "proposals": 9232,
+          "marginal": 12929168
+        },
+        "empirical_budget": {
+          "cost": 0.23059895833333333,
+          "quality": 0.8007812499999992,
+          "coverage": 0.9999999999999983,
+          "scores": 26714,
+          "proposals": 8600,
+          "marginal": 12076736
+        },
+        "mixture_budget": {
+          "cost": 0.19687499999999997,
+          "quality": 0.8346354166666659,
+          "coverage": 0.9999999999999983,
+          "scores": 28603,
+          "proposals": 9208,
+          "marginal": 12937008
+        },
+        "two_step": {
+          "cost": 0.19752604166666665,
+          "quality": 0.8352864583333325,
+          "coverage": 0.9999999999999983,
+          "scores": 290413,
+          "proposals": 100416,
+          "marginal": 130376288
+        },
+        "forecast": {
+          "cost": 0.1875,
+          "quality": 0.8450520833333326,
+          "coverage": 0.9999999999999983,
+          "scores": 771282,
+          "proposals": 119032,
+          "marginal": 297693088
+        },
+        "candidate": {
+          "cost": 0.18606770833333336,
+          "quality": 0.8450520833333325,
+          "coverage": 0.9999999999999983,
+          "scores": 1195201,
+          "proposals": 385624,
+          "marginal": 403146240
+        },
+        "no_probe": {
+          "cost": 0.2610677083333333,
+          "quality": 0.7389322916666662,
+          "coverage": 0.9999999999999983,
+          "scores": 0,
+          "proposals": 0,
+          "marginal": 344064
+        },
+        "masked": {
+          "cost": 0.274609375,
+          "quality": 0.7565104166666661,
+          "coverage": 0.9999999999999983,
+          "scores": 0,
+          "proposals": 0,
+          "marginal": 344064
+        },
+        "swapped": {
+          "cost": 0.4757812500000001,
+          "quality": 0.5553385416666667,
+          "coverage": 0.9999999999999983,
+          "scores": 0,
+          "proposals": 0,
+          "marginal": 344064
+        }
+      },
+      "best_single": "single0",
+      "strongest": "product_budget",
+      "oracle_floor": 0,
+      "public_headroom": 0.18463541666666666,
+      "headroom_exceeds_005": true
+    },
+    "transfer": {
+      "stats": {
+        "joint": {
+          "cost": 0.21914062499999992,
+          "quality": 0.8111979166666661,
+          "coverage": 0.9999999999999983,
+          "scores": 480630,
+          "proposals": 166344,
+          "marginal": 54174624
+        },
+        "single0": {
+          "cost": 0.25690104166666666,
+          "quality": 0.7753906249999993,
+          "coverage": 0.9999999999999983,
+          "scores": 352458,
+          "proposals": 121936,
+          "marginal": 39819360
+        },
+        "single2": {
+          "cost": 0.237890625,
+          "quality": 0.7929687499999993,
+          "coverage": 0.9999999999999983,
+          "scores": 423002,
+          "proposals": 146400,
+          "marginal": 47720288
+        },
+        "independent": {
+          "cost": 0.227734375,
+          "quality": 0.8027343749999992,
+          "coverage": 0.9999999999999983,
+          "scores": 539482,
+          "proposals": 186776,
+          "marginal": 60766048
+        },
+        "passive": {
+          "cost": 0.49999999999999917,
+          "quality": 0,
+          "coverage": 0,
+          "scores": 0,
+          "proposals": 0,
+          "marginal": 344064
+        },
+        "always": {
+          "cost": 0.5333333333333331,
+          "quality": 0,
+          "coverage": 0,
+          "scores": 0,
+          "proposals": 2048,
+          "marginal": 1017856
+        },
+        "product_budget": {
+          "cost": 0.20507812499999994,
+          "quality": 0.8261718749999992,
+          "coverage": 0.9999999999999983,
+          "scores": 30280,
+          "proposals": 9744,
+          "marginal": 13635440
+        },
+        "empirical_budget": {
+          "cost": 0.20364583333333328,
+          "quality": 0.8274739583333325,
+          "coverage": 0.9999999999999983,
+          "scores": 27740,
+          "proposals": 8928,
+          "marginal": 12550384
+        },
+        "mixture_budget": {
+          "cost": 0.18450520833333328,
+          "quality": 0.8457031249999991,
+          "coverage": 0.9999999999999983,
+          "scores": 29559,
+          "proposals": 9512,
+          "marginal": 13251504
+        },
+        "two_step": {
+          "cost": 0.18138020833333326,
+          "quality": 0.8502604166666656,
+          "coverage": 0.9999999999999983,
+          "scores": 373541,
+          "proposals": 129216,
+          "marginal": 166247312
+        },
+        "forecast": {
+          "cost": 0.17643229166666663,
+          "quality": 0.8541666666666656,
+          "coverage": 0.9999999999999983,
+          "scores": 892175,
+          "proposals": 138976,
+          "marginal": 341924576
+        },
+        "candidate": {
+          "cost": 0.18203124999999995,
+          "quality": 0.8489583333333324,
+          "coverage": 0.9999999999999983,
+          "scores": 1186964,
+          "proposals": 383256,
+          "marginal": 398353760
+        },
+        "no_probe": {
+          "cost": 0.2740885416666667,
+          "quality": 0.7259114583333328,
+          "coverage": 0.9999999999999983,
+          "scores": 0,
+          "proposals": 0,
+          "marginal": 344064
+        },
+        "masked": {
+          "cost": 0.2679687499999999,
+          "quality": 0.7630208333333327,
+          "coverage": 0.9999999999999983,
+          "scores": 0,
+          "proposals": 0,
+          "marginal": 344064
+        },
+        "swapped": {
+          "cost": 0.5147135416666667,
+          "quality": 0.5162760416666667,
+          "coverage": 0.9999999999999983,
+          "scores": 0,
+          "proposals": 0,
+          "marginal": 344064
+        }
+      },
+      "best_single": "single2",
+      "strongest": "forecast",
+      "oracle_floor": 0,
+      "public_headroom": 0.17643229166666663,
+      "headroom_exceeds_005": true
+    },
+    "switch": {
+      "stats": {
+        "joint": {
+          "cost": 0.24518229166666664,
+          "quality": 0.7851562499999993,
+          "coverage": 0.9999999999999983,
+          "scores": 502807,
+          "proposals": 174088,
+          "marginal": 56658448
+        },
+        "single0": {
+          "cost": 0.29882812500000006,
+          "quality": 0.7337239583333328,
+          "coverage": 0.9999999999999983,
+          "scores": 346262,
+          "proposals": 119816,
+          "marginal": 39125408
+        },
+        "single2": {
+          "cost": 0.2654947916666666,
+          "quality": 0.7662760416666661,
+          "coverage": 0.9999999999999983,
+          "scores": 434969,
+          "proposals": 150568,
+          "marginal": 49060592
+        },
+        "independent": {
+          "cost": 0.25455729166666663,
+          "quality": 0.776041666666666,
+          "coverage": 0.9999999999999983,
+          "scores": 510286,
+          "proposals": 176664,
+          "marginal": 57496096
+        },
+        "passive": {
+          "cost": 0.49999999999999917,
+          "quality": 0,
+          "coverage": 0,
+          "scores": 0,
+          "proposals": 0,
+          "marginal": 344064
+        },
+        "always": {
+          "cost": 0.5333333333333331,
+          "quality": 0,
+          "coverage": 0,
+          "scores": 0,
+          "proposals": 2048,
+          "marginal": 1017856
+        },
+        "product_budget": {
+          "cost": 0.2671875,
+          "quality": 0.7649739583333326,
+          "coverage": 0.9999999999999983,
+          "scores": 27931,
+          "proposals": 8992,
+          "marginal": 12722976
+        },
+        "empirical_budget": {
+          "cost": 0.27786458333333336,
+          "quality": 0.7545572916666662,
+          "coverage": 0.9999999999999983,
+          "scores": 26462,
+          "proposals": 8520,
+          "marginal": 12084688
+        },
+        "mixture_budget": {
+          "cost": 0.2704427083333334,
+          "quality": 0.7610677083333327,
+          "coverage": 0.9999999999999983,
+          "scores": 26958,
+          "proposals": 8680,
+          "marginal": 12239696
+        },
+        "two_step": {
+          "cost": 0.26445312499999996,
+          "quality": 0.7682291666666661,
+          "coverage": 0.9999999999999983,
+          "scores": 314595,
+          "proposals": 108800,
+          "marginal": 140870352
+        },
+        "forecast": {
+          "cost": 0.26223958333333336,
+          "quality": 0.7701822916666659,
+          "coverage": 0.9999999999999983,
+          "scores": 772530,
+          "proposals": 119888,
+          "marginal": 297522064
+        },
+        "candidate": {
+          "cost": 0.25026041666666665,
+          "quality": 0.7812499999999993,
+          "coverage": 0.9999999999999983,
+          "scores": 1121077,
+          "proposals": 361504,
+          "marginal": 378070448
+        },
+        "no_probe": {
+          "cost": 0.279296875,
+          "quality": 0.7207031249999994,
+          "coverage": 0.9999999999999983,
+          "scores": 0,
+          "proposals": 0,
+          "marginal": 344064
+        },
+        "masked": {
+          "cost": 0.2964843750000001,
+          "quality": 0.7350260416666662,
+          "coverage": 0.9999999999999983,
+          "scores": 0,
+          "proposals": 0,
+          "marginal": 344064
+        },
+        "swapped": {
+          "cost": 0.4110677083333335,
+          "quality": 0.6204427083333333,
+          "coverage": 0.9999999999999983,
+          "scores": 0,
+          "proposals": 0,
+          "marginal": 344064
+        }
+      },
+      "best_single": "single2",
+      "strongest": "joint",
+      "oracle_floor": 0,
+      "public_headroom": 0.24518229166666664,
+      "headroom_exceeds_005": true
+    }
+  },
+  "model_count": 112,
+  "source": {
+    "isolated_regimes": 12,
+    "isolated_repeats": 48,
+    "paired_regimes": 48,
+    "novel_three_port_target": true
+  },
+  "planning": {
+    "horizon": 4,
+    "discount": 0.85,
+    "approximation": "Forecast ignores later passive sensors after next opportunity and later adaptive probes; candidate integrates one future paid option; all controls receive same legal source corpus and exact finite mixture.",
+    "shadow_price": "2+.75*(H-t-1)/(H-1)*(1-(budget-2)/8); actual price 2",
+    "quality": "1 - fraction of positive-regret actions",
+    "compute": "operation counts, not equalized wall-clock compute"
+  },
+  "comparisons": {
+    "critical": 2.96127304379449,
+    "cleared": 6,
+    "total": 30,
+    "entries": [
+      {
+        "family": "persistent",
+        "control": "joint",
+        "metrics": {
+          "cost": {
+            "benefit": 0.016015625000000002,
+            "lower": -0.024453879103329825,
+            "upper": 0.056485129103329826
+          },
+          "quality": {
+            "benefit": 0.016927083333333273,
+            "lower": -0.024350051316631545,
+            "upper": 0.05820421798329809
+          },
+          "coverage": {
+            "benefit": 0,
+            "lower": 0,
+            "upper": 0
+          }
+        },
+        "clears": false
+      },
+      {
+        "family": "persistent",
+        "control": "single0",
+        "metrics": {
+          "cost": {
+            "benefit": 0.01822916666666665,
+            "lower": -0.021865473325211292,
+            "upper": 0.05832380665854459
+          },
+          "quality": {
+            "benefit": 0.017578124999999938,
+            "lower": -0.022415404343020362,
+            "upper": 0.05757165434302024
+          },
+          "coverage": {
+            "benefit": 0,
+            "lower": 0,
+            "upper": 0
+          }
+        },
+        "clears": false
+      },
+      {
+        "family": "persistent",
+        "control": "independent",
+        "metrics": {
+          "cost": {
+            "benefit": 0.0203125,
+            "lower": -0.017376349666283746,
+            "upper": 0.058001349666283744
+          },
+          "quality": {
+            "benefit": 0.022786458333333252,
+            "lower": -0.015845617034453495,
+            "upper": 0.06141853370112
+          },
+          "coverage": {
+            "benefit": 0,
+            "lower": 0,
+            "upper": 0
+          }
+        },
+        "clears": false
+      },
+      {
+        "family": "persistent",
+        "control": "passive",
+        "metrics": {
+          "cost": {
+            "benefit": 0.313932291666666,
+            "lower": 0.27161988316726426,
+            "upper": 0.3562447001660677
+          },
+          "quality": {
+            "benefit": 0.8450520833333325,
+            "lower": 0.802265751853982,
+            "upper": 0.887838414812683
+          },
+          "coverage": {
+            "benefit": 0.9999999999999983,
+            "lower": 0.9999999999999981,
+            "upper": 0.9999999999999986
+          }
+        },
+        "clears": true
+      },
+      {
+        "family": "persistent",
+        "control": "always",
+        "metrics": {
+          "cost": {
+            "benefit": 0.34726562499999963,
+            "lower": 0.3049532165005979,
+            "upper": 0.38957803349940134
+          },
+          "quality": {
+            "benefit": 0.8450520833333325,
+            "lower": 0.802265751853982,
+            "upper": 0.887838414812683
+          },
+          "coverage": {
+            "benefit": 0.9999999999999983,
+            "lower": 0.9999999999999981,
+            "upper": 0.9999999999999986
+          }
+        },
+        "clears": true
+      },
+      {
+        "family": "persistent",
+        "control": "product_budget",
+        "metrics": {
+          "cost": {
+            "benefit": -0.0014322916666666581,
+            "lower": -0.04731919262593648,
+            "upper": 0.044454609292603156
+          },
+          "quality": {
+            "benefit": -0.0013020833333333287,
+            "lower": -0.04730342976685973,
+            "upper": 0.04469926310019307
+          },
+          "coverage": {
+            "benefit": 0,
+            "lower": 0,
+            "upper": 0
+          }
+        },
+        "clears": false
+      },
+      {
+        "family": "persistent",
+        "control": "empirical_budget",
+        "metrics": {
+          "cost": {
+            "benefit": 0.044531250000000015,
+            "lower": -0.009109534604576225,
+            "upper": 0.09817203460457626
+          },
+          "quality": {
+            "benefit": 0.044270833333333176,
+            "lower": -0.00926822742646203,
+            "upper": 0.09780989409312837
+          },
+          "coverage": {
+            "benefit": 0,
+            "lower": 0,
+            "upper": 0
+          }
+        },
+        "clears": false
+      },
+      {
+        "family": "persistent",
+        "control": "mixture_budget",
+        "metrics": {
+          "cost": {
+            "benefit": 0.010807291666666668,
+            "lower": -0.018646595946313384,
+            "upper": 0.040261179279646724
+          },
+          "quality": {
+            "benefit": 0.01041666666666663,
+            "lower": -0.019250637660865308,
+            "upper": 0.04008397099419857
+          },
+          "coverage": {
+            "benefit": 0,
+            "lower": 0,
+            "upper": 0
+          }
+        },
+        "clears": false
+      },
+      {
+        "family": "persistent",
+        "control": "two_step",
+        "metrics": {
+          "cost": {
+            "benefit": 0.011458333333333346,
+            "lower": -0.030648491811525957,
+            "upper": 0.053565158478192654
+          },
+          "quality": {
+            "benefit": 0.009765624999999965,
+            "lower": -0.03232884027894792,
+            "upper": 0.05186009027894785
+          },
+          "coverage": {
+            "benefit": 0,
+            "lower": 0,
+            "upper": 0
+          }
+        },
+        "clears": false
+      },
+      {
+        "family": "persistent",
+        "control": "forecast",
+        "metrics": {
+          "cost": {
+            "benefit": 0.0014322916666666711,
+            "lower": -0.03225372749930956,
+            "upper": 0.0351183108326429
+          },
+          "quality": {
+            "benefit": 0,
+            "lower": -0.034372390051719416,
+            "upper": 0.034372390051719416
+          },
+          "coverage": {
+            "benefit": 0,
+            "lower": 0,
+            "upper": 0
+          }
+        },
+        "clears": false
+      },
+      {
+        "family": "transfer",
+        "control": "joint",
+        "metrics": {
+          "cost": {
+            "benefit": 0.037109375000000014,
+            "lower": -0.008012556374214032,
+            "upper": 0.08223130637421405
+          },
+          "quality": {
+            "benefit": 0.03776041666666653,
+            "lower": -0.007633624629597144,
+            "upper": 0.08315445796293021
+          },
+          "coverage": {
+            "benefit": 0,
+            "lower": 0,
+            "upper": 0
+          }
+        },
+        "clears": false
+      },
+      {
+        "family": "transfer",
+        "control": "single2",
+        "metrics": {
+          "cost": {
+            "benefit": 0.055859375,
+            "lower": 0.005304141660601745,
+            "upper": 0.10641460833939825
+          },
+          "quality": {
+            "benefit": 0.055989583333333134,
+            "lower": 0.00674158443706524,
+            "upper": 0.10523758222960103
+          },
+          "coverage": {
+            "benefit": 0,
+            "lower": 0,
+            "upper": 0
+          }
+        },
+        "clears": false
+      },
+      {
+        "family": "transfer",
+        "control": "independent",
+        "metrics": {
+          "cost": {
+            "benefit": 0.045703125,
+            "lower": -0.005280826485904513,
+            "upper": 0.09668707648590451
+          },
+          "quality": {
+            "benefit": 0.04622395833333317,
+            "lower": -0.0055432648627023184,
+            "upper": 0.09799118152936866
+          },
+          "coverage": {
+            "benefit": 0,
+            "lower": 0,
+            "upper": 0
+          }
+        },
+        "clears": false
+      },
+      {
+        "family": "transfer",
+        "control": "passive",
+        "metrics": {
+          "cost": {
+            "benefit": 0.3179687499999993,
+            "lower": 0.28467025993972755,
+            "upper": 0.35126724006027105
+          },
+          "quality": {
+            "benefit": 0.8489583333333324,
+            "lower": 0.8157594101576617,
+            "upper": 0.882157256509003
+          },
+          "coverage": {
+            "benefit": 0.9999999999999983,
+            "lower": 0.9999999999999981,
+            "upper": 0.9999999999999986
+          }
+        },
+        "clears": true
+      },
+      {
+        "family": "transfer",
+        "control": "always",
+        "metrics": {
+          "cost": {
+            "benefit": 0.35130208333333296,
+            "lower": 0.3180035932730612,
+            "upper": 0.3846005733936047
+          },
+          "quality": {
+            "benefit": 0.8489583333333324,
+            "lower": 0.8157594101576617,
+            "upper": 0.882157256509003
+          },
+          "coverage": {
+            "benefit": 0.9999999999999983,
+            "lower": 0.9999999999999981,
+            "upper": 0.9999999999999986
+          }
+        },
+        "clears": true
+      },
+      {
+        "family": "transfer",
+        "control": "product_budget",
+        "metrics": {
+          "cost": {
+            "benefit": 0.023046875000000005,
+            "lower": -0.012720407192237448,
+            "upper": 0.058814157192237454
+          },
+          "quality": {
+            "benefit": 0.022786458333333252,
+            "lower": -0.011955210236064835,
+            "upper": 0.05752812690273134
+          },
+          "coverage": {
+            "benefit": 0,
+            "lower": 0,
+            "upper": 0
+          }
+        },
+        "clears": false
+      },
+      {
+        "family": "transfer",
+        "control": "empirical_budget",
+        "metrics": {
+          "cost": {
+            "benefit": 0.021614583333333347,
+            "lower": -0.020469167125514692,
+            "upper": 0.06369833379218139
+          },
+          "quality": {
+            "benefit": 0.021484374999999924,
+            "lower": -0.021078406347584476,
+            "upper": 0.06404715634758432
+          },
+          "coverage": {
+            "benefit": 0,
+            "lower": 0,
+            "upper": 0
+          }
+        },
+        "clears": false
+      },
+      {
+        "family": "transfer",
+        "control": "mixture_budget",
+        "metrics": {
+          "cost": {
+            "benefit": 0.0024739583333333315,
+            "lower": -0.028853279170494996,
+            "upper": 0.03380119583716166
+          },
+          "quality": {
+            "benefit": 0.0032552083333333218,
+            "lower": -0.02856799743336197,
+            "upper": 0.03507841410002861
+          },
+          "coverage": {
+            "benefit": 0,
+            "lower": 0,
+            "upper": 0
+          }
+        },
+        "clears": false
+      },
+      {
+        "family": "transfer",
+        "control": "two_step",
+        "metrics": {
+          "cost": {
+            "benefit": -0.0006510416666666531,
+            "lower": -0.03277062105454194,
+            "upper": 0.03146853772120864
+          },
+          "quality": {
+            "benefit": -0.0013020833333333287,
+            "lower": -0.033516104861641,
+            "upper": 0.030911938194974342
+          },
+          "coverage": {
+            "benefit": 0,
+            "lower": 0,
+            "upper": 0
+          }
+        },
+        "clears": false
+      },
+      {
+        "family": "transfer",
+        "control": "forecast",
+        "metrics": {
+          "cost": {
+            "benefit": -0.005598958333333321,
+            "lower": -0.03408668991800989,
+            "upper": 0.022888773251343246
+          },
+          "quality": {
+            "benefit": -0.005208333333333315,
+            "lower": -0.03308428065115372,
+            "upper": 0.02266761398448709
+          },
+          "coverage": {
+            "benefit": 0,
+            "lower": 0,
+            "upper": 0
+          }
+        },
+        "clears": false
+      },
+      {
+        "family": "switch",
+        "control": "joint",
+        "metrics": {
+          "cost": {
+            "benefit": -0.00507812500000002,
+            "lower": -0.05003368495699388,
+            "upper": 0.039877434956993835
+          },
+          "quality": {
+            "benefit": -0.003906249999999986,
+            "lower": -0.04841834147370444,
+            "upper": 0.04060584147370447
+          },
+          "coverage": {
+            "benefit": 0,
+            "lower": 0,
+            "upper": 0
+          }
+        },
+        "clears": false
+      },
+      {
+        "family": "switch",
+        "control": "single2",
+        "metrics": {
+          "cost": {
+            "benefit": 0.015234374999999988,
+            "lower": -0.019531250000000035,
+            "upper": 0.05000000000000001
+          },
+          "quality": {
+            "benefit": 0.01497395833333328,
+            "lower": -0.019853193248789577,
+            "upper": 0.04980110991545614
+          },
+          "coverage": {
+            "benefit": 0,
+            "lower": 0,
+            "upper": 0
+          }
+        },
+        "clears": false
+      },
+      {
+        "family": "switch",
+        "control": "independent",
+        "metrics": {
+          "cost": {
+            "benefit": 0.0042968749999999865,
+            "lower": -0.03810071394706162,
+            "upper": 0.04669446394706159
+          },
+          "quality": {
+            "benefit": 0.005208333333333315,
+            "lower": -0.0373107625040768,
+            "upper": 0.04772742917074343
+          },
+          "coverage": {
+            "benefit": 0,
+            "lower": 0,
+            "upper": 0
+          }
+        },
+        "clears": false
+      },
+      {
+        "family": "switch",
+        "control": "passive",
+        "metrics": {
+          "cost": {
+            "benefit": 0.24973958333333263,
+            "lower": 0.2040252672166794,
+            "upper": 0.29545389944998585
+          },
+          "quality": {
+            "benefit": 0.7812499999999993,
+            "lower": 0.7360200143227824,
+            "upper": 0.8264799856772163
+          },
+          "coverage": {
+            "benefit": 0.9999999999999983,
+            "lower": 0.9999999999999981,
+            "upper": 0.9999999999999986
+          }
+        },
+        "clears": true
+      },
+      {
+        "family": "switch",
+        "control": "always",
+        "metrics": {
+          "cost": {
+            "benefit": 0.28307291666666634,
+            "lower": 0.23735860055001312,
+            "upper": 0.32878723278331956
+          },
+          "quality": {
+            "benefit": 0.7812499999999993,
+            "lower": 0.7360200143227824,
+            "upper": 0.8264799856772163
+          },
+          "coverage": {
+            "benefit": 0.9999999999999983,
+            "lower": 0.9999999999999981,
+            "upper": 0.9999999999999986
+          }
+        },
+        "clears": true
+      },
+      {
+        "family": "switch",
+        "control": "product_budget",
+        "metrics": {
+          "cost": {
+            "benefit": 0.016927083333333332,
+            "lower": -0.021310564370003154,
+            "upper": 0.055164731036669815
+          },
+          "quality": {
+            "benefit": 0.01627604166666661,
+            "lower": -0.021499886799772196,
+            "upper": 0.05405197013310541
+          },
+          "coverage": {
+            "benefit": 0,
+            "lower": 0,
+            "upper": 0
+          }
+        },
+        "clears": false
+      },
+      {
+        "family": "switch",
+        "control": "empirical_budget",
+        "metrics": {
+          "cost": {
+            "benefit": 0.0276041666666667,
+            "lower": -0.02207545202224362,
+            "upper": 0.07728378535557702
+          },
+          "quality": {
+            "benefit": 0.02669270833333324,
+            "lower": -0.02240159097687583,
+            "upper": 0.0757870076435423
+          },
+          "coverage": {
+            "benefit": 0,
+            "lower": 0,
+            "upper": 0
+          }
+        },
+        "clears": false
+      },
+      {
+        "family": "switch",
+        "control": "mixture_budget",
+        "metrics": {
+          "cost": {
+            "benefit": 0.020182291666666696,
+            "lower": -0.010688552568522459,
+            "upper": 0.05105313590185585
+          },
+          "quality": {
+            "benefit": 0.020182291666666595,
+            "lower": -0.01007630827469208,
+            "upper": 0.05044089160802527
+          },
+          "coverage": {
+            "benefit": 0,
+            "lower": 0,
+            "upper": 0
+          }
+        },
+        "clears": false
+      },
+      {
+        "family": "switch",
+        "control": "two_step",
+        "metrics": {
+          "cost": {
+            "benefit": 0.014192708333333347,
+            "lower": -0.02685845237717298,
+            "upper": 0.05524386904383967
+          },
+          "quality": {
+            "benefit": 0.013020833333333287,
+            "lower": -0.02812402173941974,
+            "upper": 0.054165688406086314
+          },
+          "coverage": {
+            "benefit": 0,
+            "lower": 0,
+            "upper": 0
+          }
+        },
+        "clears": false
+      },
+      {
+        "family": "switch",
+        "control": "forecast",
+        "metrics": {
+          "cost": {
+            "benefit": 0.011979166666666688,
+            "lower": -0.02479388962489496,
+            "upper": 0.048752222958228335
+          },
+          "quality": {
+            "benefit": 0.011067708333333294,
+            "lower": -0.025372721126226842,
+            "upper": 0.04750813779289343
+          },
+          "coverage": {
+            "benefit": 0,
+            "lower": 0,
+            "upper": 0
+          }
+        },
+        "clears": false
+      }
+    ]
+  },
+  "independent": {
+    "source_values": 1536,
+    "library_values": 1792,
+    "decisions": 69120,
+    "attempts": 9425,
+    "erasures": 2201,
+    "paid": 18850,
+    "loss": 179340,
+    "quality": 46578,
+    "coverage": 59904,
+    "max_numeric_residual": 7.216449660063518e-16,
+    "status": "PASS_INDEPENDENT_SOURCE_POSTERIOR_TRAJECTORY_ACCOUNTING"
+  },
+  "verdict": "CG2_PUBLIC_SCREEN_UNMET",
+  "holdout_opened": false
+}
