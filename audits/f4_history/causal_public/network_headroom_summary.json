@@ -1,0 +1,163 @@
+{
+  "status": "PUBLIC_HEADROOM_ONLY",
+  "inference_check": {
+    "comparisons": 1656,
+    "max_error": 2.220446049250313e-16,
+    "scope": "explicit 16-law posterior with/without independent replacement"
+  },
+  "bound_check": {
+    "subsets_times_bank_tapes": 912,
+    "coverage": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      [
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      [
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    ],
+    "scope": "5-node independent subset and all bank-flip tapes"
+  },
+  "family": {
+    "persistent": {
+      "layouts": 64,
+      "replayed_decisions": 3072,
+      "forest_counts": [
+        64,
+        3456,
+        91584,
+        1585413,
+        20128069
+      ],
+      "attainable_masks_total": 4070,
+      "perfect_success_floor": 0.15247395833333333,
+      "erasure_relaxed_floor": 0.2106773376464843,
+      "beam_actual": 0.30546875,
+      "beam_conditional": 0.3041666666666667,
+      "opt_actual": 0.2891927083333334,
+      "opt_conditional": 0.30026041666666675,
+      "beam_exclusions": 0,
+      "opt_exclusions": 0
+    },
+    "transfer": {
+      "layouts": 64,
+      "replayed_decisions": 3072,
+      "forest_counts": [
+        64,
+        3456,
+        91584,
+        1585438,
+        20129493
+      ],
+      "attainable_masks_total": 29820,
+      "perfect_success_floor": 0.23450520833333333,
+      "erasure_relaxed_floor": 0.2833778381347656,
+      "beam_actual": 0.3683593750000002,
+      "beam_conditional": 0.35664062500000016,
+      "opt_actual": 0.38515625000000014,
+      "opt_conditional": 0.36334635416666683,
+      "beam_exclusions": 0,
+      "opt_exclusions": 0
+    },
+    "switch": {
+      "layouts": 64,
+      "replayed_decisions": 3072,
+      "forest_counts": [
+        64,
+        3456,
+        91584,
+        1585427,
+        20128852
+      ],
+      "attainable_masks_total": 3987,
+      "perfect_success_floor": 0.16093749999999993,
+      "erasure_relaxed_floor": 0.21842956542968744,
+      "beam_actual": 0.4114583333333333,
+      "beam_conditional": 0.4134568745183577,
+      "opt_actual": 0.3994791666666667,
+      "opt_conditional": 0.4114449203768701,
+      "beam_exclusions": 569,
+      "opt_exclusions": 485
+    }
+  },
+  "scope": "Model-scoped expectation relaxation; no pointwise realized-sample impossibility; public descriptive intervals only",
+  "intervals": {
+    "critical": 2.626438285315759,
+    "coordinates": {
+      "persistent:beam_headroom": {
+        "mean": 0.0934893290201823,
+        "lower": 0.07308135655242715,
+        "upper": 0.11389730148793745
+      },
+      "persistent:opt_headroom": {
+        "mean": 0.08958307902018228,
+        "lower": 0.07172191939023839,
+        "upper": 0.10744423865012617
+      },
+      "persistent:opt_gain": {
+        "mean": 0.00390625,
+        "lower": -0.014928768417278235,
+        "upper": 0.022741268417278235
+      },
+      "transfer:beam_headroom": {
+        "mean": 0.07326278686523438,
+        "lower": 0.055197536290004956,
+        "upper": 0.0913280374404638
+      },
+      "transfer:opt_headroom": {
+        "mean": 0.07996851603190104,
+        "lower": 0.06010713418091094,
+        "upper": 0.09982989788289115
+      },
+      "transfer:opt_gain": {
+        "mean": -0.006705729166666666,
+        "lower": -0.023352958930341578,
+        "upper": 0.009941500597008244
+      },
+      "switch:beam_headroom": {
+        "mean": 0.19502730908867025,
+        "lower": 0.17616731116654571,
+        "upper": 0.21388730701079478
+      },
+      "switch:opt_headroom": {
+        "mean": 0.1930153549471824,
+        "lower": 0.1785936400539788,
+        "upper": 0.20743706984038598
+      },
+      "switch:opt_gain": {
+        "mean": 0.002011954141487861,
+        "lower": -0.010685230511340378,
+        "upper": 0.0147091387943161
+      }
+    }
+  },
+  "verdict": "NO_TIGHT_NO_GO_ESTABLISHED"
+}
