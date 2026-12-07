@@ -1,0 +1,293 @@
+{
+  "status": "PUBLIC_DEVELOPMENT_ONLY",
+  "seed_count_per_family_cell": 64,
+  "horizon": 4,
+  "regression": {
+    "status": "PASS_PUBLIC_REGRESSION",
+    "exhaustive_prefix_cases": 192,
+    "legacy_suffix_revival": 2,
+    "full_prefix_after_contradiction": 0,
+    "spend_after_reset_and_contradictory_reply": 4,
+    "prior_violation_preserved": true
+  },
+  "families": {
+    "persistent": {
+      "exact_joint_expected_normalized": 0.06354166666666665,
+      "oracle_floor": 0,
+      "expected_oracle_headroom": 0.06354166666666665,
+      "empirical_oracle_headroom": 0.0638671875,
+      "headroom_exceeds_005": true,
+      "best_single": "single0",
+      "stats": {
+        "joint": {
+          "decisions": 1024,
+          "normalized": 0.0638671875,
+          "regret": 130,
+          "paid": 524,
+          "wrong": 0.0126953125,
+          "coverage": 1
+        },
+        "single0": {
+          "decisions": 1024,
+          "normalized": 0.0669921875,
+          "regret": 320,
+          "paid": 366,
+          "wrong": 0.03125,
+          "coverage": 1
+        },
+        "single2": {
+          "decisions": 1024,
+          "normalized": 0.0740234375,
+          "regret": 0,
+          "paid": 758,
+          "wrong": 0,
+          "coverage": 1
+        },
+        "independent": {
+          "decisions": 1024,
+          "normalized": 0.0669921875,
+          "regret": 320,
+          "paid": 366,
+          "wrong": 0.03125,
+          "coverage": 1
+        },
+        "passive": {
+          "decisions": 1024,
+          "normalized": 0.5,
+          "regret": 5120,
+          "paid": 0,
+          "wrong": 1,
+          "coverage": 0
+        },
+        "always": {
+          "decisions": 1024,
+          "normalized": 0.2,
+          "regret": 0,
+          "paid": 2048,
+          "wrong": 0,
+          "coverage": 1
+        },
+        "history_myopic": {
+          "decisions": 1024,
+          "normalized": 0.0638671875,
+          "regret": 130,
+          "paid": 524,
+          "wrong": 0.0126953125,
+          "coverage": 1
+        },
+        "history_minimax": {
+          "decisions": 1024,
+          "normalized": 0.0740234375,
+          "regret": 0,
+          "paid": 758,
+          "wrong": 0,
+          "coverage": 1
+        },
+        "no_probe_bayes": {
+          "decisions": 1024,
+          "normalized": 0.0810546875,
+          "regret": 830,
+          "paid": 0,
+          "wrong": 0.0810546875,
+          "coverage": 1
+        }
+      },
+      "audit": {
+        "decisions": 9216,
+        "attempts": 2672,
+        "erasures": 973,
+        "paid": 5344,
+        "regret": 6850,
+        "wrong": 1197,
+        "coverage": 8192
+      },
+      "exact_reference_cached_states": 52772
+    },
+    "transfer": {
+      "exact_joint_expected_normalized": 0.06354166666666665,
+      "oracle_floor": 0,
+      "expected_oracle_headroom": 0.06354166666666665,
+      "empirical_oracle_headroom": 0.065234375,
+      "headroom_exceeds_005": true,
+      "best_single": "single0",
+      "stats": {
+        "joint": {
+          "decisions": 1024,
+          "normalized": 0.065234375,
+          "regret": 120,
+          "paid": 548,
+          "wrong": 0.01171875,
+          "coverage": 1
+        },
+        "single0": {
+          "decisions": 1024,
+          "normalized": 0.07109375,
+          "regret": 350,
+          "paid": 378,
+          "wrong": 0.0341796875,
+          "coverage": 1
+        },
+        "single2": {
+          "decisions": 1024,
+          "normalized": 0.0744140625,
+          "regret": 0,
+          "paid": 762,
+          "wrong": 0,
+          "coverage": 1
+        },
+        "independent": {
+          "decisions": 1024,
+          "normalized": 0.07109375,
+          "regret": 350,
+          "paid": 378,
+          "wrong": 0.0341796875,
+          "coverage": 1
+        },
+        "passive": {
+          "decisions": 1024,
+          "normalized": 0.5,
+          "regret": 5120,
+          "paid": 0,
+          "wrong": 1,
+          "coverage": 0
+        },
+        "always": {
+          "decisions": 1024,
+          "normalized": 0.2,
+          "regret": 0,
+          "paid": 2048,
+          "wrong": 0,
+          "coverage": 1
+        },
+        "history_myopic": {
+          "decisions": 1024,
+          "normalized": 0.065234375,
+          "regret": 120,
+          "paid": 548,
+          "wrong": 0.01171875,
+          "coverage": 1
+        },
+        "history_minimax": {
+          "decisions": 1024,
+          "normalized": 0.0744140625,
+          "regret": 0,
+          "paid": 762,
+          "wrong": 0,
+          "coverage": 1
+        },
+        "no_probe_bayes": {
+          "decisions": 1024,
+          "normalized": 0.0986328125,
+          "regret": 1010,
+          "paid": 0,
+          "wrong": 0.0986328125,
+          "coverage": 1
+        }
+      },
+      "audit": {
+        "decisions": 9216,
+        "attempts": 2712,
+        "erasures": 989,
+        "paid": 5424,
+        "regret": 7070,
+        "wrong": 1219,
+        "coverage": 8192
+      },
+      "exact_reference_cached_states": 52775
+    },
+    "switch": {
+      "exact_joint_expected_normalized": 0.22402479383680562,
+      "oracle_floor": 0,
+      "expected_oracle_headroom": 0.22402479383680562,
+      "empirical_oracle_headroom": 0.2189453125,
+      "headroom_exceeds_005": true,
+      "best_single": "single2",
+      "stats": {
+        "joint": {
+          "decisions": 1024,
+          "normalized": 0.2189453125,
+          "regret": 1160,
+          "paid": 1082,
+          "wrong": 0.11328125,
+          "coverage": 1
+        },
+        "single0": {
+          "decisions": 1024,
+          "normalized": 0.2373046875,
+          "regret": 1840,
+          "paid": 590,
+          "wrong": 0.1796875,
+          "coverage": 1
+        },
+        "single2": {
+          "decisions": 1024,
+          "normalized": 0.2369140625,
+          "regret": 1040,
+          "paid": 1386,
+          "wrong": 0.1015625,
+          "coverage": 1
+        },
+        "independent": {
+          "decisions": 1024,
+          "normalized": 0.2203125,
+          "regret": 1320,
+          "paid": 936,
+          "wrong": 0.12890625,
+          "coverage": 1
+        },
+        "passive": {
+          "decisions": 1024,
+          "normalized": 0.5,
+          "regret": 5120,
+          "paid": 0,
+          "wrong": 1,
+          "coverage": 0
+        },
+        "always": {
+          "decisions": 1024,
+          "normalized": 0.3806640625,
+          "regret": 1850,
+          "paid": 2048,
+          "wrong": 0.361328125,
+          "coverage": 0.638671875
+        },
+        "history_myopic": {
+          "decisions": 1024,
+          "normalized": 0.2234375,
+          "regret": 1160,
+          "paid": 1128,
+          "wrong": 0.11328125,
+          "coverage": 1
+        },
+        "history_minimax": {
+          "decisions": 1024,
+          "normalized": 0.39091796875,
+          "regret": 2255,
+          "paid": 1748,
+          "wrong": 0.4404296875,
+          "coverage": 0.5595703125
+        },
+        "no_probe_bayes": {
+          "decisions": 1024,
+          "normalized": 0.240234375,
+          "regret": 2460,
+          "paid": 0,
+          "wrong": 0.240234375,
+          "coverage": 1
+        }
+      },
+      "audit": {
+        "decisions": 9216,
+        "attempts": 4459,
+        "erasures": 1534,
+        "paid": 8918,
+        "regret": 18205,
+        "wrong": 2743,
+        "coverage": 7371
+      },
+      "exact_reference_cached_states": 242693
+    }
+  },
+  "scope": "finite action menu, known binary law class, exact joint Bayesian reference; not independent reoptimization or D1",
+  "verdict": "ORACLE_HEADROOM_ONLY_EXACT_REFERENCE_OPTIMAL_NO_POPULATION_SUPERIORITY"
+}
