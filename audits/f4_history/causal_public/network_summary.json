@@ -1,0 +1,941 @@
+{
+  "status": "PUBLIC_DEVELOPMENT_ONLY",
+  "small_exact": {
+    "value_normalized": 0.446875,
+    "states": 3145,
+    "independent_one_tick_checks": 384,
+    "scope": "stable five-node exact Bellman panel; one-tick independent enumeration"
+  },
+  "arm_names": [
+    "joint",
+    "single",
+    "independent",
+    "passive",
+    "always",
+    "path_greedy",
+    "beam",
+    "target_union",
+    "no_probe",
+    "reset_truth"
+  ],
+  "family": {
+    "persistent": {
+      "stats": {
+        "joint": {
+          "normalized": 0.3787760416666668,
+          "wrong": 0.3457031250000001,
+          "coverage": 0.9999999999999983,
+          "proposal_evaluations": 0,
+          "raw_path_seeds_seen": 0,
+          "full_prefix_truth_exclusions": 0
+        },
+        "single": {
+          "normalized": 0.3787760416666668,
+          "wrong": 0.3457031250000001,
+          "coverage": 0.9999999999999983,
+          "proposal_evaluations": 0,
+          "raw_path_seeds_seen": 0,
+          "full_prefix_truth_exclusions": 0
+        },
+        "independent": {
+          "normalized": 0.3787760416666668,
+          "wrong": 0.3457031250000001,
+          "coverage": 0.9999999999999983,
+          "proposal_evaluations": 0,
+          "raw_path_seeds_seen": 0,
+          "full_prefix_truth_exclusions": 0
+        },
+        "passive": {
+          "normalized": 0.49999999999999917,
+          "wrong": 0.9999999999999983,
+          "coverage": 0,
+          "proposal_evaluations": 0,
+          "raw_path_seeds_seen": 0,
+          "full_prefix_truth_exclusions": 0
+        },
+        "always": {
+          "normalized": 0.46399739583333277,
+          "wrong": 0.8613281249999991,
+          "coverage": 0.13867187499999994,
+          "proposal_evaluations": 0,
+          "raw_path_seeds_seen": 0,
+          "full_prefix_truth_exclusions": 0
+        },
+        "path_greedy": {
+          "normalized": 0.37135416666666676,
+          "wrong": 0.3385416666666667,
+          "coverage": 0.9999999999999983,
+          "proposal_evaluations": 44619,
+          "raw_path_seeds_seen": 37232,
+          "full_prefix_truth_exclusions": 0
+        },
+        "beam": {
+          "normalized": 0.3363281250000001,
+          "wrong": 0.30338541666666663,
+          "coverage": 0.9999999999999983,
+          "proposal_evaluations": 115354,
+          "raw_path_seeds_seen": 37347,
+          "full_prefix_truth_exclusions": 0
+        },
+        "target_union": {
+          "normalized": 0.31796875,
+          "wrong": 0.28515624999999994,
+          "coverage": 0.9999999999999983,
+          "proposal_evaluations": 49415,
+          "raw_path_seeds_seen": 37218,
+          "full_prefix_truth_exclusions": 0
+        },
+        "no_probe": {
+          "normalized": 0.5214843750000001,
+          "wrong": 0.5214843750000001,
+          "coverage": 0.9999999999999983,
+          "proposal_evaluations": 0,
+          "raw_path_seeds_seen": 0,
+          "full_prefix_truth_exclusions": 0
+        },
+        "reset_truth": {
+          "normalized": 0.31796875,
+          "wrong": 0.28515624999999994,
+          "coverage": 0.9999999999999983,
+          "proposal_evaluations": 49415,
+          "raw_path_seeds_seen": 37218,
+          "full_prefix_truth_exclusions": 0
+        }
+      },
+      "strongest_tested": "beam",
+      "oracle_floor": 0,
+      "relaxed_expected_loss_floor": 0,
+      "oracle_headroom": 0.3363281250000001,
+      "replay": {
+        "decisions": 15360,
+        "attempts": 2027,
+        "erasures": 404,
+        "paid": 4054,
+        "regret": 56855,
+        "wrong": 7115,
+        "coverage": 12501,
+        "bank_changes": 2027,
+        "masked_charge_cost": 8274,
+        "masked_charge_decisions": 1536,
+        "history_swap_cost": 8724
+      },
+      "matched_charge_masked_normalized": 0.538671875,
+      "off_policy_history_swap_normalized": 0.56796875
+    },
+    "transfer": {
+      "stats": {
+        "joint": {
+          "normalized": 0.44934895833333355,
+          "wrong": 0.4160156250000002,
+          "coverage": 0.9999999999999983,
+          "proposal_evaluations": 0,
+          "raw_path_seeds_seen": 0,
+          "full_prefix_truth_exclusions": 0
+        },
+        "single": {
+          "normalized": 0.44934895833333355,
+          "wrong": 0.4160156250000002,
+          "coverage": 0.9999999999999983,
+          "proposal_evaluations": 0,
+          "raw_path_seeds_seen": 0,
+          "full_prefix_truth_exclusions": 0
+        },
+        "independent": {
+          "normalized": 0.44934895833333355,
+          "wrong": 0.4160156250000002,
+          "coverage": 0.9999999999999983,
+          "proposal_evaluations": 0,
+          "raw_path_seeds_seen": 0,
+          "full_prefix_truth_exclusions": 0
+        },
+        "passive": {
+          "normalized": 0.49999999999999917,
+          "wrong": 0.9999999999999983,
+          "coverage": 0,
+          "proposal_evaluations": 0,
+          "raw_path_seeds_seen": 0,
+          "full_prefix_truth_exclusions": 0
+        },
+        "always": {
+          "normalized": 0.49134114583333266,
+          "wrong": 0.9160156249999989,
+          "coverage": 0.08398437499999999,
+          "proposal_evaluations": 0,
+          "raw_path_seeds_seen": 0,
+          "full_prefix_truth_exclusions": 0
+        },
+        "path_greedy": {
+          "normalized": 0.41106770833333356,
+          "wrong": 0.3782552083333334,
+          "coverage": 0.9999999999999983,
+          "proposal_evaluations": 46326,
+          "raw_path_seeds_seen": 71517,
+          "full_prefix_truth_exclusions": 0
+        },
+        "beam": {
+          "normalized": 0.3901041666666668,
+          "wrong": 0.3574218750000001,
+          "coverage": 0.9999999999999983,
+          "proposal_evaluations": 114034,
+          "raw_path_seeds_seen": 71637,
+          "full_prefix_truth_exclusions": 0
+        },
+        "target_union": {
+          "normalized": 0.3998697916666668,
+          "wrong": 0.3671875000000001,
+          "coverage": 0.9999999999999983,
+          "proposal_evaluations": 58599,
+          "raw_path_seeds_seen": 71770,
+          "full_prefix_truth_exclusions": 0
+        },
+        "no_probe": {
+          "normalized": 0.5319010416666667,
+          "wrong": 0.5319010416666667,
+          "coverage": 0.9999999999999983,
+          "proposal_evaluations": 0,
+          "raw_path_seeds_seen": 0,
+          "full_prefix_truth_exclusions": 0
+        },
+        "reset_truth": {
+          "normalized": 0.3998697916666668,
+          "wrong": 0.3671875000000001,
+          "coverage": 0.9999999999999983,
+          "proposal_evaluations": 58599,
+          "raw_path_seeds_seen": 71770,
+          "full_prefix_truth_exclusions": 0
+        }
+      },
+      "strongest_tested": "beam",
+      "oracle_floor": 0,
+      "relaxed_expected_loss_floor": 0,
+      "oracle_headroom": 0.3901041666666668,
+      "replay": {
+        "decisions": 15360,
+        "attempts": 2029,
+        "erasures": 472,
+        "paid": 4058,
+        "regret": 64635,
+        "wrong": 7935,
+        "coverage": 12417,
+        "bank_changes": 2029,
+        "masked_charge_cost": 8622,
+        "masked_charge_decisions": 1536,
+        "history_swap_cost": 8802
+      },
+      "matched_charge_masked_normalized": 0.561328125,
+      "off_policy_history_swap_normalized": 0.573046875
+    },
+    "switch": {
+      "stats": {
+        "joint": {
+          "normalized": 0.41809895833333355,
+          "wrong": 0.3873697916666668,
+          "coverage": 0.9999999999999983,
+          "proposal_evaluations": 0,
+          "raw_path_seeds_seen": 0,
+          "full_prefix_truth_exclusions": 507
+        },
+        "single": {
+          "normalized": 0.41809895833333355,
+          "wrong": 0.3873697916666668,
+          "coverage": 0.9999999999999983,
+          "proposal_evaluations": 0,
+          "raw_path_seeds_seen": 0,
+          "full_prefix_truth_exclusions": 507
+        },
+        "independent": {
+          "normalized": 0.41809895833333355,
+          "wrong": 0.3873697916666668,
+          "coverage": 0.9999999999999983,
+          "proposal_evaluations": 0,
+          "raw_path_seeds_seen": 0,
+          "full_prefix_truth_exclusions": 507
+        },
+        "passive": {
+          "normalized": 0.49999999999999917,
+          "wrong": 0.9999999999999983,
+          "coverage": 0,
+          "proposal_evaluations": 0,
+          "raw_path_seeds_seen": 0,
+          "full_prefix_truth_exclusions": 0
+        },
+        "always": {
+          "normalized": 0.5177083333333329,
+          "wrong": 0.9687499999999988,
+          "coverage": 0.031249999999999997,
+          "proposal_evaluations": 0,
+          "raw_path_seeds_seen": 0,
+          "full_prefix_truth_exclusions": 603
+        },
+        "path_greedy": {
+          "normalized": 0.43424479166666685,
+          "wrong": 0.40104166666666674,
+          "coverage": 0.9999999999999983,
+          "proposal_evaluations": 46228,
+          "raw_path_seeds_seen": 36473,
+          "full_prefix_truth_exclusions": 662
+        },
+        "beam": {
+          "normalized": 0.42669270833333356,
+          "wrong": 0.39388020833333354,
+          "coverage": 0.9999999999999983,
+          "proposal_evaluations": 116230,
+          "raw_path_seeds_seen": 36559,
+          "full_prefix_truth_exclusions": 638
+        },
+        "target_union": {
+          "normalized": 0.4151041666666668,
+          "wrong": 0.38216145833333354,
+          "coverage": 0.9999999999999983,
+          "proposal_evaluations": 51416,
+          "raw_path_seeds_seen": 36347,
+          "full_prefix_truth_exclusions": 643
+        },
+        "no_probe": {
+          "normalized": 0.5052083333333335,
+          "wrong": 0.5052083333333335,
+          "coverage": 0.9999999999999983,
+          "proposal_evaluations": 0,
+          "raw_path_seeds_seen": 0,
+          "full_prefix_truth_exclusions": 0
+        },
+        "reset_truth": {
+          "normalized": 0.4295572916666668,
+          "wrong": 0.39648437500000017,
+          "coverage": 0.9999999999999983,
+          "proposal_evaluations": 48704,
+          "raw_path_seeds_seen": 36230,
+          "full_prefix_truth_exclusions": 0
+        }
+      },
+      "strongest_tested": "joint",
+      "oracle_floor": 0,
+      "relaxed_expected_loss_floor": 0,
+      "oracle_headroom": 0.41809895833333355,
+      "replay": {
+        "decisions": 15360,
+        "attempts": 1978,
+        "erasures": 537,
+        "paid": 3956,
+        "regret": 64900,
+        "wrong": 8002,
+        "coverage": 12336,
+        "bank_changes": 1978,
+        "masked_charge_cost": 8156,
+        "masked_charge_decisions": 1536,
+        "history_swap_cost": 8066
+      },
+      "matched_charge_masked_normalized": 0.5309895833333333,
+      "off_policy_history_swap_normalized": 0.5251302083333333
+    }
+  },
+  "scope": "Shared exact posterior inference; approximate path forecast, cap 256 candidate and 512 beam; not full compute certification or D1",
+  "comparisons": {
+    "critical": 2.7973552524714727,
+    "entries": [
+      {
+        "family": "persistent",
+        "control": "joint",
+        "metrics": [
+          {
+            "metric": "cost",
+            "benefit": 0.060807291666666693,
+            "lower": 0.014702925426193864,
+            "upper": 0.10691165790713952
+          },
+          {
+            "metric": "quality",
+            "benefit": 0.06054687500000008,
+            "lower": 0.014687950099142214,
+            "upper": 0.10640579990085795
+          },
+          {
+            "metric": "coverage",
+            "benefit": 0,
+            "lower": 0,
+            "upper": 0
+          }
+        ],
+        "clears": false
+      },
+      {
+        "family": "persistent",
+        "control": "single",
+        "metrics": [
+          {
+            "metric": "cost",
+            "benefit": 0.060807291666666693,
+            "lower": 0.014702925426193864,
+            "upper": 0.10691165790713952
+          },
+          {
+            "metric": "quality",
+            "benefit": 0.06054687500000008,
+            "lower": 0.014687950099142214,
+            "upper": 0.10640579990085795
+          },
+          {
+            "metric": "coverage",
+            "benefit": 0,
+            "lower": 0,
+            "upper": 0
+          }
+        ],
+        "clears": false
+      },
+      {
+        "family": "persistent",
+        "control": "independent",
+        "metrics": [
+          {
+            "metric": "cost",
+            "benefit": 0.060807291666666693,
+            "lower": 0.014702925426193864,
+            "upper": 0.10691165790713952
+          },
+          {
+            "metric": "quality",
+            "benefit": 0.06054687500000008,
+            "lower": 0.014687950099142214,
+            "upper": 0.10640579990085795
+          },
+          {
+            "metric": "coverage",
+            "benefit": 0,
+            "lower": 0,
+            "upper": 0
+          }
+        ],
+        "clears": false
+      },
+      {
+        "family": "persistent",
+        "control": "passive",
+        "metrics": [
+          {
+            "metric": "cost",
+            "benefit": 0.1820312499999992,
+            "lower": 0.1385957979475786,
+            "upper": 0.2254667020524198
+          },
+          {
+            "metric": "quality",
+            "benefit": 0.7148437499999986,
+            "lower": 0.6713074156813884,
+            "upper": 0.7583800843186087
+          },
+          {
+            "metric": "coverage",
+            "benefit": 0.9999999999999983,
+            "lower": 0.9999999999999982,
+            "upper": 0.9999999999999984
+          }
+        ],
+        "clears": true
+      },
+      {
+        "family": "persistent",
+        "control": "always",
+        "metrics": [
+          {
+            "metric": "cost",
+            "benefit": 0.14602864583333272,
+            "lower": 0.09837021232275972,
+            "upper": 0.19368707934390572
+          },
+          {
+            "metric": "quality",
+            "benefit": 0.576171874999999,
+            "lower": 0.5153556013119402,
+            "upper": 0.6369881486880578
+          },
+          {
+            "metric": "coverage",
+            "benefit": 0.8613281249999986,
+            "lower": 0.8151999767154472,
+            "upper": 0.9074562732845499
+          }
+        ],
+        "clears": true
+      },
+      {
+        "family": "persistent",
+        "control": "path_greedy",
+        "metrics": [
+          {
+            "metric": "cost",
+            "benefit": 0.05338541666666671,
+            "lower": 0.020102663922036135,
+            "upper": 0.08666816941129729
+          },
+          {
+            "metric": "quality",
+            "benefit": 0.053385416666666734,
+            "lower": 0.02017502475792226,
+            "upper": 0.08659580857541122
+          },
+          {
+            "metric": "coverage",
+            "benefit": 0,
+            "lower": 0,
+            "upper": 0
+          }
+        ],
+        "clears": false
+      },
+      {
+        "family": "persistent",
+        "control": "beam",
+        "metrics": [
+          {
+            "metric": "cost",
+            "benefit": 0.01835937500000003,
+            "lower": -0.021662184148437503,
+            "upper": 0.05838093414843756
+          },
+          {
+            "metric": "quality",
+            "benefit": 0.01822916666666669,
+            "lower": -0.02189226926772909,
+            "upper": 0.058350602601062465
+          },
+          {
+            "metric": "coverage",
+            "benefit": 0,
+            "lower": 0,
+            "upper": 0
+          }
+        ],
+        "clears": false
+      },
+      {
+        "family": "persistent",
+        "control": "no_probe",
+        "metrics": [
+          {
+            "metric": "cost",
+            "benefit": 0.203515625,
+            "lower": 0.14457167606683524,
+            "upper": 0.26245957393316477
+          },
+          {
+            "metric": "quality",
+            "benefit": 0.2363281250000001,
+            "lower": 0.17734277620295263,
+            "upper": 0.2953134737970476
+          },
+          {
+            "metric": "coverage",
+            "benefit": 0,
+            "lower": 0,
+            "upper": 0
+          }
+        ],
+        "clears": true
+      },
+      {
+        "family": "transfer",
+        "control": "joint",
+        "metrics": [
+          {
+            "metric": "cost",
+            "benefit": 0.04947916666666666,
+            "lower": 0.005989583333333326,
+            "upper": 0.09296874999999999
+          },
+          {
+            "metric": "quality",
+            "benefit": 0.048828125000000056,
+            "lower": 0.005794970168263372,
+            "upper": 0.09186127983173674
+          },
+          {
+            "metric": "coverage",
+            "benefit": 0,
+            "lower": 0,
+            "upper": 0
+          }
+        ],
+        "clears": false
+      },
+      {
+        "family": "transfer",
+        "control": "single",
+        "metrics": [
+          {
+            "metric": "cost",
+            "benefit": 0.04947916666666666,
+            "lower": 0.005989583333333326,
+            "upper": 0.09296874999999999
+          },
+          {
+            "metric": "quality",
+            "benefit": 0.048828125000000056,
+            "lower": 0.005794970168263372,
+            "upper": 0.09186127983173674
+          },
+          {
+            "metric": "coverage",
+            "benefit": 0,
+            "lower": 0,
+            "upper": 0
+          }
+        ],
+        "clears": false
+      },
+      {
+        "family": "transfer",
+        "control": "independent",
+        "metrics": [
+          {
+            "metric": "cost",
+            "benefit": 0.04947916666666666,
+            "lower": 0.005989583333333326,
+            "upper": 0.09296874999999999
+          },
+          {
+            "metric": "quality",
+            "benefit": 0.048828125000000056,
+            "lower": 0.005794970168263372,
+            "upper": 0.09186127983173674
+          },
+          {
+            "metric": "coverage",
+            "benefit": 0,
+            "lower": 0,
+            "upper": 0
+          }
+        ],
+        "clears": false
+      },
+      {
+        "family": "transfer",
+        "control": "passive",
+        "metrics": [
+          {
+            "metric": "cost",
+            "benefit": 0.10013020833333248,
+            "lower": 0.04565364675728289,
+            "upper": 0.15460676990938207
+          },
+          {
+            "metric": "quality",
+            "benefit": 0.6328124999999984,
+            "lower": 0.5785258215163578,
+            "upper": 0.6870991784836391
+          },
+          {
+            "metric": "coverage",
+            "benefit": 0.9999999999999983,
+            "lower": 0.9999999999999982,
+            "upper": 0.9999999999999984
+          }
+        ],
+        "clears": false
+      },
+      {
+        "family": "transfer",
+        "control": "always",
+        "metrics": [
+          {
+            "metric": "cost",
+            "benefit": 0.09147135416666588,
+            "lower": 0.035084954536873644,
+            "upper": 0.1478577537964581
+          },
+          {
+            "metric": "quality",
+            "benefit": 0.5488281249999989,
+            "lower": 0.4885963908451232,
+            "upper": 0.6090598591548746
+          },
+          {
+            "metric": "coverage",
+            "benefit": 0.9160156249999987,
+            "lower": 0.893371207547259,
+            "upper": 0.9386600424527384
+          }
+        ],
+        "clears": false
+      },
+      {
+        "family": "transfer",
+        "control": "path_greedy",
+        "metrics": [
+          {
+            "metric": "cost",
+            "benefit": 0.011197916666666682,
+            "lower": -0.022920472475759672,
+            "upper": 0.04531630580909304
+          },
+          {
+            "metric": "quality",
+            "benefit": 0.011067708333333355,
+            "lower": -0.02304588463118449,
+            "upper": 0.0451813012978512
+          },
+          {
+            "metric": "coverage",
+            "benefit": 0,
+            "lower": 0,
+            "upper": 0
+          }
+        ],
+        "clears": false
+      },
+      {
+        "family": "transfer",
+        "control": "beam",
+        "metrics": [
+          {
+            "metric": "cost",
+            "benefit": -0.009765625000000017,
+            "lower": -0.05263321401812385,
+            "upper": 0.033101964018123806
+          },
+          {
+            "metric": "quality",
+            "benefit": -0.00976562500000002,
+            "lower": -0.052530754221400855,
+            "upper": 0.03299950422140081
+          },
+          {
+            "metric": "coverage",
+            "benefit": 0,
+            "lower": 0,
+            "upper": 0
+          }
+        ],
+        "clears": false
+      },
+      {
+        "family": "transfer",
+        "control": "no_probe",
+        "metrics": [
+          {
+            "metric": "cost",
+            "benefit": 0.13203124999999993,
+            "lower": 0.08061116514444117,
+            "upper": 0.1834513348555587
+          },
+          {
+            "metric": "quality",
+            "benefit": 0.16471354166666663,
+            "lower": 0.11360098074234168,
+            "upper": 0.21582610259099158
+          },
+          {
+            "metric": "coverage",
+            "benefit": 0,
+            "lower": 0,
+            "upper": 0
+          }
+        ],
+        "clears": true
+      },
+      {
+        "family": "switch",
+        "control": "joint",
+        "metrics": [
+          {
+            "metric": "cost",
+            "benefit": 0.002994791666666701,
+            "lower": -0.041334252631263405,
+            "upper": 0.0473238359645968
+          },
+          {
+            "metric": "quality",
+            "benefit": 0.005208333333333346,
+            "lower": -0.03938181605555305,
+            "upper": 0.04979848272221975
+          },
+          {
+            "metric": "coverage",
+            "benefit": 0,
+            "lower": 0,
+            "upper": 0
+          }
+        ],
+        "clears": false
+      },
+      {
+        "family": "switch",
+        "control": "single",
+        "metrics": [
+          {
+            "metric": "cost",
+            "benefit": 0.002994791666666701,
+            "lower": -0.041334252631263405,
+            "upper": 0.0473238359645968
+          },
+          {
+            "metric": "quality",
+            "benefit": 0.005208333333333346,
+            "lower": -0.03938181605555305,
+            "upper": 0.04979848272221975
+          },
+          {
+            "metric": "coverage",
+            "benefit": 0,
+            "lower": 0,
+            "upper": 0
+          }
+        ],
+        "clears": false
+      },
+      {
+        "family": "switch",
+        "control": "independent",
+        "metrics": [
+          {
+            "metric": "cost",
+            "benefit": 0.002994791666666701,
+            "lower": -0.041334252631263405,
+            "upper": 0.0473238359645968
+          },
+          {
+            "metric": "quality",
+            "benefit": 0.005208333333333346,
+            "lower": -0.03938181605555305,
+            "upper": 0.04979848272221975
+          },
+          {
+            "metric": "coverage",
+            "benefit": 0,
+            "lower": 0,
+            "upper": 0
+          }
+        ],
+        "clears": false
+      },
+      {
+        "family": "switch",
+        "control": "passive",
+        "metrics": [
+          {
+            "metric": "cost",
+            "benefit": 0.08489583333333248,
+            "lower": 0.031484273948515704,
+            "upper": 0.13830739271814924
+          },
+          {
+            "metric": "quality",
+            "benefit": 0.6178385416666651,
+            "lower": 0.5644575432371332,
+            "upper": 0.671219540096197
+          },
+          {
+            "metric": "coverage",
+            "benefit": 0.9999999999999983,
+            "lower": 0.9999999999999982,
+            "upper": 0.9999999999999984
+          }
+        ],
+        "clears": false
+      },
+      {
+        "family": "switch",
+        "control": "always",
+        "metrics": [
+          {
+            "metric": "cost",
+            "benefit": 0.10260416666666591,
+            "lower": 0.04765484250575041,
+            "upper": 0.1575534908275814
+          },
+          {
+            "metric": "quality",
+            "benefit": 0.5865885416666652,
+            "lower": 0.5298034650433199,
+            "upper": 0.6433736182900105
+          },
+          {
+            "metric": "coverage",
+            "benefit": 0.9687499999999983,
+            "lower": 0.9599276941451216,
+            "upper": 0.9775723058548751
+          }
+        ],
+        "clears": false
+      },
+      {
+        "family": "switch",
+        "control": "path_greedy",
+        "metrics": [
+          {
+            "metric": "cost",
+            "benefit": 0.019140625000000064,
+            "lower": -0.02136945129030534,
+            "upper": 0.05965070129030547
+          },
+          {
+            "metric": "quality",
+            "benefit": 0.01888020833333337,
+            "lower": -0.021567813985199837,
+            "upper": 0.05932823065186658
+          },
+          {
+            "metric": "coverage",
+            "benefit": 0,
+            "lower": 0,
+            "upper": 0
+          }
+        ],
+        "clears": false
+      },
+      {
+        "family": "switch",
+        "control": "beam",
+        "metrics": [
+          {
+            "metric": "cost",
+            "benefit": 0.011588541666666695,
+            "lower": -0.01591652511628312,
+            "upper": 0.03909360844961651
+          },
+          {
+            "metric": "quality",
+            "benefit": 0.011718750000000024,
+            "lower": -0.0156517341160339,
+            "upper": 0.03908923411603395
+          },
+          {
+            "metric": "coverage",
+            "benefit": 0,
+            "lower": 0,
+            "upper": 0
+          }
+        ],
+        "clears": false
+      },
+      {
+        "family": "switch",
+        "control": "no_probe",
+        "metrics": [
+          {
+            "metric": "cost",
+            "benefit": 0.09010416666666671,
+            "lower": 0.039958632847084424,
+            "upper": 0.140249700486249
+          },
+          {
+            "metric": "quality",
+            "benefit": 0.12304687500000008,
+            "lower": 0.07291271897991067,
+            "upper": 0.1731810310200895
+          },
+          {
+            "metric": "coverage",
+            "benefit": 0,
+            "lower": 0,
+            "upper": 0
+          }
+        ],
+        "clears": false
+      }
+    ],
+    "cleared": 4,
+    "total": 24
+  },
+  "verdict": "PUBLIC_SCREEN_ONLY"
+}
