@@ -1,0 +1,15 @@
+split    cbrB_cp        M=200   seed=0  acc=0.5464  bwt=-0.0085  working=0.5464  over_budget=False 
+split    cbrB_cp        M=200   seed=1  acc=0.6995  bwt=+0.1404  working=0.6995  over_budget=False 
+split    cbrB_cp        M=200   seed=2  acc=0.3877  bwt=+0.0014  working=0.3877  over_budget=False 
+split    cbrB_cp        M=200   seed=3  acc=0.3564  bwt=-0.0105  working=0.3564  over_budget=False 
+split    cbrB_cp        M=200   seed=4  acc=0.3886  bwt=-0.0060  working=0.3886  over_budget=False 
+split    cbrB_cp        M=500   seed=0  acc=0.6986  bwt=+0.1684  working=0.6986  over_budget=False 
+split    cbrB_cp        M=500   seed=1  acc=0.7171  bwt=+0.1455  working=0.7171  over_budget=False 
+split    cbrB_cp        M=500   seed=2  acc=0.5445  bwt=+0.0166  working=0.5445  over_budget=False 
+split    cbrB_cp        M=500   seed=3  acc=0.6795  bwt=+0.1007  working=0.6795  over_budget=False 
+split    cbrB_cp        M=500   seed=4  acc=0.5657  bwt=-0.0084  working=0.5657  over_budget=False 
+split    cbrB_cp        M=2000  seed=0  acc=0.3162  bwt=+0.0000  working=0.3162  over_budget=False 
+split    cbrB_cp        M=2000  seed=1  acc=0.6609  bwt=+0.1195  working=0.6609  over_budget=False 
+split    cbrB_cp        M=2000  seed=2  acc=0.5496  bwt=+0.0364  working=0.5496  over_budget=False 
+split    cbrB_cp        M=2000  seed=3  acc=0.5363  bwt=+0.0921  working=0.5363  over_budget=False 
+split    cbrB_cp        M=2000  seed=4  acc=0.5397  bwt=+0.0853  working=0.5397  over_budget=False 

@@ -1,0 +1,15 @@
+split    cbrC_reuse     M=200   seed=0  acc=0.7601  bwt=-0.2842  working=0.7601  over_budget=False 
+split    cbrC_reuse     M=200   seed=1  acc=0.7960  bwt=-0.2384  working=0.7960  over_budget=False 
+split    cbrC_reuse     M=200   seed=2  acc=0.7829  bwt=-0.2545  working=0.7829  over_budget=False 
+split    cbrC_reuse     M=200   seed=3  acc=0.7175  bwt=-0.0898  working=0.7175  over_budget=False 
+split    cbrC_reuse     M=200   seed=4  acc=0.7762  bwt=-0.2592  working=0.7762  over_budget=False 
+split    cbrC_reuse     M=500   seed=0  acc=0.8683  bwt=-0.1464  working=0.8683  over_budget=False 
+split    cbrC_reuse     M=500   seed=1  acc=0.8653  bwt=-0.1492  working=0.8653  over_budget=False 
+split    cbrC_reuse     M=500   seed=2  acc=0.8781  bwt=+0.0597  working=0.8781  over_budget=False 
+split    cbrC_reuse     M=500   seed=3  acc=0.8920  bwt=-0.1020  working=0.8920  over_budget=False 
+split    cbrC_reuse     M=500   seed=4  acc=0.8631  bwt=-0.0710  working=0.8631  over_budget=False 
+split    cbrC_reuse     M=2000  seed=0  acc=0.9359  bwt=-0.0378  working=0.9359  over_budget=False 
+split    cbrC_reuse     M=2000  seed=1  acc=0.9285  bwt=-0.0594  working=0.9285  over_budget=False 
+split    cbrC_reuse     M=2000  seed=2  acc=0.3941  bwt=-0.0030  working=0.3941  over_budget=False 
+split    cbrC_reuse     M=2000  seed=3  acc=0.9304  bwt=-0.0439  working=0.9304  over_budget=False 
+split    cbrC_reuse     M=2000  seed=4  acc=0.9329  bwt=-0.0413  working=0.9329  over_budget=False 
