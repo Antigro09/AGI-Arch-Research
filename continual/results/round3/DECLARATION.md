@@ -1,7 +1,7 @@
 # Round 3 declaration: certification cost curve
 
 Written and committed before any round-3 code or result. Date written: 2026-12-08. Base
-revision: `a3d0896`. Dev seeds 0 to 4 only. Held-out seeds (100 and above) stay closed and
+revision: `cd192e7` (harness files byte-identical to `b8d617d`). Dev seeds 0 to 4 only. Held-out seeds (100 and above) stay closed and
 `PREREG_S1.md` is not created. This file is not edited after any round-3 result exists.
 
 The certified-gate learner (S1a and its variants A to D) is closed as a failure in
