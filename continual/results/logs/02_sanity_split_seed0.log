@@ -1,0 +1,9 @@
+# MNIST download progress output removed; rest verbatim
+
+
+
+
+split    finetune   M=0     seed=0  acc=0.1964  bwt=-0.9923
+split    cumulative M=0     seed=0  acc=0.9476  bwt=-0.0123
+split    joint      M=0     seed=0  acc=0.9648  bwt=+nan
+python continual/run_dev.py --benchmark split --arms finetune cumulative join  3.44s user 1.13s system 47% cpu 9.578 total
