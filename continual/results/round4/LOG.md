@@ -293,3 +293,64 @@ equal audit sizes. The committed baseline and reproduction results are unchanged
   Split-MNIST and from 92.41 to 91.95 on Permuted-MNIST, even with more replay slots. On
   Split-MNIST that loss eats half of the gain. The next attempt spends the bytes saved by
   1-bit storage on the replay buffer as well.
+- **Committed as** `cb335df`.
+- **Claim 2, tracked separately (2026-12-08).** None of attempts 1 to 4 raises F2 on both
+  benchmarks over the reproduction run (87.36 and 90.76), so that run stays the best
+  variant for claim 2 up to here. Attempt 4 raises F2 on Permuted-MNIST only.
+
+### Attempt 5. 1-bit replay rows as well: the saved bytes go to the learner (directions 3 and 4)
+
+- **Idea.** The system of attempt 4 already sees only 1-bit inputs, so its replay rows are
+  1-bit rows too. Store them that way: 98 bytes of pixels and 1 of label per slot, 99 bytes
+  instead of 785. The same budget then holds about 8 times as many replay examples, and the
+  learner forgets less. The buffer really is held packed (`PackedRows`, commit `3d06ca3`);
+  a test shows the learner trains exactly as with an unpacked buffer of the same capacity.
+  Everything else as attempt 4: 600 audit examples per task at 99 bytes each, same bounds,
+  same learner code, same compute budget. Nothing was tuned.
+- **Run.** `b1_a600_r99`, 10 runs under commit `3d06ca3`, alone on the machine. Script and
+  log: `logs/06_attempt5_b1_a600_r99.*`.
+- **Dev numbers.**
+
+| Benchmark | Audit per task | Replay slots | Bytes used of 1,570,000 | F1 (range over seeds) | Base F1 | F1 minus baseline (a) | F1 minus baseline (b) | F2 | F2 minus baseline (a) | Test accuracy, old tasks | Accuracy, all tasks | Wall s |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Split-MNIST | 600 | 12,858 | 1,569,942 | 86.45 (83.40 to 88.46) | 83.31 | +5.11 | +61.69 | 89.06 | +1.52 | 90.26 | 91.39 | 9 |
+| Permuted-MNIST | 600 | 9,858 | 1,569,942 | 91.44 (91.34 to 91.55) | 87.90 | +10.65 | +79.68 | 94.34 | +3.11 | 94.83 | 94.95 | 170 |
+
+- **Rule 1 (claim 1): met.** F1 is at least 3.00 points above both baselines on both
+  benchmarks. The smallest margin is 5.11 (Split-MNIST, over baseline (a)).
+- **Rule 2 (claim 2): not met.** F2 is 3.11 points above baseline (a) on Permuted-MNIST but
+  only 1.52 on Split-MNIST.
+- **Checks.** Disjointness assertion fired in 0 of 10 runs (5,865,600 training rows and
+  920,280 buffer rows checked). Floors above test accuracy: 0 of 10 runs. F2 above mean
+  old-task test accuracy: 0 of 10. Compute over budget: 0 of 10. Audit examples whose
+  reduced input equals a training row of the same task: 0 to 3 of 3,000 per run on
+  Split-MNIST, 1 to 5 of 6,000 on Permuted-MNIST.
+- **Decision: keep. This is the stop.** F1 rises over the base on both benchmarks, and rule 1
+  is met, so by section 8 of the declaration the round stops here with 5 of 15 attempts
+  used. For claim 2 this is also the best variant: F2 rises over the reproduction run on
+  both benchmarks.
+- **Caveats to read with these numbers.** One dev seed on Split-MNIST (seed 3, F1 83.40) is
+  below the 84.34 bar on its own; the rule is on the mean. These are dev numbers of a
+  variant chosen among five attempts on the same five seeds. On Permuted-MNIST claim 2
+  carries the shared-image caveat of note N6 (at most 5.67% instead of 5%, or 0.04 points
+  off F2). The memory count leaves out optimiser state for every arm (note N6).
+
+## Stop and freeze (2026-12-08)
+
+Stopped after attempt 5, the first variant to meet rule 1. Attempts used: 5 of 15.
+
+**Frozen variant**: run configuration `b1_a600_r99` with Clopper-Pearson per task for claim 1
+and pooled Clopper-Pearson for claim 2.
+
+- The system reduces every input to 1 bit per pixel (pixel at least 128).
+- Learner: the unchanged replay learner of the harness, same settings and compute budget.
+- Per task, 600 held-out audit examples, stored at 99 bytes each, only counted.
+- Replay rows stored at 99 bytes each; the rest of the 1,570,000 bytes goes to replay slots
+  (12,858 on Split-MNIST, 9,858 on Permuted-MNIST).
+
+Not tried, because the round stopped: more or fewer than 600 audit examples per task, other
+reductions (2 bits per pixel, lower resolution), replay with distillation (direction 4 as
+written), and any change to the learner itself.
+
+No held-out seed was run. The preregistration draft is `PREREG_DRAFT.md`. The lock file
+`continual/PREREG_R4.md` does not exist and round 4 does not create it.
