@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 540" width="920" height="540" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="Mean gap between test accuracy and certified floor against audit size per task">
+<rect width="920" height="540" fill="#ffffff"/>
+<text x="64" y="28" font-size="16" font-weight="600" fill="#191919">The certified floor closes in on real accuracy only with hundreds of audit examples per task</text>
+<text x="64" y="48" font-size="12" fill="#666666">Mean gap on old tasks (test accuracy minus certified floor), in points. Mean of seeds 0 to 4.</text>
+<text x="64" y="76" font-size="12" fill="#666666">Total memory (audit + replay):</text>
+<line x1="246" y1="72" x2="268" y2="72" stroke="#84b9f3" stroke-width="2" stroke-linecap="round"/>
+<circle cx="257" cy="72" r="4" fill="#84b9f3" stroke="#ffffff" stroke-width="2"/>
+<text x="274" y="76" font-size="12" fill="#191919">200</text>
+<line x1="332" y1="72" x2="354" y2="72" stroke="#338ced" stroke-width="2" stroke-linecap="round"/>
+<circle cx="343" cy="72" r="4" fill="#338ced" stroke="#ffffff" stroke-width="2"/>
+<text x="360" y="76" font-size="12" fill="#191919">500</text>
+<line x1="418" y1="72" x2="440" y2="72" stroke="#1b64be" stroke-width="2" stroke-linecap="round"/>
+<circle cx="429" cy="72" r="4" fill="#1b64be" stroke="#ffffff" stroke-width="2"/>
+<text x="446" y="76" font-size="12" fill="#191919">2,000</text>
+<line x1="504" y1="72" x2="526" y2="72" stroke="#0e3d7e" stroke-width="2" stroke-linecap="round"/>
+<circle cx="515" cy="72" r="4" fill="#0e3d7e" stroke="#ffffff" stroke-width="2"/>
+<text x="532" y="76" font-size="12" fill="#191919">10,000</text>
+<line x1="64" y1="92" x2="86" y2="92" stroke="#dc3c3d" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="92" y="96" font-size="12" fill="#191919">declared rule: mean gap of 5 points or less</text>
+<rect x="364" y="85" width="22" height="14" fill="#f1f1f1" stroke="#e6e6e6" stroke-width="1"/>
+<text x="392" y="96" font-size="12" fill="#191919">audit sets this large leave no replay slot within total memory 2,000</text>
+<rect x="376.2" y="138" width="59.8" height="290" fill="#f1f1f1"/>
+<line x1="64" y1="428.0" x2="436" y2="428.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="56" y="432.0" font-size="11" fill="#666666" text-anchor="end">0</text>
+<line x1="64" y1="379.7" x2="436" y2="379.7" stroke="#e6e6e6" stroke-width="1"/>
+<text x="56" y="383.7" font-size="11" fill="#666666" text-anchor="end">10</text>
+<line x1="64" y1="331.3" x2="436" y2="331.3" stroke="#e6e6e6" stroke-width="1"/>
+<text x="56" y="335.3" font-size="11" fill="#666666" text-anchor="end">20</text>
+<line x1="64" y1="283.0" x2="436" y2="283.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="56" y="287.0" font-size="11" fill="#666666" text-anchor="end">30</text>
+<line x1="64" y1="234.7" x2="436" y2="234.7" stroke="#e6e6e6" stroke-width="1"/>
+<text x="56" y="238.7" font-size="11" fill="#666666" text-anchor="end">40</text>
+<line x1="64" y1="186.3" x2="436" y2="186.3" stroke="#e6e6e6" stroke-width="1"/>
+<text x="56" y="190.3" font-size="11" fill="#666666" text-anchor="end">50</text>
+<line x1="64" y1="138.0" x2="436" y2="138.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="56" y="142.0" font-size="11" fill="#666666" text-anchor="end">60</text>
+<text x="82.9" y="446" font-size="11" fill="#666666" text-anchor="middle">10</text>
+<text x="160.7" y="446" font-size="11" fill="#666666" text-anchor="middle">25</text>
+<text x="219.6" y="446" font-size="11" fill="#666666" text-anchor="middle">50</text>
+<text x="278.4" y="446" font-size="11" fill="#666666" text-anchor="middle">100</text>
+<text x="337.3" y="446" font-size="11" fill="#666666" text-anchor="middle">200</text>
+<text x="415.0" y="446" font-size="11" fill="#666666" text-anchor="middle">500</text>
+<text x="250.0" y="468" font-size="12" fill="#666666" text-anchor="middle">audit examples per task (log scale)</text>
+<text x="64" y="126" font-size="13" font-weight="600" fill="#191919">Split-MNIST (5 tasks)</text>
+<line x1="64" y1="403.8" x2="436" y2="403.8" stroke="#dc3c3d" stroke-width="1.5" stroke-dasharray="5 4"/>
+<path d="M73.9,213.0 L151.7,307.9" fill="none" stroke="#84b9f3" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="73.9" cy="213.0" r="4" fill="#84b9f3" stroke="#ffffff" stroke-width="2"/>
+<circle cx="151.7" cy="307.9" r="4" fill="#84b9f3" stroke="#ffffff" stroke-width="2"/>
+<path d="M79.9,209.1 L157.7,295.4 L216.6,335.0" fill="none" stroke="#338ced" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="79.9" cy="209.1" r="4" fill="#338ced" stroke="#ffffff" stroke-width="2"/>
+<circle cx="157.7" cy="295.4" r="4" fill="#338ced" stroke="#ffffff" stroke-width="2"/>
+<circle cx="216.6" cy="335.0" r="4" fill="#338ced" stroke="#ffffff" stroke-width="2"/>
+<path d="M85.9,219.2 L163.7,310.9 L222.6,356.9 L281.4,378.2 L340.3,393.8" fill="none" stroke="#1b64be" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="85.9" cy="219.2" r="4" fill="#1b64be" stroke="#ffffff" stroke-width="2"/>
+<circle cx="163.7" cy="310.9" r="4" fill="#1b64be" stroke="#ffffff" stroke-width="2"/>
+<circle cx="222.6" cy="356.9" r="4" fill="#1b64be" stroke="#ffffff" stroke-width="2"/>
+<circle cx="281.4" cy="378.2" r="4" fill="#1b64be" stroke="#ffffff" stroke-width="2"/>
+<circle cx="340.3" cy="393.8" r="4" fill="#1b64be" stroke="#ffffff" stroke-width="2"/>
+<path d="M91.9,206.5 L169.7,324.4 L228.6,349.7 L287.4,382.9 L346.3,395.8 L424.0,409.0" fill="none" stroke="#0e3d7e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="91.9" cy="206.5" r="4" fill="#0e3d7e" stroke="#ffffff" stroke-width="2"/>
+<circle cx="169.7" cy="324.4" r="4" fill="#0e3d7e" stroke="#ffffff" stroke-width="2"/>
+<circle cx="228.6" cy="349.7" r="4" fill="#0e3d7e" stroke="#ffffff" stroke-width="2"/>
+<circle cx="287.4" cy="382.9" r="4" fill="#0e3d7e" stroke="#ffffff" stroke-width="2"/>
+<circle cx="346.3" cy="395.8" r="4" fill="#0e3d7e" stroke="#ffffff" stroke-width="2"/>
+<circle cx="424.0" cy="409.0" r="4" fill="#0e3d7e" stroke="#ffffff" stroke-width="2"/>
+<text x="340.3" y="382.8" font-size="12" font-weight="600" fill="#191919" text-anchor="middle">7.1</text>
+<text x="424.0" y="398.0" font-size="12" font-weight="600" fill="#191919" text-anchor="middle">3.9</text>
+<rect x="743.8" y="138" width="128.2" height="290" fill="#f1f1f1"/>
+<line x1="500" y1="428.0" x2="872" y2="428.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="492" y="432.0" font-size="11" fill="#666666" text-anchor="end">0</text>
+<line x1="500" y1="379.7" x2="872" y2="379.7" stroke="#e6e6e6" stroke-width="1"/>
+<text x="492" y="383.7" font-size="11" fill="#666666" text-anchor="end">10</text>
+<line x1="500" y1="331.3" x2="872" y2="331.3" stroke="#e6e6e6" stroke-width="1"/>
+<text x="492" y="335.3" font-size="11" fill="#666666" text-anchor="end">20</text>
+<line x1="500" y1="283.0" x2="872" y2="283.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="492" y="287.0" font-size="11" fill="#666666" text-anchor="end">30</text>
+<line x1="500" y1="234.7" x2="872" y2="234.7" stroke="#e6e6e6" stroke-width="1"/>
+<text x="492" y="238.7" font-size="11" fill="#666666" text-anchor="end">40</text>
+<line x1="500" y1="186.3" x2="872" y2="186.3" stroke="#e6e6e6" stroke-width="1"/>
+<text x="492" y="190.3" font-size="11" fill="#666666" text-anchor="end">50</text>
+<line x1="500" y1="138.0" x2="872" y2="138.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="492" y="142.0" font-size="11" fill="#666666" text-anchor="end">60</text>
+<text x="518.9" y="446" font-size="11" fill="#666666" text-anchor="middle">10</text>
+<text x="596.7" y="446" font-size="11" fill="#666666" text-anchor="middle">25</text>
+<text x="655.6" y="446" font-size="11" fill="#666666" text-anchor="middle">50</text>
+<text x="714.4" y="446" font-size="11" fill="#666666" text-anchor="middle">100</text>
+<text x="773.3" y="446" font-size="11" fill="#666666" text-anchor="middle">200</text>
+<text x="851.0" y="446" font-size="11" fill="#666666" text-anchor="middle">500</text>
+<text x="686.0" y="468" font-size="12" fill="#666666" text-anchor="middle">audit examples per task (log scale)</text>
+<text x="500" y="126" font-size="13" font-weight="600" fill="#191919">Permuted-MNIST (10 tasks)</text>
+<line x1="500" y1="403.8" x2="872" y2="403.8" stroke="#dc3c3d" stroke-width="1.5" stroke-dasharray="5 4"/>
+<circle cx="509.9" cy="199.8" r="4" fill="#84b9f3" stroke="#ffffff" stroke-width="2"/>
+<path d="M515.9,180.0 L593.7,291.3" fill="none" stroke="#338ced" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="515.9" cy="180.0" r="4" fill="#338ced" stroke="#ffffff" stroke-width="2"/>
+<circle cx="593.7" cy="291.3" r="4" fill="#338ced" stroke="#ffffff" stroke-width="2"/>
+<path d="M521.9,185.9 L599.7,289.0 L658.6,342.5 L717.4,371.9" fill="none" stroke="#1b64be" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="521.9" cy="185.9" r="4" fill="#1b64be" stroke="#ffffff" stroke-width="2"/>
+<circle cx="599.7" cy="289.0" r="4" fill="#1b64be" stroke="#ffffff" stroke-width="2"/>
+<circle cx="658.6" cy="342.5" r="4" fill="#1b64be" stroke="#ffffff" stroke-width="2"/>
+<circle cx="717.4" cy="371.9" r="4" fill="#1b64be" stroke="#ffffff" stroke-width="2"/>
+<path d="M527.9,186.5 L605.7,294.9 L664.6,349.7 L723.4,375.3 L782.3,395.1 L860.0,410.2" fill="none" stroke="#0e3d7e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="527.9" cy="186.5" r="4" fill="#0e3d7e" stroke="#ffffff" stroke-width="2"/>
+<circle cx="605.7" cy="294.9" r="4" fill="#0e3d7e" stroke="#ffffff" stroke-width="2"/>
+<circle cx="664.6" cy="349.7" r="4" fill="#0e3d7e" stroke="#ffffff" stroke-width="2"/>
+<circle cx="723.4" cy="375.3" r="4" fill="#0e3d7e" stroke="#ffffff" stroke-width="2"/>
+<circle cx="782.3" cy="395.1" r="4" fill="#0e3d7e" stroke="#ffffff" stroke-width="2"/>
+<circle cx="860.0" cy="410.2" r="4" fill="#0e3d7e" stroke="#ffffff" stroke-width="2"/>
+<text x="717.4" y="360.9" font-size="12" font-weight="600" fill="#191919" text-anchor="middle">11.6</text>
+<text x="860.0" y="399.2" font-size="12" font-weight="600" fill="#191919" text-anchor="middle">3.7</text>
+<text x="56" y="126" font-size="11" fill="#666666" text-anchor="end">points</text>
+<text x="64" y="506" font-size="11" fill="#666666">Bound: one-sided Clopper-Pearson, all floors of a run holding at once at 95% (the declared reading). Each line is one total memory budget and ends where</text>
+<text x="64" y="522" font-size="11" fill="#666666">the audit sets leave no replay slot. Points are spread sideways a little so equal values stay visible. Numbers: the last point of the 2,000 and 10,000 lines.</text>
+</svg>

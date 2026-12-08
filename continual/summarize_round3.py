@@ -165,11 +165,12 @@ INK, INK2, GRID, SURFACE, RULE = "#191919", "#666666", "#e6e6e6", "#ffffff", "#d
 def write_svg(path, cs):
     import math
 
-    W, H = 920, 470
-    left, top, pw, ph, gutter = 64, 96, 372, 290, 64
+    W, H = 920, 540
+    left, top, pw, ph, gutter = 64, 138, 372, 290, 64
     ymax = 60.0
     xmin, xmax = math.log(8), math.log(640)
     dodge = {200: -9, 500: -3, 2000: 3, 10000: 9}  # sideways spread so equal values stay visible
+    shade = "#f1f1f1"
 
     def X(a, x0):
         return x0 + pw * (math.log(a) - xmin) / (xmax - xmin)
@@ -184,32 +185,30 @@ def write_svg(path, cs):
         f'<rect width="{W}" height="{H}" fill="{SURFACE}"/>',
         f'<text x="{left}" y="28" font-size="16" font-weight="600" fill="{INK}">'
         f"The certified floor closes in on real accuracy only with hundreds of audit examples per task</text>",
-        f'<text x="{left}" y="48" font-size="12" fill="{INK2}">Mean gap on old tasks (test accuracy minus floor), '
-        f"in points, mean of seeds 0 to 4. Declared bound: all floors of a run hold at once at 95%.</text>",
+        f'<text x="{left}" y="48" font-size="12" fill="{INK2}">Mean gap on old tasks (test accuracy minus certified '
+        f"floor), in points. Mean of seeds 0 to 4.</text>",
     ]
-    # legend
+    # legend, two rows: the series, then the two reference marks
     lx = left
-    s.append(f'<text x="{lx}" y="72" font-size="12" fill="{INK2}">Total memory (audit + replay):</text>')
+    s.append(f'<text x="{lx}" y="76" font-size="12" fill="{INK2}">Total memory (audit + replay):</text>')
     lx += 182
     for M in MEMORY:
-        s.append(f'<line x1="{lx}" y1="68" x2="{lx + 22}" y2="68" stroke="{RAMP[M]}" stroke-width="2" stroke-linecap="round"/>')
-        s.append(f'<circle cx="{lx + 11}" cy="68" r="4" fill="{RAMP[M]}" stroke="{SURFACE}" stroke-width="2"/>')
-        s.append(f'<text x="{lx + 28}" y="72" font-size="12" fill="{INK}">{M:,}</text>')
+        s.append(f'<line x1="{lx}" y1="72" x2="{lx + 22}" y2="72" stroke="{RAMP[M]}" stroke-width="2" stroke-linecap="round"/>')
+        s.append(f'<circle cx="{lx + 11}" cy="72" r="4" fill="{RAMP[M]}" stroke="{SURFACE}" stroke-width="2"/>')
+        s.append(f'<text x="{lx + 28}" y="76" font-size="12" fill="{INK}">{M:,}</text>')
         lx += 86
-    s.append(f'<line x1="{lx + 6}" y1="68" x2="{lx + 28}" y2="68" stroke="{RULE}" stroke-width="1.5" stroke-dasharray="5 4"/>')
-    s.append(f'<text x="{lx + 34}" y="72" font-size="12" fill="{INK}">rule: gap of 5 points or less</text>')
+    s.append(f'<line x1="{left}" y1="92" x2="{left + 22}" y2="92" stroke="{RULE}" stroke-width="1.5" stroke-dasharray="5 4"/>')
+    s.append(f'<text x="{left + 28}" y="96" font-size="12" fill="{INK}">declared rule: mean gap of 5 points or less</text>')
+    s.append(f'<rect x="{left + 300}" y="85" width="22" height="14" fill="{shade}" stroke="{GRID}" stroke-width="1"/>')
+    s.append(f'<text x="{left + 328}" y="96" font-size="12" fill="{INK}">audit sets this large leave no replay slot '
+             f"within total memory 2,000</text>")
 
     for i, (bench, title) in enumerate(BENCHES):
         x0 = left + i * (pw + gutter)
         T = next(c["T"] for (b, _, _), c in cs.items() if b == bench)
         fits = [a for a in AUDIT_SIZES if a * T <= RULE_MAX_MEMORY - 1]
-        # region where the audit sets alone do not fit in total memory 2000
         edge = X(math.sqrt(max(fits) * AUDIT_SIZES[AUDIT_SIZES.index(max(fits)) + 1]), x0)
-        s.append(f'<rect x="{edge:.1f}" y="{top}" width="{x0 + pw - edge:.1f}" height="{ph}" fill="#f4f4f4"/>')
-        s.append(f'<text x="{(edge + x0 + pw) / 2:.1f}" y="{top + 16}" font-size="11" fill="{INK2}" text-anchor="middle">'
-                 f"does not fit in</text>")
-        s.append(f'<text x="{(edge + x0 + pw) / 2:.1f}" y="{top + 30}" font-size="11" fill="{INK2}" text-anchor="middle">'
-                 f"total memory 2,000</text>")
+        s.append(f'<rect x="{edge:.1f}" y="{top}" width="{x0 + pw - edge:.1f}" height="{ph}" fill="{shade}"/>')
         for v in range(0, int(ymax) + 1, 10):
             s.append(f'<line x1="{x0}" y1="{Y(v):.1f}" x2="{x0 + pw}" y2="{Y(v):.1f}" stroke="{GRID}" stroke-width="1"/>')
             s.append(f'<text x="{x0 - 8}" y="{Y(v) + 4:.1f}" font-size="11" fill="{INK2}" text-anchor="end">{v}</text>')
@@ -217,7 +216,7 @@ def write_svg(path, cs):
             s.append(f'<text x="{X(a, x0):.1f}" y="{top + ph + 18}" font-size="11" fill="{INK2}" text-anchor="middle">{a}</text>')
         s.append(f'<text x="{x0 + pw / 2}" y="{top + ph + 40}" font-size="12" fill="{INK2}" text-anchor="middle">'
                  f"audit examples per task (log scale)</text>")
-        s.append(f'<text x="{x0}" y="{top - 8}" font-size="13" font-weight="600" fill="{INK}">{title} ({T} tasks)</text>')
+        s.append(f'<text x="{x0}" y="{top - 12}" font-size="13" font-weight="600" fill="{INK}">{title} ({T} tasks)</text>')
         s.append(f'<line x1="{x0}" y1="{Y(5):.1f}" x2="{x0 + pw}" y2="{Y(5):.1f}" stroke="{RULE}" stroke-width="1.5" '
                  f'stroke-dasharray="5 4"/>')
         last = {}
@@ -233,17 +232,18 @@ def write_svg(path, cs):
             for x, y, _ in pts_:
                 s.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="4" fill="{RAMP[M]}" stroke="{SURFACE}" stroke-width="2"/>')
             last[M] = pts_[-1]
-        # direct labels: the value at the largest audit size that fits the rule, and at the largest of all
-        for M, when in ((2000, "largest that fits"), (10000, "")):
+        # direct labels, sparing: the end of the 2,000 line (largest audit size the rule can use) and of the 10,000 line
+        for M in (2000, 10000):
             if M in last:
                 x, y, a = last[M]
                 val = 100 * mean(cs[(bench, a, M)]["gap_P"])
-                s.append(f'<text x="{x:.1f}" y="{y - 10:.1f}" font-size="11" font-weight="600" fill="{INK}" '
+                s.append(f'<text x="{x:.1f}" y="{y - 11:.1f}" font-size="12" font-weight="600" fill="{INK}" '
                          f'text-anchor="middle">{val:.1f}</text>')
-    if "y-title":
-        s.append(f'<text x="{left - 44}" y="{top - 8}" font-size="11" fill="{INK2}">points</text>')
-    s.append(f'<text x="{left}" y="{H - 14}" font-size="11" fill="{INK2}">Each line is one total memory budget; it ends '
-             f"where the audit sets leave no replay slot. Points are spread sideways a little so equal values stay visible.</text>")
+    s.append(f'<text x="{left - 8}" y="{top - 12}" font-size="11" fill="{INK2}" text-anchor="end">points</text>')
+    s.append(f'<text x="{left}" y="{H - 34}" font-size="11" fill="{INK2}">Bound: one-sided Clopper-Pearson, all floors of a '
+             f"run holding at once at 95% (the declared reading). Each line is one total memory budget and ends where</text>")
+    s.append(f'<text x="{left}" y="{H - 18}" font-size="11" fill="{INK2}">the audit sets leave no replay slot. Points are '
+             f"spread sideways a little so equal values stay visible. Numbers: the last point of the 2,000 and 10,000 lines.</text>")
     s.append("</svg>")
     with open(path, "w") as f:
         f.write("\n".join(s) + "\n")
@@ -255,6 +255,7 @@ def main():
     ap.add_argument("--root", default=os.path.join(HERE, "results", "round3"))
     ap.add_argument("--dev", default=os.path.join(HERE, "results", "dev"))
     ap.add_argument("--svg", default=None, help="write the plot here (default: <root>/gap_vs_audit_size.svg)")
+    ap.add_argument("--json", default=None, help="also write the numbers behind the tables to this file")
     args = ap.parse_args()
     runs, er, bad = load(args.root, args.dev)
     cs = cells(runs, er)
@@ -331,7 +332,9 @@ def main():
     P("## Gap per old task (declared bound, mean of seeds)")
     P()
     for bench, title in BENCHES:
-        T = next(c["T"] for (b, _, _), c in cs.items() if b == bench)
+        T = next((c["T"] for (b, _, _), c in cs.items() if b == bench), None)
+        if T is None:
+            continue
         P(f"### {title}")
         P()
         P("| Total memory | Audit per task | " + " | ".join(f"task {j}" for j in range(T - 1)) + " | mean |")
@@ -463,6 +466,70 @@ def main():
     svg = args.svg or os.path.join(args.root, "gap_vs_audit_size.svg")
     if all(any(b == bench for (b, _, _) in cs) for bench, _ in BENCHES):
         write_svg(svg, cs)
+    if args.json:
+        with open(args.json, "w") as f:
+            json.dump(facts(runs, er, bad, cs), f, indent=1)
+
+
+def facts(runs, er, bad, cs):
+    """The numbers behind the tables, unrounded, for the report builder."""
+    out = {"cells": {}, "verdict": {}, "runs": {}, "replay": {}}
+    for (bench, a, M), c in cs.items():
+        st, rs = c["stats"], c["runs"]
+        dj = [r["arm_extra"]["disjointness"] for r in rs]
+        d = {
+            "T": c["T"], "audit_total": c["audit_total"], "replay_slots": c["replay"],
+            "acc": mean(c["acc"]),
+            "replay_acc": None if c["er_acc"] is None else mean(c["er_acc"]),
+            "diff": None if c["diff"] is None else mean(c["diff"]),
+            "diff_min": None if c["diff"] is None else min(c["diff"]),
+            "diff_max": None if c["diff"] is None else max(c["diff"]),
+            "test_old": mean(s["test_old"] for s in st),
+            "audit_acc_old": mean(s["audit_acc_old"] for s in st),
+            "floor_old": mean(s["floor_old_P"] for s in st),
+            "gap_min": min(c["gap_P"]), "gap_max": max(c["gap_P"]),
+            "per_task_gap": [mean(s["gaps_P"][j] for s in st) for j in range(c["T"] - 1)],
+            "per_task_test": [mean(r["R"][-1][j] for r in rs) for j in range(c["T"] - 1)],
+            "floor_E": mean(s["floor_E"] for s in st),
+            "tasks_below_floor_E": sum(sum(r["R"][-1][j] < s["floor_E"] for j in range(c["T"] - 1)) for r, s in zip(rs, st)),
+            "old_task_floors": len(rs) * (c["T"] - 1),
+            "floors": sum(s["n_floors"] for s in st),
+            "rows_checked": sum(x["training_rows_checked"] for x in dj),
+            "audit_drawn": sum(x["audit_examples_drawn"] for x in dj),
+            "violations": sum(x["violations"] for x in dj),
+            "cross_task": sum(r["audit_examples_whose_image_was_trained_in_another_task"] for r in rs),
+            "twins": sum(r["audit_examples_with_pixel_twin_in_own_training_data"] for r in rs),
+            "units_ratio": sum(sum(r["units_used_per_task"]) for r in rs) / sum(sum(r["budget_units_per_task"]) for r in rs),
+            "wall": mean(r["wall_seconds"] for r in rs),
+            "int_minus_float": mean(r["acc"] - r["acc_float"] for r in rs),
+        }
+        for name, _ in READINGS:
+            d[f"gap_{name}"] = mean(c[f"gap_{name}"])
+        for name in ("P", "B", "A"):
+            d[f"above_{name}"] = sum(s[f"above_{name}"] for s in st)
+        d["passes_P"] = passes(c, "P")
+        out["cells"][f"{bench}|{a}|{M}"] = d
+    out["verdict"]["declared"] = verdict_same_cell(cs, "P")
+    for name, _ in READINGS[1:]:
+        out["verdict"][name] = verdict_same_cell(cs, name)
+    for name, key in (("P", "C"), ("A", "A+C"), ("E", "E+C")):
+        out["verdict"][key] = verdict_free(cs, name)
+    for bench, _ in BENCHES:
+        rs = [r for (b, *_), r in runs.items() if b == bench]
+        out["runs"][bench] = {
+            "finished": len(rs), "cells": sum(1 for (b, _, _) in cs if b == bench),
+            "errors": sum(1 for b, _, k in bad if b == bench and k == "error"),
+            "assertion_fired": sum(1 for b, _, k in bad if b == bench and k == "disjointness"),
+            "over_budget": sum(1 for r in rs if r["over_budget"]),
+            "code_hashes": sorted({r["code_sha256"] for r in rs}),
+            "git_revs": sorted({r["git_rev"] for r in rs}),
+            "wall_sum": sum(r["wall_seconds"] for r in rs),
+        }
+        for M in MEMORY:
+            es = [er.get((bench, M, s)) for s in SEEDS]
+            if all(e is not None for e in es):
+                out["replay"][f"{bench}|{M}"] = {"acc": mean(e["acc"] for e in es), "wall": mean(e["wall_seconds"] for e in es)}
+    return out
 
 
 if __name__ == "__main__":
