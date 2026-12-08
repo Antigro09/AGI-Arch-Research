@@ -56,6 +56,8 @@ Wall seconds are per run.
 | 2 | empirical Bernstein, per task and on the per-index average | u8_a100_r785 | bernstein / bernstein | Permuted-MNIST | 100 | 1000 | 64.08 (63.29 to 65.33) | -16.71 | +52.32 | 81.28 (80.66 to 82.18) | -9.95 | +69.24 | 92.41 | 92.82 | 195 |
 | 3 | betting bound, per task and on the per-index average | u8_a100_r785 | betting / betting | Split-MNIST | 100 | 1500 | 77.78 (76.05 to 79.85) | -3.57 | +53.02 | 84.48 (82.92 to 86.41) | -3.06 | +60.61 | 89.93 | 91.16 | 9 |
 | 3 | betting bound, per task and on the per-index average | u8_a100_r785 | betting / betting | Permuted-MNIST | 100 | 1000 | 78.20 (77.69 to 79.13) | -2.59 | +66.44 | 86.86 (86.38 to 87.68) | -4.37 | +74.82 | 92.41 | 92.82 | 195 |
+| 4 | 1-bit audit storage, 600 audit examples per task | b1_a600_r785 | cp / pooled_cp | Split-MNIST | 600 | 1621 | 83.31 (82.37 to 83.99) | +1.96 | +58.55 | 86.10 (85.17 to 86.81) | -1.44 | +62.24 | 87.77 | 89.44 | 9 |
+| 4 | 1-bit audit storage, 600 audit examples per task | b1_a600_r785 | cp / pooled_cp | Permuted-MNIST | 600 | 1243 | 87.90 (87.13 to 88.46) | +7.11 | +76.13 | 91.25 (90.58 to 91.75) | +0.03 | +79.21 | 91.95 | 92.36 | 170 |
 
 | # | Attempt | Rule 1 (claim 1) | Rule 2 (claim 2) | Runs with a floor above test accuracy | Runs with F2 above test accuracy | Over compute budget | Disjointness assertion fired | Audit examples whose image was trained in another task |
 |---|---|---|---|---|---|---|---|---|
@@ -63,3 +65,4 @@ Wall seconds are per run.
 | 1 | hierarchical per-task floors; Chernoff-Hoeffding on the pooled average | not met | not met | Split-MNIST: 0, Permuted-MNIST: 0 | Split-MNIST: 0, Permuted-MNIST: 0 | Split-MNIST: 0, Permuted-MNIST: 0 | Split-MNIST: 0, Permuted-MNIST: 0 | Split-MNIST: 0 of 2,500, Permuted-MNIST: 5,000 of 5,000 |
 | 2 | empirical Bernstein, per task and on the per-index average | not met | not met | Split-MNIST: 0, Permuted-MNIST: 0 | Split-MNIST: 0, Permuted-MNIST: 0 | Split-MNIST: 0, Permuted-MNIST: 0 | Split-MNIST: 0, Permuted-MNIST: 0 | Split-MNIST: 0 of 2,500, Permuted-MNIST: 5,000 of 5,000 |
 | 3 | betting bound, per task and on the per-index average | not met | not met | Split-MNIST: 0, Permuted-MNIST: 0 | Split-MNIST: 0, Permuted-MNIST: 0 | Split-MNIST: 0, Permuted-MNIST: 0 | Split-MNIST: 0, Permuted-MNIST: 0 | Split-MNIST: 0 of 2,500, Permuted-MNIST: 5,000 of 5,000 |
+| 4 | 1-bit audit storage, 600 audit examples per task | not met | not met | Split-MNIST: 0, Permuted-MNIST: 0 | Split-MNIST: 0, Permuted-MNIST: 0 | Split-MNIST: 0, Permuted-MNIST: 0 | Split-MNIST: 0, Permuted-MNIST: 0 | Split-MNIST: 0 of 15,000, Permuted-MNIST: 30,000 of 30,000 |

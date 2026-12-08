@@ -257,3 +257,39 @@ equal audit sizes. The committed baseline and reproduction results are unchanged
 - **Where direction 2 stands.** With a fixed number of 0/1 audit outcomes, Clopper-Pearson
   is the tightest of the three for claim 1, and pooled Clopper-Pearson for claim 2. The
   base keeps both. A tighter bound is not where the missing points are.
+- **Committed as** `8a71a3d`.
+
+### Attempt 4. Compressed audit storage: 1 bit per pixel, 600 audit examples per task (direction 3)
+
+- **Idea.** Store each audit example at 1 bit per pixel (pixel at least 128), 99 bytes with
+  its label instead of 785. The same bytes then hold about 8 times as many audit examples.
+  To keep the floor honest the system itself reduces every input to 1 bit per pixel before
+  the model sees it: training rows, replayed rows, audit rows and test rows alike. The audit
+  examples are still real held-out pool rows, never trained on. 600 per task was fixed by
+  arithmetic before the run: it leaves more replay slots than round 3's best settings on
+  both benchmarks (1621 against 1000 on Split-MNIST, 1243 against 1000 on Permuted-MNIST).
+  Replay slots are still charged at 785 bytes. Bounds as in the base.
+- **Run.** `b1_a600_r785`, 10 runs, script and log `logs/04_attempt4_b1_a600.*`. Code as
+  committed in `9dc2f6a` (the runs record `9dc2f6a` and `8a71a3d` because log commits were
+  made while they ran; the code hash is the same in all 10).
+- **Dev numbers.**
+
+| Benchmark | Audit per task | Replay slots | Bytes used of 1,570,000 | F1 | Base F1 | F1 minus baseline (a) | F2 | Base F2 | F2 minus baseline (a) | Test accuracy, old tasks | Accuracy, all tasks | Wall s |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Split-MNIST | 600 | 1621 | 1,569,485 | 83.31 | 79.63 | +1.96 | 86.10 | 87.36 | -1.44 | 87.77 | 89.44 | 9 |
+| Permuted-MNIST | 600 | 1243 | 1,569,755 | 87.90 | 80.79 | +7.11 | 91.25 | 90.76 | +0.03 | 91.95 | 92.36 | 170 |
+
+- **Rule 1:** not met. Split-MNIST is 1.96 points above baseline (a), and 3.00 are needed.
+  Permuted-MNIST clears its bar by 4.11. **Rule 2:** not met.
+- **Checks.** Disjointness assertion fired in 0 of 10 runs (5,865,600 training rows
+  checked). Floors above test accuracy: 0 of 10 runs. Compute over budget: 0 of 10. Audit
+  examples whose reduced input equals a training row of the same task: 0 to 3 of 3,000 per
+  run on Split-MNIST, 1 to 5 of 6,000 on Permuted-MNIST (different images that become the
+  same 1-bit input; with raw pixels the count is 0).
+- **Decision: keep.** F1 rises over the base on both benchmarks, so this is the new base.
+  What it shows: six times the audit examples shrink the distance from floor to test
+  accuracy from 10.3 to 4.5 points on Split-MNIST and from 11.6 to 4.1 on Permuted-MNIST.
+  But 1-bit inputs cost accuracy: old-task test accuracy falls from 89.93 to 87.77 on
+  Split-MNIST and from 92.41 to 91.95 on Permuted-MNIST, even with more replay slots. On
+  Split-MNIST that loss eats half of the gain. The next attempt spends the bytes saved by
+  1-bit storage on the replay buffer as well.

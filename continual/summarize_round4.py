@@ -49,6 +49,8 @@ ATTEMPTS = [
      "run": "u8_a100_r785", "bound1": "bernstein", "bound2": "bernstein"},
     {"id": 3, "name": "betting bound, per task and on the per-index average",
      "run": "u8_a100_r785", "bound1": "betting", "bound2": "betting"},
+    {"id": 4, "name": "1-bit audit storage, 600 audit examples per task",
+     "run": "b1_a600_r785", "bound1": "cp", "bound2": "pooled_cp"},
 ]
 REPRODUCTION = {"id": "repro", "name": "round-3 arm rerun by the round-4 runner", "run": "u8_a100_r785",
                 "bound1": "cp", "bound2": "pooled_cp"}
