@@ -758,3 +758,112 @@ def test_summary_runs_on_an_empty_round_4_folder(tmp_path, monkeypatch, capsys):
     assert "MISMATCH" not in text and "not run" in text
     facts = json.load(open(tmp_path / "s.json"))
     assert facts["baseline_b"]["split"]["complete"] is False
+
+
+# --- held-out scoring (no held-out seed is run here; synthetic records only) ---------------
+def _r3_record(counts, a, test_acc, T_floors):
+    fin = {str(j): {"correct": k, "n": a, "floor": clopper_pearson_lb(k, a, 0.05 / T_floors), "test_acc": test_acc[j]}
+           for j, k in enumerate(counts)}
+    T = len(counts)
+    return {"R": [[None] * T for _ in range(T - 1)] + [list(test_acc)], "acc": float(np.mean(test_acc)),
+            "wall_seconds": 2.0, "floors": [{"after_task": T - 1, "tasks": fin}]}
+
+
+def _lid_record(k, n, T=3):
+    return {"R": [[0.0] * T] * (T - 1) + [[0.9, 0.2, 0.2]], "acc": 0.4, "wall_seconds": 3.0,
+            "units_used_per_task": [2] * T, "budget_units_per_task": [1] * T, "memory_bytes": 10,
+            "arm_extra": {"algorithm": 1, "floors_declared": T,
+                          "certificates": [{"after_task": t, "tasks": {str(t): {"certified": k if t == 0 else 0, "n": n}}} for t in range(T)]}}
+
+
+def _write_heldout(root, frozen_counts, frozen_test, bad_seeds=()):
+    """A complete synthetic held-out folder with T = 3 tasks."""
+    frozen = {"run": "b1_a600_r99", "bound1": "cp", "bound2": "pooled_cp"}
+    for b in S.BENCHMARKS:
+        for seed in S.HELDOUT_SEEDS:
+            def put(what, rec):
+                d = root / what / b
+                d.mkdir(parents=True, exist_ok=True)
+                (d / f"s{seed}.json").write_text(json.dumps(dict(rec, seed=seed)))
+
+            test = [0.0, 0.0, 0.9] if seed in bad_seeds else frozen_test
+            put(f"runs/{frozen['run']}", fake_record(frozen_counts, 600, test))
+            for claim in (1, 2):
+                a = S.HELDOUT_A[claim][b]
+                put(f"baseline_r3/a{a}", _r3_record([int(0.8 * a)] * 3, a, [0.85, 0.85, 0.85], 6))
+            for name in S.HELDOUT_LID[b]:
+                put(f"baseline_lid/{name}", _lid_record(180, 200))
+    return frozen
+
+
+def test_heldout_scoring_applies_both_rules_and_the_validity_check(tmp_path):
+    frozen = _write_heldout(tmp_path, [570, 560, 590], [0.97, 0.96, 0.99])
+    h = S.heldout_scores(str(tmp_path), frozen)
+    assert h["complete"] and h["missing"] == []
+    for b in S.BENCHMARKS:
+        res = h["benchmarks"][b]
+        assert res["frozen"]["F1"] == pytest.approx(np.mean([clopper_pearson_lb(k, 600, 0.05 / 6) for k in (570, 560)]))
+        assert res["frozen"]["F2"] == pytest.approx(clopper_pearson_lb(1130, 1200, 0.05))
+        assert res["a_claim1"]["audit_per_task"] == S.HELDOUT_A[1][b] and res["a_claim2"]["audit_per_task"] == S.HELDOUT_A[2][b]
+        assert set(res["b_configs"]) == set(S.HELDOUT_LID[b])
+    assert h["rule1"]["holds"] and h["rule1"]["valid"] and h["rule1"]["margin_met"]
+    assert h["rule2"]["holds"]
+    assert h["rule1"]["bad_runs"] == {"split": 0, "permuted": 0}
+
+
+def test_heldout_validity_check_fails_the_claim_at_four_bad_runs_of_twenty(tmp_path):
+    three = _write_heldout(tmp_path / "three", [570, 560, 590], [0.97, 0.96, 0.99], bad_seeds=(100, 101, 102))
+    h3 = S.heldout_scores(str(tmp_path / "three"), three)
+    assert h3["rule1"]["bad_runs"]["split"] == 3 and h3["rule1"]["valid"] and h3["rule1"]["holds"]
+    four = _write_heldout(tmp_path / "four", [570, 560, 590], [0.97, 0.96, 0.99], bad_seeds=(100, 101, 102, 103))
+    h4 = S.heldout_scores(str(tmp_path / "four"), four)
+    assert h4["rule1"]["bad_runs"]["split"] == 4 and not h4["rule1"]["valid"]
+    assert h4["rule1"]["margin_met"] and not h4["rule1"]["holds"], "a margin does not rescue a failed certificate"
+    assert not h4["rule2"]["valid"] and not h4["rule2"]["holds"]
+
+
+def test_heldout_scoring_reports_a_miss_as_a_miss(tmp_path):
+    frozen = _write_heldout(tmp_path, [450, 440, 590], [0.9, 0.9, 0.99])  # floors below baseline (a)'s
+    h = S.heldout_scores(str(tmp_path), frozen)
+    assert h["complete"] and not h["rule1"]["margin_met"] and not h["rule1"]["holds"] and h["rule1"]["valid"]
+    assert h["rule1"]["margins"]["split"]["over_a"] < 3.0 < h["rule1"]["margins"]["split"]["over_b"]
+
+
+def test_heldout_scoring_gives_no_verdict_when_a_run_is_missing_or_failed(tmp_path):
+    frozen = _write_heldout(tmp_path, [570, 560, 590], [0.97, 0.96, 0.99])
+    (tmp_path / "runs" / frozen["run"] / "split" / "s119.json").unlink()
+    h = S.heldout_scores(str(tmp_path), frozen)
+    assert not h["complete"] and h["rule1"] is None and h["rule2"] is None
+    assert h["missing"] == [f"runs/{frozen['run']}/split"]
+    frozen = _write_heldout(tmp_path, [570, 560, 590], [0.97, 0.96, 0.99])
+    bad = tmp_path / "baseline_lid" / S.HELDOUT_LID["permuted"][0] / "permuted" / "s105.json"
+    bad.write_text(json.dumps({"seed": 105, "error": "boom"}))
+    assert S.heldout_scores(str(tmp_path), frozen)["rule1"] is None
+
+
+def test_heldout_baselines_are_the_dev_best_settings():
+    A = S.baseline_a(os.path.join(os.path.dirname(S.__file__), "results", "round3"))
+    for claim in (1, 2):
+        for b in S.BENCHMARKS:
+            assert S.HELDOUT_A[claim][b] == A[b]["best"][claim]
+    for b in S.BENCHMARKS:
+        assert S.HELDOUT_LID[b][0] in S.LID_CONFIGS and S.HELDOUT_LID[b][1] in S.LID_EXTRA
+
+
+def test_the_frozen_variant_is_attempt_5_and_meets_rule_1_on_dev():
+    assert S.FROZEN == {"run": "b1_a600_r99", "bound1": "cp", "bound2": "pooled_cp"}
+    last = S.ATTEMPTS[-1]
+    assert last["id"] == 5 and {k: last[k] for k in ("run", "bound1", "bound2")} == S.FROZEN
+    root = os.path.join(os.path.dirname(S.__file__), "results")
+    A, Bb = S.baseline_a(os.path.join(root, "round3")), S.baseline_b(os.path.join(root, "round4"))
+    sc = S.score_attempt(last, os.path.join(root, "round4"))
+    r1, r2 = S.rule(sc, A, Bb, "F1"), S.rule(sc, A, Bb, "F2")
+    assert r1["met"] is True and r1["worst_margin"] >= 3.0
+    assert r2["met"] is False, "claim 2 is reported as not met; it is never folded into claim 1"
+    assert sc["split"]["bytes"]["total"] <= 1_570_000 and sc["permuted"]["bytes"]["total"] <= 1_570_000
+
+
+def test_the_heldout_command_line_refuses_to_score_an_empty_folder(tmp_path, monkeypatch, capsys):
+    monkeypatch.setattr(sys, "argv", ["summarize_round4.py", "--heldout", "--root4", str(tmp_path)])
+    S.main()
+    assert "Incomplete: no verdict" in capsys.readouterr().out

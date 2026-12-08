@@ -116,32 +116,34 @@ def agg(rows: list[dict]) -> dict:
 
 
 # --- baseline (a): round-3 files -------------------------------------------------------------
+def score_r3(r, a: int) -> dict:
+    """One result of the unchanged round-3 arm (its own file format), for both claims."""
+    T = len(r["R"])
+    fin = r["floors"][-1]["tasks"]
+    old = [str(j) for j in range(T - 1)]
+    f2 = B.count_avg_floor([fin[j]["correct"] for j in old], [a] * (T - 1))
+    test_old = st.mean(fin[j]["test_acc"] for j in old)
+    return {
+        "F1": st.mean(fin[j]["floor"] for j in old),
+        "F2": f2,
+        "test_old": test_old,
+        "acc": r["acc"], "wall": r["wall_seconds"],
+        "floors_above_test": sum(fin[j]["floor"] > fin[j]["test_acc"] for j in old),
+        "f2_above_test": bool(f2 > test_old),
+    }
+
+
 def baseline_a(root3: str) -> dict:
     """Per benchmark: every audit size at total memory 2000, scored for both claims with
     round 3's bounds (Clopper-Pearson per task; pooled Clopper-Pearson, reading E)."""
     out = {}
-    for b, (_, T) in BENCHMARKS.items():
+    for b in BENCHMARKS:
         cells = {}
         for a in (10, 25, 50, 100, 200, 500):
             files = [os.path.join(root3, b, f"a{a}_M2000_s{s}.json") for s in SEEDS]
             if not all(os.path.exists(f) for f in files):
                 continue
-            rows = []
-            for f in files:
-                r = json.load(open(f))
-                fin = r["floors"][-1]["tasks"]
-                old = [str(j) for j in range(T - 1)]
-                f2 = B.count_avg_floor([fin[j]["correct"] for j in old], [a] * (T - 1))
-                test_old = st.mean(fin[j]["test_acc"] for j in old)
-                rows.append({
-                    "F1": st.mean(fin[j]["floor"] for j in old),
-                    "F2": f2,
-                    "test_old": test_old,
-                    "acc": r["acc"], "wall": r["wall_seconds"],
-                    "floors_above_test": sum(fin[j]["floor"] > fin[j]["test_acc"] for j in old),
-                    "f2_above_test": bool(f2 > test_old),
-                })
-            cells[a] = agg(rows)
+            cells[a] = agg([score_r3(json.load(open(f)), a) for f in files])
         best1 = max(cells, key=lambda a: cells[a]["F1"])
         best2 = max(cells, key=lambda a: cells[a]["F2"])
         out[b] = {"cells": cells, "best": {1: best1, 2: best2},
@@ -244,12 +246,117 @@ def rule(scores: dict, base_a: dict, base_b: dict, key: str) -> dict:
     return {"met": bool(ok), "margins": out, "worst_margin": min(min(v.values()) for v in out.values())}
 
 
+# --- held-out scoring (declaration, section 10) ------------------------------------------------
+# What the held-out run compares, fixed at the freeze and not changed afterwards. Scoring
+# code only: nothing in this file runs a seed.
+HELDOUT_SEEDS = list(range(100, 120))
+MAX_BAD_RUNS = 3  # more than this many of 20 runs with a floor above test accuracy: the certificate failed
+# Frozen on 2026-12-08 after attempt 5 (LOG.md): 1-bit inputs, 600 audit examples per task and
+# replay rows at 99 bytes each; Clopper-Pearson per task, pooled Clopper-Pearson for the average.
+FROZEN = {"run": "b1_a600_r99", "bound1": "cp", "bound2": "pooled_cp"}
+HELDOUT_A = {1: {"split": 200, "permuted": 100}, 2: {"split": 50, "permuted": 50}}  # dev-best audit sizes of (a)
+HELDOUT_LID = {  # dev-best configuration of (b) among the six declared, and the extra that was higher on dev
+    "split": ["m2000_acc80", "m0_acc65_literal200"],
+    "permuted": ["m0_acc90", "m0_acc65_literal200"],
+}
+
+
+def heldout_scores(root_heldout: str, frozen: dict) -> dict:
+    """Means over the 20 held-out seeds, the two rules and the validity check. A missing or
+    failed run anywhere gives no verdict."""
+    out = {"complete": True, "missing": [], "benchmarks": {}}
+
+    def load(what, b):
+        recs = load_dir(os.path.join(root_heldout, what, b), HELDOUT_SEEDS)
+        if recs is None or any("error" in r or "disjointness_violation" in r for r in recs):
+            out["complete"] = False
+            out["missing"].append(f"{what}/{b}")
+            return None
+        return recs
+
+    for b in BENCHMARKS:
+        res = {}
+        recs = load(os.path.join("runs", frozen["run"]), b)
+        if recs is not None:
+            res["frozen"] = agg([score_run(r, frozen["bound1"], frozen["bound2"]) for r in recs])
+        for claim, key in ((1, "F1"), (2, "F2")):
+            a = HELDOUT_A[claim][b]
+            recs = load(os.path.join("baseline_r3", f"a{a}"), b)
+            if recs is not None:
+                res[f"a_claim{claim}"] = dict(agg([score_r3(r, a) for r in recs]), audit_per_task=a)
+        lid = {}
+        for name in HELDOUT_LID[b]:
+            recs = load(os.path.join("baseline_lid", name), b)
+            if recs is not None:
+                lid[name] = agg([score_lid(r) for r in recs])
+        res["b_configs"] = lid
+        if lid and len(lid) == len(HELDOUT_LID[b]):
+            res["b"] = {key: max(c[key] for c in lid.values()) for key in ("F1", "F2")}
+        out["benchmarks"][b] = res
+
+    if not out["complete"]:
+        out["rule1"] = out["rule2"] = out["valid1"] = out["valid2"] = None
+        return out
+    for claim, key in ((1, "F1"), (2, "F2")):
+        margins = {}
+        for b, res in out["benchmarks"].items():
+            margins[b] = {"over_a": 100 * (res["frozen"][key] - res[f"a_claim{claim}"][key]),
+                          "over_b": 100 * (res["frozen"][key] - res["b"][key])}
+        bad = {b: res["frozen"]["runs_with_floor_above_test" if claim == 1 else "runs_with_f2_above_test"]
+               for b, res in out["benchmarks"].items()}
+        valid = all(v <= MAX_BAD_RUNS for v in bad.values())
+        met = all(m >= MARGIN for v in margins.values() for m in v.values())
+        out[f"rule{claim}"] = {"margins": margins, "margin_met": bool(met), "bad_runs": bad, "valid": bool(valid),
+                               "holds": bool(met and valid)}
+    return out
+
+
+def print_heldout(h: dict, frozen: dict):
+    print("# Round 4 held-out result (seeds 100 to 119, total memory 2000)\n")
+    print(f"Frozen variant: `{frozen['run']}`, bounds {frozen['bound1']} / {frozen['bound2']}. Means over 20 seeds, in points.")
+    print("F1 is claim 1 (per-task floors, shared 95%). F2 is claim 2 (one bound on average old-task accuracy).\n")
+    if not h["complete"]:
+        print("**Incomplete: no verdict.** Missing or failed: " + ", ".join(h["missing"]))
+        return
+    print("| Benchmark | What | F1 | F2 | Test accuracy, old tasks | Accuracy | Wall s |")
+    print("|---|---|---|---|---|---|---|")
+    for b, (label, _) in BENCHMARKS.items():
+        res = h["benchmarks"][b]
+        rows = [("frozen variant", res["frozen"])]
+        rows += [(f"baseline (a) for claim {c}, {res[f'a_claim{c}']['audit_per_task']} audit examples per task", res[f"a_claim{c}"]) for c in (1, 2)]
+        rows += [(f"baseline (b), {name}", c) for name, c in res["b_configs"].items()]
+        for what, c in rows:
+            print(f"| {label} | {what} | {pts(c['F1'])} | {pts(c['F2'])} | {pts(c['test_old'])} | {pts(c['acc'])} | {c['wall']:.0f} |")
+    print()
+    for claim in (1, 2):
+        r = h[f"rule{claim}"]
+        print(f"## Claim {claim}\n")
+        for b, (label, _) in BENCHMARKS.items():
+            m = r["margins"][b]
+            print(f"- {label}: {m['over_a']:+.2f} points over baseline (a), {m['over_b']:+.2f} over baseline (b); "
+                  f"runs with a bound above test accuracy: {r['bad_runs'][b]} of 20.")
+        print(f"- Margin of {MARGIN:.2f} points on both benchmarks over both baselines: {'yes' if r['margin_met'] else 'no'}.")
+        print(f"- Validity check (at most {MAX_BAD_RUNS} such runs of 20 per benchmark): {'passed' if r['valid'] else 'FAILED'}.")
+        print(f"- **Claim {claim} {'holds' if r['holds'] else 'does not hold'} on held-out.**\n")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--root3", default=os.path.join(HERE, "results", "round3"))
     ap.add_argument("--root4", default=os.path.join(HERE, "results", "round4"))
     ap.add_argument("--json", default=None)
+    ap.add_argument("--heldout", action="store_true", help="score results/round4/heldout/ instead of the dev runs")
     args = ap.parse_args()
+
+    if args.heldout:
+        if FROZEN is None:
+            sys.exit("no frozen variant")
+        h = heldout_scores(os.path.join(args.root4, "heldout"), FROZEN)
+        print_heldout(h, FROZEN)
+        if args.json:
+            with open(args.json, "w") as fh:
+                json.dump({"frozen": FROZEN, **h}, fh, indent=1)
+        return
 
     A = baseline_a(args.root3)
     Bb = baseline_b(args.root4)
