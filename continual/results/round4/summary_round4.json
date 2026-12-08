@@ -312,6 +312,7 @@
     }
    },
    "complete": true,
+   "failed": [],
    "best": {
     "1": "m0_acc65_literal200",
     "2": "m0_acc65_literal200"
@@ -456,6 +457,7 @@
     }
    },
    "complete": true,
+   "failed": [],
    "best": {
     "1": "m0_acc65_literal200",
     "2": "m0_acc65_literal200"

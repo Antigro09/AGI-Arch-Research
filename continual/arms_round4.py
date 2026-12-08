@@ -159,4 +159,10 @@ class Round4Arm(AuditedReplay):
 
 def unpack_outcomes(hex_string: str, n: int) -> np.ndarray:
     """Inverse of the packing in end_task: n outcomes (1 = correct) in storage order."""
-    return np.unpackbits(np.frombuffer(bytes.fromhex(hex_string), dtype=np.uint8))[:n]
+    raw = np.frombuffer(bytes.fromhex(hex_string), dtype=np.uint8)
+    if len(raw) != (n + 7) // 8:
+        raise ValueError(f"{len(raw)} stored bytes do not hold exactly {n} outcomes")
+    bits = np.unpackbits(raw)
+    if bits[n:].any():
+        raise ValueError("padding bits are set")
+    return bits[:n]

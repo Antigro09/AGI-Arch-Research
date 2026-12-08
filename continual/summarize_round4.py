@@ -55,7 +55,10 @@ def pts(x: float) -> str:
 
 # --- one run -------------------------------------------------------------------------------
 def final_outcomes(rec) -> dict:
+    T = len(rec["R"])
     last = rec["arm_extra"]["audit_outcomes"][-1]
+    if last["after_task"] != T - 1 or sorted(int(j) for j in last["outcomes"]) != list(range(T)):
+        raise ValueError("the last audit entry is not the final system's audit of every task")
     return {int(j): unpack_outcomes(h, last["n"]) for j, h in last["outcomes"].items()}
 
 
@@ -165,18 +168,21 @@ def score_lid(rec) -> dict:
 def baseline_b(root4: str) -> dict:
     out = {}
     for b in BENCHMARKS:
-        cfgs = {}
+        cfgs, failed = {}, []
         for name in LID_CONFIGS + LID_EXTRA:
             recs = load_dir(os.path.join(root4, "baseline_lid", name, b))
-            if recs is None or any("error" in r for r in recs):
+            if recs is None:
+                continue
+            if any("error" in r for r in recs):
+                failed.append(name)
                 continue
             rows = [score_lid(r) for r in recs]
             cfgs[name] = agg(rows)
             cfgs[name]["units_over_budget"] = float(np.mean([r["units_over_budget"] for r in rows]))
             cfgs[name]["memory_bytes"] = max(r["memory_bytes"] for r in rows)
         declared = [c for c in LID_CONFIGS if c in cfgs]
-        entry = {"configs": cfgs, "complete": len(declared) == len(LID_CONFIGS)}
-        if declared:
+        entry = {"configs": cfgs, "complete": len(declared) == len(LID_CONFIGS), "failed": failed}
+        if entry["complete"]:
             # Best of the six declared configurations. If the literal extra is higher still,
             # the higher value is used: that can only make the rules harder to meet.
             pool = [c for c in LID_CONFIGS + LID_EXTRA if c in cfgs]
@@ -214,10 +220,13 @@ def score_attempt(att: dict, root4: str) -> dict:
 
 
 def rule(scores: dict, base_a: dict, base_b: dict, key: str) -> dict:
-    """Margins of an attempt over both baselines on both benchmarks, and whether the rule holds."""
+    """Margins of an attempt over both baselines on both benchmarks, and whether the rule holds.
+    Not scored (met = None) unless the attempt has both benchmarks and baseline (b) has all
+    six declared configurations on both."""
     out, ok = {}, True
     for b in BENCHMARKS:
-        if b not in scores or key not in scores[b] or key not in base_b.get(b, {}):
+        if (b not in scores or key not in scores[b] or key not in base_b.get(b, {})
+                or not base_b[b].get("complete")):
             return {"met": None, "margins": out}
         ma = 100 * (scores[b][key] - base_a[b][key])
         mb = 100 * (scores[b][key] - base_b[b][key])
@@ -271,7 +280,7 @@ def main():
                   f"{pts(c['acc'])} | {c['wall']:.0f} | {c['units_over_budget']:.1f} | {c['memory_bytes']:,} | "
                   f"{c['runs_with_floor_above_test']} of 5 |")
         if not Bb[b]["complete"]:
-            print(f"| {label} | (not all six declared configurations are present) | | | | | | | | |")
+            print(f"| {label} | (not all six declared configurations are present; failed: {Bb[b]['failed'] or 'none'}) | | | | | | | | |")
     print()
 
     print("## Bars for the rules (baseline + 3.00)\n")

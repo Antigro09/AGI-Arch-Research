@@ -150,6 +150,8 @@ def hierarchical_floors(outcomes_by_task, T: int) -> list[float]:
     upper bounds), so the family of N floors still holds at once at 95%. The floor of a
     task is the larger of this and nothing else: it is reported as it is."""
     J = len(outcomes_by_task)
+    if len({len(o) for o in outcomes_by_task}) != 1:
+        raise ValueError("the pooled mean is the task average only for equal audit sizes")
     d = delta_each(T)
     pooled = np.concatenate([np.asarray(o, dtype=float) for o in outcomes_by_task])
     l_avg = kl(pooled, d / 2)

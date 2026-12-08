@@ -254,6 +254,11 @@ def test_hierarchical_floor_formula_and_family_size():
     assert all(u >= o.mean() for u, o in zip(ups, oc))
 
 
+def test_hierarchical_floors_need_equal_audit_sizes():
+    with pytest.raises(ValueError):
+        B.hierarchical_floors([np.ones(1000), ones_first(5, 10)], 5)
+
+
 def test_hierarchical_floors_cover_by_simulation(monkeypatch):
     """With a large level so that misses can be counted: each floor may fail at most
     delta_each of the time."""
@@ -328,6 +333,43 @@ def test_stored_outcomes_reproduce_the_counts_and_the_round_3_floor():
             assert len(oc) == A_TEST and int(oc.sum()) == k
             assert B.task_floor(oc, N_TASKS) == clopper_pearson_lb(k, A_TEST, 0.05 / 6)
     assert ex["bounds_used"] == ex["bounds_declared"] == 6
+
+
+def test_stored_outcomes_are_checked_when_read():
+    ok = np.array([1, 0, 1, 1, 1, 0, 1, 1, 1, 1, 0], dtype=bool)
+    packed = np.packbits(ok).tobytes().hex()
+    assert np.array_equal(unpack_outcomes(packed, 11), ok.astype(np.uint8))
+    with pytest.raises(ValueError):
+        unpack_outcomes(packed, 20)  # more outcomes asked for than were stored
+    with pytest.raises(ValueError):
+        unpack_outcomes(packed, 3)
+    with pytest.raises(ValueError):
+        unpack_outcomes(np.packbits(np.ones(16, dtype=bool)).tobytes().hex(), 11)  # padding bits set
+    rec = fake_record([9, 8, 7], 10, [0.9, 0.8, 0.7])
+    S.score_run(rec, "cp", "pooled_cp")
+    rec["arm_extra"]["audit_outcomes"][-1]["after_task"] = 1  # not the final system
+    with pytest.raises(ValueError):
+        S.score_run(rec, "cp", "pooled_cp")
+
+
+def test_reduced_input_twins_are_counted_on_what_the_system_sees():
+    """A pool row that differs from a training row only below the 1-bit threshold is a
+    different image and a different example, but the same input to the 1-bit system."""
+    tasks, indices, n_images = make_tasks("split")
+    n_pool = len(tasks[0].y_pool)
+    for t in tasks:
+        near = t.x_train[:n_pool].astype(np.int64)
+        near = np.where(near >= 128, np.minimum(near + 1, 255), np.maximum(near - 1, 0)).astype(np.uint8)
+        t.x_pool, t.y_pool = near, t.y_train[:n_pool].copy()
+        assert not (t.x_pool == t.x_train[:n_pool]).all()
+    tagged = run_round3.tag_tasks(tasks, indices, n_images)
+    _, out, _ = run4(tagged, n_images, codec="b1", a=40)
+    assert out["audit_examples_with_reduced_input_twin_in_own_training_data"] == 40 * N_TASKS
+    assert out["arm_extra"]["disjointness"]["violations"] == 0, "different examples: the assertion is by example id"
+    _, clean, _ = run4(tagged_setup("split")[1], n_images, codec="b1", a=40)
+    assert clean["audit_examples_with_reduced_input_twin_in_own_training_data"] == 0
+    _, raw, _ = run4(tagged, n_images, codec="u8", a=10)
+    assert "audit_examples_with_reduced_input_twin_in_own_training_data" not in raw
 
 
 def test_one_bit_run_stores_reduced_real_pool_rows_and_counts_bytes():
@@ -439,16 +481,30 @@ def test_audit_pool_too_small_is_an_error_not_a_smaller_audit_set():
 def test_seed_guard(tmp_path):
     lock = tmp_path / run_round4.LOCK_FILE
     assert run_round4.check_seeds([0, 1, 2, 3, 4], False, str(lock)) is None
-    for seeds, heldout in [([100], False), ([100], True), ([0, 100], True), ([120], True), ([-1], False), ([0], True)]:
+    refused = [([100], False), ([100], True), ([0, 100], True), ([120], True), ([-1], False), ([0], True),
+               ([5], False), ([99], False), ([], False)]  # dev is 0-4 and nothing else
+    for seeds, heldout in refused:
         with pytest.raises(SystemExit):
             run_round4.check_seeds(seeds, heldout, str(lock))
-    lock.write_text("STATUS: DRAFT\n")
-    with pytest.raises(SystemExit):
-        run_round4.check_seeds([100], True, str(lock))
-    lock.write_text("STATUS: LOCKED\n")
+    # a file that only mentions the phrase, or whose status is something else, is not locked
+    for text in ("STATUS: DRAFT\n", "STATUS: DRAFT\nSet this to STATUS: LOCKED when the owner approves.\n",
+                 "STATUS: LOCKED-PENDING-OWNER\n", "<!-- STATUS: LOCKED -->\n", "status: locked\n"):
+        lock.write_text(text)
+        assert not run_round4.is_locked(str(lock))
+        with pytest.raises(SystemExit):
+            run_round4.check_seeds([100], True, str(lock))
+    lock.write_text("# Preregistration\n\nSTATUS: LOCKED\n\nbody\n")
+    assert run_round4.is_locked(str(lock))
     with pytest.raises(SystemExit):
         run_round4.check_seeds([100], False, str(lock))  # the flag is still needed
+    with pytest.raises(SystemExit):
+        run_round4.check_seeds([4, 100], True, str(lock))  # never a mix
     assert run_round4.check_seeds(list(range(100, 120)), True, str(lock)) == run_round4.file_sha256(str(lock))
+
+
+def test_the_existing_template_does_not_count_as_a_lock():
+    template = os.path.join(os.path.dirname(run_round4.__file__), "PREREG_S1_TEMPLATE.md")
+    assert os.path.exists(template) and not run_round4.is_locked(template)
 
 
 def test_round_4_does_not_ship_a_lock_file():
@@ -478,7 +534,8 @@ def test_runner_writes_a_complete_record(monkeypatch, tmp_path):
     rec = json.load(open(tmp_path / "runs" / "b1_a40_r785" / "split" / "s0.json"))
     for key in ("acc", "R", "wall_seconds", "over_budget", "code_sha256", "declaration_sha256", "acc_float",
                 "memory_bytes", "audit_examples_whose_image_was_trained_in_another_task",
-                "audit_examples_with_pixel_twin_in_own_training_data"):
+                "audit_examples_with_pixel_twin_in_own_training_data",
+                "audit_examples_with_reduced_input_twin_in_own_training_data"):
         assert key in rec, key
     assert rec["what"] == "runs/b1_a40_r785" and rec["memory"] == 2000 and rec["heldout"] is False
     assert rec["prereg_sha256"] is None and rec["declaration_sha256"] is not None
@@ -590,7 +647,7 @@ def test_scoring_keeps_the_two_claims_apart():
 
 def test_rule_needs_three_points_over_both_baselines_on_both_benchmarks():
     base_a = {"split": {"F1": 0.80}, "permuted": {"F1": 0.80}}
-    base_b = {"split": {"F1": 0.20}, "permuted": {"F1": 0.82}}
+    base_b = {"split": {"F1": 0.20, "complete": True}, "permuted": {"F1": 0.82, "complete": True}}
     ok = S.rule({"split": {"F1": 0.8301}, "permuted": {"F1": 0.8501}}, base_a, base_b, "F1")
     assert ok["met"] is True and ok["worst_margin"] == pytest.approx(3.01)
     assert ok["margins"]["permuted"] == {"over_a": pytest.approx(5.01), "over_b": pytest.approx(3.01)}
@@ -600,6 +657,32 @@ def test_rule_needs_three_points_over_both_baselines_on_both_benchmarks():
     assert one["met"] is False, "both benchmarks, not the average"
     assert S.rule({"split": {"F1": 0.99}}, base_a, base_b, "F1")["met"] is None
     assert S.rule({"split": {"F1": 0.9}, "permuted": {"F1": 0.9}}, base_a, {"split": {}, "permuted": {}}, "F1")["met"] is None
+    partial = {"split": {"F1": 0.20, "complete": True}, "permuted": {"F1": 0.10, "complete": False}}
+    assert S.rule({"split": {"F1": 0.9}, "permuted": {"F1": 0.9}}, base_a, partial, "F1")["met"] is None, \
+        "no verdict against a baseline with a missing or failed configuration"
+
+
+def test_a_failed_lid_configuration_leaves_the_baseline_incomplete(tmp_path):
+    for name in S.LID_CONFIGS:
+        for b in S.BENCHMARKS:
+            d = tmp_path / "baseline_lid" / name / b
+            d.mkdir(parents=True)
+            for seed in S.SEEDS:
+                T = 3
+                rec = {"seed": seed, "R": [[0.0] * T] * (T - 1) + [[0.9, 0.5, 0.5]], "acc": 0.6, "wall_seconds": 1.0,
+                       "units_used_per_task": [2] * T, "budget_units_per_task": [1] * T, "memory_bytes": 10,
+                       "arm_extra": {"algorithm": 1, "floors_declared": T,
+                                     "certificates": [{"after_task": t, "tasks": {str(t): {"certified": 90, "n": 100}}} for t in range(T)]}}
+                (d / f"s{seed}.json").write_text(json.dumps(rec))
+    full = S.baseline_b(str(tmp_path))
+    assert full["split"]["complete"] and full["split"]["failed"] == [] and "F1" in full["split"]
+    bad = tmp_path / "baseline_lid" / S.LID_CONFIGS[2] / "split" / "s3.json"
+    bad.write_text(json.dumps({"seed": 3, "error": "boom"}))
+    broken = S.baseline_b(str(tmp_path))
+    assert not broken["split"]["complete"] and broken["split"]["failed"] == [S.LID_CONFIGS[2]]
+    assert "F1" not in broken["split"], "no baseline value from five of six configurations"
+    base_a = {b: {"F1": 0.5} for b in S.BENCHMARKS}
+    assert S.rule({b: {"F1": 0.99} for b in S.BENCHMARKS}, base_a, broken, "F1")["met"] is None
 
 
 def test_baseline_a_recomputed_from_committed_round_3_files_matches_the_declaration():

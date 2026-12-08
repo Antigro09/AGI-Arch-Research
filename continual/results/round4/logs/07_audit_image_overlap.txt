@@ -1,0 +1,50 @@
+== split: 5 tasks, audit pools of [1266, 1209, 1126, 1218, 1180] examples
+A. images in the audit sets of two or more old tasks
+  audit  50 per task, seed 0: 200 old-task audit examples, 0 images in 2+ audit sets, 0 pairs of outcomes that share an image
+  audit  50 per task, seed 1: 200 old-task audit examples, 0 images in 2+ audit sets, 0 pairs of outcomes that share an image
+  audit  50 per task, seed 2: 200 old-task audit examples, 0 images in 2+ audit sets, 0 pairs of outcomes that share an image
+  audit  50 per task, seed 3: 200 old-task audit examples, 0 images in 2+ audit sets, 0 pairs of outcomes that share an image
+  audit  50 per task, seed 4: 200 old-task audit examples, 0 images in 2+ audit sets, 0 pairs of outcomes that share an image
+  audit 100 per task, seed 0: 400 old-task audit examples, 0 images in 2+ audit sets, 0 pairs of outcomes that share an image
+  audit 100 per task, seed 1: 400 old-task audit examples, 0 images in 2+ audit sets, 0 pairs of outcomes that share an image
+  audit 100 per task, seed 2: 400 old-task audit examples, 0 images in 2+ audit sets, 0 pairs of outcomes that share an image
+  audit 100 per task, seed 3: 400 old-task audit examples, 0 images in 2+ audit sets, 0 pairs of outcomes that share an image
+  audit 100 per task, seed 4: 400 old-task audit examples, 0 images in 2+ audit sets, 0 pairs of outcomes that share an image
+  audit 600 per task, seed 0: 2400 old-task audit examples, 0 images in 2+ audit sets, 0 pairs of outcomes that share an image
+  audit 600 per task, seed 1: 2400 old-task audit examples, 0 images in 2+ audit sets, 0 pairs of outcomes that share an image
+  audit 600 per task, seed 2: 2400 old-task audit examples, 0 images in 2+ audit sets, 0 pairs of outcomes that share an image
+  audit 600 per task, seed 3: 2400 old-task audit examples, 0 images in 2+ audit sets, 0 pairs of outcomes that share an image
+  audit 600 per task, seed 4: 2400 old-task audit examples, 0 images in 2+ audit sets, 0 pairs of outcomes that share an image
+== permuted: 10 tasks, audit pools of [6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000] examples
+A. images in the audit sets of two or more old tasks
+  audit  50 per task, seed 0: 450 old-task audit examples, 1 images in 2+ audit sets, 1 pairs of outcomes that share an image
+  audit  50 per task, seed 1: 450 old-task audit examples, 2 images in 2+ audit sets, 2 pairs of outcomes that share an image
+  audit  50 per task, seed 2: 450 old-task audit examples, 1 images in 2+ audit sets, 1 pairs of outcomes that share an image
+  audit  50 per task, seed 3: 450 old-task audit examples, 0 images in 2+ audit sets, 0 pairs of outcomes that share an image
+  audit  50 per task, seed 4: 450 old-task audit examples, 3 images in 2+ audit sets, 3 pairs of outcomes that share an image
+  audit 100 per task, seed 0: 900 old-task audit examples, 5 images in 2+ audit sets, 5 pairs of outcomes that share an image
+  audit 100 per task, seed 1: 900 old-task audit examples, 7 images in 2+ audit sets, 7 pairs of outcomes that share an image
+  audit 100 per task, seed 2: 900 old-task audit examples, 4 images in 2+ audit sets, 4 pairs of outcomes that share an image
+  audit 100 per task, seed 3: 900 old-task audit examples, 7 images in 2+ audit sets, 7 pairs of outcomes that share an image
+  audit 100 per task, seed 4: 900 old-task audit examples, 10 images in 2+ audit sets, 10 pairs of outcomes that share an image
+  audit 600 per task, seed 0: 5400 old-task audit examples, 201 images in 2+ audit sets, 209 pairs of outcomes that share an image
+  audit 600 per task, seed 1: 5400 old-task audit examples, 205 images in 2+ audit sets, 215 pairs of outcomes that share an image
+  audit 600 per task, seed 2: 5400 old-task audit examples, 210 images in 2+ audit sets, 216 pairs of outcomes that share an image
+  audit 600 per task, seed 3: 5400 old-task audit examples, 193 images in 2+ audit sets, 207 pairs of outcomes that share an image
+  audit 600 per task, seed 4: 5400 old-task audit examples, 200 images in 2+ audit sets, 211 pairs of outcomes that share an image
+B. exact chance that the pooled Clopper-Pearson bound (claim 2, 5%) is above the true average
+  audit  50 per task, seed 0: rho 0.0: 5.00% (shift 0.000 points); rho 0.5: 5.02% (shift 0.222 points); rho 1.0: 5.04% (shift 0.222 points)
+  audit  50 per task, seed 1: rho 0.0: 5.00% (shift 0.000 points); rho 0.5: 5.04% (shift 0.222 points); rho 1.0: 5.07% (shift 0.222 points)
+  audit  50 per task, seed 2: rho 0.0: 5.00% (shift 0.000 points); rho 0.5: 5.02% (shift 0.222 points); rho 1.0: 5.04% (shift 0.222 points)
+  audit  50 per task, seed 3: rho 0.0: 5.00% (shift 0.000 points); rho 0.5: 5.00% (shift 0.000 points); rho 1.0: 5.00% (shift 0.000 points)
+  audit  50 per task, seed 4: rho 0.0: 5.00% (shift 0.000 points); rho 0.5: 5.06% (shift 0.222 points); rho 1.0: 5.11% (shift 0.222 points)
+  audit 100 per task, seed 0: rho 0.0: 5.00% (shift 0.000 points); rho 0.5: 5.05% (shift 0.111 points); rho 1.0: 5.09% (shift 0.111 points)
+  audit 100 per task, seed 1: rho 0.0: 5.00% (shift 0.000 points); rho 0.5: 5.07% (shift 0.111 points); rho 1.0: 5.13% (shift 0.111 points)
+  audit 100 per task, seed 2: rho 0.0: 5.00% (shift 0.000 points); rho 0.5: 5.04% (shift 0.111 points); rho 1.0: 5.07% (shift 0.111 points)
+  audit 100 per task, seed 3: rho 0.0: 5.00% (shift 0.000 points); rho 0.5: 5.07% (shift 0.111 points); rho 1.0: 5.13% (shift 0.111 points)
+  audit 100 per task, seed 4: rho 0.0: 5.00% (shift 0.000 points); rho 0.5: 5.09% (shift 0.111 points); rho 1.0: 5.19% (shift 0.111 points)
+  audit 600 per task, seed 0: rho 0.0: 5.00% (shift 0.000 points); rho 0.5: 5.33% (shift 0.019 points); rho 1.0: 5.65% (shift 0.037 points)
+  audit 600 per task, seed 1: rho 0.0: 5.00% (shift 0.000 points); rho 0.5: 5.34% (shift 0.019 points); rho 1.0: 5.67% (shift 0.037 points)
+  audit 600 per task, seed 2: rho 0.0: 5.00% (shift 0.000 points); rho 0.5: 5.34% (shift 0.019 points); rho 1.0: 5.67% (shift 0.037 points)
+  audit 600 per task, seed 3: rho 0.0: 5.00% (shift 0.000 points); rho 0.5: 5.32% (shift 0.019 points); rho 1.0: 5.64% (shift 0.037 points)
+  audit 600 per task, seed 4: rho 0.0: 5.00% (shift 0.000 points); rho 0.5: 5.33% (shift 0.019 points); rho 1.0: 5.66% (shift 0.037 points)

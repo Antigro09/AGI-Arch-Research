@@ -114,4 +114,68 @@ example's outcome, which the bound-only attempts below are scored from.
 Bounds: Clopper-Pearson per task for F1, pooled Clopper-Pearson for F2. This is the
 starting point ("the base") for keep or drop. Disjointness assertion: fired in 0 of 10 runs.
 
+### N6. Independent adversarial review before the first attempt (2026-12-08)
+
+A separate reviewer was given the declaration and the round-4 code, without the results, and
+asked to break the certificates. It ran its own exact enumerations and simulations on
+synthetic data. It did not run any experiment.
+
+Held up: every bound on the path the code takes (Clopper-Pearson, Hoeffding,
+Chernoff-Hoeffding, empirical Bernstein, the betting bound and its monotonicity, the pooled
+Clopper-Pearson with its guard); the hierarchical floors for equal audit sizes; no audit
+example reaches training or the buffer; the audited system is the tested system with 1-bit
+storage; nothing in a run reads audit outcomes; the audit draw does not depend on the
+learner; the scoring uses the right tasks, level and order.
+
+Found, and fixed in the code before any attempt was scored (see the commit of this note):
+
+1. The held-out guard accepted any file that contained the phrase "STATUS: LOCKED", for
+   example in a sentence. It now needs a whole line equal to it. It also let dev seeds 5 to 99
+   run; the runner now runs dev seeds 0 to 4 and held-out seeds 100 to 119 only.
+2. The rule check could say "met" against a baseline (b) with a missing or failed
+   configuration. It now gives no verdict unless all six are present on both benchmarks.
+   (All six are present here, and none failed.)
+3. The hierarchical floors did not refuse unequal audit sizes, for which they are wrong. No
+   run has unequal sizes. They now refuse.
+4. The scoring did not check that the stored outcomes are the final system's, or their
+   length. It now does.
+5. With 1-bit storage, two different images can become the same input. The runner now also
+   counts audit examples whose reduced input equals a training row's of the same task.
+
+Found, not fixable here, reported as limitations:
+
+6. **Shared images between audit sets on Permuted-MNIST affect claim 2 only.** The audit
+   sets of two old tasks can hold the same image under two pixel orders. Claim 2's bounds
+   treat all pooled outcomes as independent. `logs/07_audit_image_overlap.py` counts them
+   (dev seeds, no training): with 100 audit examples per task, 4 to 10 pairs of outcomes
+   among 900 share an image; with 600 per task, 207 to 216 pairs among 5,400. If the two
+   outcomes of one image were perfectly correlated, the pooled bound's 5% would be at most
+   5.19% and 5.67%. Lowering F2 by 0.11 and 0.04 points would restore 5%. On Split-MNIST
+   there are no shared images. Claim 1 is not affected: within one task's audit set every
+   image is distinct, and the shared 95% over floors needs no independence between tasks.
+   The declaration's limitation on image reuse (section 11) covers audit against training;
+   this is audit against audit, and was not foreseen there.
+7. **The memory count leaves out the optimiser's state.** Adam's two moment vectors
+   (3,827,280 bytes) persist from task to task and are not counted, for any arm of the
+   harness, including both baselines. Read literally, section 4 of the declaration ("any
+   per-parameter statistic would count") would count them, and then no arm fits the budget.
+   The harness's accounting is not changed in this round. The comparison stays matched
+   because every arm carries the same uncounted state.
+8. **Checker bookkeeping is not counted.** The example ids, the trained and audit flags and
+   the stored outcomes exist only for the disjointness assertion and for scoring. The
+   learner never reads them. With 99-byte replay slots the buffer would still be held as
+   784 bytes per row in memory; the charge is for the information stored.
+9. **The audit pools are the same for dev and held-out seeds.** A held-out seed draws its
+   audit examples from the pools the dev seeds drew from. The held-out run tests new
+   training randomness and a new draw, not new pools.
+10. **Choosing a bound after scoring several on the same outcomes is optimistic.** The
+   bound-only attempts below do this on dev. The frozen variant has one bound, fixed before
+   the held-out run.
+11. `run_dev.py --arms lid --heldout` would run baseline (b) on held-out seeds under the
+   older lock file `PREREG_S1.md`, outside the round-4 guard. That file does not exist.
+   `run_dev.py` is not changed.
+
+The fixes do not touch the learner, the audit draw, the storage or any bound's value for
+equal audit sizes. The committed baseline and reproduction results are unchanged.
+
 ## Attempts

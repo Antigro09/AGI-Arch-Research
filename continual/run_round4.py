@@ -14,8 +14,9 @@ Three things can be run (from the repo root):
   path exists for the held-out run):
     python continual/run_round4.py --benchmark split --baseline r3 --audit 200
 
-Held-out seeds (100 and above) are refused unless --heldout is given and
-continual/PREREG_R4.md exists and says "STATUS: LOCKED". Round 4 does not create that file.
+Dev seeds are 0 to 4. Held-out seeds (100 to 119) are refused unless --heldout is given and
+continual/PREREG_R4.md exists with the line "STATUS: LOCKED". Round 4 does not create that
+file. No other seed runs.
 
 If the disjointness assertion fires, the runner writes what happened, drops a marker file
 that stops every other round-4 process before its next run, and exits with status 3.
@@ -40,12 +41,11 @@ import data  # noqa: E402
 import run_dev  # noqa: E402
 import run_round3  # noqa: E402
 from arms import ARMS, Arm  # noqa: E402
-from arms_round3 import AuditLeakError  # noqa: E402
-from arms_round4 import ARM_NAME, Round4Arm  # noqa: E402
+from arms_round3 import AuditLeakError, untag  # noqa: E402
+from arms_round4 import ARM_NAME, Round4Arm, pack_b1  # noqa: E402
 
 MEMORY = 2000  # fixed in the declaration
 DEV_SEEDS = [0, 1, 2, 3, 4]
-HELDOUT_MIN_SEED = 100
 HELDOUT_SEEDS = list(range(100, 120))
 LOCK_FILE = "PREREG_R4.md"
 STOP_MARKER = "DISJOINTNESS_VIOLATION.txt"
@@ -111,6 +111,17 @@ def run_variant(tagged_tasks, n_images, codec, audit, replay_bytes, seed, twins=
         out["audit_examples_with_pixel_twin_in_own_training_data"] = int(
             sum(int(twins[j][rows].sum()) for j, rows in arm.audit_pool_rows.items())
         )
+    if codec != "u8":
+        # Two different images can become the same input after the reduction. Counted on
+        # what the system sees: audit examples whose reduced input and label equal those of
+        # a training row of the same task. Reported, not part of the assertion.
+        n_twin = 0
+        for j, rows in arm.audit_pool_rows.items():
+            t = tagged_tasks[j]
+            keys = {x.tobytes() + bytes([int(y)]) for x, y in zip(pack_b1(arm._enc(t.x_train)), untag(t.y_train)[1])}
+            xa, ya = pack_b1(arm._enc(t.x_pool[rows])), untag(t.y_pool[rows])[1]
+            n_twin += sum(x.tobytes() + bytes([int(y)]) in keys for x, y in zip(xa, ya))
+        out["audit_examples_with_reduced_input_twin_in_own_training_data"] = int(n_twin)
     return cfg_used, out, arm
 
 
@@ -133,15 +144,24 @@ def lid_name(lid_memory: int, min_acc: float, literal: bool) -> str:
     return f"m{lid_memory}_acc{int(round(100 * min_acc))}" + ("_literal200" if literal else "")
 
 
+def is_locked(lock_path: str) -> bool:
+    """A preregistration counts as locked only if one whole line of it is 'STATUS: LOCKED'.
+    A sentence that merely mentions the phrase does not count."""
+    if not os.path.exists(lock_path):
+        return False
+    return any(line.strip() == "STATUS: LOCKED" for line in open(lock_path).read().splitlines())
+
+
 def check_seeds(seeds, heldout: bool, lock_path: str):
-    """Dev seeds need nothing. Held-out seeds need --heldout and a locked preregistration.
-    Returns the lock file's hash, or None on dev."""
-    any_heldout = any(s >= HELDOUT_MIN_SEED for s in seeds)
-    if any(s < 0 for s in seeds) or (any_heldout and not all(s in HELDOUT_SEEDS for s in seeds)):
-        sys.exit("run_round4.py runs dev seeds 0-99, or held-out seeds 100-119 with --heldout.")
-    if any_heldout:
-        if not heldout or not os.path.exists(lock_path) or "STATUS: LOCKED" not in open(lock_path).read():
-            sys.exit(f"Held-out seeds (>=100) need --heldout and a {LOCK_FILE} marked 'STATUS: LOCKED'.")
+    """Dev seeds are 0-4 and need nothing. Held-out seeds are 100-119 and need --heldout and
+    a locked preregistration. Nothing else runs. Returns the lock file's hash, or None on dev."""
+    all_dev = all(s in DEV_SEEDS for s in seeds)
+    all_heldout = all(s in HELDOUT_SEEDS for s in seeds)
+    if not seeds or not (all_dev or all_heldout):
+        sys.exit("run_round4.py runs dev seeds 0-4, or held-out seeds 100-119 with --heldout; never a mix.")
+    if all_heldout:
+        if not heldout or not is_locked(lock_path):
+            sys.exit(f"Held-out seeds (>=100) need --heldout and a {LOCK_FILE} with the line 'STATUS: LOCKED'.")
         return file_sha256(lock_path)
     if heldout:
         sys.exit("--heldout given but no held-out seeds requested.")
