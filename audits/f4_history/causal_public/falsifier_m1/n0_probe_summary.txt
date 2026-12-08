@@ -1,0 +1,16 @@
+excursions_nopassive                         n    270 T  8 att 4  >0.0151     9  >0.05    0  max 0.0363  max CE gap 0.00000
+fine_nopassive                               n   4860 T  8 att 4  >0.0151   142  >0.05    0  max 0.0460  max CE gap 0.00000
+grid40_nopassive                             n     40 T  8 att 4  >0.0151     0  >0.05    0  max 0.0147  max CE gap 0.00000
+grid40_passive                               n     40 T  8 att 4  >0.0151     0  >0.05    0  max 0.0151  max CE gap 0.00025
+ingrid_short_nopassive_T12_A4                n   2336 T 12 att 4  >0.0151   123  >0.05    2  max 0.0523  max CE gap 0.00000
+ingrid_short_nopassive_T16_A4                n   2336 T 16 att 4  >0.0151   117  >0.05    0  max 0.0493  max CE gap 0.00000
+ingrid_short_nopassive_T4_A4                 n   2336 T  4 att 4  >0.0151   320  >0.05   34  max 0.0748  max CE gap 0.00000
+ingrid_short_nopassive_T8_A2                 n   2336 T  8 att 2  >0.0151     0  >0.05    0  max 0.0000  max CE gap 0.00000
+ingrid_short_nopassive_T8_A6                 n   2336 T  8 att 6  >0.0151   257  >0.05    0  max 0.0490  max CE gap 0.00000
+ingrid_short_passive_T4_A4                   n   2336 T  4 att 4  >0.0151   297  >0.05   25  max 0.0710  max CE gap 0.00245
+ingrid_ten_schedules_nopassive_T8_A8         n     80 T  8 att 8  >0.0151    24  >0.05    0  max 0.0467  max CE gap 0.00000
+mclass_nopassive                             n  34952 T  8 att 4  >0.0151  2788  >0.05    5  max 0.0555  max CE gap 0.00000
+mclass_top8_passive                          n      8 T  8 att 4  >0.0151     8  >0.05    0  max 0.0456  max CE gap 0.00011
+near_grid_nopassive                          n  35280 T  8 att 4  >0.0151  7555  >0.05 1455  max 0.0758  max CE gap 0.00000
+random_nopassive_s20261207                   n  24000 T  8 att 4  >0.0151  1429  >0.05   17  max 0.0539  max CE gap 0.00000
+transfer_style_nopassive                     n  16000 T  8 att 4  >0.0151  2536  >0.05    1  max 0.0529  max CE gap 0.00000

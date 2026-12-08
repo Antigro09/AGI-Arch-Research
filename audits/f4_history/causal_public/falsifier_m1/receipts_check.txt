@@ -1,0 +1,40 @@
+layouts 128 n_fresh 20000
+schedules with control mean below L: 2
+  persistent l31 blocks 4 trunc True L 0.264984 B 0.264533 se 0.001410 gap -0.000451 z -0.32
+  transfer l17 blocks 4 trunc True L 0.319591 B 0.319272 se 0.001297 gap -0.000319 z -0.25
+ten smallest z overall:
+  persistent l31 blocks 4 trunc True L 0.264984 B 0.264533 se 0.001410 gap -0.000451 z -0.32 archived1x 0.0000
+  transfer l17 blocks 4 trunc True L 0.319591 B 0.319272 se 0.001297 gap -0.000319 z -0.25 archived1x 0.3750
+  transfer l58 blocks 4 trunc True L 0.269760 B 0.269774 se 0.001231 gap 0.000014 z 0.01 archived1x 0.1250
+  persistent l07 blocks 4 trunc True L 0.281732 B 0.282214 se 0.001496 gap 0.000482 z 0.32 archived1x 0.2500
+  transfer l13 blocks 4 trunc True L 0.320077 B 0.320674 se 0.001415 gap 0.000597 z 0.42 archived1x 0.3750
+  persistent l28 blocks 4 trunc True L 0.158138 B 0.159016 se 0.001694 gap 0.000878 z 0.52 archived1x 0.3750
+  transfer l11 blocks 4 trunc True L 0.336085 B 0.336882 se 0.001276 gap 0.000797 z 0.62 archived1x 0.3750
+  transfer l47 blocks 4 trunc True L 0.343888 B 0.344900 se 0.001369 gap 0.001012 z 0.74 archived1x 0.6250
+  transfer l54 blocks 4 trunc True L 0.319279 B 0.320364 se 0.001458 gap 0.001085 z 0.74 archived1x 0.5000
+  persistent l11 blocks 3 trunc False L 0.157450 B 0.158458 se 0.001340 gap 0.001008 z 0.75 archived1x 0.0000
+largest gaps:
+  persistent l42 blocks 3 trunc False L 0.208962 B 0.274256 se 0.001646 gap 0.065295 lower975 0.062069
+  persistent l54 blocks 4 trunc True L 0.297103 B 0.348400 se 0.001781 gap 0.051297 lower975 0.047806
+  persistent l57 blocks 3 trunc False L 0.226036 B 0.269821 se 0.001771 gap 0.043785 lower975 0.040314
+  persistent l22 blocks 3 trunc False L 0.172041 B 0.214865 se 0.001609 gap 0.042824 lower975 0.039670
+  persistent l39 blocks 4 trunc True L 0.362554 B 0.401256 se 0.001774 gap 0.038703 lower975 0.035226
+  persistent l59 blocks 3 trunc False L 0.156581 B 0.193079 se 0.001395 gap 0.036497 lower975 0.033763
+  persistent l17 blocks 4 trunc True L 0.300481 B 0.335697 se 0.001871 gap 0.035217 lower975 0.031550
+  persistent l00 blocks 4 trunc True L 0.411154 B 0.445198 se 0.002058 gap 0.034043 lower975 0.030011
+persistent L 0.270843 B 0.288405 se_within 0.000219 U-L 0.017990 (file 0.017990)
+   between-schedule sd of gap 0.014173; se of mean gap treating schedules as a sample 0.001772; t-upper(63 df, .975) 0.021102
+   gap by touched blocks: {2: (1, 0.033876), 3: (23, 0.019357), 4: (40, 0.016121)}
+   min gap -0.000451 max gap 0.065295; count gap>0.05: 2; count lower975>0.05: 1
+   archived realized 1x mean 0.275391 vs fresh B 0.288405
+   archived-minus-fresh mean -0.013014 se 0.030567 z -0.43
+transfer L 0.304969 B 0.312809 se_within 0.000171 U-L 0.008176 (file 0.008176)
+   between-schedule sd of gap 0.006268; se of mean gap treating schedules as a sample 0.000784; t-upper(63 df, .975) 0.009406
+   gap by touched blocks: {2: (0, 0.0), 3: (0, 0.0), 4: (64, 0.00784)}
+   min gap -0.000319 max gap 0.024716; count gap>0.05: 0; count lower975>0.05: 0
+   archived realized 1x mean 0.349219 vs fresh B 0.312809
+   archived-minus-fresh mean 0.036409 se 0.022071 z 1.65
+fresh seed ranges (k < 200000) overlap between (family, layout): False
+spacing between consecutive bases 10,000,000 vs max k used 200,000 (case) / 20,000 (roster)
+original seeds range 91000000 91020063 fresh min 4000000000000 -> disjoint: True
+case_p4 fresh seeds k<200000 and roster f0_l04 seeds k<20000 share the same prefix: 4000040000000 (roster f0 l04 tapes are the first 20000 case tapes)

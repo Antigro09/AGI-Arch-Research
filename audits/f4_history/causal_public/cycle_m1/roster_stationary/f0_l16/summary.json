@@ -1,0 +1,23 @@
+{
+ "family": 0,
+ "layout": 16,
+ "schedule": [{"mask": 130, "conj": 1}, {"mask": 80, "conj": 1}, {"mask": 176, "conj": 0}, {"mask": 130, "conj": 1}, {"mask": 80, "conj": 1}, {"mask": 176, "conj": 0}, {"mask": 130, "conj": 1}, {"mask": 80, "conj": 1}],
+ "touched_blocks": 3,
+ "passive_cap": 8,
+ "truncated": false,
+ "passive_states": 40081,
+ "paid_states": 1289,
+ "split_law_regenerates_saved_tapes": 192,
+ "solve_seconds": 3.338039459,
+ "bound_raw_by_reveal_tick": {"8": 14.721694409423531},
+ "bound_normalized_by_reveal_tick": {"8": 0.18402118011779414},
+ "L": 0.18402118011779414,
+ "n_fresh": 20000,
+ "control_mean": 0.20894000000004098,
+ "control_se": 0.0016464569873004546,
+ "control_upper975": 0.21216699639724421,
+ "control_lower975": 0.20571300360283776,
+ "U_minus_L": 0.028145816279450064,
+ "B_minus_L": 0.02491881988224684,
+ "control_mean_paid_attempts": 2.2911000000000001
+}

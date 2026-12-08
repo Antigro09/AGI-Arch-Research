@@ -1,0 +1,17 @@
+excursions_nopassive                         rows    270 above 0.05     0
+fine_nopassive                               rows   4860 above 0.05     0
+grid40_nopassive                             rows     40 above 0.05     0
+grid40_passive                               rows     40 above 0.05     0
+ingrid_short_nopassive_T12_A4                rows   2336 above 0.05     2
+ingrid_short_nopassive_T16_A4                rows   2336 above 0.05     0
+ingrid_short_nopassive_T4_A4                 rows   2336 above 0.05    34
+ingrid_short_nopassive_T8_A2                 rows   2336 above 0.05     0
+ingrid_short_nopassive_T8_A6                 rows   2336 above 0.05     0
+ingrid_short_passive_T4_A4                   rows   2336 above 0.05    25
+ingrid_ten_schedules_nopassive_T8_A8         rows     80 above 0.05     0
+mclass_nopassive                             rows  34952 above 0.05     5
+mclass_top8_passive                          rows      8 above 0.05     0
+near_grid_nopassive                          rows  35280 above 0.05  1455
+random_nopassive_s20261207                   rows  24000 above 0.05    17
+transfer_style_nopassive                     rows  16000 above 0.05     1
+distinct environments above 0.05: 1526

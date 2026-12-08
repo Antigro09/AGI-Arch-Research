@@ -1,0 +1,64 @@
+== 1. counterexamples F1..F4, unmodified N2 program
+environments 4 cost_below_optimum 0 work_over_limit 0 H_min>0.05 at x1 4 at +25% 4 at +50% 4 largest_H_min x1 0.0814181363636 (row 1) +25% 0.0814181363636 (row 1) +50% 0.0814181363636 (row 1)
+scan	optimum	cost_P1_x1	cost_P2_x1	cost_P3a_x1	cost_P3b_x1
+falsifier_n2_F1	0.150624838789	0.21875	0.21875	0.21875	0.21875
+falsifier_n2_F2	0.145854590909	0.227272727273	0.227272727273	0.227272727273	0.227272727273
+falsifier_n2_F3	0.134108416667	0.208333333333	0.208333333333	0.208333333333	0.208333333333
+falsifier_n2_F4	0.127267360339	0.1875	0.1875	0.1875	0.1875
+== 2. the same four, independent program (own optimum; P3a/P3b under three readings of the second slot)
+rows 4
+scan	never	optimum	v0_P3a_x1	v0_P3b_x1
+falsifier_n2_F1	0.21875	0.15062483878867189	0.21875	0.21875
+falsifier_n2_F2	0.22727272727272727	0.14585459090909089	0.22727272727272727	0.22727272727272727
+falsifier_n2_F3	0.20833333333333334	0.13410841666666667	0.20833333333333334	0.20833333333333334
+falsifier_n2_F4	0.1875	0.12726736033886721	0.1875	0.1875
+== 3. rule-defined family 2.3 at price 4.5, reliability .99, erasure 0: every member, unmodified N2 program
+2.3	4.5	0.99	0	181440	0	0.062431	0.062431	0.069870	0.069870	0.062431	0.062431	0.074225	0.013064	0.8373	0.068630	0.069711	0.138463	0
+== 4. independent replication of one stored set (R); gen_families.py rewrites the list
+R seed 1: 8000 environments
+rows 8000
+R rows compared 8000 of 8000 stored
+  variant 0 P3a x1   agree 8000 / 8000   largest |difference| 5.001e-13 
+  variant 0 P3a p125 agree 8000 / 8000   largest |difference| 5.001e-13 
+  variant 0 P3a p150 agree 8000 / 8000   largest |difference| 5.000e-13 
+  variant 0 P3b x1   agree 8000 / 8000   largest |difference| 5.001e-13 
+  variant 0 P3b p125 agree 8000 / 8000   largest |difference| 5.001e-13 
+  variant 0 P3b p150 agree 8000 / 8000   largest |difference| 5.001e-13 
+  variant 1 P3a x1   agree 3172 / 8000   largest |difference| 2.341e-02 R_s1_2660
+  variant 1 P3a p125 agree 3185 / 8000   largest |difference| 2.341e-02 R_s1_2660
+  variant 1 P3a p150 agree 3233 / 8000   largest |difference| 2.341e-02 R_s1_2660
+  variant 1 P3b x1   agree 3171 / 8000   largest |difference| 2.341e-02 R_s1_2660
+  variant 1 P3b p125 agree 3167 / 8000   largest |difference| 2.341e-02 R_s1_2660
+  variant 1 P3b p150 agree 3193 / 8000   largest |difference| 2.341e-02 R_s1_2660
+  variant 2 P3a x1   agree 3103 / 8000   largest |difference| 2.473e-02 R_s1_724
+  variant 2 P3a p125 agree 3110 / 8000   largest |difference| 2.473e-02 R_s1_724
+  variant 2 P3a p150 agree 3154 / 8000   largest |difference| 2.473e-02 R_s1_724
+  variant 2 P3b x1   agree 3105 / 8000   largest |difference| 2.473e-02 R_s1_724
+  variant 2 P3b p125 agree 3102 / 8000   largest |difference| 2.473e-02 R_s1_724
+  variant 2 P3b p150 agree 3117 / 8000   largest |difference| 2.473e-02 R_s1_724
+  optimum (own dynamic program) agree 8000 / 8000   largest |difference| 5.000e-13
+  work_P3a       equal in 8000 / 8000
+  work_P3b       equal in 8000 / 8000
+  window_first   equal in 8000 / 8000
+  targets_first  equal in 8000 / 8000
+== 5. RESULTS.md tables recomputed from the stored rows
+set       n  above  largest_Hmin  planner means P1 P2 P3a P3b        best_mean  above per planner     P3a/P3b max work share  P3a window<T at tick 0  P3b pruned at tick 0
+S0       1501     0  0.0273  0.0022 0.0011 0.0045 0.0045  0.0011  31/1/5/5  0.7546 0.7631  0  0  below_opt 0
+S1_x2       4     0  0.0000  0.1060 0.0910 0.0000 0.0000  0.0000  4/3/0/0  0.9703 0.9498  1  1  below_opt 0
+S1_x4       3     0  0.0005  0.0646 0.0646 0.0002 0.0002  0.0002  3/3/0/0  0.9785 0.9582  3  3  below_opt 0
+A8      12960     0  0.0494  0.0478 0.0485 0.0034 0.0034  0.0034  5135/5200/0/0  0.9512 0.9621  0  0  below_opt 0
+B9      30528     0  0.0488  0.0380 0.0380 0.0081 0.0074  0.0074  11241/11241/21/0  0.9853 0.9966  30528  30528  below_opt 0
+B10      8560     0  0.0358  0.0385 0.0385 0.0050 0.0038  0.0038  3150/3150/0/0  0.9961 0.9966  8560  8560  below_opt 0
+R        8000     1  0.0542  0.0074 0.0073 0.0041 0.0041  0.0041  162/180/8/8  1.0000 0.9998  568  611  below_opt 0
+C9      40704     0  0.0438  0.0129 0.0129 0.0077 0.0067  0.0067  2964/2964/189/0  0.9853 0.9966  40704  40704  below_opt 0
+C10     15400     0  0.0390  0.0272 0.0265 0.0065 0.0053  0.0053  3412/3412/8/0  0.9976 0.9991  14476  15134  below_opt 0
+R2      40000    27  0.0552  0.0261 0.0258 0.0073 0.0050  0.0050  8078/8079/389/27  0.9997 0.9998  38150  39036  below_opt 0
+all sets: environments 157660; H_min>0.05: x1 28, +25% 2043, +50% 12196
+largest H_min: x1 0.0552, +25% 0.0725, +50% 0.0982
+largest best-planner mean over a set: x1 0.0074 (B9), +25% 0.0137 (B9), +50% 0.0381 (S1_x4)
+costs checked against the optimum: 1891920
+open at x1: 28
+  prices {'3.0': 1, '5.0': 22, '6.0': 5} reliabilities {'0.99': 28} distinct targets {'6': 1, '11': 7, '10': 2, '9': 2, '12': 16}
+  H_min range 0.051506 .. 0.055175; largest spread between the four planners 0.000e+00; largest |cost - never-buy cost| 3.333e-13
+  distinct optimum values among them: 9  [('0.161748350866', 12), ('0.169442081341', 3), ('0.175034091045', 3), ('0.180218486146', 3), ('0.151075137375', 2), ('0.174120944306', 2), ('0.11762512605', 1), ('0.203302182596', 1), ('0.196154212273', 1)]
+  parity ticks among their 316 ticks: 33

@@ -1,0 +1,255 @@
+{
+ "environments": [
+  {
+   "label": "X1",
+   "T": 10,
+   "price": 4.0,
+   "rel": 0.99,
+   "erase": 0.0,
+   "schedule": "10:0,15:0,3:1,6:1,15:1,13:1,12:1,9:1,14:1,7:1",
+   "probe": {
+    "env": "X1",
+    "T": 10,
+    "attempts": 4,
+    "price": 4,
+    "rel": 0.99,
+    "erase": 0,
+    "passive": 0,
+    "prior": [
+     0.25,
+     0.25,
+     0.25,
+     0.25
+    ],
+    "schedule": "10:0,15:0,3:1,6:1,15:1,13:1,12:1,9:1,14:1,7:1",
+    "optimum": 0.164091318875,
+    "never": 0.24375,
+    "myopic2": 0.24375,
+    "myopic2_best_threshold": 0.24375,
+    "best_threshold": 0.25,
+    "set_rule": 0.218112568875,
+    "certainty_equivalent_replanning": 0.164091318875,
+    "certainty_equivalent_model_value": 0.164091318875,
+    "best_cap_feasible_rule": 0.218112568875,
+    "headroom": 0.05402125
+   },
+   "bf_command_opt": "bf_ctrl sched=10:0,15:0,3:1,6:1,15:1,13:1,12:1,9:1,14:1,7:1 R=10 passive=0 price=4.0 rel=0.99 erase=0.0 prior=.25,.25,.25,.25 bits=relevant cancel=1 policy=opt",
+   "bf_command_declared_x2": "bf_ctrl sched=10:0,15:0,3:1,6:1,15:1,13:1,12:1,9:1,14:1,7:1 R=10 passive=0 price=4.0 rel=0.99 erase=0.0 prior=.25,.25,.25,.25 bits=relevant cancel=1 policy=ctrl dfit=3,3,3,3,3,3,3,3,4,2",
+   "bf": {
+    "optimum": 0.164091318875,
+    "never": 0.24375,
+    "myopic2": 0.24375,
+    "set_rule": 0.218112568875,
+    "declared_x1": 0.24375,
+    "tiebreak_x1": 0.24375,
+    "declared_x2": 0.24375,
+    "tiebreak_x2": 0.24375,
+    "declared_x4": 0.231583862375,
+    "tiebreak_x4": 0.231583862375
+   },
+   "max_abs_diff_bf_vs_others": 0.0,
+   "n1_original": {
+    "checks_pass": true,
+    "declared_H_x1": 0.079658681125,
+    "declared_H_x2": 0.079658681125,
+    "tiebreak_H_x1": 0.079658681125,
+    "tiebreak_H_x2": 0.079658681125,
+    "declared_depth_tick0": [
+     2,
+     3
+    ],
+    "largest_work_x2": 548204
+   },
+   "derived": {
+    "declared_H_x4": 0.0674925435,
+    "tiebreak_H_x4": 0.0674925435,
+    "declared_depths": [
+     "2222223332",
+     "3333333342",
+     "3344444442"
+    ],
+    "tiebreak_depths": [
+     "2222223332",
+     "3333333342",
+     "3344444442"
+    ],
+    "work_tick0_by_depth": [
+     3556,
+     32288,
+     143104,
+     475608,
+     1238996
+    ]
+   }
+  },
+  {
+   "label": "X2",
+   "T": 10,
+   "price": 4.5,
+   "rel": 0.99,
+   "erase": 0.0,
+   "schedule": "5:0,11:0,11:1,15:1,5:1,12:1,6:1,7:1,14:1,13:1",
+   "probe": {
+    "env": "X2",
+    "T": 10,
+    "attempts": 4,
+    "price": 4.5,
+    "rel": 0.99,
+    "erase": 0,
+    "passive": 0,
+    "prior": [
+     0.25,
+     0.25,
+     0.25,
+     0.25
+    ],
+    "schedule": "5:0,11:0,11:1,15:1,5:1,12:1,6:1,7:1,14:1,13:1",
+    "optimum": 0.175776587375,
+    "never": 0.23125,
+    "myopic2": 0.23125,
+    "myopic2_best_threshold": 0.23125,
+    "best_threshold": 0.25,
+    "set_rule": 0.233763049875,
+    "certainty_equivalent_replanning": 0.175776587375,
+    "certainty_equivalent_model_value": 0.175776587375,
+    "best_cap_feasible_rule": 0.23125,
+    "headroom": 0.055473412625
+   },
+   "bf_command_opt": "bf_ctrl sched=5:0,11:0,11:1,15:1,5:1,12:1,6:1,7:1,14:1,13:1 R=10 passive=0 price=4.5 rel=0.99 erase=0.0 prior=.25,.25,.25,.25 bits=relevant cancel=1 policy=opt",
+   "bf_command_declared_x2": "bf_ctrl sched=5:0,11:0,11:1,15:1,5:1,12:1,6:1,7:1,14:1,13:1 R=10 passive=0 price=4.5 rel=0.99 erase=0.0 prior=.25,.25,.25,.25 bits=relevant cancel=1 policy=ctrl dfit=3,3,3,3,3,3,3,3,4,2",
+   "bf": {
+    "optimum": 0.17577658737500002,
+    "never": 0.23125,
+    "myopic2": 0.23125,
+    "set_rule": 0.233763049875,
+    "declared_x1": 0.23125,
+    "tiebreak_x1": 0.23125,
+    "declared_x2": 0.23125,
+    "tiebreak_x2": 0.23125,
+    "declared_x4": 0.230705124875,
+    "tiebreak_x4": 0.230705124875
+   },
+   "max_abs_diff_bf_vs_others": 2.7755575615628914e-17,
+   "n1_original": {
+    "checks_pass": true,
+    "declared_H_x1": 0.055473412625,
+    "declared_H_x2": 0.055473412625,
+    "tiebreak_H_x1": 0.055473412625,
+    "tiebreak_H_x2": 0.055473412625,
+    "declared_depth_tick0": [
+     2,
+     3
+    ],
+    "largest_work_x2": 548204
+   },
+   "derived": {
+    "declared_H_x4": 0.0549285375,
+    "tiebreak_H_x4": 0.0549285375,
+    "declared_depths": [
+     "2222223332",
+     "3333333342",
+     "3344444442"
+    ],
+    "tiebreak_depths": [
+     "2222223332",
+     "3333333342",
+     "3344444442"
+    ],
+    "work_tick0_by_depth": [
+     3618,
+     32846,
+     145646,
+     483606,
+     1258898
+    ]
+   }
+  },
+  {
+   "label": "X3",
+   "T": 10,
+   "price": 4.5,
+   "rel": 0.99,
+   "erase": 0.05,
+   "schedule": "9:0,14:0,12:1,10:1,5:1,13:1,11:1,3:1,14:1,9:1",
+   "probe": {
+    "env": "X3",
+    "T": 10,
+    "attempts": 4,
+    "price": 4.5,
+    "rel": 0.99,
+    "erase": 0.05,
+    "passive": 0,
+    "prior": [
+     0.25,
+     0.25,
+     0.25,
+     0.25
+    ],
+    "schedule": "9:0,14:0,12:1,10:1,5:1,13:1,11:1,3:1,14:1,9:1",
+    "optimum": 0.203803760895,
+    "never": 0.2625,
+    "myopic2": 0.2625,
+    "myopic2_best_threshold": 0.2625,
+    "best_threshold": 0.25,
+    "set_rule": 0.254067305685,
+    "certainty_equivalent_replanning": 0.203803760895,
+    "certainty_equivalent_model_value": 0.203803760895,
+    "best_cap_feasible_rule": 0.254067305685,
+    "headroom": 0.0502635447898
+   },
+   "bf_command_opt": "bf_ctrl sched=9:0,14:0,12:1,10:1,5:1,13:1,11:1,3:1,14:1,9:1 R=10 passive=0 price=4.5 rel=0.99 erase=0.05 prior=.25,.25,.25,.25 bits=relevant cancel=1 policy=opt",
+   "bf_command_declared_x2": "bf_ctrl sched=9:0,14:0,12:1,10:1,5:1,13:1,11:1,3:1,14:1,9:1 R=10 passive=0 price=4.5 rel=0.99 erase=0.05 prior=.25,.25,.25,.25 bits=relevant cancel=1 policy=ctrl dfit=3,3,3,3,3,3,3,3,4,2",
+   "bf": {
+    "optimum": 0.20380376089499996,
+    "never": 0.2625,
+    "myopic2": 0.2625,
+    "set_rule": 0.25406730568484376,
+    "declared_x1": 0.2625,
+    "tiebreak_x1": 0.2625,
+    "declared_x2": 0.2625,
+    "tiebreak_x2": 0.2625,
+    "declared_x4": 0.25529394806875,
+    "tiebreak_x4": 0.25529394806875
+   },
+   "max_abs_diff_bf_vs_others": 2.5002222514558525e-13,
+   "n1_original": {
+    "checks_pass": true,
+    "declared_H_x1": 0.058696239105,
+    "declared_H_x2": 0.058696239105,
+    "tiebreak_H_x1": 0.058696239105,
+    "tiebreak_H_x2": 0.058696239105,
+    "declared_depth_tick0": [
+     2,
+     3
+    ],
+    "largest_work_x2": 537932
+   },
+   "derived": {
+    "declared_H_x4": 0.0514901871738,
+    "tiebreak_H_x4": 0.0514901871738,
+    "declared_depths": [
+     "2222223332",
+     "3333333342",
+     "3444444442"
+    ],
+    "tiebreak_depths": [
+     "2222223332",
+     "3333333342",
+     "3444444442"
+    ],
+    "work_tick0_by_depth": [
+     3400,
+     30884,
+     136708,
+     455484,
+     1188920
+    ]
+   }
+  }
+ ],
+ "n1_original_stdout": {
+  "original_list": "environments 3 passive 0 check_failures 0 H_x1>0.05 3 H_x1>0.02 3 H_x2>0.05 3 largest_H_x1 0.079658681125 (row 0) largest_H_x2 0.079658681125 (row 0)",
+  "original_list_tiebreak": "environments 3 passive 0 check_failures 0 H_x1>0.05 3 H_x1>0.02 3 H_x2>0.05 3 largest_H_x1 0.079658681125 (row 0) largest_H_x2 0.079658681125 (row 0)"
+ },
+ "worst_abs_diff": 2.5002222514558525e-13
+}

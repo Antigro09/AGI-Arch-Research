@@ -1426,3 +1426,433 @@ no historical proof is claimed for a new candidate.
 The separately declared [J noisy-posterior necessary screen](audits/f4_history/causal_public/PUBLIC_PROTOCOL_J_POSTERIOR.md)
 is the next public inference experiment. It cannot close CG1/CG2 without the
 full grounding/control/resource requirements, and it authorizes no holdout.
+
+### CG1 continuation · episode bounds on the two four-purchase laws (K0, K0J)
+
+**CG1 qualification UNMET on both laws; CG2 UNMET; CG3–CG5 gated; F4 OPEN; F5 gated.**
+No restart note, compute-sweep archive, cache candidate or executed J result was
+present in the checkout or on either remote branch, so nothing from that sweep is
+recovered. The requested full-episode bound was rebuilt on the two committed laws
+that carry the shared four-purchase budget. [Restart note](audits/f4_history/F4_RESUME.md).
+
+| Node | Law | Observation | Status |
+|---|---|---|---|
+| K0 expected-cost floor | Pilot I v2, persistent/transfer | Every policy ≥ 0.0499 (limit 0.0488); exact control 0.0823 (limit 0.0865) at 1×, 0.0766 at 4×; expected headroom ≤ 0.0377 | Law retired as a superiority design |
+| K0J attainable gap | Declared J law, four cells pooled | Support-genie floor 0.0396 decides nothing; best 1× control 0.3564, 500× tempered reference 0.3325/0.3352; gap 0.0239 (limit 0.0285) | No credible room; not pursued |
+| Independent replay | Both | Verifier reruns byte-identical; independent arithmetic reproduces both decisions | PASS (public replay, not D1) |
+| Adversarial review | Both | No counterexample; one write-up error corrected; per-mode I bounds 0.014–0.027 | NO COUNTEREXAMPLE FOUND |
+
+[K0 protocol, source and result](audits/f4_history/causal_public/cycle_k0/RESULTS.md) ·
+[K0J protocol, source and result](audits/f4_history/causal_public/cycle_k0j/RESULTS.md) ·
+[falsifier scripts and outputs](audits/f4_history/causal_public/falsifier_k0/).
+K0 is a valid lower bound under the declared generator. K0J's decision is a
+credibility judgment that depends on the tempered reference being near the Bayes
+optimum; it pools the four cells, and in d=128, σ=0.2 alone the best 1× method
+sits 0.04–0.05 above the reference, so that cell is not excluded. The I-law
+switch family, adaptive purchasing on J, and any law with free disclosures were
+not tested. No candidate, Lean target, D1 or D2 work was started because CG1 did
+not clear; no holdout was opened and no threshold changed.
+
+### CG1 continuation · the original M benchmark, a different environment class, and capped planners (M1, N0, N1, N2)
+
+**CG1 qualification UNMET; CG2 UNMET; CG3–CG5 gated; F4 OPEN; F5 gated.**
+The original M checkpoint and archive were supplied after the K0/K0J section
+above was written; they are local and Git-excluded under `.local-f4-m/`. The
+completed sweep was read, not rerun. [Restart note](audits/f4_history/F4_RESUME.md);
+the K0/K0J note is preserved as [a snapshot](audits/f4_history/snapshots/F4_RESUME_K0_K0J.md).
+
+| Node | Law | Observation | Status |
+|---|---|---|---|
+| M1 small case | M, persistent layout 4 | Exact bound with the shared four-attempt budget, legal timing and no free reveal 0.2469; the control's expected cost under the same law 0.2808 (limit 0.2820); `U − L` 0.0351 | No room on this schedule |
+| M1 families | M, 64 persistent and 64 transfer schedules | `U − L` 0.0180 and 0.0082 (0.0211 and 0.0094 if schedules are treated as a sample); control at four times the allowance 0.004 above the bound | M retired as a superiority design |
+| N0 map | 80 different check-and-act environments | Best of four simple rules within 0.0151 of the exact optimum in all 80 | Rule met on these 80; no candidate |
+| N0 generalisation | Environments near the grid | The claim that simple rules are always near the optimum was FALSIFIED: 1,526 scanned environments exceed 0.05 (largest 0.076); the exact plan closes each | Shortlisted against simple rules, not room |
+| Independent replay | M1, N0 | Verifier reruns byte-identical (`family_summary.json`, `map.json`); own solver reproduces the reveal-tick bounds to 1e-16 | PASS (public replay, not D1) |
+| Adversarial review | M1, N0 | No counterexample to the M1 bound from an independent brute-force enumerator; N0 general sentence falsified and corrected | M1: NO COUNTEREXAMPLE FOUND; N0: narrowed |
+| N1 capped planner, as declared | The 1,526 listed environments; a textbook depth-limited exact planner under the archived work meter | Above 0.05 over the optimum in 31 at the archived allowance (largest 0.1169); in none at twice it (largest 0.0114) | 31 shortlisted at multiplier 1; not CG1; no candidate |
+| N1 tie-break control (POST HOC) | Same list | Above 0.05 in 1 at the archived allowance (row 1525, ceiling against simple rules 0.0529); one row gets worse (1516: 0.0010 to 0.0457) | Reported second; does not replace the declared result |
+| Independent replay | N1 | Verifier: receipts 15 of 15, reruns identical up to one added flag line, all summaries recomputed, row 109 confirmed in exact rationals | PASS (public replay, not D1); Lean NOT RUN |
+| Adversarial review | N1 | Listed numbers stand. Largest gap at twice the allowance moves from 0.0115 to 0.0279 with prices 2% higher. Off the list (E1) the planner is 0.2250 above the optimum at one and two times the allowance; best simple rule 0.0600 above | WEAKENED on the list; COUNTEREXAMPLE FOUND off the list to "a standard planner that fits closes the gap" |
+| N2 planner portfolio, as declared | 157,660 environments at the archived allowance (the N1 list, the N1 falsifier's seven counterexamples and the whole of its seven search families); four standard planners: the two from N1 and two open-loop feedback planners | Smallest gap over the four planners above 0.05 in 28 (largest 0.0552); best single planner's mean gap at most 0.0074 in any set. Every charge 25% dearer: 2,043 above 0.05; 50%: 12,196 | 28 shortlisted at multiplier 1; not CG1; no candidate |
+| N2 amendments (POST HOC) | Check 1 and one protocol sentence | Check 1 failed as written (rounding of stored digits) and was replaced by a full-precision check on every environment, which passes. The protocol said the open-loop planner never re-buys an erased bit in the same tick; the program does. Counts unchanged under either reading | Recorded; no result changed |
+| Independent replay | N2 | Verifier: receipts 51 of 51, lists, results and amended-check files byte-identical on a fresh build, 63 table cells recomputed with no mismatch, the falsifier's counterexamples and family reproduced. One sentence of the note wrong (a work figure), corrected | PASS (public replay, not D1); Lean NOT RUN |
+| Adversarial review | N2 | Stored numbers reproduce in an independent program. Off the ten sets, searching against the four planners: all four 0.0681 above the optimum at price 3 and 0.0814 at price 6; a post-hoc rule-defined family of 181,440 environments at price 4.5 with the best planner 0.0624 above on average (none found at price 3 or below, best 0.0394). Two counterexamples close with 3.1% more allowance, the family with 25% more | COUNTEREXAMPLE FOUND to "nothing above 0.05 beyond the 28"; shortlisted against this portfolio, not CG1; reviewer: not evidence of room |
+
+[M1 protocol, source and result](audits/f4_history/causal_public/cycle_m1/RESULTS.md) ·
+[N0 protocol, source and result](audits/f4_history/causal_public/cycle_n0/RESULTS.md) ·
+[N1 protocol, source and result](audits/f4_history/causal_public/cycle_n1/RESULTS.md) ·
+[N2 protocol, source and result](audits/f4_history/causal_public/cycle_n2/RESULTS.md) ·
+verifier reports [M1/N0](audits/f4_history/causal_public/verifier_m1/REPORT.md),
+[N1](audits/f4_history/causal_public/verifier_n1/REPORT.md),
+[N2](audits/f4_history/causal_public/verifier_n2/REPORT.md) ·
+falsifier reports [M1/N0](audits/f4_history/causal_public/falsifier_m1/REPORT.md),
+[N1](audits/f4_history/causal_public/falsifier_n1/REPORT.md),
+[N2](audits/f4_history/causal_public/falsifier_n2/REPORT.md).
+The M switch family was not solved; the M decision rests on the gate requiring
+every family. The bound assumes the agent is not shown its realised losses.
+N1 and N2 tested capped planners under one reading of the archived price
+list. Each round closed what had been put forward and the review after it
+found new failures of 0.06 to 0.08; an exact planner without a work cap is at
+the optimum throughout, and the newest failures close with 3% to 25% more
+allowance. No cheap adaptive planner has been measured, so the class is
+neither closed nor qualified. The restart note recommends no further planner
+round and leaves the direction to the project owner. **CG1 UNMET; CG2 UNMET;
+CG3 to CG5 not started; F4 OPEN; F5 gated.**
+No candidate, Lean target, D1 or D2 work was started because CG1 did not
+clear; no holdout was opened and no threshold changed.
+
+## F4 hidden-rule grounding · blueprint (every node OPEN)
+
+**Blueprint only. Every node in this section is OPEN. F4 OPEN; F5 gated.** No
+holdout was opened and no threshold changed. This section adds a Lean target
+and its proof DAG and reports no result. A Lean proof of this target would be
+a statement about the model defined below; it would not be a superiority,
+quality or coverage result and would not advance CG1 to CG5. `src/Target.lean`,
+every earlier `src/F4*.lean` module, every earlier Lake configuration and the
+audit locks are unchanged. The leaf modules hold placeholders that were
+authorised for the blueprint phase; a build that exits zero with placeholders
+is not a proof and not a completion receipt.
+
+### Target
+
+Requirement: on an explicitly defined family with undisclosed rules,
+correlated observations and a hard sensing budget, an executable policy exists
+that learns from legal observations, reuses a rule in a new layout, and revises
+or abstains when the evidence no longer supports it; a quantitative cost bound
+counts mistakes, waits and checks against a precisely defined, non-oracular
+comparator; a nontrivial instance is included; the policy, the win and access
+to the hidden rule are not assumed; where two rules are indistinguishable under
+the allowed probes but require different actions, the limitation is proved.
+
+Root: `F4HiddenRule.hidden_rule_grounding : F4HiddenRule.HiddenRuleTarget` in
+[src/F4HiddenRule.lean](src/F4HiddenRule.lean), with
+`HiddenRuleTarget := Limits ∧ ∃ (π : PolicyFamily) (led : LedgerFamily), Grounded π led`.
+The statement has no hypothesis. `PolicyFamily` is a type of functions from a
+disclosed family, public caps and a public history to a move; it has no
+argument for a world or a rule. The witness is `groundFam` (the policy
+`ground`) with ledger `groundLedger`. `Limits` holds for every policy.
+
+Modules, all new, core Lean only:
+definitions [F4HRModel](src/F4HRModel.lean) · [F4HRPolicy](src/F4HRPolicy.lean) ·
+[F4HRSpec](src/F4HRSpec.lean) · [F4HRInstance](src/F4HRInstance.lean);
+frozen statements [F4HRStatements](src/F4HRStatements.lean); one proof module
+per leaf (`src/F4HR<Leaf>.lean`, named in the table); root
+[F4HiddenRule](src/F4HiddenRule.lean). Configuration:
+[lakefile.f4hidden.toml](lakefile.f4hidden.toml), library `F4HiddenRuleProof`,
+build directory `.lake/f4hidden`.
+
+### Model
+
+- **Family** `Fam`: disclosed rule class `rules`, required action `act r x`,
+  truthful paid reply `resp r p`, public context universe `ctxs`. The class
+  and both tables are disclosed; which rule is active is not.
+- **Round** (public): layout id, context, the paid probes legal in that
+  layout, free reports `(src, probe, val)`. Reports sharing `src` are copies of
+  one reading. **World**: rounds plus the hidden active rule per round index.
+- **Policy**: any function from the public history to `probe p | act a | wait`.
+  **Runner**, the same for every policy: episode budget `B`, round cap `k`;
+  a probe on the menu with both counters positive costs one check and is
+  answered truthfully; any other probe request closes the round as a wait
+  without charge; an action is a mistake iff it differs from the required
+  action; no correctness feedback enters the history. Paid replies are
+  truthful and are never erased. `cost m w c = m·mistakes + w·waits + c·checks`
+  in natural numbers.
+- **Candidates**: rules that reproduce every retained paid reply and that at
+  most `f` distinct sources contradict. **`ground`**: with no candidate, wait
+  and open a new epoch at the next round (all retained evidence dropped, spend
+  kept); otherwise buy a useful legal probe if the caps allow (useful: it
+  separates two candidates that require different actions somewhere in
+  `ctxs`; among useful probes the smallest largest reply class, ties by menu
+  order); otherwise act if the candidates agree here, else wait.
+  **`naive`**: the same program counting reports instead of distinct sources.
+- **Contract** (premise on the environment only): the persistent rule is in the
+  class and at most `f` distinct sources ever contradict it. **Covered**: every
+  context asked is in `ctxs`. **Ambiguous round**: some in-class rule requires
+  a different action there, replies like the true rule to every probe legal
+  so far, and is within the fault cap on the reports so far.
+- **Comparators**, none of which sees the rule: every policy under any caps
+  (L5, L6, L11c); every policy with its history wiped at each layout boundary
+  (L7); the class `ClassSound` of policies that never err under an in-class
+  rule the public record has not excluded (L11a, L11b).
+
+### AND/OR proof DAG
+
+The root is an AND node over every row. Each leaf is an OR node over its two
+strategies: three failed verification cycles on A open B; five failed
+iterations on a branch mark it `DEAD_END`. Statement names are in namespace
+`F4HiddenRule` and are frozen in `F4HRStatements`.
+
+| Node · theorem (file) | Statement | Depends on | Strategy A | Strategy B | Status |
+|---|---|---|---|---|---|
+| H1 `distinct_spec` (F4HRDistinct) | `DistinctTarget` | — | List induction for membership and no-duplicates; core `Nodup.length_le_of_subset` for monotonicity | Erase-based count lemma and induction on the smaller list | OPEN |
+| H2 `select_spec` (F4HRSelect) | `SelectTarget` | — | Unfold and simplify filters, `all`/`any`; a fold invariant for `pickProbe` | Replace folds by recursive specifications, prove them equal once | OPEN |
+| L1 `runner_legal` (F4HRRunner) | `RunnerTarget` | — | Fuel induction on the round loop with a counter invariant, then induction on rounds | An inductive step relation with the loop as its unique normal form | OPEN |
+| L9 `dedup` (F4HRDedup) | `DedupTarget` | H1 | Set-extensionality first; duplication and permutation as instances | Permutation first via `Perm.filter`/`Perm.map`, duplication by one unfolding | OPEN |
+| H4 `epoch_invariant` (F4HREpoch) | `EpochTarget` | L1, H2, L9 | Loop invariant on the round loop under `ground`: counters in step, true rule retained, spend plus candidates bounded | Induction on histories reachable by `ground`, linked to the runner by L1 `replay` | OPEN |
+| L2 `ground_sound` (F4HRSound) | `SoundOf groundFam` | H4, L1, H2 | True rule is a candidate, so any consensus action is its action | Specialise L8 `recover` to the first round | OPEN |
+| L3 `ground_checks` (F4HRChecks) | `ChecksOf groundFam` | H4, L1 | Last-round reading of "spend plus candidates ≤ class size" with one candidate left | Potential argument by induction over the remaining rounds | OPEN |
+| L4 `ground_waits` (F4HRWaits) | `WaitsOf groundFam` | H4, L1, H2, L9 | Per round: a wait yields a surviving rival that no probe legal so far separates | Contrapositive: in a non-ambiguous round every candidate has the true action | OPEN |
+| L5 `indistinguishable` (F4HRIndist) | `IndistTarget` | — | The round loop reads replies only on the menu; induction on rounds | Rewrite the runner over restricted reply tables and use congruence | OPEN |
+| L6 `pair_lower_bound` (F4HRPair) | `PairTarget` | L5 | Equal logs, then per-round `2w` or `m` by induction | L5 `forced` per round and a pointwise-to-sum lemma | OPEN |
+| L6b `two_rule_optimal` (F4HRTwoRule) | `TwoRuleOf groundFam` | L6, H4, H2, L9, L1 | Invariant "both rules are candidates", so no probe is useful | Compute the log list explicitly and score it | OPEN |
+| L7 `local_lower_bound` (F4HRLocal) | `LocalTarget` | — | One induction for both runs with a banked credit per segment | Cut into segments, single-segment lemma, then add | OPEN |
+| L7b `ground_reuse` (F4HRReuse) | `ReuseOf groundFam` | H4, H2, L9, L1 | First round by computation, then a singleton-candidate invariant | From L2 and L3 plus "at least one check" and "no wait after it" | OPEN |
+| L8 `revise` (F4HRRevise) | `ReviseOf groundFam groundLedger` | H4, L1, H2 | Field by field: unfold for `abstain`, fold-append for `fresh`, H4 for `recover`, contrapositive for `blame` | One simulation lemma: after a fresh round the run is a shifted run with the remaining budget | OPEN |
+| L10 `instance_facts` (F4HRInstanceProof) | `InstanceOf groundFam` | — | One kernel evaluation per field | Explicit log lists by `rfl`, then score them | OPEN |
+| L11a `forced_waits` (F4HRForced) | `ForcedWaitsTarget` | L5, L9, L1 | Per round: L5 forces a wait or a mistake that the class excludes | Derive from L11c: the class makes every mistake term zero | OPEN |
+| L11b `class_member` (F4HRClass) | `ClassMemberOf groundFam` | L2, L1 | Cut the world after round `t`, apply L2, transport by L1 `prefixRun` | L8 `blame` with H4 on the cut world | OPEN |
+| L11c `ambiguity_charge` (F4HRCharge) | `ChargeTarget` | L5, L9, L1 | Per-round flag inequality, then exchange two finite sums | Induction on the rule list with a partition by first witness | OPEN |
+| Root `hidden_rule_grounding` (F4HiddenRule) | `HiddenRuleTarget` | all rows | Assembly is written and compiles against the leaf statements: `cost_bound_of` (L2, L3, L4), `regret_of` (+L11a), `open_regret_of` (+L11c), `instance_limits` (L6, L7, L10) | If a leaf statement must change, the change is declared here first and the assembly is rebuilt | OPEN |
+
+Dependency order: H1, H2, L1, L5, L7, L10 are ready now (no dependency);
+then L9, L6, L11a, L11c; then H4; then L2, L3, L4, L6b, L7b, L8; then L11b;
+then the root. **First ready leaf: H1 `distinct_spec`** (smallest, and on the
+path to L9, H4 and every guarantee about `ground`).
+
+### What each leaf assumes and what refutes it
+
+| Node | Holds under | Refuted by |
+|---|---|---|
+| L1 | Nothing: every policy, family, world, caps | A policy that obtains `B + 1` answers, more than `k` in a round, or an answer off the menu |
+| L2 | `Contract`; any caps; contexts need not be covered | A within-contract world with a wrong action |
+| L3 | `Contract`; any caps, rounds and layouts | A within-contract world with `rules.length` paid checks |
+| L4 | `Contract`, `Covered`, `rules.length − 1 ≤ B`, `rules.length − 1 ≤ k` | A wait in a round that is not ambiguous |
+| L5 | Same public rounds; replies agree on every legal probe through `t`; any policy and caps | Different public records at a round `≤ t` |
+| L6 | As L5 through the last round; neither world need be within contract | A policy with pair cost below `K · min (2w) m` |
+| L6b | Class exactly two rules, both within the fault cap, no legal probe separates them; `optimal` also needs `2w ≤ m` | A check or a mistake of `ground` there; a policy with a smaller worst case although `2w ≤ m` |
+| L7 | Nothing beyond shared public rounds; arbitrary rule sequences; history wiped at each boundary, budget not restored | A wiped-memory policy below the unit in a segment with a differing round |
+| L7b | Class exactly two rules, both within the fault cap, separated by a probe legal in the first round, different actions somewhere in `ctxs`, `1 ≤ B`, `1 ≤ k` | A second check, a wait or a mistake |
+| L8 | `abstain`, `fresh`, `blame`, `provenance`: nothing. `recover`: a fresh round and the contract from it on. `stale`: active rule in class and within the cap on retained reports | An action with no supported rule; old evidence in a new epoch; a mistake while the ledger supports the active rule |
+| L9 | Nothing | Two report lists with the same members and different candidates |
+| L10 | Nothing: closed decidable facts | Any field evaluating to false |
+| L11a | `Contract`; comparator in `ClassSound` under any caps | A class-sound policy acting in an ambiguous round |
+| L11b | Nothing | A wrong action of `ground` under an in-class rule within the cap so far |
+| L11c | `Contract`; any policy, any caps | Ambiguous rounds outnumbering the policy's waits plus its unexcused mistakes over the class |
+| H1, H2, H4 | H1, H2: nothing. H4 `sync`, `quiet`: nothing; `keeps`: a fresh round and the contract from it on | H4: the true rule leaving the candidates within contract, a paid probe that removes no candidate, or a refused request of `ground` |
+
+The root is refuted by a counterexample to any row, and its claim would be
+empty if no world satisfied the contract or if `ground` never acted or never
+waited; L10 excludes both on the fixture.
+
+### What the target does not say
+
+- **Binding caps.** L3 and L4 bound checks and waits only when
+  `B` and `k` are at least `rules.length − 1`. With a smaller budget the only
+  guarantees are L1 and L2: no mistake, and no bound on waits better than the
+  number of rounds (fixture: budget 1 gives six waits against one ambiguous
+  round). Each premise of L4 is needed: on the fixture, `k = 0`, `B = 1`, an
+  empty context universe, and a rule outside the contract each give more
+  waits than ambiguous rounds.
+- **Switches.** No row bounds mistakes after an unannounced switch. `ground`
+  never re-buys a probe once one candidate is left, so a switch that only a
+  paid probe would reveal is never noticed: on the switch fixture with the
+  later free reports removed, all five remaining rounds are mistakes. L8
+  states exactly when a mistake can happen (`blame`, `stale`) and that the
+  policy recovers once the ledger supports no rule (`recover`); L5 `switch`
+  shows no policy does better at a switch that no legal probe reveals.
+- **Guessing.** When `2w > m`, waiting is not worst-case optimal: the
+  `optimal` field of L6b is false without its premise `2w ≤ m` (on the bench
+  pair with `m = 4`, `w = 3`, alternate guesses cost 8 in the worse world and
+  `ground` costs 9).
+- **Comparators.** L4 bounds waits by a count computed from the world, not by
+  a policy. The policy comparators are L6 (any policy, an indistinguishable
+  pair), L11a with the derived regret (the class `ClassSound`), and L11c with
+  the derived open regret (any policy, charged for waits here and for
+  unexcused mistakes over the class). None is a claim about a learned system.
+- **Scope.** The rule class, both tables, the source ids, the fault cap and
+  the menus are declared, not learned. Paid replies are truthful and never
+  lost. The eager purchase rule can pay for separations that are never
+  needed; the additive `c · (rules.length − 1)` in both regret statements is
+  that price.
+
+### Gates
+
+Blueprint build (placeholders allowed, not a receipt):
+`lake -f lakefile.f4hidden.toml build`. Completion gate for a node and for the
+root: `lake -f lakefile.f4hidden.toml --wfail build` exits zero, no placeholder
+remains in the node's module and its dependencies, and the dependency trace of
+the exact theorem lists nothing beyond `propext`, `Classical.choice` and
+`Quot.sound`. No compiled evaluation, no new assumption, no change to
+`F4HRStatements`, `F4HRSpec`, `F4HRModel`, `F4HRPolicy` or `F4HRInstance`
+without a declared amendment in this section before the proof work. Each leaf
+goes proposer → falsifier → verifier with only its statement, its listed
+dependencies and the latest compiler output. Solving every row solves this
+Lean target only: **F4 stays OPEN, F5 stays gated.**
+
+## F4 original evaluation · CLOSED as a recorded failure (owner decision, 2026-12-07)
+
+**Decision of the owner, recorded here; not a new measurement.** The F4
+superiority evaluation defined in "F4 completion gate amendment · superiority
+required" is closed with outcome **FAILED**: it was not passed and it cannot be
+passed on the benchmark it was run on.
+
+- **Preserved unchanged.** The gate (simultaneous 95% lower bounds: cost
+  benefit above +0.05, quality above −0.01, coverage above −0.01, against each
+  matched control in each primary family), every protocol, artifact, receipt,
+  lock and result. The sealed holdout was never opened. Nothing above this
+  section was edited.
+- **Basis.** [M1](audits/f4_history/causal_public/cycle_m1/RESULTS.md): on the
+  original M benchmark the control's expected cost is within 0.0180
+  (persistent) and 0.0082 (transfer) of a bound that holds for every policy,
+  so no policy can beat the control by 0.05 in expectation in either family.
+  The gate needs every primary family, so this alone rules out an all-family
+  pass on M.
+- **Not tested.** The switch family. M1's solver needs a stationary world and
+  did not cover it. Nothing is claimed about it.
+- **N2.** The larger gaps found afterwards in a different environment class
+  (0.06 to 0.08 against capped planners; 0.0624 on a rule-defined family) are
+  gaps between a work-capped planner and the optimum. An exact planner
+  without the cap is at the optimum and the gaps close with 3% to 25% more
+  allowance. They do not establish a grounding advantage. CG1 was unmet at
+  closure; CG2 to CG5 were never started; no candidate reached Lean, D1 or D2.
+- **Still open.** The grounding objective itself (row F4 of the frontier
+  table: ground action-relevant facts from dependent or conflicting
+  modalities) stays **OPEN**. **F5 stays gated** and was not started.
+- **No reinterpretation.** The successor below has its own name, track and
+  gate. A result under it is not an F4 result, and the +0.05 gate is neither
+  met nor replaced by it.
+
+## HRG-1 · Hidden-Rule Grounding (successor track; every gate OPEN)
+
+**Goal (owner, 2026-12-07).** Build and verify a learner that discovers an
+undisclosed causal rule, reuses it in an unseen setting, and detects when it
+no longer holds.
+
+| Gate | Requirement | Status |
+|---|---|---|
+| HRG-L | Lean 4 target theorem and proof DAG written before any scored experiment: an executable policy that infers a hidden rule from legal observations and interventions only (nothing is trained), reuses it within the episode across a defined change of setting (within-episode reuse), and revises or expresses uncertainty when the evidence no longer supports it; an explicit bound on episode loss (wrong actions, waits, paid checks) under stated noise, dependence and resource assumptions; a lower bound for opposite rules with indistinguishable legal histories. Root builds with `--wfail`, no `sorry`/`admit`, no custom axiom; axiom trace reported. The target is `F4HiddenRule.hidden_rule_grounding` (section "F4 hidden-rule grounding · blueprint") plus any amendment declared in this file before its proof work | OPEN |
+| HRG-P | Preregistration frozen by hash before any evaluation data is generated or scored: paired held-out families for discovery, within-episode reuse, changed-rule and matched unchanged-rule cases, with noisy and duplicated views; cost formula; compute and memory metering; caps; baseline implementations (memory-aware and dependence-aware); seeds and splits; sample size; analysis. Every scored policy gets the same information, legal probes and budgets. Margin: 20% relative reduction in expected episode cost, justified before scoring, with a preregistered minimum baseline cost | NOT STARTED |
+| HRG-F | Feasibility, before scoring: a separately labelled privileged oracle (never a scored arm) shows the predeclared headroom above the threshold in each primary family, and the rule is shown identifiable from legal observations. Oracle headroom alone is not evidence of learnability. An infeasible benchmark is REJECTED; its gate is not weakened | NOT STARTED |
+| HRG-D0 | Public development with the executable learner that corresponds to the Lean construction; ablations without cross-setting rule reuse and without rule revision; any revision of the method is recorded and every affected guarantee re-proved | NOT STARTED |
+| HRG-D1 | Native audit of the exact candidate and an independent replay; the candidate is then frozen | NOT STARTED |
+| HRG-D2 | Fresh sealed holdout, opened once, never used for tuning. Paired episode-level inference, simultaneous 95% lower bounds: relative cost reduction above the margin against every required control in every primary family; decision quality and coverage lower bounds above −0.01 | NOT STARTED |
+
+**HRG-1 is PASS only if the same method passes HRG-L, HRG-D1 and HRG-D2.**
+Otherwise it stays OPEN with the specific blocker documented.
+
+Standing constraints: the answer is not assumed; the true rule is never passed
+to the learner; no claim of strict dominance over an optimal planner that can
+emulate the learner; no further sweeps of the old benchmark; no F5.
+
+Naming. The Lean modules keep the prefix `F4HR` and their receipts stay under
+`audits/f4_history/hidden_rule/`, because that work began before this track
+was named. Everything else for HRG-1 goes under `audits/hrg1/`. The closing
+sentence of the blueprint section ("F4 stays OPEN") is to be read as: the
+grounding objective stays OPEN.
+
+First checkpoint (exact Lean target, proof obligations, learner interface):
+[audits/hrg1/CHECKPOINT_1.md](audits/hrg1/CHECKPOINT_1.md).
+
+## HRG-F · declared cap and feasibility test (declared before any number)
+
+**Owner's instruction (2026-12-07): all HRG-1 proof work is PAUSED (leaf
+reviews and verifier runs included) until the owner approves; HRG-F comes
+first.** Six leaves (H1, H2, L1, L5, L7, L10) have proposer proofs; only H1
+has a falsifier report (SURVIVED); no leaf has a verifier receipt. Five
+falsifier runs, the statement review and the H1 verifier run were lost when
+the previous session ended and were not restarted.
+
+**Cap, binding every scored policy, controls included.** Compute: at most
+**65,536 hypothesis evaluations per episode**, one evaluation being one
+metered read of one table entry of one rule; environment events are free.
+Memory: at most **65,536 bytes** of policy state. No state carried between
+episodes and no precomputation over the class outside the metered budget.
+Wall-clock time is not used.
+
+Full declaration (class FZ-1 with N = 2^20 rules, families DISC, REUSE,
+CHG, SAME, controls, labelled references, criteria F-a to F-e, verdict rule):
+[audits/hrg1/HRG_F_DECLARATION.md](audits/hrg1/HRG_F_DECLARATION.md), SHA-256
+`e85dbef9d4c276d24b398865b910486ae051f6c7e15743b638f06f9f0a2f4386`, hashed at
+2026-12-08T03:45:41Z before any simulator code existed. HRG-1 is INFEASIBLE
+and stops if any of F-a to F-e fails; the cap and the class are not adjusted
+after the numbers.
+
+**Naming.** "Reuse" in HRG-1 means **within-episode reuse**: memory carried
+across settings (layouts) inside one scored episode; its ablation wipes memory
+at setting boundaries (the comparator of L7). It is never called cross-episode
+transfer. The family is REUSE.
+
+## HRG-1 · declared amendment: budgeted re-check for changed rules (statements only, not proved)
+
+Declared before preregistration, per the owner's instruction. Proof work on it
+waits for the owner's approval. Nothing here changes `F4HRStatements`.
+
+**Mechanism `groundRC D`.** `ground` plus one rule: when the candidates agree
+on the action of the current context and no useful probe is left, then in
+every round whose index since the last epoch start is a multiple of `D ≥ 1`,
+if budget and round cap allow, re-buy one legal probe, taking the menu in
+rotation. A reply that contradicts every candidate empties the candidate set,
+and the existing epoch rule (wait, drop retained evidence, relearn) applies.
+Paid replies are truthful, so a re-check never raises a false alarm.
+
+Statements to be added (each for every family, world and caps unless stated):
+
+- **RC1 · no loss of safety.** Within `Contract` (persistent rule): no
+  mistake; checks at most `rules.length − 1` plus the number of re-check
+  rounds, at most `⌈T / D⌉` for `T` rounds.
+- **RC2 · detection delay.** If the rule changes at round `s` from `r` to
+  `r'`, the menu is the same `q` probes from `s` on, at least one of them
+  separates `r` and `r'`, and budget and round cap do not bind, then the
+  change is detected by round `s + D·q` at the latest; at most `D·q` mistakes
+  fall between `s` and detection; from the next round the suffix contract
+  gives the bounds of L2 to L4 for the new epoch.
+- **RC3 · price in the unchanged world.** Against `ground` in the matched
+  world without a change, extra cost at most `c·⌈T / D⌉`.
+- **RC4 · lower bound, every policy (matched pair).** Take the world with the
+  change and its matched world without it (same public rounds). In each round
+  `t ≥ s` whose public record is the same in both worlds and in which the two
+  required actions differ, every policy waits in both worlds or errs in one
+  (from L5); so the two costs together are at least `min(2w, m)` times the
+  number of such rounds. Detecting the change requires a paid check of a
+  separating probe (or reports from more than `f` distinct sources), which is
+  charged in both worlds.
+- **RC5 · the trade-off is tight up to rounding.** If the separating probe can
+  be any of the `q` menu probes and the change round any round, a policy that
+  guarantees detection within `Δ` rounds must check every menu probe in every
+  window of `Δ` rounds, hence pays at least `q·⌊T'/Δ⌋` checks in the unchanged
+  world over `T'` rounds after identification; `groundRC D` with `Δ = D·q`
+  pays at most `⌈T'/D⌉ = q·T'/Δ` rounded up.
+
+What it does not give: no detection when no legal probe separates the old and
+new rule (L5 `switch` proves no policy can); mistakes up to `D·q` per change;
+every detection costs a relearning epoch.
+
+## HRG-F result · INFEASIBLE under the declared cap (HRG-1 stops; OPEN with blocker)
+
+Declared criteria (hash `e85dbef9…2f4386`, fixed before the numbers), class
+FZ-1 (N = 2^20 rules), cap 65,536 evaluations and 65,536 bytes per episode:
+
+| Criterion | Result |
+|---|---|
+| F-a exact inference infeasible under the cap | PASS: ≥ 1,048,576 evaluations needed (16× the cap); exact-posterior reference used 3.34 M per episode |
+| F-b oracle beats strongest capped control by ≥ 40% | PASS, vacuous: oracle 0 vs always-wait 24.000 in every family (100%) |
+| F-c headroom for any policy within the cap ≥ 30% | **FAIL**: every policy within the cap costs ≥ 22.5, so at most 6.25% below always-wait |
+| F-d identifiability from legal replies ≥ 0.95 | PASS: ≥ 0.99976 |
+| F-e Lean construction runs under the cap | **FAIL**: any implementation of `ground` needs ≥ 1,048,576 evaluations by its second decision |
+
+Strongest uncapped reference (not scored; 51× the cap): DISC 15.76, REUSE
+16.69, CHG 42.86 (worse than always-wait), SAME 16.75.
+
+**HRG-1: OPEN, blocker "infeasible under the declared cap". No preregistration,
+D1 or D2. Proof work paused pending the owner. Nothing is trained in the
+construction; it adds no new learning-theoretic bound.** Details:
+[audits/hrg1/HRG_F_RESULTS.md](audits/hrg1/HRG_F_RESULTS.md),
+[audits/hrg1/LEARNER_AND_PRIOR_ART.md](audits/hrg1/LEARNER_AND_PRIOR_ART.md).
+Grounding objective OPEN; F5 gated.
+
+## HRG-1 · CLOSED as infeasible (owner decision, 2026-12-08)
+
+The owner accepted the HRG-F verdict and closed HRG-1. **HRG-1: CLOSED,
+INFEASIBLE under the declared cap** (F-c and F-e failed; see "HRG-F result").
+No gate passed; HRG-P, HRG-D0, HRG-D1 and HRG-D2 were never started and no
+evaluation data was generated. The declaration, simulator, results and
+prior-art comparison stay as recorded under `audits/hrg1/`.
+
+The Lean blueprint (`src/F4HR*.lean`, `src/F4HiddenRule.lean`,
+`lakefile.f4hidden.toml`) is kept as is: six leaves have proposer proofs
+(H1 also a falsifier report), twelve are placeholders, no leaf has a verifier
+receipt and the root is NOT proved. Its build with placeholders is not a
+receipt. The re-check amendment (RC1 to RC5) stays declared and unproved.
+
+The grounding objective (frontier row F4) stays OPEN; the original F4
+evaluation stays CLOSED as a failure; F5 stays gated and was not started.

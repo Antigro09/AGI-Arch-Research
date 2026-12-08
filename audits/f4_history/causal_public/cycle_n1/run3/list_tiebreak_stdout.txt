@@ -1,0 +1,1 @@
+environments 1526 passive 25 check_failures 0 H_x1>0.05 1 H_x1>0.02 18 H_x2>0.05 0 largest_H_x1 0.116861580859 (row 1525) largest_H_x2 0.0114478066402 (row 1522)

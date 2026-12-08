@@ -1,0 +1,118 @@
+[
+ {
+  "case": "A",
+  "schedule": "9:1,14:0,9:1,14:0,9:1,14:0,9:1,14:0",
+  "horizon": 8,
+  "price": 1.0,
+  "reliability": 0.95,
+  "erasure": 0.15,
+  "attempts": 4,
+  "passive": 0,
+  "prior": "uniform",
+  "probe": {
+   "optimum": 0.197276052148,
+   "never": 0.375,
+   "myopic2": 0.264967249805,
+   "myopic2_best_threshold": 0.264967249805,
+   "best_threshold": 0.25,
+   "set_rule": 0.252746650391,
+   "certainty_equivalent_replanning": 0.197276052148,
+   "headroom": 0.0554705982422
+  },
+  "enumerator": {
+   "optimum": 0.19727605214843744,
+   "never": 0.375,
+   "myopic2": 0.26496724980468744,
+   "set_rule": 0.2527466503906249
+  },
+  "enumerator_headroom_never_myopic2_set": 0.05547059824218745,
+  "largest_probe_minus_enumerator": 4.374278717023117e-13
+ },
+ {
+  "case": "B",
+  "schedule": "9:1,14:0,9:1,14:0,9:1,14:0,9:1,14:0",
+  "horizon": 8,
+  "price": 2.0,
+  "reliability": 0.95,
+  "erasure": 0.15,
+  "attempts": 4,
+  "passive": 0,
+  "prior": "uniform",
+  "probe": {
+   "optimum": 0.241004958398,
+   "never": 0.375,
+   "myopic2": 0.295242249805,
+   "myopic2_best_threshold": 0.295242249805,
+   "best_threshold": 0.25,
+   "set_rule": 0.299397431641,
+   "certainty_equivalent_replanning": 0.241004958398,
+   "headroom": 0.0542372914062
+  },
+  "enumerator": {
+   "optimum": 0.24100495839843744,
+   "never": 0.375,
+   "myopic2": 0.29524224980468744,
+   "set_rule": 0.29939743164062493
+  },
+  "enumerator_headroom_never_myopic2_set": 0.05423729140625,
+  "largest_probe_minus_enumerator": 4.374278717023117e-13
+ },
+ {
+  "case": "C",
+  "schedule": "5:0,10:0,7:0,15:0",
+  "horizon": 4,
+  "price": 2.0,
+  "reliability": 0.95,
+  "erasure": 0.15,
+  "attempts": 4,
+  "passive": 1,
+  "prior": "uniform",
+  "probe": {
+   "optimum": 0.425101019719,
+   "never": 0.499863993033,
+   "myopic2": 0.496065684209,
+   "myopic2_best_threshold": 0.496166897562,
+   "best_threshold": 0.25,
+   "set_rule": 0.496768276627,
+   "certainty_equivalent_replanning": 0.425104732212,
+   "headroom": 0.0709646644905
+  },
+  "enumerator": {
+   "optimum": 0.425101019718524,
+   "never": 0.49986399303264106,
+   "myopic2": 0.49606568420901975,
+   "set_rule": 0.4967682766267226
+  },
+  "enumerator_headroom_never_myopic2_set": 0.07096466449049577,
+  "largest_probe_minus_enumerator": 4.760081218080359e-13
+ },
+ {
+  "case": "D",
+  "schedule": "5:0,10:0,7:0,15:0",
+  "horizon": 4,
+  "price": 2.0,
+  "reliability": 0.95,
+  "erasure": 0.15,
+  "attempts": 4,
+  "passive": 0,
+  "prior": "uniform",
+  "probe": {
+   "optimum": 0.431576242891,
+   "never": 0.5,
+   "myopic2": 0.5,
+   "myopic2_best_threshold": 0.5,
+   "best_threshold": 0.25,
+   "set_rule": 0.503796665547,
+   "certainty_equivalent_replanning": 0.431576242891,
+   "headroom": 0.0684237571094
+  },
+  "enumerator": {
+   "optimum": 0.43157624289062496,
+   "never": 0.5,
+   "myopic2": 0.5,
+   "set_rule": 0.503796665546875
+  },
+  "enumerator_headroom_never_myopic2_set": 0.06842375710937504,
+  "largest_probe_minus_enumerator": 3.750333377183779e-13
+ }
+]

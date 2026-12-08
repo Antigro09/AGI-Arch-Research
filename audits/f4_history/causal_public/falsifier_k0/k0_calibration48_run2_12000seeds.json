@@ -1,0 +1,18 @@
+{
+ "rows": 48,
+ "seeds": 12000,
+ "first_seed": 100000,
+ "mean_bayes_risk_per_target": 0.07022368592265953,
+ "mean_realized_loss_per_target": 0.07117916666666667,
+ "diff": 0.000955480744007146,
+ "se": 0.0007383392773849798,
+ "z": 1.2940944268754455,
+ "bootstrap_95": [
+  -0.0004763452432982348,
+  0.0024318644241495347
+ ],
+ "seeds_with_positive_diff": 528,
+ "seeds_with_negative_diff": 1488,
+ "max_diff": 2.8311301715438955,
+ "min_diff": -0.6312500000000001
+}

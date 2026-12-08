@@ -1,0 +1,373 @@
+{
+ "largest_absolute_difference_raw": 1.4210854715202004e-14,
+ "rows": [
+  {
+   "view": "legal",
+   "reveal_tick": 1,
+   "command": "sched=68:0,136:1,76:0,68:0,136:1,76:0,68:0,136:1 R=1 view=legal bits=all cancel=0",
+   "enumerator_raw": 4.7600370000000005,
+   "solver_raw": 4.760037,
+   "difference": 8.881784197001252e-16,
+   "enumerator_normalized": 0.059500462500000004,
+   "worlds_in_loss_sum": 256,
+   "states": 3214,
+   "seconds": 0.002,
+   "packet_views": {
+    "plus_given_plus": 0.4818,
+    "plus_given_minus": 0.17379999999999995,
+    "likelihood_ratio": 2.7721518987341778,
+    "uninformative_or_invalid": 0.34440000000000004
+   },
+   "hazards": [
+    0.5249999999999999,
+    0.23684210526315788,
+    0.31034482758620685
+   ]
+  },
+  {
+   "view": "legal",
+   "reveal_tick": 2,
+   "command": "sched=68:0,136:1,76:0,68:0,136:1,76:0,68:0,136:1 R=2 view=legal bits=all cancel=0",
+   "enumerator_raw": 6.360037,
+   "solver_raw": 6.360037,
+   "difference": 0.0,
+   "enumerator_normalized": 0.07950046250000001,
+   "worlds_in_loss_sum": 256,
+   "states": 1122616,
+   "seconds": 0.426,
+   "packet_views": {
+    "plus_given_plus": 0.4818,
+    "plus_given_minus": 0.17379999999999995,
+    "likelihood_ratio": 2.7721518987341778,
+    "uninformative_or_invalid": 0.34440000000000004
+   },
+   "hazards": [
+    0.5249999999999999,
+    0.23684210526315788,
+    0.31034482758620685
+   ]
+  },
+  {
+   "view": "legal",
+   "reveal_tick": 3,
+   "command": "sched=68:0,136:1,76:0,68:0,136:1,76:0,68:0,136:1 R=3 view=legal bits=all cancel=0",
+   "enumerator_raw": 10.139925014122687,
+   "solver_raw": 10.139925014122687,
+   "difference": 0.0,
+   "enumerator_normalized": 0.12674906267653357,
+   "worlds_in_loss_sum": 256,
+   "states": 10510937,
+   "seconds": 6.58,
+   "packet_views": {
+    "plus_given_plus": 0.4818,
+    "plus_given_minus": 0.17379999999999995,
+    "likelihood_ratio": 2.7721518987341778,
+    "uninformative_or_invalid": 0.34440000000000004
+   },
+   "hazards": [
+    0.5249999999999999,
+    0.23684210526315788,
+    0.31034482758620685
+   ]
+  },
+  {
+   "view": "legal",
+   "reveal_tick": 4,
+   "command": "sched=68:0,136:1,76:0,68:0,136:1,76:0,68:0,136:1 R=4 view=legal bits=relevant cancel=1",
+   "enumerator_raw": 13.379122668114652,
+   "solver_raw": 13.37912266811465,
+   "difference": 1.7763568394002505e-15,
+   "enumerator_normalized": 0.16723903335143314,
+   "worlds_in_loss_sum": 16,
+   "states": 650521,
+   "seconds": 0.191,
+   "packet_views": {
+    "plus_given_plus": 0.4818,
+    "plus_given_minus": 0.17379999999999995,
+    "likelihood_ratio": 2.7721518987341778,
+    "uninformative_or_invalid": 0.34440000000000004
+   },
+   "hazards": [
+    0.5249999999999999,
+    0.23684210526315788,
+    0.31034482758620685
+   ]
+  },
+  {
+   "view": "legal",
+   "reveal_tick": 5,
+   "command": "sched=68:0,136:1,76:0,68:0,136:1,76:0,68:0,136:1 R=5 view=legal bits=relevant cancel=1",
+   "enumerator_raw": 14.569665033030656,
+   "solver_raw": 14.569665033030653,
+   "difference": 3.552713678800501e-15,
+   "enumerator_normalized": 0.1821208129128832,
+   "worlds_in_loss_sum": 16,
+   "states": 1803941,
+   "seconds": 0.763,
+   "packet_views": {
+    "plus_given_plus": 0.4818,
+    "plus_given_minus": 0.17379999999999995,
+    "likelihood_ratio": 2.7721518987341778,
+    "uninformative_or_invalid": 0.34440000000000004
+   },
+   "hazards": [
+    0.5249999999999999,
+    0.23684210526315788,
+    0.31034482758620685
+   ]
+  },
+  {
+   "view": "legal",
+   "reveal_tick": 6,
+   "command": "sched=68:0,136:1,76:0,68:0,136:1,76:0,68:0,136:1 R=6 view=legal bits=relevant cancel=1",
+   "enumerator_raw": 16.419953295663426,
+   "solver_raw": 16.419953295663422,
+   "difference": 3.552713678800501e-15,
+   "enumerator_normalized": 0.20524941619579282,
+   "worlds_in_loss_sum": 16,
+   "states": 4302993,
+   "seconds": 2.405,
+   "packet_views": {
+    "plus_given_plus": 0.4818,
+    "plus_given_minus": 0.17379999999999995,
+    "likelihood_ratio": 2.7721518987341778,
+    "uninformative_or_invalid": 0.34440000000000004
+   },
+   "hazards": [
+    0.5249999999999999,
+    0.23684210526315788,
+    0.31034482758620685
+   ]
+  },
+  {
+   "view": "legal",
+   "reveal_tick": 7,
+   "command": "sched=68:0,136:1,76:0,68:0,136:1,76:0,68:0,136:1 R=7 view=legal bits=relevant cancel=1",
+   "enumerator_raw": 18.700478941966807,
+   "solver_raw": 18.700478941966793,
+   "difference": 1.4210854715202004e-14,
+   "enumerator_normalized": 0.2337559867745851,
+   "worlds_in_loss_sum": 16,
+   "states": 9166605,
+   "seconds": 6.484,
+   "packet_views": {
+    "plus_given_plus": 0.4818,
+    "plus_given_minus": 0.17379999999999995,
+    "likelihood_ratio": 2.7721518987341778,
+    "uninformative_or_invalid": 0.34440000000000004
+   },
+   "hazards": [
+    0.5249999999999999,
+    0.23684210526315788,
+    0.31034482758620685
+   ]
+  },
+  {
+   "view": "legal",
+   "reveal_tick": 8,
+   "command": "sched=68:0,136:1,76:0,68:0,136:1,76:0,68:0,136:1 R=8 view=legal bits=relevant cancel=1",
+   "enumerator_raw": 19.749997574791266,
+   "solver_raw": 19.74999757479126,
+   "difference": 7.105427357601002e-15,
+   "enumerator_normalized": 0.2468749696848908,
+   "worlds_in_loss_sum": 16,
+   "states": 17862985,
+   "seconds": 15.149,
+   "packet_views": {
+    "plus_given_plus": 0.4818,
+    "plus_given_minus": 0.17379999999999995,
+    "likelihood_ratio": 2.7721518987341778,
+    "uninformative_or_invalid": 0.34440000000000004
+   },
+   "hazards": [
+    0.5249999999999999,
+    0.23684210526315788,
+    0.31034482758620685
+   ]
+  },
+  {
+   "view": "raw",
+   "reveal_tick": 1,
+   "command": "sched=68:0,136:1,76:0,68:0,136:1,76:0,68:0,136:1 R=1 view=raw bits=all cancel=0",
+   "enumerator_raw": 4.7545875,
+   "solver_raw": 4.7545874999999995,
+   "difference": 8.881784197001252e-16,
+   "enumerator_normalized": 0.059432343750000005,
+   "worlds_in_loss_sum": 256,
+   "states": 3214,
+   "seconds": 0.002,
+   "packet_views": {
+    "plus_given_plus": 0.5475000000000001,
+    "plus_given_minus": 0.19749999999999998,
+    "likelihood_ratio": 2.7721518987341778,
+    "uninformative_or_invalid": 0.2549999999999999
+   },
+   "hazards": [
+    0.5249999999999999,
+    0.23684210526315788,
+    0.31034482758620685
+   ]
+  },
+  {
+   "view": "raw",
+   "reveal_tick": 2,
+   "command": "sched=68:0,136:1,76:0,68:0,136:1,76:0,68:0,136:1 R=2 view=raw bits=all cancel=0",
+   "enumerator_raw": 6.354587500000001,
+   "solver_raw": 6.354587499999999,
+   "difference": 1.7763568394002505e-15,
+   "enumerator_normalized": 0.07943234375000001,
+   "worlds_in_loss_sum": 256,
+   "states": 1122616,
+   "seconds": 0.422,
+   "packet_views": {
+    "plus_given_plus": 0.5475000000000001,
+    "plus_given_minus": 0.19749999999999998,
+    "likelihood_ratio": 2.7721518987341778,
+    "uninformative_or_invalid": 0.2549999999999999
+   },
+   "hazards": [
+    0.5249999999999999,
+    0.23684210526315788,
+    0.31034482758620685
+   ]
+  },
+  {
+   "view": "raw",
+   "reveal_tick": 3,
+   "command": "sched=68:0,136:1,76:0,68:0,136:1,76:0,68:0,136:1 R=3 view=raw bits=all cancel=0",
+   "enumerator_raw": 10.102661084414105,
+   "solver_raw": 10.1026610844141,
+   "difference": 5.329070518200751e-15,
+   "enumerator_normalized": 0.12628326355517633,
+   "worlds_in_loss_sum": 256,
+   "states": 10510937,
+   "seconds": 6.588,
+   "packet_views": {
+    "plus_given_plus": 0.5475000000000001,
+    "plus_given_minus": 0.19749999999999998,
+    "likelihood_ratio": 2.7721518987341778,
+    "uninformative_or_invalid": 0.2549999999999999
+   },
+   "hazards": [
+    0.5249999999999999,
+    0.23684210526315788,
+    0.31034482758620685
+   ]
+  },
+  {
+   "view": "raw",
+   "reveal_tick": 4,
+   "command": "sched=68:0,136:1,76:0,68:0,136:1,76:0,68:0,136:1 R=4 view=raw bits=relevant cancel=1",
+   "enumerator_raw": 13.33612498402234,
+   "solver_raw": 13.336124984022335,
+   "difference": 5.329070518200751e-15,
+   "enumerator_normalized": 0.16670156230027927,
+   "worlds_in_loss_sum": 16,
+   "states": 650521,
+   "seconds": 0.192,
+   "packet_views": {
+    "plus_given_plus": 0.5475000000000001,
+    "plus_given_minus": 0.19749999999999998,
+    "likelihood_ratio": 2.7721518987341778,
+    "uninformative_or_invalid": 0.2549999999999999
+   },
+   "hazards": [
+    0.5249999999999999,
+    0.23684210526315788,
+    0.31034482758620685
+   ]
+  },
+  {
+   "view": "raw",
+   "reveal_tick": 5,
+   "command": "sched=68:0,136:1,76:0,68:0,136:1,76:0,68:0,136:1 R=5 view=raw bits=relevant cancel=1",
+   "enumerator_raw": 14.520910168544855,
+   "solver_raw": 14.520910168544855,
+   "difference": 0.0,
+   "enumerator_normalized": 0.1815113771068107,
+   "worlds_in_loss_sum": 16,
+   "states": 1803941,
+   "seconds": 0.74,
+   "packet_views": {
+    "plus_given_plus": 0.5475000000000001,
+    "plus_given_minus": 0.19749999999999998,
+    "likelihood_ratio": 2.7721518987341778,
+    "uninformative_or_invalid": 0.2549999999999999
+   },
+   "hazards": [
+    0.5249999999999999,
+    0.23684210526315788,
+    0.31034482758620685
+   ]
+  },
+  {
+   "view": "raw",
+   "reveal_tick": 6,
+   "command": "sched=68:0,136:1,76:0,68:0,136:1,76:0,68:0,136:1 R=6 view=raw bits=relevant cancel=1",
+   "enumerator_raw": 16.363734881793484,
+   "solver_raw": 16.363734881793476,
+   "difference": 7.105427357601002e-15,
+   "enumerator_normalized": 0.20454668602241854,
+   "worlds_in_loss_sum": 16,
+   "states": 4302993,
+   "seconds": 2.397,
+   "packet_views": {
+    "plus_given_plus": 0.5475000000000001,
+    "plus_given_minus": 0.19749999999999998,
+    "likelihood_ratio": 2.7721518987341778,
+    "uninformative_or_invalid": 0.2549999999999999
+   },
+   "hazards": [
+    0.5249999999999999,
+    0.23684210526315788,
+    0.31034482758620685
+   ]
+  },
+  {
+   "view": "raw",
+   "reveal_tick": 7,
+   "command": "sched=68:0,136:1,76:0,68:0,136:1,76:0,68:0,136:1 R=7 view=raw bits=relevant cancel=1",
+   "enumerator_raw": 18.622019769293747,
+   "solver_raw": 18.62201976929374,
+   "difference": 7.105427357601002e-15,
+   "enumerator_normalized": 0.23277524711617184,
+   "worlds_in_loss_sum": 16,
+   "states": 9166605,
+   "seconds": 6.485,
+   "packet_views": {
+    "plus_given_plus": 0.5475000000000001,
+    "plus_given_minus": 0.19749999999999998,
+    "likelihood_ratio": 2.7721518987341778,
+    "uninformative_or_invalid": 0.2549999999999999
+   },
+   "hazards": [
+    0.5249999999999999,
+    0.23684210526315788,
+    0.31034482758620685
+   ]
+  },
+  {
+   "view": "raw",
+   "reveal_tick": 8,
+   "command": "sched=68:0,136:1,76:0,68:0,136:1,76:0,68:0,136:1 R=8 view=raw bits=relevant cancel=1",
+   "enumerator_raw": 19.66190742802121,
+   "solver_raw": 19.661907428021195,
+   "difference": 1.4210854715202004e-14,
+   "enumerator_normalized": 0.2457738428502651,
+   "worlds_in_loss_sum": 16,
+   "states": 17862985,
+   "seconds": 15.085,
+   "packet_views": {
+    "plus_given_plus": 0.5475000000000001,
+    "plus_given_minus": 0.19749999999999998,
+    "likelihood_ratio": 2.7721518987341778,
+    "uninformative_or_invalid": 0.2549999999999999
+   },
+   "hazards": [
+    0.5249999999999999,
+    0.23684210526315788,
+    0.31034482758620685
+   ]
+  }
+ ]
+}

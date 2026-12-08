@@ -1,0 +1,12 @@
+{
+ "mode":"list",
+ "post_hoc_tie_break_control":false,
+ "planning_limit_at_multiplier_1":295000,
+ "environments":[
+  {"row":0,"scan":"falsifier_n2_F1","T":8,"price":3,"rel":0.99,"erase":0.15,"passive":0,"schedule":"3:1,9:1,5:1,11:1,3:1,13:1,9:1,5:1","optimum":-1,"best_simple_rule":0,"simple_rule_headroom":0,"depth_first_tick_x1":2,"depth_first_tick_x2":3,"cost_x1":0.21875,"cost_x2":0.150624838789,"se_x1":0,"se_x2":0,"H_x1":1.21875,"H_x2":1.15062483879,"largest_work_x1":263274,"largest_work_x2":304038,"cost_unlimited":0.150624838789,"cost_never":0.21875,"checks_pass":false},
+  {"row":1,"scan":"falsifier_n2_F2","T":11,"price":6,"rel":0.99,"erase":0,"passive":0,"schedule":"12:1,6:1,5:1,5:1,12:1,5:1,6:1,6:1,12:1,14:1,13:1","optimum":-1,"best_simple_rule":0,"simple_rule_headroom":0,"depth_first_tick_x1":2,"depth_first_tick_x2":3,"cost_x1":0.227272727273,"cost_x2":0.145854590909,"se_x1":0,"se_x2":0,"H_x1":1.22727272727,"H_x2":1.14585459091,"largest_work_x1":267402,"largest_work_x2":304038,"cost_unlimited":0.145854590909,"cost_never":0.227272727273,"checks_pass":false},
+  {"row":2,"scan":"falsifier_n2_F3","T":9,"price":4.5,"rel":0.99,"erase":0,"passive":0,"schedule":"3:1,5:1,9:1,3:1,5:1,9:1,7:1,11:1,13:1","optimum":-1,"best_simple_rule":0,"simple_rule_headroom":0,"depth_first_tick_x1":2,"depth_first_tick_x2":3,"cost_x1":0.208333333333,"cost_x2":0.134108416667,"se_x1":0,"se_x2":0,"H_x1":1.20833333333,"H_x2":1.13410841667,"largest_work_x1":275400,"largest_work_x2":344802,"cost_unlimited":0.134108416667,"cost_never":0.208333333333,"checks_pass":false},
+  {"row":3,"scan":"falsifier_n2_F4","T":8,"price":3,"rel":0.99,"erase":0.05,"passive":0,"schedule":"7:1,13:1,9:1,11:1,3:1,13:1,9:1,5:1","optimum":-1,"best_simple_rule":0,"simple_rule_headroom":0,"depth_first_tick_x1":2,"depth_first_tick_x2":3,"cost_x1":0.1875,"cost_x2":0.127897395659,"se_x1":0,"se_x2":0,"H_x1":1.1875,"H_x2":1.12789739566,"largest_work_x1":263274,"largest_work_x2":344802,"cost_unlimited":0.127267360339,"cost_never":0.1875,"checks_pass":false}
+ ],
+ "summary":{"environments":4,"with_passive_stream":0,"check_failures":4,"H_x1_above_0.05":4,"H_x1_above_0.02":4,"H_x2_above_0.05":4,"largest_H_x1":1.22727272727,"largest_H_x1_row":1,"largest_H_x2":1.15062483879,"largest_H_x2_row":0}
+}

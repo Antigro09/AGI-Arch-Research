@@ -1,0 +1,17 @@
+name = "agiBlueprint"
+version = "0.1.0"
+buildDir = ".lake/f4hidden"
+defaultTargets = ["F4HiddenRuleProof"]
+
+# Hidden-rule grounding target (ROADMAP.md, section "F4 hidden-rule grounding").
+# Core Lean only. No module of any earlier target is a root of this library.
+# Definitions: F4HRModel, F4HRPolicy, F4HRSpec, F4HRInstance.
+# Frozen statements: F4HRStatements. One proof module per leaf. Root: F4HiddenRule.
+[[lean_lib]]
+name = "F4HiddenRuleProof"
+srcDir = "src"
+roots = ["F4HRModel", "F4HRPolicy", "F4HRSpec", "F4HRInstance", "F4HRStatements",
+         "F4HRDistinct", "F4HRSelect", "F4HRRunner", "F4HRDedup", "F4HREpoch",
+         "F4HRSound", "F4HRChecks", "F4HRWaits", "F4HRIndist", "F4HRPair",
+         "F4HRTwoRule", "F4HRLocal", "F4HRReuse", "F4HRRevise", "F4HRForced",
+         "F4HRCharge", "F4HRClass", "F4HRInstanceProof", "F4HiddenRule"]

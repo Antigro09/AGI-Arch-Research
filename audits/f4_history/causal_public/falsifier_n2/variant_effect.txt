@@ -1,0 +1,44 @@
+S0     n   1501  optimum agrees 1501  work/window/targets agree 1501
+   variant 0: rows agreeing with stored cost (P3a x1/+25/+50, P3b x1/+25/+50) 1501 1501 1501 1501 1501 1501; H_min>0.05 0, largest 0.0273, mean H P3a 0.0045 P3b 0.0045; P3b cost higher than stored in 0 rows, lower in 0
+   variant 1: rows agreeing with stored cost (P3a x1/+25/+50, P3b x1/+25/+50) 910 910 910 910 910 910; H_min>0.05 0, largest 0.0274, mean H P3a 0.0057 P3b 0.0057; P3b cost higher than stored in 591 rows, lower in 0
+   variant 2: rows agreeing with stored cost (P3a x1/+25/+50, P3b x1/+25/+50) 950 950 950 950 950 950; H_min>0.05 0, largest 0.0274, mean H P3a 0.0055 P3b 0.0055; P3b cost higher than stored in 547 rows, lower in 4
+S1_x2  n      4  optimum agrees 4  work/window/targets agree 4
+   variant 0: rows agreeing with stored cost (P3a x1/+25/+50, P3b x1/+25/+50) 4 4 4 4 4 4; H_min>0.05 0, largest 0.0000, mean H P3a 0.0000 P3b 0.0000; P3b cost higher than stored in 0 rows, lower in 0
+   variant 1: rows agreeing with stored cost (P3a x1/+25/+50, P3b x1/+25/+50) 4 4 4 4 4 4; H_min>0.05 0, largest 0.0000, mean H P3a 0.0000 P3b 0.0000; P3b cost higher than stored in 0 rows, lower in 0
+   variant 2: rows agreeing with stored cost (P3a x1/+25/+50, P3b x1/+25/+50) 4 4 4 4 4 4; H_min>0.05 0, largest 0.0000, mean H P3a 0.0000 P3b 0.0000; P3b cost higher than stored in 0 rows, lower in 0
+S1_x4  n      3  optimum agrees 3  work/window/targets agree 3
+   variant 0: rows agreeing with stored cost (P3a x1/+25/+50, P3b x1/+25/+50) 3 3 3 3 3 3; H_min>0.05 0, largest 0.0005, mean H P3a 0.0002 P3b 0.0002; P3b cost higher than stored in 0 rows, lower in 0
+   variant 1: rows agreeing with stored cost (P3a x1/+25/+50, P3b x1/+25/+50) 3 3 3 3 3 3; H_min>0.05 0, largest 0.0005, mean H P3a 0.0002 P3b 0.0002; P3b cost higher than stored in 0 rows, lower in 0
+   variant 2: rows agreeing with stored cost (P3a x1/+25/+50, P3b x1/+25/+50) 3 3 3 3 3 3; H_min>0.05 0, largest 0.0005, mean H P3a 0.0002 P3b 0.0002; P3b cost higher than stored in 0 rows, lower in 0
+A8     n  12960  optimum agrees 12960  work/window/targets agree 12960
+   variant 0: rows agreeing with stored cost (P3a x1/+25/+50, P3b x1/+25/+50) 12960 12960 12960 12960 12960 12960; H_min>0.05 0, largest 0.0494, mean H P3a 0.0034 P3b 0.0034; P3b cost higher than stored in 0 rows, lower in 0
+   variant 1: rows agreeing with stored cost (P3a x1/+25/+50, P3b x1/+25/+50) 9980 10250 10591 9980 10094 10329; H_min>0.05 0, largest 0.0494, mean H P3a 0.0035 P3b 0.0035; P3b cost higher than stored in 2980 rows, lower in 0
+   variant 2: rows agreeing with stored cost (P3a x1/+25/+50, P3b x1/+25/+50) 9984 10253 10594 9984 10097 10333; H_min>0.05 0, largest 0.0494, mean H P3a 0.0035 P3b 0.0035; P3b cost higher than stored in 2976 rows, lower in 0
+B9     n  30528  optimum agrees 30528  work/window/targets agree 30528
+   variant 0: rows agreeing with stored cost (P3a x1/+25/+50, P3b x1/+25/+50) 30528 30528 30528 30528 30528 30528; H_min>0.05 0, largest 0.0488, mean H P3a 0.0081 P3b 0.0074; P3b cost higher than stored in 0 rows, lower in 0
+   variant 1: rows agreeing with stored cost (P3a x1/+25/+50, P3b x1/+25/+50) 30528 30528 30528 30528 30528 30528; H_min>0.05 0, largest 0.0488, mean H P3a 0.0081 P3b 0.0074; P3b cost higher than stored in 0 rows, lower in 0
+   variant 2: rows agreeing with stored cost (P3a x1/+25/+50, P3b x1/+25/+50) 30528 30528 30528 30528 30528 30528; H_min>0.05 0, largest 0.0488, mean H P3a 0.0081 P3b 0.0074; P3b cost higher than stored in 0 rows, lower in 0
+B10    n   8560  optimum agrees 8560  work/window/targets agree 8560
+   variant 0: rows agreeing with stored cost (P3a x1/+25/+50, P3b x1/+25/+50) 8560 8560 8560 8560 8560 8560; H_min>0.05 0, largest 0.0358, mean H P3a 0.0050 P3b 0.0038; P3b cost higher than stored in 0 rows, lower in 0
+   variant 1: rows agreeing with stored cost (P3a x1/+25/+50, P3b x1/+25/+50) 8327 8425 8494 8270 8379 8472; H_min>0.05 0, largest 0.0358, mean H P3a 0.0050 P3b 0.0038; P3b cost higher than stored in 290 rows, lower in 0
+   variant 2: rows agreeing with stored cost (P3a x1/+25/+50, P3b x1/+25/+50) 8327 8425 8494 8270 8379 8472; H_min>0.05 0, largest 0.0358, mean H P3a 0.0050 P3b 0.0038; P3b cost higher than stored in 290 rows, lower in 0
+R      n   8000  optimum agrees 8000  work/window/targets agree 8000
+   variant 0: rows agreeing with stored cost (P3a x1/+25/+50, P3b x1/+25/+50) 8000 8000 8000 8000 8000 8000; H_min>0.05 1, largest 0.0542, mean H P3a 0.0041 P3b 0.0041; P3b cost higher than stored in 0 rows, lower in 0
+   variant 1: rows agreeing with stored cost (P3a x1/+25/+50, P3b x1/+25/+50) 3172 3185 3233 3171 3167 3193; H_min>0.05 1, largest 0.0542, mean H P3a 0.0054 P3b 0.0054; P3b cost higher than stored in 4649 rows, lower in 180
+   variant 2: rows agreeing with stored cost (P3a x1/+25/+50, P3b x1/+25/+50) 3103 3110 3154 3105 3102 3117; H_min>0.05 1, largest 0.0542, mean H P3a 0.0052 P3b 0.0052; P3b cost higher than stored in 4536 rows, lower in 359
+C9     n  40704  optimum agrees 40704  work/window/targets agree 40704
+   variant 0: rows agreeing with stored cost (P3a x1/+25/+50, P3b x1/+25/+50) 40704 40704 40704 40704 40704 40704; H_min>0.05 0, largest 0.0438, mean H P3a 0.0077 P3b 0.0067; P3b cost higher than stored in 0 rows, lower in 0
+   variant 1: rows agreeing with stored cost (P3a x1/+25/+50, P3b x1/+25/+50) 40704 40704 40704 40704 40704 40704; H_min>0.05 0, largest 0.0438, mean H P3a 0.0077 P3b 0.0067; P3b cost higher than stored in 0 rows, lower in 0
+   variant 2: rows agreeing with stored cost (P3a x1/+25/+50, P3b x1/+25/+50) 40704 40704 40704 40704 40704 40704; H_min>0.05 0, largest 0.0438, mean H P3a 0.0077 P3b 0.0067; P3b cost higher than stored in 0 rows, lower in 0
+C10    n  15400  optimum agrees 15400  work/window/targets agree 15400
+   variant 0: rows agreeing with stored cost (P3a x1/+25/+50, P3b x1/+25/+50) 15400 15400 15400 15400 15400 15400; H_min>0.05 0, largest 0.0390, mean H P3a 0.0065 P3b 0.0053; P3b cost higher than stored in 0 rows, lower in 0
+   variant 1: rows agreeing with stored cost (P3a x1/+25/+50, P3b x1/+25/+50) 13578 14445 14784 13328 13803 14375; H_min>0.05 0, largest 0.0390, mean H P3a 0.0067 P3b 0.0056; P3b cost higher than stored in 2028 rows, lower in 44
+   variant 2: rows agreeing with stored cost (P3a x1/+25/+50, P3b x1/+25/+50) 13591 14452 14786 13345 13828 14384; H_min>0.05 0, largest 0.0390, mean H P3a 0.0067 P3b 0.0056; P3b cost higher than stored in 2022 rows, lower in 33
+R2     n  40000  optimum agrees 40000  work/window/targets agree 40000
+   variant 0: rows agreeing with stored cost (P3a x1/+25/+50, P3b x1/+25/+50) 40000 40000 40000 40000 40000 40000; H_min>0.05 27, largest 0.0552, mean H P3a 0.0073 P3b 0.0050; P3b cost higher than stored in 0 rows, lower in 0
+   variant 1: rows agreeing with stored cost (P3a x1/+25/+50, P3b x1/+25/+50) 31909 32302 32435 31459 32035 32256; H_min>0.05 27, largest 0.0552, mean H P3a 0.0076 P3b 0.0053; P3b cost higher than stored in 8358 rows, lower in 183
+   variant 2: rows agreeing with stored cost (P3a x1/+25/+50, P3b x1/+25/+50) 31938 32314 32442 31502 32060 32278; H_min>0.05 27, largest 0.0552, mean H P3a 0.0076 P3b 0.0053; P3b cost higher than stored in 8262 rows, lower in 236
+rows 157660
+variant 0: H_min > 0.05 in all sets: x1 28, +25% 2043, +50% 12196; largest H_min at x1 0.0552
+variant 1: H_min > 0.05 in all sets: x1 28, +25% 2043, +50% 12196; largest H_min at x1 0.0552
+variant 2: H_min > 0.05 in all sets: x1 28, +25% 2043, +50% 12196; largest H_min at x1 0.0552

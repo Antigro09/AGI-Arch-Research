@@ -1,0 +1,162 @@
+persistent 0 blocks 4 L 0.411154 B 0.445198 gap 0.034043
+persistent 1 blocks 4 L 0.417589 B 0.420989 gap 0.003400
+persistent 2 blocks 3 L 0.240251 B 0.270240 gap 0.029989
+persistent 3 blocks 3 L 0.152323 B 0.158621 gap 0.006298
+persistent 4 blocks 2 L 0.246875 B 0.280751 gap 0.033876
+persistent 5 blocks 4 L 0.322258 B 0.349201 gap 0.026944
+persistent 6 blocks 3 L 0.262752 B 0.265175 gap 0.002423
+persistent 7 blocks 4 L 0.281732 B 0.282214 gap 0.000482
+persistent 8 blocks 4 L 0.394858 B 0.406367 gap 0.011509
+persistent 9 blocks 4 L 0.478108 B 0.484079 gap 0.005971
+persistent 10 blocks 4 L 0.319352 B 0.332040 gap 0.012688
+persistent 11 blocks 3 L 0.157450 B 0.158458 gap 0.001008
+persistent 12 blocks 4 L 0.255359 B 0.276689 gap 0.021330
+persistent 13 blocks 4 L 0.223139 B 0.236695 gap 0.013556
+persistent 14 blocks 3 L 0.397463 B 0.429069 gap 0.031605
+persistent 15 blocks 4 L 0.308628 B 0.327914 gap 0.019285
+persistent 16 blocks 3 L 0.184021 B 0.208940 gap 0.024919
+persistent 17 blocks 4 L 0.300481 B 0.335697 gap 0.035217
+persistent 18 blocks 4 L 0.278104 B 0.296768 gap 0.018664
+persistent 19 blocks 3 L 0.368524 B 0.374085 gap 0.005561
+persistent 20 blocks 3 L 0.247651 B 0.272823 gap 0.025171
+persistent 21 blocks 4 L 0.345270 B 0.357568 gap 0.012297
+persistent 22 blocks 3 L 0.172041 B 0.214865 gap 0.042824
+persistent 23 blocks 3 L 0.149472 B 0.159490 gap 0.010018
+persistent 24 blocks 4 L 0.253014 B 0.256115 gap 0.003101
+persistent 25 blocks 4 L 0.268101 B 0.294577 gap 0.026477
+persistent 26 blocks 4 L 0.326868 B 0.339840 gap 0.012972
+persistent 27 blocks 3 L 0.300190 B 0.330648 gap 0.030457
+persistent 28 blocks 4 L 0.158138 B 0.159016 gap 0.000878
+persistent 29 blocks 4 L 0.309488 B 0.327125 gap 0.017637
+persistent 30 blocks 4 L 0.388525 B 0.415236 gap 0.026711
+persistent 31 blocks 4 L 0.264984 B 0.264533 gap -0.000451
+persistent 32 blocks 4 L 0.248271 B 0.250204 gap 0.001932
+persistent 33 blocks 4 L 0.279478 B 0.281215 gap 0.001737
+persistent 34 blocks 3 L 0.231906 B 0.234624 gap 0.002718
+persistent 35 blocks 4 L 0.206673 B 0.239791 gap 0.033119
+persistent 36 blocks 4 L 0.178729 B 0.194726 gap 0.015997
+persistent 37 blocks 4 L 0.261014 B 0.270490 gap 0.009476
+persistent 38 blocks 3 L 0.293203 B 0.303374 gap 0.010170
+persistent 39 blocks 4 L 0.362554 B 0.401256 gap 0.038703
+persistent 40 blocks 4 L 0.284248 B 0.288273 gap 0.004024
+persistent 41 blocks 3 L 0.268848 B 0.278416 gap 0.009568
+persistent 42 blocks 3 L 0.208962 B 0.274256 gap 0.065295
+persistent 43 blocks 4 L 0.279467 B 0.281369 gap 0.001902
+persistent 44 blocks 4 L 0.228586 B 0.233643 gap 0.005057
+persistent 45 blocks 3 L 0.207469 B 0.218589 gap 0.011120
+persistent 46 blocks 4 L 0.261755 B 0.276540 gap 0.014785
+persistent 47 blocks 3 L 0.154136 B 0.160508 gap 0.006371
+persistent 48 blocks 3 L 0.188477 B 0.207254 gap 0.018777
+persistent 49 blocks 4 L 0.226013 B 0.230687 gap 0.004674
+persistent 50 blocks 4 L 0.186426 B 0.214644 gap 0.028218
+persistent 51 blocks 4 L 0.241701 B 0.270998 gap 0.029297
+persistent 52 blocks 3 L 0.288761 B 0.306959 gap 0.018198
+persistent 53 blocks 4 L 0.318432 B 0.331475 gap 0.013043
+persistent 54 blocks 4 L 0.297103 B 0.348400 gap 0.051297
+persistent 55 blocks 3 L 0.275800 B 0.277914 gap 0.002113
+persistent 56 blocks 4 L 0.227757 B 0.233705 gap 0.005948
+persistent 57 blocks 3 L 0.226036 B 0.269821 gap 0.043785
+persistent 58 blocks 3 L 0.229225 B 0.239547 gap 0.010322
+persistent 59 blocks 3 L 0.156581 B 0.193079 gap 0.036497
+persistent 60 blocks 4 L 0.432554 B 0.450205 gap 0.017651
+persistent 61 blocks 4 L 0.402174 B 0.420234 gap 0.018060
+persistent 62 blocks 4 L 0.240625 B 0.272033 gap 0.031408
+persistent 63 blocks 4 L 0.256825 B 0.272646 gap 0.015821
+transfer 0 blocks 4 L 0.281154 B 0.286313 gap 0.005159
+transfer 1 blocks 4 L 0.317047 B 0.319941 gap 0.002894
+transfer 2 blocks 4 L 0.313516 B 0.319004 gap 0.005488
+transfer 3 blocks 4 L 0.328892 B 0.340749 gap 0.011856
+transfer 4 blocks 4 L 0.312515 B 0.316138 gap 0.003622
+transfer 5 blocks 4 L 0.292817 B 0.313506 gap 0.020689
+transfer 6 blocks 4 L 0.320734 B 0.327855 gap 0.007121
+transfer 7 blocks 4 L 0.313924 B 0.317969 gap 0.004045
+transfer 8 blocks 4 L 0.312861 B 0.317454 gap 0.004593
+transfer 9 blocks 4 L 0.266972 B 0.269114 gap 0.002141
+transfer 10 blocks 4 L 0.297560 B 0.314509 gap 0.016949
+transfer 11 blocks 4 L 0.336085 B 0.336882 gap 0.000797
+transfer 12 blocks 4 L 0.319024 B 0.334201 gap 0.015177
+transfer 13 blocks 4 L 0.320077 B 0.320674 gap 0.000597
+transfer 14 blocks 4 L 0.329396 B 0.338819 gap 0.009423
+transfer 15 blocks 4 L 0.299476 B 0.323769 gap 0.024293
+transfer 16 blocks 4 L 0.312014 B 0.316358 gap 0.004343
+transfer 17 blocks 4 L 0.319591 B 0.319272 gap -0.000319
+transfer 18 blocks 4 L 0.301167 B 0.324128 gap 0.022960
+transfer 19 blocks 4 L 0.309153 B 0.318167 gap 0.009015
+transfer 20 blocks 4 L 0.330627 B 0.340244 gap 0.009617
+transfer 21 blocks 4 L 0.332682 B 0.337499 gap 0.004817
+transfer 22 blocks 4 L 0.268142 B 0.269149 gap 0.001007
+transfer 23 blocks 4 L 0.329193 B 0.340611 gap 0.011418
+transfer 24 blocks 4 L 0.289088 B 0.295605 gap 0.006517
+transfer 25 blocks 4 L 0.322099 B 0.325470 gap 0.003371
+transfer 26 blocks 4 L 0.269329 B 0.274215 gap 0.004886
+transfer 27 blocks 4 L 0.311229 B 0.314252 gap 0.003024
+transfer 28 blocks 4 L 0.271733 B 0.285141 gap 0.013409
+transfer 29 blocks 4 L 0.297078 B 0.305201 gap 0.008123
+transfer 30 blocks 4 L 0.324352 B 0.331935 gap 0.007583
+transfer 31 blocks 4 L 0.297605 B 0.299866 gap 0.002262
+transfer 32 blocks 4 L 0.316048 B 0.321681 gap 0.005633
+transfer 33 blocks 4 L 0.288560 B 0.297225 gap 0.008665
+transfer 34 blocks 4 L 0.316584 B 0.320880 gap 0.004296
+transfer 35 blocks 4 L 0.269072 B 0.273639 gap 0.004567
+transfer 36 blocks 4 L 0.309787 B 0.321016 gap 0.011229
+transfer 37 blocks 4 L 0.297065 B 0.313958 gap 0.016893
+transfer 38 blocks 4 L 0.339484 B 0.353530 gap 0.014046
+transfer 39 blocks 4 L 0.306821 B 0.314151 gap 0.007330
+transfer 40 blocks 4 L 0.252942 B 0.258559 gap 0.005616
+transfer 41 blocks 4 L 0.269297 B 0.284371 gap 0.015074
+transfer 42 blocks 4 L 0.323584 B 0.325840 gap 0.002256
+transfer 43 blocks 4 L 0.284745 B 0.286562 gap 0.001818
+transfer 44 blocks 4 L 0.297408 B 0.308348 gap 0.010940
+transfer 45 blocks 4 L 0.291230 B 0.309122 gap 0.017892
+transfer 46 blocks 4 L 0.306138 B 0.330854 gap 0.024716
+transfer 47 blocks 4 L 0.343888 B 0.344900 gap 0.001012
+transfer 48 blocks 4 L 0.301345 B 0.309070 gap 0.007725
+transfer 49 blocks 4 L 0.305524 B 0.306665 gap 0.001141
+transfer 50 blocks 4 L 0.298196 B 0.304235 gap 0.006039
+transfer 51 blocks 4 L 0.312565 B 0.316746 gap 0.004181
+transfer 52 blocks 4 L 0.321994 B 0.325465 gap 0.003471
+transfer 53 blocks 4 L 0.280021 B 0.286221 gap 0.006201
+transfer 54 blocks 4 L 0.319279 B 0.320364 gap 0.001085
+transfer 55 blocks 4 L 0.287677 B 0.292609 gap 0.004932
+transfer 56 blocks 4 L 0.294187 B 0.314938 gap 0.020750
+transfer 57 blocks 4 L 0.353959 B 0.359526 gap 0.005567
+transfer 58 blocks 4 L 0.269760 B 0.269774 gap 0.000014
+transfer 59 blocks 4 L 0.301949 B 0.304825 gap 0.002876
+transfer 60 blocks 4 L 0.295620 B 0.310046 gap 0.014427
+transfer 61 blocks 4 L 0.304283 B 0.310469 gap 0.006186
+transfer 62 blocks 4 L 0.325710 B 0.334826 gap 0.009116
+transfer 63 blocks 4 L 0.286161 B 0.295371 gap 0.009210
+{
+ "persistent": {
+  "layouts": 64,
+  "L_family": 0.27084302010825956,
+  "B_family": 0.2884046289062501,
+  "B_se": 0.00021876797248103965,
+  "U_family": 0.2888334062532838,
+  "B_minus_L": 0.01756160879799057,
+  "U_minus_L": 0.01799038614502424,
+  "headroom_excluded_at_0.05": true,
+  "layouts_with_gap_above_0.05": 2,
+  "largest_layout_gap": 0.06529472844434217,
+  "truncated_layouts": 40,
+  "harness_integer_mismatches": 0,
+  "harness_max_float_difference": 0.0,
+  "archived_realized_1x_mean": 0.27539062500000006
+ },
+ "transfer": {
+  "layouts": 64,
+  "L_family": 0.304968970868531,
+  "B_family": 0.31280929687499986,
+  "B_se": 0.00017126320641787287,
+  "U_family": 0.31314496659145574,
+  "B_minus_L": 0.00784032600646889,
+  "U_minus_L": 0.008175995722924767,
+  "headroom_excluded_at_0.05": true,
+  "layouts_with_gap_above_0.05": 0,
+  "largest_layout_gap": 0.024715969075256417,
+  "truncated_layouts": 64,
+  "harness_integer_mismatches": 0,
+  "harness_max_float_difference": 0.0,
+  "archived_realized_1x_mean": 0.34921875
+ }
+}

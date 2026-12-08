@@ -1,0 +1,20 @@
+R_s1_4775 optimum 0.11762512605 never 0.171875 expected purchases under the optimal policy 2.5225
+tick 0 slot 1 reach 1 counts [0,0,0,0] attempts 4: buy a
+  reads 1 (prob 0.475): expected further purchases 3
+    tick 0 slot 2 reach 0.475 counts [1,0,0,0] attempts 3: buy d
+      reads 1 (prob 0.475): expected further purchases 2
+        tick 0 slot 3 reach 0.2256 counts [1,0,0,1] attempts 2: no purchase; expected purchases after this point 2
+      reads erased (prob 0.05): expected further purchases 2
+        tick 0 slot 3 reach 0.02375 counts [1,0,0,0] attempts 2: no purchase; expected purchases after this point 2
+      reads 0 (prob 0.475): expected further purchases 2
+        tick 0 slot 3 reach 0.2256 counts [1,0,0,-1] attempts 2: no purchase; expected purchases after this point 2
+  reads erased (prob 0.05): expected further purchases 1.95
+    tick 0 slot 2 reach 0.05 counts [0,0,0,0] attempts 3: buy a
+      reads 1 (prob 0.475): expected further purchases 2
+        tick 0 slot 3 reach 0.02375 counts [1,0,0,0] attempts 2: no purchase; expected purchases after this point 2
+      reads erased (prob 0.05): expected further purchases 0
+        tick 0 slot 3 reach 0.0025 counts [0,0,0,0] attempts 2: no purchase; expected purchases after this point 0
+      reads 0 (prob 0.475): expected further purchases 0
+        tick 0 slot 3 reach 0.02375 counts [-1,0,0,0] attempts 2: no purchase; expected purchases after this point 0
+  reads 0 (prob 0.475): expected further purchases 0
+    tick 0 slot 2 reach 0.475 counts [-1,0,0,0] attempts 3: no purchase; expected purchases after this point 0

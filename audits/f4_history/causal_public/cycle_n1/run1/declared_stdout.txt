@@ -1,0 +1,23 @@
+A never exact 0.375 minus optimum 0.177723947852 largest work 1216
+A x1 exact 0.204196154492 minus optimum 0.00692010234419 largest work 173748
+A x2 exact 0.197276052148 minus optimum 4.37538894005e-13 largest work 487856
+A x4 exact 0.197276052148 minus optimum 4.37538894005e-13 largest work 487856
+A unlimited exact 0.197276052148 minus optimum 4.37538894005e-13 largest work 487856
+B never exact 0.375 minus optimum 0.133995041602 largest work 1216
+B x1 exact 0.246450841992 minus optimum 0.00544588359419 largest work 173748
+B x2 exact 0.241004958398 minus optimum 4.37538894005e-13 largest work 487856
+B x4 exact 0.241004958398 minus optimum 4.37538894005e-13 largest work 487856
+B unlimited exact 0.241004958398 minus optimum 4.37538894005e-13 largest work 487856
+C never mc 0.499863073883 se 9.4675951799e-07 minus optimum 0.0747620541645 largest work 1412
+C x1 mc 0.427076849715 se 5.53934937886e-05 minus optimum 0.00197582999629 largest work 199032
+C x2 mc 0.425216026884 se 5.6201372485e-05 minus optimum 0.000115007165074 largest work 550772
+C x4 mc 0.425235168629 se 5.62231421762e-05 minus optimum 0.000134148910496 largest work 550772
+C unlimited mc 0.425222242168 se 5.62041076312e-05 minus optimum 0.000121222449297 largest work 550772
+C unlimited_wait_on_ties_reference mc 0.425062786888 se 5.6159104521e-05 minus optimum -3.82328308317e-05 largest work 550772
+D never exact 0.5 minus optimum 0.068423757109 largest work 1412
+D x1 exact 0.431576242891 minus optimum -3.74977826567e-13 largest work 199032
+D x2 exact 0.431576242891 minus optimum -3.74977826567e-13 largest work 550772
+D x4 exact 0.431576242891 minus optimum -3.74977826567e-13 largest work 550772
+D unlimited exact 0.431576242891 minus optimum -3.74977826567e-13 largest work 550772
+all_checks_pass true
+$S/n1_capped declared  8  8.83s user 0.01s system 721% cpu 1.225 total

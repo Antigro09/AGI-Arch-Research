@@ -1,0 +1,30 @@
+control n 200000 mean 0.280769 iid se 0.000606
+   batch    10: 20000 batches, variance ratio 1.0092 (z 0.92), batch-means se 0.000609
+   batch   100:  2000 batches, variance ratio 1.0197 (z 0.62), batch-means se 0.000612
+   batch  1000:   200 batches, variance ratio 1.0988 (z 0.99), batch-means se 0.000636
+   batch  5000:    40 batches, variance ratio 0.9924 (z -0.03), batch-means se 0.000604
+   lag 1 autocorrelation 0.00059 (z 0.26)
+   lag 2 autocorrelation 0.00217 (z 0.97)
+   lag 3 autocorrelation 0.00304 (z 1.36)
+   lag 4 autocorrelation 0.00132 (z 0.59)
+   lag 5 autocorrelation -0.00291 (z -1.30)
+bound policy n 200000 mean 0.246174 iid se 0.000570
+   batch    10: 20000 batches, variance ratio 1.0088 (z 0.88), batch-means se 0.000573
+   batch   100:  2000 batches, variance ratio 1.0554 (z 1.75), batch-means se 0.000586
+   batch  1000:   200 batches, variance ratio 0.9288 (z -0.71), batch-means se 0.000550
+   batch  5000:    40 batches, variance ratio 0.9217 (z -0.35), batch-means se 0.000547
+   lag 1 autocorrelation -0.00203 (z -0.91)
+   lag 2 autocorrelation 0.00237 (z 1.06)
+   lag 3 autocorrelation 0.00376 (z 1.68)
+   lag 4 autocorrelation -0.00001 (z -0.00)
+   lag 5 autocorrelation 0.00124 (z 0.55)
+control minus policy n 200000 mean 0.034594 iid se 0.000694
+   batch    10: 20000 batches, variance ratio 1.0009 (z 0.09), batch-means se 0.000694
+   batch   100:  2000 batches, variance ratio 1.0263 (z 0.83), batch-means se 0.000703
+   batch  1000:   200 batches, variance ratio 1.0561 (z 0.56), batch-means se 0.000713
+   batch  5000:    40 batches, variance ratio 0.9429 (z -0.25), batch-means se 0.000674
+   lag 1 autocorrelation -0.00117 (z -0.52)
+   lag 2 autocorrelation 0.00048 (z 0.21)
+   lag 3 autocorrelation 0.00125 (z 0.56)
+   lag 4 autocorrelation 0.00080 (z 0.36)
+   lag 5 autocorrelation 0.00171 (z 0.76)

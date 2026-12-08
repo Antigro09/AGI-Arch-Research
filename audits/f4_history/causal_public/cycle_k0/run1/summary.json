@@ -1,0 +1,78 @@
+{
+  "protocol_sha256": "b65d43d26a1a13267ef0b53af5c226d790755fe83a53043d976129e338af5c45",
+  "source_sha256": "bc441c53cc7941de8234ab957ef0c9dc3d0cf0be7dbe7bd49e665ec97dd372d6",
+  "pilot_i_source_sha256": "6478e2b93e4ad111ca317b9abcc886e837ca83606826a7823cc08af0653718f8",
+  "selfcheck_max_probability_error": 0.0,
+  "prophet_lower_bound": {
+    "n": 2000,
+    "mean": 0.049882439111404706,
+    "se": 0.0005600739701778787,
+    "lower975": 0.0487847143011777,
+    "upper975": 0.05098016392163171
+  },
+  "best_static_clean_cost": {
+    "by_packets": [
+      0.5,
+      0.3380154715691469,
+      0.13490766564740425,
+      0.06315225383277162,
+      0.05712221856274629
+    ],
+    "minimum": 0.05712221856274629
+  },
+  "control": {
+    "1x": {
+      "n": 1000,
+      "mean": 0.08227812500000001,
+      "se": 0.0021296931256888823,
+      "lower975": 0.07810400317552726,
+      "upper975": 0.08645224682447275,
+      "by_mode": {
+        "clean": 0.0592625,
+        "duplicate": 0.0592625,
+        "erasure": 0.11885625,
+        "stale": 0.09173125
+      },
+      "mean_attempts": 3.396,
+      "incomplete_fits": 1180,
+      "headroom_upper95": 0.03766753252329505,
+      "headroom_point": 0.0323956858885953
+    },
+    "2x": {
+      "n": 1000,
+      "mean": 0.08123125,
+      "se": 0.002084947910389859,
+      "lower975": 0.07714482718599383,
+      "upper975": 0.08531767281400618,
+      "by_mode": {
+        "clean": 0.059075,
+        "duplicate": 0.059075,
+        "erasure": 0.1163875,
+        "stale": 0.09038750000000001
+      },
+      "mean_attempts": 3.396,
+      "incomplete_fits": 124,
+      "headroom_upper95": 0.03653295851282848,
+      "headroom_point": 0.0313488108885953
+    },
+    "4x": {
+      "n": 1000,
+      "mean": 0.07658125,
+      "se": 0.0015399523151124908,
+      "lower975": 0.07356299892447045,
+      "upper975": 0.07959950107552956,
+      "by_mode": {
+        "clean": 0.054512500000000005,
+        "duplicate": 0.054512500000000005,
+        "erasure": 0.1113875,
+        "stale": 0.08591249999999999
+      },
+      "mean_attempts": 3.389,
+      "incomplete_fits": 0,
+      "headroom_upper95": 0.030814786774351857,
+      "headroom_point": 0.026698810888595298
+    }
+  },
+  "seconds": 249.05480337142944,
+  "decision": "RETIRE: persistent/transfer expected headroom upper limit <= 0.05 at 1x"
+}

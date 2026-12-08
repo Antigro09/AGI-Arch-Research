@@ -1,0 +1,9 @@
+{
+ "mode":"check1",
+ "environments":1501,
+ "largest_difference_optimum":8.88178e-17,
+ "largest_difference_P1_at_limit":8.88178e-17,
+ "largest_difference_P2_at_limit":8.88178e-17,
+ "tolerance":1e-13,
+ "pass":true
+}

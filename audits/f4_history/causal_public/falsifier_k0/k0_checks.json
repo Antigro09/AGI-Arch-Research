@@ -1,0 +1,100 @@
+{
+ "A_bruteforce_posterior": {
+  "max_abs_error": 0.0,
+  "query_points": 53760
+ },
+ "B_dp_vs_enumeration": {
+  "schedules": 4573,
+  "seeds": 6,
+  "max_abs_error": 0.0
+ },
+ "C_default_patch": {
+  "original": [
+   64,
+   "exact",
+   2000000
+  ],
+  "runs": {
+   "1": {
+    "defaults": [
+     64,
+     "exact",
+     2000000
+    ],
+    "cost": 0.028124999999999997,
+    "incomplete": 0
+   },
+   "4": {
+    "defaults": [
+     64,
+     "exact",
+     8000000
+    ],
+    "cost": 0.028124999999999997,
+    "incomplete": 0
+   }
+  },
+  "first_seed_with_cap_effect": {
+   "seed": 1001,
+   "incomplete_1x": 1,
+   "incomplete_4x": 0,
+   "cost_1x": 0.040625,
+   "cost_4x": 0.040625
+  }
+ },
+ "D_transfer_equals_persistent_control": true,
+ "E_four_at_tick0": {
+  "requested": [
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    0,
+    3
+   ]
+  ],
+  "executed": [
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    1
+   ]
+  ],
+  "attempts": 2,
+  "legal_2_plus_2_executed": [
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    1
+   ]
+  ]
+ },
+ "F_seed_inversion_recovers_law": {
+  "episodes": 10,
+  "recovered": 10,
+  "note": "zero purchases, cost 0; exploits the public PRNG seeding, not the mathematical law"
+ }
+}

@@ -1,0 +1,6 @@
+members 181440; declared limit: planner means 0.062431120 0.062431120 0.069870296 0.069870296; tick-0 depth of P1 ['2']; distinct targets ['6']
+allowance +3.1%: planner means 0.045857 0.062431 0.069870 0.069870 best 0.045857 share H_min>0.05 0.5238 largest 0.074225
+allowance +11.1%: planner means 0.044484 0.041520 0.069870 0.069870 best 0.041520 share H_min>0.05 0.4762 largest 0.074225
+allowance +25%: planner means 0.011854 0.000000 0.069870 0.069870 best 0.000000 share H_min>0.05 0.0000 largest 0.000000
+independent program on all members: largest |optimum difference| 3.333e-13, P3a 3.333e-13, P3b 3.333e-13
+uncapped simple rules on every 97th member (1871): mean (best simple rule - optimum) 0.069868, share above 0.05 1.0000; share with simple-rule gap and H_min both above 0.05 0.8370; largest |probe optimum - optimum| 0.000e+00

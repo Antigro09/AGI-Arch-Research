@@ -1,0 +1,154 @@
+{
+ "summary": {
+  "n_per_schedule": 200000,
+  "schedules": 12,
+  "smallest_z_4x_vs_L": 0.5593635175590226,
+  "schedules_with_4x_mean_below_L": 0
+ },
+ "rows": [
+  {
+   "family_id": 0,
+   "layout": 7,
+   "touched_blocks": 4,
+   "L_roster": 0.281731550092731,
+   "n": 200000,
+   "control_4x_mean": 0.28199462500004724,
+   "control_4x_se": 0.00047031116448972377,
+   "control_4x_minus_L": 0.00026307490731625194,
+   "z_4x_vs_L": 0.5593635175590226,
+   "control_4x_mean_paid_attempts": 0.09651
+  },
+  {
+   "family_id": 0,
+   "layout": 20,
+   "touched_blocks": 3,
+   "L_roster": 0.2476514133656602,
+   "n": 200000,
+   "control_4x_mean": 0.24993262499980654,
+   "control_4x_se": 0.0005534079862365265,
+   "control_4x_minus_L": 0.002281211634146324,
+   "z_4x_vs_L": 4.122115493236367,
+   "control_4x_mean_paid_attempts": 2.927605
+  },
+  {
+   "family_id": 0,
+   "layout": 28,
+   "touched_blocks": 4,
+   "L_roster": 0.15813832471639935,
+   "n": 200000,
+   "control_4x_mean": 0.15890425000001504,
+   "control_4x_se": 0.0005316340233963555,
+   "control_4x_minus_L": 0.0007659252836156871,
+   "z_4x_vs_L": 1.4407002748292084,
+   "control_4x_mean_paid_attempts": 0.18517
+  },
+  {
+   "family_id": 0,
+   "layout": 31,
+   "touched_blocks": 4,
+   "L_roster": 0.2649836108716822,
+   "n": 200000,
+   "control_4x_mean": 0.2655301250000423,
+   "control_4x_se": 0.000446963676482619,
+   "control_4x_minus_L": 0.0005465141283600983,
+   "z_4x_vs_L": 1.2227260449012136,
+   "control_4x_mean_paid_attempts": 0.09133
+  },
+  {
+   "family_id": 0,
+   "layout": 32,
+   "touched_blocks": 4,
+   "L_roster": 0.2482713241638904,
+   "n": 200000,
+   "control_4x_mean": 0.25003187500008034,
+   "control_4x_se": 0.0005872806111966562,
+   "control_4x_minus_L": 0.0017605508361899502,
+   "z_4x_vs_L": 2.99780173672448,
+   "control_4x_mean_paid_attempts": 2.5152
+  },
+  {
+   "family_id": 0,
+   "layout": 34,
+   "touched_blocks": 3,
+   "L_roster": 0.23190599469890855,
+   "n": 200000,
+   "control_4x_mean": 0.23317075000008802,
+   "control_4x_se": 0.0005735324708939969,
+   "control_4x_minus_L": 0.0012647553011794765,
+   "z_4x_vs_L": 2.205202609031067,
+   "control_4x_mean_paid_attempts": 0.638755
+  },
+  {
+   "family_id": 0,
+   "layout": 35,
+   "touched_blocks": 4,
+   "L_roster": 0.20667254000732066,
+   "n": 200000,
+   "control_4x_mean": 0.21024350000011033,
+   "control_4x_se": 0.0005492988311793152,
+   "control_4x_minus_L": 0.0035709599927896685,
+   "z_4x_vs_L": 6.500942274213489,
+   "control_4x_mean_paid_attempts": 2.30399
+  },
+  {
+   "family_id": 1,
+   "layout": 13,
+   "touched_blocks": 4,
+   "L_roster": 0.32007677651824157,
+   "n": 200000,
+   "control_4x_mean": 0.32167850000005166,
+   "control_4x_se": 0.0004492628029604352,
+   "control_4x_minus_L": 0.0016017234818100912,
+   "z_4x_vs_L": 3.565226124342969,
+   "control_4x_mean_paid_attempts": 0.20769
+  },
+  {
+   "family_id": 1,
+   "layout": 17,
+   "touched_blocks": 4,
+   "L_roster": 0.31959100027333476,
+   "n": 200000,
+   "control_4x_mean": 0.3212150000000426,
+   "control_4x_se": 0.0004120860413188675,
+   "control_4x_minus_L": 0.0016239997267078476,
+   "z_4x_vs_L": 3.940923894219497,
+   "control_4x_mean_paid_attempts": 0.1133
+  },
+  {
+   "family_id": 1,
+   "layout": 45,
+   "touched_blocks": 4,
+   "L_roster": 0.2912304999588188,
+   "n": 200000,
+   "control_4x_mean": 0.29332749999945407,
+   "control_4x_se": 0.00046079172395316163,
+   "control_4x_minus_L": 0.0020970000406352884,
+   "z_4x_vs_L": 4.550863072463609,
+   "control_4x_mean_paid_attempts": 2.997975
+  },
+  {
+   "family_id": 1,
+   "layout": 58,
+   "touched_blocks": 4,
+   "L_roster": 0.2697596744607547,
+   "n": 200000,
+   "control_4x_mean": 0.270511000000024,
+   "control_4x_se": 0.0003879389006375231,
+   "control_4x_minus_L": 0.0007513255392692653,
+   "z_4x_vs_L": 1.9367110079308036,
+   "control_4x_mean_paid_attempts": 0.054115
+  },
+  {
+   "family_id": 1,
+   "layout": 59,
+   "touched_blocks": 4,
+   "L_roster": 0.3019485480708803,
+   "n": 200000,
+   "control_4x_mean": 0.30363587500069766,
+   "control_4x_se": 0.00043044813173928495,
+   "control_4x_minus_L": 0.0016873269298173788,
+   "z_4x_vs_L": 3.9199308938791346,
+   "control_4x_mean_paid_attempts": 1.43991
+  }
+ ]
+}

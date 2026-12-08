@@ -1,0 +1,2 @@
+environments 40000 cost_below_optimum 0 work_over_limit 0 H_min>0.05 at x1 27 at +25% 343 at +50% 2981 largest_H_min x1 0.055174862625 (row 1945) +25% 0.0725246429464 (row 21339) +50% 0.0981745770192 (row 24222)
+$S/n2_portfolio_v1 list run1/$f.tsv 16 families/${f}_s1.tsv  376.15s user 0.65s system 1586% cpu 23.750 total

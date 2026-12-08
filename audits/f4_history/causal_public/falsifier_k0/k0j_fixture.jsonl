@@ -1,0 +1,9 @@
+{"check":"law_moments","p_plus":0.03225,"p_minus":0.03148,"expect_each":0.03125,"A_var_times_48":1.0011,"X_var_times_d":0.9983,"noise_sd":0.4035,"expect_noise_sd":0.4,"truth_mismatch":0}
+{"check":"genie_vs_bruteforce","instances":119,"max_abs_risk_error":3.011e-12}
+{"check":"gibbs_coord0_conditional","start":0,"exact":[0.00685,0.96810,0.02506],"empirical":[0.00673,0.96815,0.02512]}
+{"check":"gibbs_coord0_conditional","start":1,"exact":[0.01212,0.97357,0.01432],"empirical":[0.01198,0.97383,0.01419]}
+{"check":"gibbs_coord0_conditional","start":2,"exact":[0.00174,0.91114,0.08712],"empirical":[0.00177,0.91138,0.08685]}
+{"check":"gibbs_coord0_conditional","start":3,"exact":[0.00881,0.97158,0.01962],"empirical":[0.00870,0.97213,0.01918]}
+{"check":"gibbs_coord0_conditional_summary","instance_index":12,"max_abs_error":0.0006,"mc_sd_about":0.0008}
+{"check":"gibbs_stationary_vs_3pow8","max_marginal_error":0.00015,"max_sign_event_error":0.00031,"exact_marg_coord0":[0.0072,0.9671,0.0257]}
+{"check":"tempered_vs_3pow8","instance_index":2,"committed_tempered_max_error":0.00071,"falsifier_pt_max_error":0.00106,"max_exact_min_p":0.2967}

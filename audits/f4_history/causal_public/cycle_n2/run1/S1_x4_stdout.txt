@@ -1,0 +1,1 @@
+environments 3 cost_below_optimum 0 work_over_limit 0 H_min>0.05 at x1 0 at +25% 0 at +50% 2 largest_H_min x1 0.000504346556875 (row 2) +25% 0.000504346556875 (row 2) +50% 0.058696239105 (row 2)

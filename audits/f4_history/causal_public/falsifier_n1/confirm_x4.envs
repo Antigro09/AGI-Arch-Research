@@ -1,0 +1,4 @@
+# label T price rel erase schedule   (attack 3, multiplier 4; no passive stream, uniform prior, four attempts; price ABOVE the shortlist's 1.0-3.0 range)
+X1 10 4.0 0.99 0.0 10:0,15:0,3:1,6:1,15:1,13:1,12:1,9:1,14:1,7:1
+X2 10 4.5 0.99 0.0 5:0,11:0,11:1,15:1,5:1,12:1,6:1,7:1,14:1,13:1
+X3 10 4.5 0.99 0.05 9:0,14:0,12:1,10:1,5:1,13:1,11:1,3:1,14:1,9:1

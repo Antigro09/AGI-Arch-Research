@@ -1,0 +1,14 @@
+environments 157660; H_min > 0.05 at x1 28, +25% 2043, +50% 12196
+S0     n   1501  x1: above    0 largest 0.0273 mean H_min 0.00100 planner means P1 0.0022 P2 0.0011 P3a 0.0045 P3b 0.0045  smallest mean 0.00113  P3a work share 0.75
+S1_x2  n      4  x1: above    0 largest 0.0000 mean H_min 0.00000 planner means P1 0.1060 P2 0.0910 P3a 0.0000 P3b 0.0000  smallest mean 0.00000  P3a work share 0.97
+S1_x4  n      3  x1: above    0 largest 0.0005 mean H_min 0.00017 planner means P1 0.0646 P2 0.0646 P3a 0.0002 P3b 0.0002  smallest mean 0.00017  P3a work share 0.98
+A8     n  12960  x1: above    0 largest 0.0494 mean H_min 0.00315 planner means P1 0.0478 P2 0.0485 P3a 0.0034 P3b 0.0034  smallest mean 0.00341  P3a work share 0.95
+B9     n  30528  x1: above    0 largest 0.0488 mean H_min 0.00682 planner means P1 0.0380 P2 0.0380 P3a 0.0081 P3b 0.0074  smallest mean 0.00743  P3a work share 0.99
+B10    n   8560  x1: above    0 largest 0.0358 mean H_min 0.00361 planner means P1 0.0385 P2 0.0385 P3a 0.0050 P3b 0.0038  smallest mean 0.00379  P3a work share 1.00
+R      n   8000  x1: above    1 largest 0.0542 mean H_min 0.00103 planner means P1 0.0074 P2 0.0073 P3a 0.0041 P3b 0.0041  smallest mean 0.00407  P3a work share 1.00
+C9     n  40704  x1: above    0 largest 0.0438 mean H_min 0.00671 planner means P1 0.0129 P2 0.0129 P3a 0.0077 P3b 0.0067  smallest mean 0.00674  P3a work share 0.99
+C10    n  15400  x1: above    0 largest 0.0390 mean H_min 0.00485 planner means P1 0.0272 P2 0.0265 P3a 0.0065 P3b 0.0053  smallest mean 0.00535  P3a work share 1.00
+R2     n  40000  x1: above   27 largest 0.0552 mean H_min 0.00412 planner means P1 0.0261 P2 0.0258 P3a 0.0073 P3b 0.0050  smallest mean 0.00498  P3a work share 1.00
+check 1 False (P1 1.0e-12, P2 1.0e-12, optimum 1.0e-12); check 2 True; check 3 True (1613 environments, 0.0e+00)
+all_checks_pass False
+python3 -B -I analyze.py run1 families ../cycle_n1 ../falsifier_n1 $S/probe    9.14s user 0.62s system 285% cpu 3.425 total

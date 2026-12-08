@@ -1,0 +1,17 @@
+N2 source and protocol history (SHA-256, UTC time recorded when hashed)
+PROTOCOL.md first version: d6bf5ccfcb850c7aacfd8177fef702ac9e66f1bffb48a86388745bd4632438b1  hashed 2026-12-08T01:06:29Z, before the program was compiled or run
+n2_portfolio.cpp v1: 407dfbd516cb0bf385f5777682a90c05d1de10547ca287e1686cba597d65f714  self-test passed on first run; used for every declared run below unless a later entry says otherwise
+included unchanged: ../cycle_n1/n1_capped.cpp b1b969d08e68c755ae14086525c6dd69b974f88a06ac403faff2c25f28eaddc6
+gen_families.py: dab91315c1fa4162f0c913d70fc3507648ff47171fc15b7d135d13feb752b796  (output compared byte for byte with the falsifier's seven lists before any run)
+
+Declared runs (run1/) were made with n2_portfolio.cpp v1, 2026-12-08 about 01:06-01:08 UTC, under PROTOCOL.md first version.
+analyze.py v1: first analysis, run1/summary.json and run1/analyze_stdout.txt; check 1 reported as failed (rounding of stored digits).
+PROTOCOL.md with Amendment 1 (post hoc): 38041616c238c24cf069cfc3f00ffc6199f43c8629bd5b5589f46bf160ae43b6
+n2_portfolio.cpp v2 (adds mode check1 only): 75973b8b8fab4e3c4750d2de438a323a5846cba665a2023bc1bf64a6b294827d
+  v1 source kept in the session scratch only: 407dfbd516cb0bf385f5777682a90c05d1de10547ca287e1686cba597d65f714 (equals the v1 hash above)
+  all ten declared runs repeated with v2 and compared byte for byte with run1/ (TSV and stdout line); self-test output identical
+analyze.py v2 (amended check 1a/1b, simple-rule comparison on the rows above 0.05): produced run2/summary.json, run2/above_0.05_at_x1.tsv, run2/analyze_stdout.txt
+analyze.py v3 (reads .gz when the plain file is absent; no other change): 75b736e798666470888222c04a10a746a4de6aefb1043245ece768d2e9c4d9e3; rerun gives byte-identical summary and listing
+PROTOCOL.md with Amendment 2 (post hoc erratum after the adversarial review; no program, run or result changed): 457573287a030903c658e701fe7c6a756124ab5f2392c101d841f065e604cbb9  hashed 2026-12-08T01:55:49Z
+Storage (2026-12-08 UTC): families/*.tsv and the eight large run1/*.tsv were compressed with gzip -n -9 after all runs and reviews. Hashes of the uncompressed content: families.sha256 and run1_uncompressed.sha256 (check with: gunzip -c FILE.gz | shasum -a 256). analyze.py and the falsifier's scripts read the .gz when the plain file is absent.
+RESULTS.md was rewritten after the adversarial review (falsifier_n2/REPORT.md); its "Corrections" section lists what changed.

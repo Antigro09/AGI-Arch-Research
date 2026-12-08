@@ -1,0 +1,2 @@
+shape	price	rel	erase	n	seed	mean_H_P1	mean_H_P2	mean_H_P3a	mean_H_P3b	best_planner_mean_H	mean_H_min	largest_H_min	smallest_H_min	share_H_min_above_0.05	best_planner_mean_H_p125	best_planner_mean_H_p150	mean_optimum	cost_below_optimum
+2.3	4.5	0.99	0	181440	0	0.062431	0.062431	0.069870	0.069870	0.062431	0.062431	0.074225	0.013064	0.8373	0.068630	0.069711	0.138463	0
