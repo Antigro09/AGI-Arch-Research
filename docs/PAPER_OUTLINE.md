@@ -5,16 +5,15 @@ A negative-results and methods paper. No new experiment was run for this outline
 
 ## How to read the numbers
 
-Every number below is copied from a committed file and cites it. Three source states appear:
+Every number below is copied from a committed file and cites it. Two source states appear:
 
-- **PR 2**: the file is committed on this branch (tree at `94284c6`). Links are relative.
-- **F4 branch**: the file is committed on `research/f4-cg-public-qualification` at `b442c41` and
-  is not on this branch. Cited as `b442c41:path`.
-- **UNCOMMITTED**: the file exists only in a working tree and is in no commit. **No number is
-  given.** The claim and the file that holds the number are named so the gap is visible.
+- **PR 2**: the file is committed on this branch. Links are relative.
+- **F4 branch**: the file is committed on `research/f4-cg-public-qualification` at `49b1ed0` and
+  is not on this branch. Cited as `49b1ed0:path`, with no link.
 
-All of HRG-1 and the last F4 cycles are UNCOMMITTED today. Those cells stay empty until the
-owner commits the records. This is the largest open item for the paper (section 11).
+The HRG-1 records and the last F4 cycles were committed in `49b1ed0` on 2026-12-08, after the
+first version of this outline. The two branches have not been merged, so the paper's sources
+still live in two places (section 11).
 
 ## Working title
 
@@ -65,10 +64,10 @@ matched control in every family.
 | The ceiling holds in expectation on the generator, not only on that sample | Planner mean cost 0.040012 over 4,096 layouts; one-sided 95% upper limit 0.042157, which is 0.007843 below +0.05 | [audits/f4_history/headroom/RESULTS.md](../audits/f4_history/headroom/RESULTS.md) | PR 2 |
 | It survives the admission adjustment | Admission-adjusted 95% upper bound 0.04459026 | [audits/f4_history/method/PERSISTENT_RESULTS.md](../audits/f4_history/method/PERSISTENT_RESULTS.md), "No-go under current scoring" | PR 2 |
 | No policy under the inherited certificate could have won either | Best possible benefit over the planner −0.10899, −0.08525, −0.09119; the contender was within 0.00221 of that floor | [audits/f4_amend/development_bound/RESULTS.md](../audits/f4_amend/development_bound/RESULTS.md) | PR 2 |
-| Against a Bayes-optimal reference the headroom is also below the margin | Exact optimal Bayes cost against the beam control leaves at most 0.0303790 (persistent) and 0.0364988 (transfer), required > 0.05 | `b442c41:audits/f4_history/causal_public/NETWORK_RESULTS.md` | F4 branch |
-| On the original benchmark the control is close to a bound that holds for every policy (persistent and transfer families) | number withheld | `audits/f4_history/causal_public/cycle_m1/RESULTS.md` | UNCOMMITTED |
-| Larger gaps found later were gaps to a work-capped planner and closed without the cap | number withheld | `audits/f4_history/causal_public/cycle_n2/` | UNCOMMITTED |
-| Owner closure of the original F4 evaluation as a recorded failure | no number | ROADMAP.md working copy on the F4 branch | UNCOMMITTED |
+| Against a Bayes-optimal reference the headroom is also below the margin | Exact optimal Bayes cost against the beam control leaves at most 0.0303790 (persistent) and 0.0364988 (transfer), required > 0.05 | `49b1ed0:audits/f4_history/causal_public/NETWORK_RESULTS.md` | F4 branch |
+| On the original benchmark the control is close to a bound that holds for every policy | Control's upper limit minus the bound: 0.0180 (persistent), 0.0082 (transfer), over 64 public schedules per family; 0.0211 and 0.0094 if the schedules are treated as a sample | `49b1ed0:audits/f4_history/causal_public/cycle_m1/RESULTS.md` | F4 branch |
+| Larger gaps found later were gaps to a work-capped planner, not a grounding advantage | On a rule-defined family of 181,440 environments found afterwards, the best single planner is 0.0624 above the optimum on average; an exact planner without the work cap is at the optimum, and the family closes with 25% more allowance. On the ten declared sets, 28 of 157,660 environments stay above 0.05, by at most 0.0052 | `49b1ed0:audits/f4_history/causal_public/cycle_n2/RESULTS.md` | F4 branch |
+| Owner closure of the original F4 evaluation as a recorded failure | no number | `49b1ed0:ROADMAP.md`, "F4 original evaluation · CLOSED as a recorded failure" | F4 branch |
 
 Points to make in the text:
 
@@ -83,21 +82,26 @@ Points to make in the text:
 
 ## 4. Case 2: HRG-1, infeasible under its own compute cap
 
-Every row is UNCOMMITTED. The records are in `audits/hrg1/` in the F4 working tree:
-`HRG_F_DECLARATION.md`, `HRG_F_RESULTS.md`, `fz1_sim.cpp`, `fz1_results.tsv`,
-`LEARNER_AND_PRIOR_ART.md`, `receipts.sha256`.
+Every row is on the F4 branch at `49b1ed0`, under `audits/hrg1/`: `HRG_F_DECLARATION.md`,
+`HRG_F_RESULTS.md`, `fz1_sim.cpp`, `fz1_results.tsv`, `LEARNER_AND_PRIOR_ART.md`,
+`receipts.sha256`. Costs are per 12-round episode; always-wait costs 24.
+
+Gate that was at stake: a 20% margin over the strongest control, with every policy bound to the
+same compute cap (`49b1ed0:audits/hrg1/HRG_F_DECLARATION.md`).
 
 | Claim | Key number | Source | State |
 |---|---|---|---|
-| The cap, class and criteria were hashed before the simulator existed | withheld | `audits/hrg1/HRG_F_DECLARATION.md`, `audits/hrg1/receipts.sha256` | UNCOMMITTED |
-| Exact inference does not fit under the cap | withheld | `audits/hrg1/HRG_F_RESULTS.md`, criterion F-a | UNCOMMITTED |
-| The oracle-versus-control criterion passes but is vacuous, because the oracle is given the rule | withheld | same file, criterion F-b | UNCOMMITTED |
-| No policy within the cap can beat always-wait by the required margin | withheld | same file, criterion F-c and its derivation | UNCOMMITTED |
-| The policy the Lean development is about cannot run under the cap | withheld | same file, criterion F-e | UNCOMMITTED |
-| Nothing in the method is trained, and it adds no new bound over known results | no number | `audits/hrg1/LEARNER_AND_PRIOR_ART.md` | UNCOMMITTED |
-| The Lean blueprint was left unproved at closure | withheld | `audits/f4_history/hidden_rule/`, ROADMAP.md working copy | UNCOMMITTED |
+| The cap, class and criteria were hashed before the simulator existed | Cap of 65,536 hypothesis evaluations per episode; declaration SHA-256 `e85dbef9…4386`, hashed 2026-12-08T03:45:41Z | `49b1ed0:audits/hrg1/HRG_F_RESULTS.md`, header; `49b1ed0:audits/hrg1/HRG_F_DECLARATION.md` | F4 branch |
+| Exact inference does not fit under the cap | At least 1,048,576 evaluations needed (16 times the cap); the exact-posterior reference used 3,338,111 per episode on average (51 times) | `49b1ed0:audits/hrg1/HRG_F_RESULTS.md`, criterion F-a | F4 branch |
+| The oracle-versus-control criterion passes but is vacuous, because the oracle is given the rule | Oracle cost 0 against 24.000 for the strongest capped control: a 100% reduction | same file, criterion F-b | F4 branch |
+| No policy within the cap can beat always-wait by the required margin | Every unprivileged capped policy costs at least 22.5, so at most 6.25% below always-wait; 30% was required | same file, criterion F-c and its derivation | F4 branch |
+| Headroom exists without the cap | Uncapped exact-posterior reference 15.76 to 16.75 in the persistent families (34% to 30% below always-wait), at 51 times the cap | same file, "Costs per family" | F4 branch |
+| The rule is identifiable from legal observations | Singled out with probability at least 0.99976; 0 other matches in 1,000 episodes | same file, criterion F-d | F4 branch |
+| The policy the Lean development is about cannot run under the cap | At least 1,048,576 evaluations by its second decision; about 1.76 × 10^13 for the literal definition | same file, criterion F-e | F4 branch |
+| Nothing in the method is trained, and it adds no new bound over known results | no number | `49b1ed0:audits/hrg1/LEARNER_AND_PRIOR_ART.md` | F4 branch |
+| The Lean blueprint was left unproved at closure | 6 leaves with proposer proofs, 12 placeholders, no verifier receipt | `49b1ed0:ROADMAP.md`, "HRG-1 · CLOSED as infeasible" | F4 branch |
 
-Points to make in the text (wording only, no numbers until committed):
+Points to make in the text:
 
 - A privileged oracle's advantage says nothing about what an unprivileged policy can reach, so
   the declaration added a ceiling for policies inside the cap before any number existed.
@@ -169,8 +173,8 @@ Points to make in the text:
 5. Check that the violation detector can fire: show a case where it does.
 6. Say what closes the track, and close it when that happens.
 
-Each item should be tied to the case that motivated it. Items 1 to 3 have committed support
-only from F4 until the HRG-1 records are committed.
+Each item should be tied to the case that motivated it: 1 from F4, 2 and 3 from HRG-1, 4 and 5
+from the continual track, 6 from all three.
 
 ## 8. Related work
 
@@ -179,7 +183,7 @@ To be written from verified sources. Starting points, none re-checked for this o
 - Continual learning with certificates: the prior-art survey in
   [continual/PILLAR_PLAN.md](../continual/PILLAR_PLAN.md) (PR 2).
 - Active learning, version spaces and KWIK bounds for HRG-1:
-  `audits/hrg1/LEARNER_AND_PRIOR_ART.md` (UNCOMMITTED; it states its citations are from memory).
+  `49b1ed0:audits/hrg1/LEARNER_AND_PRIOR_ART.md` (it states its citations are from memory).
 - Preregistration, registered reports and adaptive data analysis: not yet collected.
 
 ## 9. Limitations
@@ -201,8 +205,11 @@ To be written from verified sources. Starting points, none re-checked for this o
 - **F4 impossibility is scoped.** Ceilings in expectation on one declared generator and on
   fixed opportunities; the fork family's point ceiling (0.05103) is above the margin; the
   switch family has no exact bound. None of it is a Lean theorem.
-- **HRG-1 has no committed record at all** and no independent replay; its key bound is a paper
-  argument that models the generated tables as uniformly random.
+- **HRG-1 rests on a paper argument.** The 6.25% ceiling models the generated tables as
+  uniformly random and is not in Lean; the simulation had no independent replay; only one
+  class was tried (`49b1ed0:audits/hrg1/HRG_F_RESULTS.md`, "What was not done").
+- **HRG-1's cap and class were chosen by the same team that then found them infeasible.** The
+  result shows the declared design could not work, not that every design of this kind fails.
 - **One research group, one codebase, AI-assisted execution.** No external replication.
 - **Selection of cases.** These three tracks were chosen after they failed; the paper cannot
   estimate how often the protocol would catch such failures in general.
@@ -215,14 +222,16 @@ To be written from verified sources. Starting points, none re-checked for this o
 - Continual: commands and environment in
   [RUN_NOTES.md](../continual/results/RUN_NOTES.md) and
   [MORNING_REPORT.md](../continual/results/round2/MORNING_REPORT.md) (PR 2).
-- HRG-1: reproduce block in `audits/hrg1/HRG_F_RESULTS.md` (UNCOMMITTED).
+- HRG-1: reproduce block in `49b1ed0:audits/hrg1/HRG_F_RESULTS.md`; hashes in
+  `49b1ed0:audits/hrg1/receipts.sha256`.
 
 ## 11. Open items before drafting
 
-1. Commit the HRG-1 records and the F4 cycles M1 to N2 and the F4 closure, then fill every
-   UNCOMMITTED cell from the committed files.
-2. Decide which branch the paper cites; the F4 and continual records are on different
-   branches today.
+1. Done 2026-12-08: the HRG-1 records, F4 cycles K0 to N2 and the F4 closure are committed
+   (`49b1ed0`) and the cells that depended on them are filled.
+2. Decide which branch the paper cites. The F4 and HRG-1 records are on
+   `research/f4-cg-public-qualification`; the continual records are on PR 2. Each branch has its
+   own appended `ROADMAP.md` sections, so merging them needs the owner's call.
 3. Run or drop the round-3 certification cost curve; section 5.1 has one empty row for it.
 4. Verify every prior-art citation against its source.
 5. Decide the wording for the continual track's status (declared before code, dev seeds only).
