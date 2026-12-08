@@ -26,6 +26,7 @@ from arms import EXAMPLE_BYTES, Ledger  # noqa: E402
 from arms_round3 import AuditLeakError, tag_labels  # noqa: E402
 from arms_round4 import (  # noqa: E402
     B1_BYTES,
+    PackedRows,
     Round4Arm,
     encode_b1,
     pack_b1,
@@ -381,7 +382,7 @@ def test_one_bit_run_stores_reduced_real_pool_rows_and_counts_bytes():
     assert arm.capacity == (budget - a * N_TASKS * B1_BYTES) // EXAMPLE_BYTES
     used = out["arm_extra"]["bytes"]
     assert used == {"replay": arm.capacity * 785, "audit": a * N_TASKS * 99, "total": arm.capacity * 785 + a * N_TASKS * 99,
-                    "budget": budget}
+                    "budget": budget, "replay_pixel_bytes_held": arm.capacity * 784}
     assert out["memory_bytes"] == used["total"] <= budget
     for t, (stored, ya, ids) in arm.audits.items():
         rows = arm.audit_pool_rows[t]
@@ -403,12 +404,64 @@ def test_one_bit_audit_stores_more_examples_in_the_bytes_of_fewer_raw_ones():
     assert bit.bytes_used()["audit"] < raw.bytes_used()["audit"] and bit.capacity > raw.capacity
 
 
-def test_one_bit_replay_slots_cost_99_bytes_when_declared():
+def test_packed_rows_hold_98_bytes_per_row_and_return_what_was_written():
+    rng = np.random.default_rng(0)
+    rows = encode_b1(rng.integers(0, 256, size=(9, 784)).astype(np.uint8))
+    buf = PackedRows(9)
+    assert buf.data.shape == (9, 98) and buf.nbytes == 9 * 98 and len(buf) == 9
+    for i, r in enumerate(rows):  # the learner writes one row at a time
+        buf[i] = r
+    assert np.array_equal(buf[np.array([3, 3, 0, 8])], rows[[3, 3, 0, 8]])  # reads by index array
+    assert np.array_equal(buf[:5], rows[:5]) and np.array_equal(buf[4], rows[4])
+    assert buf[:5].dtype == np.uint8
+    raw = rng.integers(1, 255, size=784).astype(np.uint8)
+    with pytest.raises(ValueError):
+        buf[0] = raw  # a raw row does not fit in 1 bit per pixel
+    with pytest.raises(ValueError):
+        buf[0] = rows[0][:700]
+
+
+def test_one_bit_replay_slots_cost_99_bytes_and_are_stored_packed():
     _, tagged, _, n_images = tagged_setup("split")
     _, out, arm = run4(tagged, n_images, codec="b1", a=40, replay_bytes=99)
     budget = M_TEST * EXAMPLE_BYTES
     assert arm.capacity == (budget - 40 * N_TASKS * 99) // 99
-    assert out["memory_bytes"] <= budget and set(np.unique(arm.bx[: arm.filled])) <= {0, 255}
+    assert isinstance(arm.bx, PackedRows) and arm.bx.data.shape == (arm.capacity, 98)
+    used = out["arm_extra"]["bytes"]
+    assert used["replay"] == arm.capacity * 99 and used["replay_pixel_bytes_held"] == arm.capacity * 98
+    assert used["replay_pixel_bytes_held"] + arm.capacity <= used["replay"], "pixels plus one label byte per slot"
+    assert out["memory_bytes"] == used["total"] <= budget
+    assert set(np.unique(arm.bx[: arm.filled])) <= {0, 255}
+    assert out["arm_extra"]["disjointness"]["violations"] == 0 and out["arm_extra"]["disjointness"]["buffer_rows_checked"] > 0
+
+
+def test_packed_buffer_trains_exactly_like_an_unpacked_buffer_of_the_same_capacity(monkeypatch):
+    """Packing changes how rows are held, not what the learner sees."""
+    _, tagged, _, n_images = tagged_setup("split")
+    _, packed_out, packed = run4(tagged, n_images, codec="b1", a=40, replay_bytes=99)
+
+    class Unpacked(Round4Arm):
+        def __init__(self, cfg, rng, ledger):
+            super().__init__(cfg, rng, ledger)
+            self.bx = np.zeros((self.capacity, 784), dtype=np.uint8)
+
+        def bytes_used(self):  # the plain array holds 784 bytes per row; only the comparison matters here
+            return {"replay": 0, "audit": 0, "total": 0, "budget": self.bytes_budget}
+
+    monkeypatch.setattr(run_round4, "Round4Arm", Unpacked)
+    _, plain_out, plain = run4(tagged, n_images, codec="b1", a=40, replay_bytes=99)
+    assert plain.capacity == packed.capacity and not isinstance(plain.bx, PackedRows)
+    assert state_equal(packed.model.state_dict(), plain.model.state_dict())
+    assert packed_out["R"] == plain_out["R"]
+    assert packed_out["arm_extra"]["audit_counts"] == plain_out["arm_extra"]["audit_counts"]
+    assert np.array_equal(packed.bx[: packed.filled], plain.bx[: plain.filled])
+
+
+def test_a_leak_into_a_packed_buffer_is_still_caught(monkeypatch):
+    _, tagged, _, n_images = tagged_setup("split")
+    monkeypatch.setattr(run_round4, "Round4Arm", LeakyRound4)
+    with pytest.raises(AuditLeakError):
+        run4(tagged, n_images, codec="b1", a=40, replay_bytes=99)
 
 
 def test_the_tested_system_is_the_audited_system():

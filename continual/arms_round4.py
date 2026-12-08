@@ -12,8 +12,9 @@ Options (cfg keys beyond round 3's):
                      test rows all go through the same reduction, so a floor measured on
                      stored 1-bit audit examples is a floor for the system that is tested.
                      A stored 1-bit example costs 99 bytes (98 for pixels, 1 for the label).
-  r4_replay_bytes    bytes charged per replay slot: 785 (default), or 99 with codec "b1",
-                     where the buffer only ever holds 1-bit rows.
+  r4_replay_bytes    bytes charged per replay slot: 785 (default), or 99 with codec "b1".
+                     At 99 the buffer really is stored at 98 bytes per row (PackedRows)
+                     plus the label, so the charge is what is held, not what could be.
 
 Memory is counted in bytes against M * 785: replay slots * r4_replay_bytes plus
 audit examples * (785 or 99).
@@ -46,6 +47,33 @@ def unpack_b1(packed) -> np.ndarray:
     return (np.unpackbits(np.asarray(packed), axis=1)[:, :784] * 255).astype(np.uint8)
 
 
+class PackedRows:
+    """Replay rows held at 1 bit per pixel: 98 bytes each. It stands in for the (capacity,
+    784) array of the unchanged `Replay` learner, which only ever writes one row at a time
+    and reads rows by index. A row read back is the 0/255 row that was written, so the
+    learner trains on exactly what it would with an unpacked buffer of the same capacity.
+    Writing a row that is not 0/255 is an error: nothing but 1-bit rows fits."""
+
+    def __init__(self, capacity: int):
+        self.data = np.zeros((int(capacity), 98), dtype=np.uint8)
+
+    def __setitem__(self, i, x):
+        x = np.asarray(x)
+        if x.shape[-1] != 784 or not np.isin(x, (0, 255)).all():
+            raise ValueError("only 784-pixel rows of 0/255 can be stored at 1 bit per pixel")
+        self.data[i] = np.packbits(x >= B1_THRESHOLD, axis=-1)
+
+    def __getitem__(self, i):
+        return (np.unpackbits(self.data[i], axis=-1)[..., :784] * 255).astype(np.uint8)
+
+    def __len__(self):
+        return len(self.data)
+
+    @property
+    def nbytes(self) -> int:
+        return int(self.data.nbytes)
+
+
 class Round4Arm(AuditedReplay):
     name = ARM_NAME
 
@@ -64,6 +92,8 @@ class Round4Arm(AuditedReplay):
         if a < 1 or capacity < 1:
             raise ValueError(f"{ARM_NAME} infeasible at M={M}: audit/task={a}, replay slots={capacity}")
         Replay.__init__(self, cfg, rng, ledger, capacity=capacity)
+        if self.replay_bytes == B1_BYTES:
+            self.bx = PackedRows(capacity)  # 98 bytes per row held, 1 more charged for the label
         # the same state AuditedReplay.__init__ sets up (tests compare the two arms)
         self.audit_per_task = a
         self.audit_seed = int(cfg["r3_audit_seed"])
@@ -137,7 +167,12 @@ class Round4Arm(AuditedReplay):
     def bytes_used(self) -> dict:
         audit = self.audit_per_task * self.cfg["n_tasks"] * self.audit_bytes
         replay = int(self.capacity) * self.replay_bytes
-        return {"replay": replay, "audit": audit, "total": replay + audit, "budget": self.bytes_budget}
+        # pixels actually held by the buffer, without labels: never more than is charged
+        held = int(self.bx.nbytes)
+        if held + int(self.capacity) > replay:
+            raise RuntimeError(f"the replay buffer holds {held} bytes of pixels but is charged {replay}")
+        return {"replay": replay, "audit": audit, "total": replay + audit, "budget": self.bytes_budget,
+                "replay_pixel_bytes_held": held}
 
     def memory_bytes(self):
         used = self.bytes_used()
