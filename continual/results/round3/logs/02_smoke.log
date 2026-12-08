@@ -1,0 +1,6 @@
+# smoke test, from the repo root:
+# python -I continual/run_round3.py --benchmark split --audit 10 --memory 200 --seeds 0 --out continual/results/round3/smoke
+split    a=10   M=200    seed=0  acc=0.7572  mean_gap_old=0.3995  over_budget=False 
+real 8.21
+user 8.02
+sys 0.41

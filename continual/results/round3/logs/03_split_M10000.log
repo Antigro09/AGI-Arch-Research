@@ -1,0 +1,32 @@
+# from the repo root: python -I continual/run_round3.py --benchmark split --memory 10000 --skip-existing   (4 processes in parallel, one per total memory, 4 threads each)
+split    a=10   M=10000  seed=0  acc=0.9291  mean_gap_old=0.4566  over_budget=False 
+split    a=10   M=10000  seed=1  acc=0.9318  mean_gap_old=0.4756  over_budget=False 
+split    a=10   M=10000  seed=2  acc=0.9280  mean_gap_old=0.4460  over_budget=False 
+split    a=10   M=10000  seed=3  acc=0.9251  mean_gap_old=0.3849  over_budget=False 
+split    a=10   M=10000  seed=4  acc=0.9123  mean_gap_old=0.5285  over_budget=False 
+split    a=25   M=10000  seed=0  acc=0.9348  mean_gap_old=0.2184  over_budget=False 
+split    a=25   M=10000  seed=1  acc=0.9263  mean_gap_old=0.1580  over_budget=False 
+split    a=25   M=10000  seed=2  acc=0.9240  mean_gap_old=0.2711  over_budget=False 
+split    a=25   M=10000  seed=3  acc=0.9169  mean_gap_old=0.2395  over_budget=False 
+split    a=25   M=10000  seed=4  acc=0.9222  mean_gap_old=0.1852  over_budget=False 
+split    a=50   M=10000  seed=0  acc=0.9277  mean_gap_old=0.1809  over_budget=False 
+split    a=50   M=10000  seed=1  acc=0.9133  mean_gap_old=0.1550  over_budget=False 
+split    a=50   M=10000  seed=2  acc=0.9311  mean_gap_old=0.1590  over_budget=False 
+split    a=50   M=10000  seed=3  acc=0.9245  mean_gap_old=0.1382  over_budget=False 
+split    a=50   M=10000  seed=4  acc=0.9187  mean_gap_old=0.1766  over_budget=False 
+split    a=100  M=10000  seed=0  acc=0.9178  mean_gap_old=0.1062  over_budget=False 
+split    a=100  M=10000  seed=1  acc=0.9167  mean_gap_old=0.0854  over_budget=False 
+split    a=100  M=10000  seed=2  acc=0.9334  mean_gap_old=0.1055  over_budget=False 
+split    a=100  M=10000  seed=3  acc=0.9296  mean_gap_old=0.0687  over_budget=False 
+split    a=100  M=10000  seed=4  acc=0.9105  mean_gap_old=0.1010  over_budget=False 
+split    a=200  M=10000  seed=0  acc=0.9147  mean_gap_old=0.0654  over_budget=False 
+split    a=200  M=10000  seed=1  acc=0.9294  mean_gap_old=0.0779  over_budget=False 
+split    a=200  M=10000  seed=2  acc=0.9166  mean_gap_old=0.0674  over_budget=False 
+split    a=200  M=10000  seed=3  acc=0.9200  mean_gap_old=0.0590  over_budget=False 
+split    a=200  M=10000  seed=4  acc=0.9231  mean_gap_old=0.0637  over_budget=False 
+split    a=500  M=10000  seed=0  acc=0.9264  mean_gap_old=0.0374  over_budget=False 
+split    a=500  M=10000  seed=1  acc=0.9129  mean_gap_old=0.0277  over_budget=False 
+split    a=500  M=10000  seed=2  acc=0.9172  mean_gap_old=0.0438  over_budget=False 
+split    a=500  M=10000  seed=3  acc=0.9275  mean_gap_old=0.0493  over_budget=False 
+split    a=500  M=10000  seed=4  acc=0.9328  mean_gap_old=0.0383  over_budget=False 
+# exit status 0
