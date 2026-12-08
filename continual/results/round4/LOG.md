@@ -230,3 +230,30 @@ equal audit sizes. The committed baseline and reproduction results are unchanged
   Split-MNIST and 18.1 on Permuted-MNIST at claim 1's level, and 8.7 points for claim 2. For
   0/1 outcomes with one success rate Clopper-Pearson is exact, so no bound that holds for
   every rate can beat it by more than rounding.
+- **Committed as** `39b975d`.
+
+### Attempt 3. Tighter bounds: a betting-style bound (direction 2)
+
+- **Idea.** A bound from a betting game against each candidate accuracy (Waudby-Smith and
+  Ramdas 2024): the bets adapt to the outcomes seen so far, read in the fixed storage order.
+  Per task for claim 1; on the per-index average over old tasks for claim 2.
+- **Run.** Bound only. Scored from the stored outcomes of `u8_a100_r785` (commit `2f57dd1`).
+- **Theorem.** Ville's inequality for a non-negative supermartingale. The bets depend only on
+  earlier outcomes, and the wealth falls as the candidate accuracy rises, so bisection gives
+  a valid bound. Coverage tested by simulation; the reviewer also enumerated all sequences
+  for short lengths.
+- **Dev numbers.**
+
+| Benchmark | F1 | Base F1 | F1 minus baseline (a) | F2 | Base F2 | F2 minus baseline (a) | Test accuracy, old tasks | Wall s |
+|---|---|---|---|---|---|---|---|---|
+| Split-MNIST | 77.78 | 79.63 | -3.57 | 84.48 | 87.36 | -3.06 | 89.93 | 9 |
+| Permuted-MNIST | 78.20 | 80.79 | -2.59 | 86.86 | 90.76 | -4.37 | 92.41 | 195 |
+
+- **Rule 1:** not met. **Rule 2:** not met. Floors above test accuracy: 0 of 10 runs.
+- **Decision: drop.** A failure, but a close one for claim 1: 1.9 and 2.6 points below
+  Clopper-Pearson. A betting bound pays for being valid at every stopping time, which a
+  fixed audit size does not need. For claim 2 it uses 100 per-index averages where the
+  pooled bound uses 400 or 900 outcomes, and loses 2.9 and 3.9 points to it.
+- **Where direction 2 stands.** With a fixed number of 0/1 audit outcomes, Clopper-Pearson
+  is the tightest of the three for claim 1, and pooled Clopper-Pearson for claim 2. The
+  base keeps both. A tighter bound is not where the missing points are.

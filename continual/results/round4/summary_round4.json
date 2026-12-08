@@ -757,6 +757,103 @@
     },
     "worst_margin": -10.080723885560483
    }
+  },
+  {
+   "id": 3,
+   "name": "betting bound, per task and on the per-index average",
+   "run": "u8_a100_r785",
+   "bound1": "betting",
+   "bound2": "betting",
+   "scores": {
+    "split": {
+     "F1": 0.7777666366008986,
+     "F2": 0.8447599724119792,
+     "test_old": 0.8993427468435884,
+     "acc": 0.9116476720084057,
+     "wall": 8.784021234512329,
+     "F1_range": [
+      0.7605195435695298,
+      0.7984541335223954
+     ],
+     "F2_range": [
+      0.8292222573114372,
+      0.8640907837882659
+     ],
+     "runs_with_floor_above_test": 0,
+     "runs_with_f2_above_test": 0,
+     "audit_per_task": 100,
+     "replay_slots": 1500,
+     "bytes": {
+      "replay": 1177500,
+      "audit": 392500,
+      "total": 1570000,
+      "budget": 1570000
+     },
+     "over_budget": 0,
+     "assertion_fired": 0,
+     "training_rows_checked": 535680,
+     "audit_images_trained_elsewhere": 0,
+     "audit_examples": 2500
+    },
+    "permuted": {
+     "F1": 0.7819946166821129,
+     "F2": 0.8685871383715981,
+     "test_old": 0.9240644444444446,
+     "acc": 0.9282020000000001,
+     "wall": 195.4760136604309,
+     "F1_range": [
+      0.7768530412473429,
+      0.7912637030662718
+     ],
+     "F2_range": [
+      0.8638085624434062,
+      0.8767632512881856
+     ],
+     "runs_with_floor_above_test": 0,
+     "runs_with_f2_above_test": 0,
+     "audit_per_task": 100,
+     "replay_slots": 1000,
+     "bytes": {
+      "replay": 785000,
+      "audit": 785000,
+      "total": 1570000,
+      "budget": 1570000
+     },
+     "over_budget": 0,
+     "assertion_fired": 0,
+     "training_rows_checked": 5387520,
+     "audit_images_trained_elsewhere": 5000,
+     "audit_examples": 5000
+    }
+   },
+   "rule1": {
+    "met": false,
+    "margins": {
+     "split": {
+      "over_a": -3.567547761492862,
+      "over_b": 53.01606479848815
+     },
+     "permuted": {
+      "over_a": -2.5907040811098847,
+      "over_b": 66.43611350063091
+     }
+    },
+    "worst_margin": -3.567547761492862
+   },
+   "rule2": {
+    "met": false,
+    "margins": {
+     "split": {
+      "over_a": -3.0616612467808,
+      "over_b": 60.614933779091004
+     },
+     "permuted": {
+      "over_a": -4.367402844823964,
+      "over_b": 74.81886595440234
+     }
+    },
+    "worst_margin": -4.367402844823964
+   }
   }
  ]
 }
