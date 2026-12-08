@@ -1,0 +1,6 @@
+start audit_gap permuted 2026-12-08T07:38:56Z
+exit cbrC_reuse 0
+exit cbrD_all 0
+exit cbrA_fallback 0
+exit cbrB_cp 0
+end audit_gap permuted 2026-12-08T08:32:33Z

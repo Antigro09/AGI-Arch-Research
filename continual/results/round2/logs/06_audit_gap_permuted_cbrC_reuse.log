@@ -1,0 +1,15 @@
+permuted cbrC_reuse     M=200   seed=0  acc=0.8545  matches_grid=True  old-task audit minus test=+0.1576
+permuted cbrC_reuse     M=200   seed=1  acc=0.8468  matches_grid=True  old-task audit minus test=+0.1667
+permuted cbrC_reuse     M=200   seed=2  acc=0.8529  matches_grid=True  old-task audit minus test=+0.1600
+permuted cbrC_reuse     M=200   seed=3  acc=0.8347  matches_grid=True  old-task audit minus test=+0.1794
+permuted cbrC_reuse     M=200   seed=4  acc=0.8481  matches_grid=True  old-task audit minus test=+0.1647
+permuted cbrC_reuse     M=500   seed=0  acc=0.8950  matches_grid=True  old-task audit minus test=+0.1123
+permuted cbrC_reuse     M=500   seed=1  acc=0.9035  matches_grid=True  old-task audit minus test=+0.1033
+permuted cbrC_reuse     M=500   seed=2  acc=0.9059  matches_grid=True  old-task audit minus test=+0.1005
+permuted cbrC_reuse     M=500   seed=3  acc=0.9040  matches_grid=True  old-task audit minus test=+0.1029
+permuted cbrC_reuse     M=500   seed=4  acc=0.8990  matches_grid=True  old-task audit minus test=+0.1083
+permuted cbrC_reuse     M=2000  seed=0  acc=0.9370  matches_grid=True  old-task audit minus test=+0.0658
+permuted cbrC_reuse     M=2000  seed=1  acc=0.9385  matches_grid=True  old-task audit minus test=+0.0644
+permuted cbrC_reuse     M=2000  seed=2  acc=0.9345  matches_grid=True  old-task audit minus test=+0.0683
+permuted cbrC_reuse     M=2000  seed=3  acc=0.9373  matches_grid=True  old-task audit minus test=+0.0654
+permuted cbrC_reuse     M=2000  seed=4  acc=0.9412  matches_grid=True  old-task audit minus test=+0.0614

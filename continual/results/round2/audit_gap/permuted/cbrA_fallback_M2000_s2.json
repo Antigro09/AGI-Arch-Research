@@ -1,0 +1,101 @@
+{
+ "benchmark": "permuted",
+ "arm": "cbrA_fallback",
+ "memory": 2000,
+ "seed": 2,
+ "acc": 0.57655,
+ "matches_grid": true,
+ "audit_replay_draws": 0,
+ "tasks": [
+  {
+   "task": 0,
+   "audit_n": 100,
+   "audit_correct_final": 99,
+   "audit_acc_final": 0.99,
+   "test_acc_final": 0.9544,
+   "test_acc_at_finish": 0.9652,
+   "floor": 0.7360391779615395
+  },
+  {
+   "task": 1,
+   "audit_n": 100,
+   "audit_correct_final": 97,
+   "audit_acc_final": 0.97,
+   "test_acc_final": 0.9565,
+   "test_acc_at_finish": 0.9663,
+   "floor": 0.7360391779615395
+  },
+  {
+   "task": 2,
+   "audit_n": 100,
+   "audit_correct_final": 100,
+   "audit_acc_final": 1.0,
+   "test_acc_final": 0.9621,
+   "test_acc_at_finish": 0.9692,
+   "floor": 0.7360391779615395
+  },
+  {
+   "task": 3,
+   "audit_n": 100,
+   "audit_correct_final": 95,
+   "audit_acc_final": 0.95,
+   "test_acc_final": 0.9649,
+   "test_acc_at_finish": 0.9695,
+   "floor": 0.7160391779615395
+  },
+  {
+   "task": 4,
+   "audit_n": 100,
+   "audit_correct_final": 95,
+   "audit_acc_final": 0.95,
+   "test_acc_final": 0.954,
+   "test_acc_at_finish": 0.9526,
+   "floor": 0.6860391779615395
+  },
+  {
+   "task": 5,
+   "audit_n": 100,
+   "audit_correct_final": 49,
+   "audit_acc_final": 0.49,
+   "test_acc_final": 0.4844,
+   "test_acc_at_finish": 0.4844,
+   "floor": 0.2360391779615395
+  },
+  {
+   "task": 6,
+   "audit_n": 100,
+   "audit_correct_final": 8,
+   "audit_acc_final": 0.08,
+   "test_acc_final": 0.0878,
+   "test_acc_at_finish": 0.0878,
+   "floor": -0.17396082203846047
+  },
+  {
+   "task": 7,
+   "audit_n": 100,
+   "audit_correct_final": 16,
+   "audit_acc_final": 0.16,
+   "test_acc_final": 0.1591,
+   "test_acc_at_finish": 0.1591,
+   "floor": -0.09396082203846048
+  },
+  {
+   "task": 8,
+   "audit_n": 100,
+   "audit_correct_final": 24,
+   "audit_acc_final": 0.24,
+   "test_acc_final": 0.1441,
+   "test_acc_at_finish": 0.1441,
+   "floor": -0.013960822038460496
+  },
+  {
+   "task": 9,
+   "audit_n": 100,
+   "audit_correct_final": 9,
+   "audit_acc_final": 0.09,
+   "test_acc_final": 0.0982,
+   "test_acc_at_finish": 0.0982,
+   "floor": -0.1639608220384605
+  }
+ ]
+}

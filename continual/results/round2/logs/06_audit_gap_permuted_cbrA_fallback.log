@@ -1,0 +1,15 @@
+permuted cbrA_fallback  M=200   seed=0  acc=0.7747  matches_grid=True  old-task audit minus test=+0.0393
+permuted cbrA_fallback  M=200   seed=1  acc=0.7114  matches_grid=True  old-task audit minus test=+0.0310
+permuted cbrA_fallback  M=200   seed=2  acc=0.7883  matches_grid=True  old-task audit minus test=+0.0512
+permuted cbrA_fallback  M=200   seed=3  acc=0.7157  matches_grid=True  old-task audit minus test=+0.0248
+permuted cbrA_fallback  M=200   seed=4  acc=0.4423  matches_grid=True  old-task audit minus test=+0.0186
+permuted cbrA_fallback  M=500   seed=0  acc=0.6547  matches_grid=True  old-task audit minus test=-0.0067
+permuted cbrA_fallback  M=500   seed=1  acc=0.7069  matches_grid=True  old-task audit minus test=+0.0091
+permuted cbrA_fallback  M=500   seed=2  acc=0.7203  matches_grid=True  old-task audit minus test=-0.0140
+permuted cbrA_fallback  M=500   seed=3  acc=0.5460  matches_grid=True  old-task audit minus test=+0.0472
+permuted cbrA_fallback  M=500   seed=4  acc=0.6255  matches_grid=True  old-task audit minus test=+0.0345
+permuted cbrA_fallback  M=2000  seed=0  acc=0.6501  matches_grid=True  old-task audit minus test=-0.0157
+permuted cbrA_fallback  M=2000  seed=1  acc=0.8707  matches_grid=True  old-task audit minus test=-0.0028
+permuted cbrA_fallback  M=2000  seed=2  acc=0.5766  matches_grid=True  old-task audit minus test=+0.0181
+permuted cbrA_fallback  M=2000  seed=3  acc=0.8406  matches_grid=True  old-task audit minus test=+0.0041
+permuted cbrA_fallback  M=2000  seed=4  acc=0.8332  matches_grid=True  old-task audit minus test=+0.0087

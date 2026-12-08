@@ -155,6 +155,18 @@ Not in the declaration and used in no rule. Old tasks only (every task but the l
 | split | 2000 | B Clopper-Pearson | 5/5 | 64.18 | 64.75 | -0.58 | +3.77 | 0/20 |
 | split | 2000 | C audit reuse | 5/5 | 88.15 | 84.68 | +3.47 | +8.69 | 0/20 |
 | split | 2000 | D all three | 5/5 | 94.18 | 91.42 | +2.76 | +7.53 | 0/20 |
+| permuted | 200 | A fallback | 5/5 | 76.67 | 73.37 | +3.30 | +18.04 | 9/45 |
+| permuted | 200 | B Clopper-Pearson | 5/5 | 81.33 | 75.54 | +5.79 | +31.78 | 10/45 |
+| permuted | 200 | C audit reuse | 5/5 | 100.00 | 83.43 | +16.57 | +31.34 | 35/45 |
+| permuted | 200 | D all three | 5/5 | 100.00 | 83.43 | +16.57 | +31.34 | 35/45 |
+| permuted | 500 | A fallback | 5/5 | 72.36 | 70.95 | +1.40 | +12.14 | 1/45 |
+| permuted | 500 | B Clopper-Pearson | 5/5 | 74.22 | 72.04 | +2.18 | +11.60 | 1/45 |
+| permuted | 500 | C audit reuse | 5/5 | 100.00 | 89.45 | +10.55 | +20.10 | 26/45 |
+| permuted | 500 | D all three | 5/5 | 100.00 | 89.45 | +10.55 | +20.10 | 26/45 |
+| permuted | 2000 | A fallback | 5/5 | 82.27 | 82.02 | +0.25 | +9.59 | 0/45 |
+| permuted | 2000 | B Clopper-Pearson | 5/5 | 80.80 | 79.93 | +0.87 | +4.34 | 0/45 |
+| permuted | 2000 | C audit reuse | 5/5 | 100.00 | 93.49 | +6.51 | +10.08 | 1/45 |
+| permuted | 2000 | D all three | 5/5 | 100.00 | 93.55 | +6.45 | +10.08 | 1/45 |
 
 ## Deployed (certified) model against the learner's working weights
 

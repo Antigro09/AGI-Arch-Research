@@ -10,9 +10,11 @@ edited since. Full tables: [SUMMARY_ROUND2.md](SUMMARY_ROUND2.md).
 **By the declared rule, D works (within 2 points of replay at M=200 and M=500 on both benchmarks), so
 the kill rule is not triggered; C also works (M=500); A and B fail.**
 
-Read this before acting on it. C and D only reach replay because training on the audit examples
-stops the gate from rejecting anything, and that is the same thing that makes their certificate
-invalid (stated in the declaration before the run, confirmed by the numbers in section 3). Among
+Read this before acting on it. C and D reach replay for two reasons: they get more replay data, and
+the model is trained on its own audit examples, so the gate mostly stops rejecting (on
+Permuted-MNIST, 0 to 10 rejections in about 800 checks per cell). The second reason is also what
+makes their certificate invalid (stated in the declaration before the run, confirmed by the
+numbers in section 3). Among
 the arms whose audit examples are still held out (round 1, A, B), every one trails replay by more
 than 5 points in all six cells. So the result is: accuracy can be recovered or the certificate
 can be kept, and round 2 found no arm that does both.
@@ -183,13 +185,12 @@ points.
 | permuted | 2000 | D all three | -3.01 | 5.93 |
 
 **Why C and D keep passing the gate (diagnostic added after the Split results, not in the
-declaration, used in no rule).** Each cell was run again (60 of 60 reruns reproduce the
+declaration, used in no rule).** Each cell was run again (120 of 120 reruns reproduce the
 grid result exactly) and the deployed model was scored on its stored audit examples and on the test
-set at the end of the stream, for old tasks. With audit reuse the model is nearly perfect on the
-audit examples while test accuracy has fallen. Without reuse (A, B) the two agree to within a few
-points.
-
-The Permuted-MNIST half of this diagnostic was still running when this version of the report was written; the table shows Split only.
+set at the end of the stream, for old tasks. With audit reuse (C, D) the deployed model scores
+100.00% on its audit examples in every Permuted cell and 88 to 100% on Split, while its test
+accuracy on the same tasks is 73 to 94%. Without reuse (A, B) the mean gap is much smaller: -0.6 to
++2.5 points on Split and +0.3 to +5.8 on Permuted.
 
 | benchmark | M | arm | audit acc % | test acc % | mean gap | largest gap | audit 100% while test below 90% |
 |---|---|---|---|---|---|---|---|
@@ -205,6 +206,18 @@ The Permuted-MNIST half of this diagnostic was still running when this version o
 | split | 2000 | B Clopper-Pearson | 64.18 | 64.75 | -0.58 | +3.77 | 0/20 |
 | split | 2000 | C audit reuse | 88.15 | 84.68 | +3.47 | +8.69 | 0/20 |
 | split | 2000 | D all three | 94.18 | 91.42 | +2.76 | +7.53 | 0/20 |
+| permuted | 200 | A fallback | 76.67 | 73.37 | +3.30 | +18.04 | 9/45 |
+| permuted | 200 | B Clopper-Pearson | 81.33 | 75.54 | +5.79 | +31.78 | 10/45 |
+| permuted | 200 | C audit reuse | 100.00 | 83.43 | +16.57 | +31.34 | 35/45 |
+| permuted | 200 | D all three | 100.00 | 83.43 | +16.57 | +31.34 | 35/45 |
+| permuted | 500 | A fallback | 72.36 | 70.95 | +1.40 | +12.14 | 1/45 |
+| permuted | 500 | B Clopper-Pearson | 74.22 | 72.04 | +2.18 | +11.60 | 1/45 |
+| permuted | 500 | C audit reuse | 100.00 | 89.45 | +10.55 | +20.10 | 26/45 |
+| permuted | 500 | D all three | 100.00 | 89.45 | +10.55 | +20.10 | 26/45 |
+| permuted | 2000 | A fallback | 82.27 | 82.02 | +0.25 | +9.59 | 0/45 |
+| permuted | 2000 | B Clopper-Pearson | 80.80 | 79.93 | +0.87 | +4.34 | 0/45 |
+| permuted | 2000 | C audit reuse | 100.00 | 93.49 | +6.51 | +10.08 | 1/45 |
+| permuted | 2000 | D all three | 100.00 | 93.55 | +6.45 | +10.08 | 1/45 |
 
 **A: deployed model against the learner's working weights** (the working weights are uncertified
 and used in no rule):
@@ -299,7 +312,11 @@ Things that look wrong in the harness (logged, not fixed):
   scores as a pass with margin +0.020.
 - **Adaptive reuse of the audit set.** The gate divides delta by the number of evaluations, but
   which models get evaluated depends on earlier accept and reject outcomes on the same audit
-  data. `PILLAR_PLAN.md` already lists this as a known weak spot. Round 2 does not resolve it.
+  data. `PILLAR_PLAN.md` already lists this as a known weak spot. In the diagnostic above, the
+  arms with held-out audit examples (A, B) score higher on their audit examples than on test in
+  10 of 12 cells, most at the smallest audit sets (+3.3 and +5.8 points at 10 examples per task).
+  That is the direction selection on the audit set would produce; it was not tested for
+  significance, and round 2 does not resolve it.
 - **Wall time is still not matched** though ledger compute is: gated arms take 8 to 12 s per
   Split run against 0.8 s for replay, and 182 to 212 s per Permuted run against about 8 s.
 
@@ -311,9 +328,10 @@ specific causes instead of a dead idea.
 
 What the evidence supports:
 
-- **Stop S1a in its current form.** With a valid certificate the price of certification is still
-  above 5 points in every cell, also after the two fixes that keep the audit examples held out
-  (round 1: 7 to 31; A: 17 to 32; B: 14 to 39). `PILLAR_PLAN.md` says that above 5 points S1a is weak and S1b/S1c take priority.
+- **Stop S1a in its current form.** With held-out audit examples the price of certification is
+  still above 5 points in every cell, also after the two fixes that keep them held out (round 1:
+  7 to 31; A: 17 to 32; B: 14 to 39). `PILLAR_PLAN.md` says that above 5 points S1a is weak and
+  S1b/S1c take priority.
 - **Do not carry C or D forward as a certified method.** They are replay with a gate that no
   longer rejects. If audit reuse is wanted, it needs a certificate that does not rest on those
   examples being held out.
@@ -329,8 +347,9 @@ has been run:
    on dev seeds, and pick the audit size so that eps allows more than a handful of audit errors.
    Then rerun round 1 unchanged. This tests whether the gate is feasible at all.
 2. Separate measuring from blocking: let the learner run as replay with held-out audit sets and
-   report a Clopper-Pearson floor for whatever is deployed, without reverting anything. That gives
-   a valid floor and costs only the memory split.
+   report a Clopper-Pearson floor for whatever is deployed, without reverting anything. That keeps
+   the audit examples held out and costs only the memory split (2.6 to 11.0 points for A's
+   learner).
 
 ## Commands, revisions and timings
 
@@ -351,6 +370,7 @@ python continual/summarize_round2.py > continual/results/round2/SUMMARY_ROUND2.m
 | Smoke test (D, Split, seed 0, three budgets) | in `c34902c` | 32 s |
 | Split grid, 60 runs | `c34902c` | 2 min 59 s |
 | Permuted grid, 60 runs | `52a8175` | 53 min 45 s |
+| Audit diagnostic, Permuted, 60 reruns | this commit | 53 min 37 s |
 
 Environment: Apple M5 Max, CPU, Python 3.12.14, torch 2.15.0, numpy 2.5.5, same venv as round 1.
 Logs are in [logs/](logs/).
