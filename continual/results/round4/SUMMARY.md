@@ -50,7 +50,10 @@ Wall seconds are per run.
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | repro | round-3 arm rerun by the round-4 runner | u8_a100_r785 | cp / pooled_cp | Split-MNIST | 100 | 1500 | 79.63 (77.29 to 82.24) | -1.71 | +54.87 | 87.36 (85.26 to 89.68) | -0.18 | +63.49 | 89.93 | 91.16 | 9 |
 | repro | round-3 arm rerun by the round-4 runner | u8_a100_r785 | cp / pooled_cp | Permuted-MNIST | 100 | 1000 | 80.79 (80.13 to 81.87) | +0.00 | +69.03 | 90.76 (90.23 to 91.68) | -0.46 | +78.72 | 92.41 | 92.82 | 195 |
+| 1 | hierarchical per-task floors; Chernoff-Hoeffding on the pooled average | u8_a100_r785 | hier / kl | Split-MNIST | 100 | 1500 | 45.09 (39.21 to 51.82) | -36.26 | +20.33 | 86.12 (83.93 to 88.56) | -1.42 | +62.26 | 89.93 | 91.16 | 9 |
+| 1 | hierarchical per-task floors; Chernoff-Hoeffding on the pooled average | u8_a100_r785 | hier / kl | Permuted-MNIST | 100 | 1000 | 7.03 (3.43 to 12.97) | -73.76 | -4.73 | 90.03 (89.48 to 90.98) | -1.20 | +77.99 | 92.41 | 92.82 | 195 |
 
 | # | Attempt | Rule 1 (claim 1) | Rule 2 (claim 2) | Runs with a floor above test accuracy | Runs with F2 above test accuracy | Over compute budget | Disjointness assertion fired | Audit examples whose image was trained in another task |
 |---|---|---|---|---|---|---|---|---|
 | repro | round-3 arm rerun by the round-4 runner | not met | not met | Split-MNIST: 0, Permuted-MNIST: 0 | Split-MNIST: 0, Permuted-MNIST: 0 | Split-MNIST: 0, Permuted-MNIST: 0 | Split-MNIST: 0, Permuted-MNIST: 0 | Split-MNIST: 0 of 2,500, Permuted-MNIST: 5,000 of 5,000 |
+| 1 | hierarchical per-task floors; Chernoff-Hoeffding on the pooled average | not met | not met | Split-MNIST: 0, Permuted-MNIST: 0 | Split-MNIST: 0, Permuted-MNIST: 0 | Split-MNIST: 0, Permuted-MNIST: 0 | Split-MNIST: 0, Permuted-MNIST: 0 | Split-MNIST: 0 of 2,500, Permuted-MNIST: 5,000 of 5,000 |

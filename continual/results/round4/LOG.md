@@ -179,3 +179,31 @@ The fixes do not touch the learner, the audit draw, the storage or any bound's v
 equal audit sizes. The committed baseline and reproduction results are unchanged.
 
 ## Attempts
+
+### Attempt 1. Share strength across tasks: hierarchical per-task floors (direction 1)
+
+- **Idea.** Bound the average over old tasks from below (one pooled bound uses every old
+  task's audit examples), bound every other task from above, and take the difference:
+  `p_j >= J * L_avg - sum of U_i over the other tasks`. Each floor still uses its even share
+  of the 5% (half for the average, half for the upper bounds), so the family of floors is
+  the declared one. Claim 2 scored with the Chernoff-Hoeffding bound on the pooled mean,
+  which needs no theorem beyond Hoeffding (1963, Theorem 1).
+- **Run.** Bound only. Scored from the stored outcomes of `u8_a100_r785` (run under commit
+  `2f57dd1`). No new training.
+- **Theorems.** Hoeffding (1963) Theorem 1 for the average; Clopper-Pearson for each upper
+  bound; a union bound. Coverage tested by simulation and, by the reviewer, by exact
+  enumeration.
+- **Dev numbers.**
+
+| Benchmark | F1 | Base F1 | F1 minus baseline (a) | F2 | Base F2 | F2 minus baseline (a) | Test accuracy, old tasks | Wall s |
+|---|---|---|---|---|---|---|---|---|
+| Split-MNIST | 45.09 | 79.63 | -36.26 | 86.12 | 87.36 | -1.42 | 89.93 | 9 |
+| Permuted-MNIST | 7.03 | 80.79 | -73.76 | 90.03 | 90.76 | -1.20 | 92.41 | 195 |
+
+- **Rule 1:** not met. **Rule 2:** not met. Floors above test accuracy: 0 of 10 runs.
+- **Decision: drop.** A failure. The difference of bounds multiplies the average's slack by
+  the number of old tasks (4 and 9), so the per-task floor gets far worse. A per-task floor
+  that must hold for any set of task accuracies cannot borrow from other tasks: knowing the
+  average says nothing about which task is the weak one. Sharing strength helps claim 2,
+  not claim 1. For claim 2 the Chernoff-Hoeffding bound is looser than pooled
+  Clopper-Pearson by 1.2 points on both benchmarks.

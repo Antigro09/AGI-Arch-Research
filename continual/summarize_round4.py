@@ -43,7 +43,8 @@ LID_EXTRA = ["m0_acc65_literal200"]  # the paper's literal 200 iterations; repor
 
 # Attempts, in order. "run" names a directory under results/round4/runs/.
 ATTEMPTS = [
-    # {"id": 1, "name": "...", "run": "u8_a100_r785", "bound1": "cp", "bound2": "pooled_cp", "note": "..."},
+    {"id": 1, "name": "hierarchical per-task floors; Chernoff-Hoeffding on the pooled average",
+     "run": "u8_a100_r785", "bound1": "hier", "bound2": "kl"},
 ]
 REPRODUCTION = {"id": "repro", "name": "round-3 arm rerun by the round-4 runner", "run": "u8_a100_r785",
                 "bound1": "cp", "bound2": "pooled_cp"}
