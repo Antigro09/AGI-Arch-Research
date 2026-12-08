@@ -24,6 +24,7 @@ import torch.nn as nn
 import torch.nn.functional as F
 
 from gate import Gate, GateConfig, int_predict, quantize
+from lid import LIDMixin
 
 EXAMPLE_BYTES = 785
 
@@ -447,15 +448,13 @@ class CertifiedBacktrackingReplay(Replay):
         }
 
 
-class ProvablySafeLID(Arm):
-    """Closest prior art (Elmecker-Plakolm et al., arXiv 2512.01899). Not implemented
-    yet: their code is not public, and a faithful reimplementation is its own task.
-    Until it exists, no S1 claim may say it beats the closest prior art."""
+class ProvablySafeLID(LIDMixin, Arm):
+    """Closest prior art (Elmecker-Plakolm et al., arXiv 2512.01899), reimplemented from
+    the paper's text in lid.py because the authors' code is not public. LID_NOTES.md lists
+    what is taken from the paper and what had to be chosen. memory = 0 runs the paper's
+    Algorithm 1; memory > 0 runs its buffer variant (Algorithm 2)."""
 
     name = "lid"
-
-    def __init__(self, *a, **k):
-        raise NotImplementedError("lid baseline is a TODO; see PILLAR_PLAN.md section 4")
 
 
 ARMS = {

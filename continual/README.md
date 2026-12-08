@@ -14,7 +14,8 @@ cloud. Nothing here is evidence yet.
 |---|---|
 | `data.py` | Fixed benchmarks. Do not change after dev results are seen. |
 | `gate.py` | S0 reference gate: exact int64 inference on 12-bit fixed-point weights, Hoeffding / Clopper–Pearson floors, union bound over a declared number of evaluations. |
-| `arms.py` | `finetune`, `joint` (offline oracle), `cumulative` (unbounded-replay oracle), `er`, `ewc`, `si`, `lwf`, `cbr` (candidate: certified backtracking replay). `lid` (closest prior art) is a TODO stub. |
+| `arms.py` | `finetune`, `joint` (offline oracle), `cumulative` (unbounded-replay oracle), `er`, `ewc`, `si`, `lwf`, `cbr` (candidate: certified backtracking replay), `lid` (closest prior art, reimplemented from the paper's text). |
+| `lid.py` | The `lid` baseline: interval bounds over a box of weights, the box search, projected training. What is from the paper and what was chosen: [LID_NOTES.md](LID_NOTES.md). |
 | `run_dev.py` | Runs the grid; one JSON per (benchmark, arm, memory, seed) in `results/dev/`. |
 | `summarize.py` | Markdown table with 95% intervals, certificate checks, price of certification. |
 | `tests/test_gate.py` | Gate unit tests, no training and no download. |
@@ -86,8 +87,10 @@ any arm that errored. Commit `results/dev/` (the JSONs are small); never commit
 
 ## Known limitations (on purpose, or not done yet)
 
-- `lid` (Provably Safe Model Updates, the closest prior art) isn't implemented. No S1
-  claim may say the candidate beats the closest prior art until it is.
+- `lid` (Provably Safe Model Updates, the closest prior art) is a reimplementation from
+  the paper's text, not the authors' code, which is not public. [LID_NOTES.md](LID_NOTES.md)
+  lists every choice the paper leaves open. A claim to beat the prior art means beating
+  this reimplementation.
 - The Lean checker (`src/ContinualGate.lean`, Stage S0) isn't written. `gate.py` is
   the reference it must match exactly.
 - Permuted-MNIST uses a shared head, so it's domain-incremental, not class-incremental.
