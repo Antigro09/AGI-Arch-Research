@@ -1,0 +1,8 @@
+# unchanged er arm through unchanged run_dev.py, from the repo root:
+# python -I continual/run_dev.py --benchmark permuted --arms er --memory 10000 --out continual/results/round3/baseline_er
+permuted er         M=10000 seed=0  acc=0.9569  bwt=-0.0087
+permuted er         M=10000 seed=1  acc=0.9503  bwt=-0.0183
+permuted er         M=10000 seed=2  acc=0.9559  bwt=-0.0115
+permuted er         M=10000 seed=3  acc=0.9550  bwt=-0.0109
+permuted er         M=10000 seed=4  acc=0.9569  bwt=-0.0124
+# exit status 0

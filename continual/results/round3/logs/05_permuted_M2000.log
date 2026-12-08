@@ -1,0 +1,14 @@
+# from the repo root: python -I continual/run_round3.py --benchmark permuted --memory 2000 --skip-existing   (4 processes in parallel, 4 threads each)
+permuted a=10   M=2000   seed=0  acc=0.9374  mean_gap_old=0.4526  over_budget=False 
+permuted a=10   M=2000   seed=1  acc=0.9379  mean_gap_old=0.5283  over_budget=False 
+permuted a=10   M=2000   seed=2  acc=0.9386  mean_gap_old=0.4909  over_budget=False 
+permuted a=10   M=2000   seed=3  acc=0.9390  mean_gap_old=0.5155  over_budget=False 
+permuted a=10   M=2000   seed=4  acc=0.9417  mean_gap_old=0.5168  over_budget=False 
+permuted a=25   M=2000   seed=0  acc=0.9377  mean_gap_old=0.2818  over_budget=False 
+permuted a=25   M=2000   seed=1  acc=0.9414  mean_gap_old=0.2913  over_budget=False 
+permuted a=25   M=2000   seed=2  acc=0.9379  mean_gap_old=0.2636  over_budget=False 
+permuted a=25   M=2000   seed=3  acc=0.9393  mean_gap_old=0.2885  over_budget=False 
+permuted a=25   M=2000   seed=4  acc=0.9394  mean_gap_old=0.3123  over_budget=False 
+permuted a=50   M=2000   seed=3  acc=0.9371  mean_gap_old=0.1814  over_budget=False 
+permuted a=50   M=2000   seed=4  acc=0.9391  mean_gap_old=0.2051  over_budget=False 
+# exit status 0
