@@ -45,6 +45,8 @@ LID_EXTRA = ["m0_acc65_literal200"]  # the paper's literal 200 iterations; repor
 ATTEMPTS = [
     {"id": 1, "name": "hierarchical per-task floors; Chernoff-Hoeffding on the pooled average",
      "run": "u8_a100_r785", "bound1": "hier", "bound2": "kl"},
+    {"id": 2, "name": "empirical Bernstein, per task and on the per-index average",
+     "run": "u8_a100_r785", "bound1": "bernstein", "bound2": "bernstein"},
 ]
 REPRODUCTION = {"id": "repro", "name": "round-3 arm rerun by the round-4 runner", "run": "u8_a100_r785",
                 "bound1": "cp", "bound2": "pooled_cp"}

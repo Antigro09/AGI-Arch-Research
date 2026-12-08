@@ -207,3 +207,26 @@ equal audit sizes. The committed baseline and reproduction results are unchanged
   average says nothing about which task is the weak one. Sharing strength helps claim 2,
   not claim 1. For claim 2 the Chernoff-Hoeffding bound is looser than pooled
   Clopper-Pearson by 1.2 points on both benchmarks.
+- **Committed as** `01d8d48`.
+
+### Attempt 2. Tighter bounds: empirical Bernstein (direction 2)
+
+- **Idea.** A bound that adapts to the observed variance instead of assuming the worst.
+  Per task for claim 1. For claim 2 on the per-index average over old tasks (the average of
+  the i-th audit outcome of every old task), which has a small variance.
+- **Run.** Bound only. Scored from the stored outcomes of `u8_a100_r785` (commit `2f57dd1`).
+- **Theorem.** Maurer and Pontil (2009), Theorem 4, one-sided. Coverage tested by exact
+  enumeration for 0/1 outcomes and by simulation for the per-index average.
+- **Dev numbers.**
+
+| Benchmark | F1 | Base F1 | F1 minus baseline (a) | F2 | Base F2 | F2 minus baseline (a) | Test accuracy, old tasks | Wall s |
+|---|---|---|---|---|---|---|---|---|
+| Split-MNIST | 64.73 | 79.63 | -16.62 | 77.46 | 87.36 | -10.08 | 89.93 | 9 |
+| Permuted-MNIST | 64.08 | 80.79 | -16.71 | 81.28 | 90.76 | -9.95 | 92.41 | 195 |
+
+- **Rule 1:** not met. **Rule 2:** not met. Floors above test accuracy: 0 of 10 runs.
+- **Decision: drop.** A failure. The bound has a term `7 ln(2/delta) / (3 (n - 1))` that does
+  not shrink with the variance. With 100 audit examples it costs 15.1 points per floor on
+  Split-MNIST and 18.1 on Permuted-MNIST at claim 1's level, and 8.7 points for claim 2. For
+  0/1 outcomes with one success rate Clopper-Pearson is exact, so no bound that holds for
+  every rate can beat it by more than rounding.
