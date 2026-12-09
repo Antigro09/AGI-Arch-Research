@@ -7,10 +7,20 @@ The report has two parts: where things stand after addendum 1, and round 4 up to
 as it was reported before the addendum, with baseline (b) relabelled by the result of its
 reproduction check. PREREG_DRAFT.md is built by logs/14_build_prereg_draft.py.
 
+Since the lock and the held-out run of 2026-12-09 (LOG.md, notes N21 and N22) the report
+opens with the held-out result. That section is built from heldout/summary_heldout.json
+(written by the locked scoring code), the held-out records, the lock file, the console log
+(logs/19) and the independent check (logs/20). The builder stops if the summary is not what
+the scoring code gives for the records, if the lock file is not the approved draft with its
+status line changed, or if a record names another lock file. It reads these files and
+changes none of them. The two parts after it are the dev record as before; the sentences in
+them that said the held-out run had not been done were brought up to date.
+
 Run from the repo root, after summarize_round4.py and the runs of logs/11 and logs/12:
   python -I continual/results/round4/logs/10_build_report.py
 """
 import collections
+import datetime
 import glob
 import hashlib
 import importlib.util
@@ -18,6 +28,8 @@ import io
 import json
 import math
 import os
+import re
+import subprocess
 import sys
 from contextlib import redirect_stdout
 
@@ -30,7 +42,12 @@ CONTINUAL = os.path.abspath(os.path.join(ROOT4, "..", ".."))
 sys.path.insert(0, CONTINUAL)
 sys.path.insert(0, HERE)
 
+import run_round4  # noqa: E402
 import summarize_round4 as S  # noqa: E402
+
+HELD = os.path.join(ROOT4, "heldout")
+LOCK = os.path.join(CONTINUAL, run_round4.LOCK_FILE)
+DRAFT = os.path.join(ROOT4, "PREREG_DRAFT.md")
 
 COMMITS = {  # attempt -> the commit that holds its log entry and results
     1: "01d8d48", 2: "39b975d", 3: "8a71a3d", 4: "cb335df", 5: "210d45e",
@@ -190,7 +207,8 @@ def old_body(f):
 
     w("### What these numbers are and are not\n")
     w("- They are dev numbers of a variant chosen among five attempts on the same five seeds, so")
-    w("  they are optimistic. The held-out run exists to test them, and it has not been done.")
+    w("  they are optimistic. The held-out run exists to test them. It was never made for this")
+    w("  variant: after addendum 1 it was made for attempt 6 (top of the report).")
     w("- They are the numbers of the variant before its ids, outcome log and counts were charged.")
     w(f"- One dev seed on Split-MNIST (seed 3) has F1 {p(seed3_f1)}, below the bar of {bars['split']['F1']:.2f} on its own. The")
     w(f"  rule is on the mean. The range over seeds is {p(sc(5, 'split')['F1_range'][0])} to {p(sc(5, 'split')['F1_range'][1])} on Split-MNIST and")
@@ -351,7 +369,8 @@ def old_body(f):
     w("- It found no path from an audit example to training.")
     w("- It found the uncharged outcome log and the id bytes above, the thin Split-MNIST margin, and")
     w("  gaps in the held-out scoring. The scoring now refuses records of other code or another lock")
-    w("  file and prints the baselines' validity counts. The draft lists what is left for the owner.")
+    w("  file and prints the baselines' validity counts. The draft listed what was left for the owner,")
+    w("  and all of it was settled before the lock.")
     w("- One test runs seed 100 through the held-out path on a small synthetic dataset in a temporary")
     w("  folder, with the lock check replaced. It reads no MNIST data and creates no lock file.\n")
     return out
@@ -403,16 +422,19 @@ def part_one(f):
     three = {c: all(met[c].values()) for c in (1, 2)}
     cifar = "split_cifar10"
 
+    held_lines, held = heldout_section(add)
     out = []
     w = out.append
-    w("# Round 4 report: certified continual learning, dev seeds only\n")
+    w("# Round 4 report: certified continual learning\n")
     w("Round 4 follows `DECLARATION.md` (commit `4aac2ba`) and `DECLARATION_ADDENDUM_1.md` (commit `ea6da96`).")
-    w("Each was committed before the runs it covers. Floors and accuracies are means over dev seeds 0 to 4,")
-    w("in points. Every number is built from committed result files by `logs/10_build_report.py`.")
-    w("**No held-out seed was run. Nothing is locked. Nothing is merged.**\n")
-    w("The report starts with the checks made before locking and the owner's decision of 2026-12-09.")
-    w("Then it has two parts. Part 1 is where things stand after addendum 1. Part 2 is round 4 up to")
-    w("attempt 5, as it was reported before the addendum.\n")
+    w("Each was committed before the runs it covers. Floors and accuracies are means over seeds, in points:")
+    w("the 20 held-out seeds in the section on the held-out result, dev seeds 0 to 4 everywhere else. Every")
+    w("number is built from committed result files by `logs/10_build_report.py`.")
+    w(f"**The preregistration is locked. The held-out seeds were run once. {held['verdict']} Nothing is merged.**\n")
+    w("The report starts with the held-out result. Then come the checks made before locking and the")
+    w("owner's decision of 2026-12-09. Then it has two parts, which are the dev record as it stood before")
+    w("the lock. Part 1 is where things stand after addendum 1. Part 2 is round 4 up to attempt 5, as it")
+    w("was reported before the addendum.\n")
     w("Terms used below:\n")
     w("- **Floor**: a number the system's accuracy on a task stays above, with a stated probability.")
     w("- **Audit example**: a held-out example of a task that is never trained on and only counted.")
@@ -426,10 +448,11 @@ def part_one(f):
     w("- **Control**: the same replay learner on the same inputs with no certification at all.")
     w("- **Charged**: counted against the memory budget of 2000 examples in bytes.\n")
 
+    out += held_lines
     out += before_locking(add, ALL, B)
     w("# Part 1. Where things stand after addendum 1\n")
     w("## Summary\n")
-    w("The owner asked for four things before the preregistration is locked. All four were declared in")
+    w("The owner asked for four things before the preregistration was locked. All four were declared in")
     w("the addendum before any of their runs.\n")
     w(f"1. **Memory is now charged in full, and the frozen variant is attempt 6.** It is attempt 5's variant")
     w("   (1-bit inputs, 600 audit examples per task, 1-bit replay rows) with the id of every stored example,")
@@ -456,8 +479,8 @@ def part_one(f):
         w(f"  Permuted-MNIST); {word(met[c][cifar])} on Split CIFAR-10; {word(three[c])} on all three.")
     w("")
     w("These are dev numbers. On the two MNIST benchmarks the variant's design was chosen among five")
-    w("attempts on the same five seeds, so they are optimistic. The held-out run exists to test them and")
-    w("has not been done.\n")
+    w("attempts on the same five seeds, so they are optimistic. The held-out run exists to test them.")
+    w("It was made after the lock, and its result is at the top of this report.\n")
 
     for c, key, name in ((1, "F1", "per-task floors, all floors of a run sharing the 5% (F1)"),
                          (2, "F2", "one bound on average old-task accuracy (F2)")):
@@ -652,9 +675,10 @@ def part_one_end(f, t_table, facts):
     w("## Limitations\n")
     reuse = V["permuted"]
     tw = {b: V[b]["reduced_input_twins_per_run"] for b in ALL}
-    w("- **Dev numbers only.** On the MNIST benchmarks the variant's design was chosen among five attempts")
-    w("  on the same five seeds, and attempt 6 is that design with its memory charged. On Split CIFAR-10")
-    w("  one configuration was run once. The seeds are the same five dev seeds everywhere.")
+    w("- **The numbers of this part are dev numbers.** On the MNIST benchmarks the variant's design was")
+    w("  chosen among five attempts on the same five seeds, and attempt 6 is that design with its memory")
+    w("  charged. On Split CIFAR-10 one configuration was run once. The seeds are the same five dev seeds")
+    w("  everywhere in this part. The held-out result is at the top of the report.")
     w("- **The floors refer to the 1-bit system**, the one that is tested. They are not floors for a model")
     w("  on raw inputs. 1 bit per value suits MNIST. It is not a general storage method.")
     w(f"- **Permuted-MNIST reuses images.** {reuse['audit_images_trained_elsewhere']:,} of {reuse['audit_examples']:,} audit examples there are images")
@@ -679,6 +703,226 @@ def part_one_end(f, t_table, facts):
     return out
 
 
+def heldout_records():
+    """The result files of the held-out run, by benchmark and arm: 9 runner calls of 20 seeds."""
+    out = {}
+    for b in ALL:
+        a = S.HELDOUT_A[1][b]
+        whats = {"variant": os.path.join("runs", S.frozen_run(S.FROZEN, b)),
+                 "a": os.path.join("baseline_r3", f"a{a}") if b in B else os.path.join("runs", S.CIFAR_A_RUN.format(a=a)),
+                 "control": os.path.join("control", S.CONTROL_RUN[b])}
+        for arm, what in whats.items():
+            recs = S.load_dir(os.path.join(HELD, what, b), S.HELDOUT_SEEDS)
+            assert recs is not None, f"held-out records missing: {what}/{b}"
+            out[(b, arm)] = recs
+    return out
+
+
+def heldout_section(add):
+    """The lock and the held-out result (LOG.md, notes N21 and N22). Returns the lines and the
+    verdict sentence. Every number is from heldout/summary_heldout.json, the held-out records,
+    the lock file, logs/19_heldout_run.log or logs/20_check_heldout.txt. Stops if they disagree."""
+    summ = json.load(open(os.path.join(HELD, "summary_heldout.json")))
+    # the committed summary is what the scoring code gives for the records and the lock file as they are now
+    assert json.loads(json.dumps({"frozen": S.FROZEN, **S.heldout_scores(HELD, S.FROZEN)})) == summ, "summary_heldout.json is stale"
+    r1 = summ["rule1"]
+    assert summ["complete"] is True and summ["claims"] == [1] and summ["rule2"] is None and summ["baseline_b_used"] is False
+    assert tuple(S.PREREGISTERED_CLAIMS) == (1,) and not REPRODUCED
+    two = list(B)
+    met = all(r1["margins"][b]["over_a"] >= S.MARGIN for b in two)
+    valid = all(r1["bad_runs"][b] <= S.MAX_BAD_RUNS for b in two)
+    assert met is r1["margin_met"] and valid is r1["valid"] and (met and valid) is r1["holds"]
+    verdict = "Claim 1 holds on held-out." if r1["holds"] else "Claim 1 does not hold on held-out."
+
+    # the lock file: locked, and the approved draft with its status line changed and nothing else
+    lock_text, draft_text = open(LOCK).read(), open(DRAFT).read()
+    lock_sha = run_round4.file_sha256(LOCK)
+    assert run_round4.is_locked(LOCK) and not run_round4.is_locked(DRAFT)
+    assert draft_text.count("\nSTATUS: DRAFT\n") == 1 and draft_text.replace("\nSTATUS: DRAFT\n", "\nSTATUS: LOCKED\n") == lock_text
+    lines = lock_text.splitlines()
+    title = lines[0]
+    assert title.startswith("# ") and "DRAFT, not locked" in title and lines[2] == "STATUS: LOCKED"
+    assert lines[4].startswith("This is a draft for the owner. It is not the lock file and nothing here has been run on")
+    assert run_round4.file_sha256(os.path.join(CONTINUAL, "summarize_round4.py")) in lock_text, "the scoring code is not the locked one"
+    assert S.FROZEN_CODE_SHA256 in lock_text and S.FROZEN_CODE_SHA256 == run_round4.code_sha256()
+
+    # the records: one revision, the frozen code, this lock file, no error, no violation, nothing over a budget
+    recs = heldout_records()
+    flat = [r for rs in recs.values() for r in rs]
+    revs = {r["git_rev"] for r in flat}
+    assert len(flat) == 9 * len(S.HELDOUT_SEEDS) and len(revs) == 1
+    rev = revs.pop()
+    assert all(r["prereg_sha256"] == lock_sha and r["code_sha256"] == S.FROZEN_CODE_SHA256 and r["heldout"] is True
+               and r["over_budget"] is False and "error" not in r and "disjointness_violation" not in r for r in flat)
+    violations = sum(r["arm_extra"]["disjointness"]["violations"] for (b, arm), rs in recs.items() if arm != "control" for r in rs)
+    assert violations == 0
+    assert sum(len(fs) for _, _, fs in os.walk(HELD)) == len(flat) + 2, "heldout/ holds the records and the scoring call's two files"
+    # that revision is the lock commit: it changes one line of the lock file and nothing else
+    repo = os.path.dirname(CONTINUAL)
+    numstat = subprocess.run(["git", "show", "--numstat", "--format=", rev], cwd=repo, capture_output=True, text=True, check=True).stdout.split()
+    assert numstat == ["1", "1", "continual/" + run_round4.LOCK_FILE], numstat
+    at_lock = subprocess.run(["git", "show", f"{rev}:continual/{run_round4.LOCK_FILE}"], cwd=repo, capture_output=True, check=True).stdout
+    assert hashlib.sha256(at_lock).hexdigest() == lock_sha
+
+    # the console log of the one run
+    log = open(os.path.join(HERE, "19_heldout_run.log")).read().splitlines()
+    assert log[0].startswith("start ") and log[1] == rev and log[-2] == "exit 0" and log[-1].startswith("end ")
+    assert len(log) == len(flat) + 4
+    t0, t1 = (datetime.datetime.strptime(x.split()[1], "%Y-%m-%dT%H:%M:%SZ") for x in (log[0], log[-1]))
+    minutes = round((t1 - t0).total_seconds() / 60)
+
+    # the independent check
+    check = open(os.path.join(HERE, "20_check_heldout.txt")).read()
+    assert "problems: 0\n" in check and f"records read: {len(flat)}; git revisions in them: ['{rev}']" in check and lock_sha in check
+    assert f"claim 1 by my recomputation: {'holds' if r1['holds'] else 'does not hold'};" in check
+    agree = re.search(r"largest difference between my recomputation and summary_heldout\.json: (\S+)", check).group(1)
+    assert float(agree) < 1e-9
+
+    # seed by seed, descriptive: the variant's F1 minus baseline (a)'s, same seed
+    seedwise = {}
+    for b in ALL:
+        a = S.HELDOUT_A[1][b]
+        v = [S.score_run(r, S.FROZEN["bound1"], S.FROZEN["bound2"])["F1"] for r in recs[(b, "variant")]]
+        ba = [(S.score_r3(r, a) if b in B else S.score_run(r, "cp", "pooled_cp"))["F1"] for r in recs[(b, "a")]]
+        d = 100 * (np.array(v) - np.array(ba))
+        assert abs(d.mean() - r1["margins"][b]["over_a"]) < 1e-9
+        seedwise[b] = {"se": float(d.std(ddof=1) / math.sqrt(len(d))), "min": float(d.min()), "max": float(d.max()),
+                       "n_met": int((d >= S.MARGIN).sum()), "n": len(d)}
+    reuse = {b: (sum(r["audit_examples_whose_image_was_trained_in_another_task"] for r in recs[(b, "variant")]),
+                 sum(r["arm_extra"]["audit_examples_total"] for r in recs[(b, "variant")])) for b in ALL}
+    assert all(reuse[b][0] == 0 for b in ALL if b != "permuted")
+    n = len(S.HELDOUT_SEEDS)
+    cifar = "split_cifar10"
+    bm = summ["benchmarks"]
+
+    out = []
+    w = out.append
+    w("# The held-out result (2026-12-09)\n")
+    w("This section was added after the lock and the held-out run. Full record: `LOG.md`, notes N21 and")
+    w("N22. Everything after this section is the dev record as it stood before the lock. Its numbers are")
+    w("unchanged. A few sentences in it said that the held-out run had not been done; they now point here.\n")
+    w("## The lock\n")
+    w("- **Lock file:** `continual/PREREG_R4.md`. It is `PREREG_DRAFT.md` as the owner approved it, with one")
+    w("  line changed: `STATUS: DRAFT` became `STATUS: LOCKED`. That change is a commit of its own, the lock")
+    w(f"  commit `{rev}`.")
+    w(f"- **SHA-256 of the lock file:** `{lock_sha}`.")
+    w("- **How the lock file reads.** The locked file's title line and opening paragraph still read as a draft.")
+    w(f"  The title line is \"{title[2:]}\". The opening paragraph says that the file is a")
+    w("  draft and that nothing in it has been run on held-out seeds. They were left as they were: the")
+    w("  owner asked that the lock change the status line alone, and that nothing in the file change after")
+    w("  the lock. **The status line and the SHA-256 are authoritative.** The status line is `STATUS: LOCKED`,")
+    w("  and the runner reads that line and nothing else. Every held-out record stores the SHA-256, and the")
+    w("  scoring gives no verdict if the file no longer has it.")
+    w("- `PREREG_DRAFT.md` is unchanged and still says `STATUS: DRAFT`.\n")
+    w("## The run\n")
+    w(f"- `heldout_commands.sh` was run once, as written, at the lock commit: seeds {S.HELDOUT_SEEDS[0]} to {S.HELDOUT_SEEDS[-1]}, 9 runner calls")
+    w("  and one scoring call.")
+    w(f"- It started at {t0:%Y-%m-%d %H:%M:%S} UTC and ended at {t1:%Y-%m-%d %H:%M:%S} UTC, {minutes // 60} h {minutes % 60} min, with exit code 0")
+    w("  (`logs/19_heldout_run.log`).")
+    w(f"- It wrote {len(flat)} result files. None is an error record. The disjointness assertion was on in every run")
+    w(f"  and recorded {violations} violations. No run is over a budget.")
+    w(f"- Every record stores the lock commit, the frozen code hash `{S.FROZEN_CODE_SHA256[:8]}` and the lock file's SHA-256.")
+    w("- No run was repeated. The result was not scored with another bound or another rule.\n")
+    w("## Result, as the locked rule scores it\n")
+    w("The rule (section 5 of the lock file): claim 1 holds on held-out if F1 of the frozen variant is at")
+    w(f"least {S.MARGIN:.1f} points above F1 of baseline (a) on Split-MNIST and on Permuted-MNIST, and the validity check")
+    w("passes on both. The validity check counts the runs in which a floor of the final system on an old")
+    w(f"task is above that task's measured test accuracy. More than {S.MAX_BAD_RUNS} such runs of {n} on a benchmark fail it.")
+    w(f"Means are over the {n} seeds and are compared unrounded.\n")
+    w("| Benchmark | F1, frozen variant (seed range) | F1, baseline (a) (audit per task) | Margin | Margin, unrounded | Needed | "
+      "Runs with a floor above test accuracy | Allowed | On this benchmark |")
+    w("|---|---|---|---|---|---|---|---|---|")
+    for b in ALL:
+        c, m, pb = bm[b], r1["margins"][b]["over_a"], r1["per_benchmark"][b]
+        assert list(r1["margins"][b]) == ["over_a"]
+        assert pb["margin_met"] is (m >= S.MARGIN) and pb["valid"] is (r1["bad_runs"][b] <= S.MAX_BAD_RUNS)
+        w(f"| {ALL[b]}{'' if b in B else ' (secondary)'} | {p(c['frozen']['F1'])} ({p(c['frozen']['F1_range'][0])} to {p(c['frozen']['F1_range'][1])}) | "
+          f"{p(c['a_claim1']['F1'])} ({c['a_claim1']['audit_per_task']}) | {sgn(m)} | {m!r} | {S.MARGIN:.1f} | {r1['bad_runs'][b]} of {n} | "
+          f"{S.MAX_BAD_RUNS} of {n} | margin {word(pb['margin_met'])}, check {'passed' if pb['valid'] else 'failed'} |")
+    w("")
+    w(f"- Margin of at least {S.MARGIN:.1f} points on Split-MNIST and Permuted-MNIST: **{'yes' if met else 'no'}**.")
+    w(f"- Validity check on both: **{'passed' if valid else 'failed'}**.")
+    w(f"- **{verdict}** Split-MNIST and Permuted-MNIST decide it.")
+    pc = r1["per_benchmark"][cifar]
+    w(f"- **Split CIFAR-10 is secondary and decides nothing.** The same rule there is {word(pc['holds'])}: margin {sgn(r1['margins'][cifar]['over_a'])},")
+    w(f"  {r1['bad_runs'][cifar]} of {n} runs with a floor above test accuracy.")
+    w("- Baseline (a)'s own runs with a floor above test accuracy: "
+      + ", ".join(f"{ALL[b]} {bm[b]['a_claim1']['runs_with_floor_above_test']} of {n}" for b in ALL) + ".")
+    w("  They are printed. The validity check is on the frozen variant, whose certificate is the claim.\n")
+    w("## Seed by seed (descriptive)\n")
+    w("The locked rule compares the two means and nothing else. The figures below only describe the")
+    w(f"{n} seeds. The margin of a seed is the variant's F1 minus baseline (a)'s F1 on that seed.\n")
+    w(f"| Benchmark | Mean margin | Standard error | Smallest | Largest | Seeds at or above {S.MARGIN:.1f} | Margin on dev (seeds 0 to 4), for comparison |")
+    w("|---|---|---|---|---|---|---|")
+    for b in ALL:
+        sw = seedwise[b]
+        w(f"| {ALL[b]} | {sgn(r1['margins'][b]['over_a'])} | {sw['se']:.2f} | {sgn(sw['min'])} | {sgn(sw['max'])} | {sw['n_met']} of {sw['n']} | "
+          f"{sgn(add[b]['margin1']['mean'])} |")
+    w("")
+    w("## Accuracy, wall time and the cost of certification\n")
+    w(f"Accuracy is in points. Wall seconds are per run, means over the {n} seeds, and cover training, audits")
+    w("and test-set inference. The cost of certification is the control's accuracy minus the variant's. It")
+    w("decides nothing.\n")
+    w("| Benchmark | Frozen variant: accuracy, all tasks / wall s | Baseline (a): accuracy, all tasks / wall s | Control: accuracy, all tasks / wall s | "
+      "Test accuracy, old tasks: variant / (a) / control | Cost: all tasks / old tasks |")
+    w("|---|---|---|---|---|---|")
+    for b in ALL:
+        c, k = bm[b], summ["cost"][b]
+        assert abs(k["acc"] - 100 * (c["control"]["acc"] - c["frozen"]["acc"])) < 1e-9
+        w(f"| {ALL[b]} | {p(c['frozen']['acc'])} / {c['frozen']['wall']:.0f} | {p(c['a_claim1']['acc'])} / {c['a_claim1']['wall']:.0f} | "
+          f"{p(c['control']['acc'])} / {c['control']['wall']:.0f} | {p(c['frozen']['test_old'])} / {p(c['a_claim1']['test_old'])} / {p(c['control']['test_old'])} | "
+          f"{sgn(k['acc'])} / {sgn(k['test_old'])} |")
+    w("")
+    w("The control is uncertified 1-bit replay. It certifies nothing and is not a baseline in the rule.\n")
+    w("## What the result is, and what it is not\n")
+    w("- **Floors certify accuracy on the audit-pool (training-file) distribution, not the test file.** The")
+    w("  audit pool is held back from the training file. The validity check compares each floor with")
+    w("  measured test accuracy: that is a check across the two distributions, not what a floor certifies.")
+    w("- **The comparison is with baseline (a), the project's own round-3 arm.** Baseline (b), the prior-art")
+    w("  method `lid`, is NOT REPRODUCED (part 1, section D). It was not run on held-out seeds. No claim of")
+    w("  beating it is made, and the variant is compared with no method from outside this project.")
+    w(f"- **Permuted-MNIST reuses images.** {reuse['permuted'][0]:,} of {reuse['permuted'][1]:,} audit examples of the frozen variant's held-out")
+    w("  runs there are images that another task trained on under a different pixel order. Audit examples")
+    w("  are disjoint from training as (task, image) pairs, not as images. On Split-MNIST and Split")
+    w("  CIFAR-10 the count is 0.")
+    w(f"- **The audit pools and the test sets are those of the dev seeds.** A held-out seed draws new audit")
+    w(f"  examples from the same pools and trains with new randomness. So the {n} runs are not {n} independent")
+    w("  trials of the validity check.")
+    w(f"- **On Split CIFAR-10 accuracy is low for every arm** (chance is 10.00), and the floors are low with it.")
+    w(f"  Seed by seed, the margin there is at or above {S.MARGIN:.1f} on {seedwise[cifar]['n_met']} of {seedwise[cifar]['n']} seeds. It is secondary.")
+    w("- **The floors refer to the 1-bit system**, not to a model on raw inputs.")
+    w("- **The memory count leaves out optimiser state** and the lookup tables of the disjointness check, for")
+    w("  every arm.")
+    w("- **`lid.py` has an empty-box weakness, and it is not patched** (part 1, limitations).")
+    w("- **Small scale**: three benchmarks, one architecture.\n")
+    w("## Independent check\n")
+    w("`logs/20_check_heldout.py` uses the standard library only and none of the round-4 code. It read all")
+    w(f"{len(flat)} records, checked what each one stores, and recomputed F1, the margins and the validity counts with")
+    w(f"its own Clopper-Pearson floor. It found 0 problems. Its numbers differ from `summary_heldout.json`")
+    w(f"by at most {agree}. Output: `logs/20_check_heldout.txt`.\n")
+    return out, {"verdict": verdict, "lock_text": lock_text, "lock_sha": lock_sha, "records": flat}
+
+
+def check_owner_reason_after_lock(t14, add, cov):
+    """What check_owner_reason of logs/14_build_prereg_draft.py checks, for the time after the
+    lock. That function's last line says that no held-out folder exists: while the draft was
+    being built, that was what "before any held-out run" rested on. It cannot hold now, and
+    logs/14 is left as it was when it built the approved draft. Here the same facts are checked
+    against the same files, and "before any held-out run" rests on this instead: the locked
+    file holds the owner's words, and every held-out record names that file's hash."""
+    reason = t14.OWNER_REASON
+    assert S.SEEDS == [0, 1, 2, 3, 4] and "dev results (seeds 0-4)" in reason
+    margins = [add[b]["margin2"] for b in S.BENCHMARKS]
+    assert all(len(m["per_seed"]) == len(S.SEEDS) and m["met"] is False for m in margins), "rule 2 on the deciding benchmarks"
+    named = "(" + " and ".join(f"{m['mean']:+.2f}" for m in margins) + f" vs {S.MARGIN:.2f} required)"
+    assert named in reason, f"the result files give {named}"
+    assert cov["passes"] is True and cov["smoke"] is False and cov["worst_miss_rate"]["claim2"] <= 0.05, "coverage of the claim-2 bound"
+    lock_sha = run_round4.file_sha256(LOCK)
+    assert run_round4.is_locked(LOCK) and " ".join(open(LOCK).read().split()).count(reason) == 2
+    records = glob.glob(os.path.join(HELD, "*", "*", "*", "s[0-9]*.json"))
+    assert len(records) == 9 * len(S.HELDOUT_SEEDS) and {json.load(open(f))["prereg_sha256"] for f in records} == {lock_sha}
+
+
 def before_locking(add, ALL, B):
     """The checks of 2026-12-09 (LOG.md, note N16) and the owner's decision (note N17)."""
     cov = json.load(open(os.path.join(HERE, "17_bound_coverage.json")))
@@ -688,7 +932,7 @@ def before_locking(add, ALL, B):
     spec = importlib.util.spec_from_file_location("t14", os.path.join(HERE, "14_build_prereg_draft.py"))
     t14 = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(t14)
-    t14.check_owner_reason(add, cov)
+    check_owner_reason_after_lock(t14, add, cov)
     ra, ch = avt["A"], cov["chance"]
     out = []
     w = out.append
@@ -735,13 +979,16 @@ def main():
     w("# Part 2. Round 4 up to attempt 5, as reported before addendum 1\n")
     w("This part is the report as it stood at commit `28037c9`. Its numbers have not changed. Three things")
     w("in it are out of date and are marked: the frozen variant is now attempt 6, its uncharged bytes are")
-    w("now charged, and baseline (b) carries the result of its reproduction check.\n")
+    w("now charged, and baseline (b) carries the result of its reproduction check. After the lock two")
+    w("sentences in it were brought up to date: the one that said the held-out run had not been done, and")
+    w("the one that said the draft still listed open points.\n")
     w("\n".join(old_body(f)))
     w("")
     w("# Not done\n")
-    w("- No held-out seed was run, and no lock file was created. `PREREG_DRAFT.md` is a draft for the")
-    w("  owner, for claim 1 only; `heldout_commands.sh` lists the commands and was not run. The held-out")
-    w("  run waits for the owner's approval of the draft.")
+    w("- Claim 2 was not preregistered and was not scored on held-out. Baseline (b) was not run on")
+    w("  held-out seeds.")
+    w("- No held-out seed was used for anything but the one run reported at the top. No run was")
+    w("  repeated, and the result was not scored with another bound or another rule.")
     w("- Direction 4 as written (replay plus distillation) was not tried. Neither were other audit sizes")
     w("  or other reductions. Rule 2 would need a learner that forgets less.")
     w("- Nothing was tuned for Split CIFAR-10, and no convolutional model was tried there.")
@@ -751,12 +998,15 @@ def main():
     w("|---|---|")
     w("| `DECLARATION.md` | Metric, budget, seeds, baselines, rules, stop and held-out protocol, fixed first |")
     w("| `DECLARATION_ADDENDUM_1.md` | Charged memory, the control, Split CIFAR-10 and the reproduction check, fixed before their runs |")
-    w("| `LOG.md` | Notes, one entry per attempt (six), the stop, the freezes |")
+    w("| `LOG.md` | Notes, one entry per attempt (six), the stop, the freezes, the lock (N21) and the held-out result (N22) |")
     w("| `SUMMARY.md`, `summary_round4.json` | Every dev number, from `summarize_round4.py` |")
-    w("| `PREREG_DRAFT.md`, `heldout_commands.sh` | Draft preregistration (claim 1 only) and the held-out commands, not run |")
+    w("| `PREREG_DRAFT.md`, `heldout_commands.sh` | The draft the owner approved (claim 1 only, still marked DRAFT) and the held-out commands, run once |")
+    w("| `../../PREREG_R4.md` | The lock file: the approved draft with its status line set to `STATUS: LOCKED` |")
+    w("| `heldout/` | One JSON per held-out run, and `summary_heldout.json` and `SUMMARY_HELDOUT.md` from the scoring call |")
     w("| `runs/`, `control/`, `baseline_lid/`, `timing/`, `timing_addendum/` | One JSON per run |")
     w("| `lid_reproduction/` | The reproduction check of baseline (b): notes, runs, the paper's values |")
-    w("| `logs/` | The scripts that produced the runs and their output, with the coverage test (17) and the audit-versus-test checks (18) |")
+    w("| `logs/` | The scripts that produced the runs and their output, with the coverage test (17), the audit-versus-test checks (18), "
+      "the console log of the held-out run (19) and the independent check of its records (20) |")
     w("| `../../LID_NOTES.md` | How the prior-art baseline was built |")
     w("")
     with open(os.path.join(ROOT4, "REPORT.md"), "w") as fh:

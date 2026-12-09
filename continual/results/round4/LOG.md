@@ -1185,3 +1185,80 @@ Means over 15 runs, as fractions. A difference in bold is outside the tolerance.
   still says "No held-out seed was run. Nothing is locked." Its builder checks that no held-out
   folder exists, so it was not run again. `SUMMARY.md` is the dev summary and is unchanged.
 - **Not done:** nothing is merged. No held-out seed was used for anything but the one run above.
+
+### N23. After the lock: the tests and the report are brought to the locked state (2026-12-09; not an attempt)
+
+- **The owner's words, word for word:** "Update the four pre-lock tests and REPORT.md to the locked state in
+  one commit after be03496. Do not modify PREREG_R4.md. In REPORT.md, add a note that the locked
+  file's title line and opening paragraph still read as a draft, and that the status line and the
+  SHA-256 are authoritative. Update the PR description with the held-out result. Do not merge."
+- **The four tests of note N22.** Each said that no lock file exists or that no held-out folder exists.
+  Each now says what is locked.
+  1. `test_round4.py::test_round_4_does_not_ship_a_lock_file` is now
+     `test_round_4_ships_the_lock_file_and_it_is_the_one_that_was_locked`. The lock file exists, is
+     locked, and has the SHA-256 of note N21. The hash is typed into the test, so a lock file that
+     changes fails a test and not only the scoring.
+  2. `test_round4.py::test_heldout_scoring_checks_the_records_against_the_lock_file_itself`. Its last
+     line said that no real lock file exists. It now says that the real lock file still has its hash
+     when the test ends. The test edits and removes a made-up lock file of its fixture, as before. A
+     new line stops it if that file were ever in the real one's folder.
+  3. `test_round4_documents.py::test_the_draft_is_a_draft_and_nothing_is_locked` is now
+     `test_the_draft_is_still_a_draft_and_the_lock_file_is_the_draft_with_its_status_line_changed`.
+     The draft still says DRAFT. The lock file is locked, has the hash of note N21, and is the draft
+     byte for byte but for the status line. The held-out folder holds 180 records and the scoring
+     call's two files and nothing else. No `PREREG_S1.md` exists.
+  4. `test_round4_documents.py::test_the_reason_for_dropping_claim_2_is_the_owners_word_for_word`. Its
+     line "no held-out folder exists" stood for the owner's words "before any held-out run". It now
+     checks that the locked file holds the owner's words and that every held-out record names that
+     file's hash. So the words were fixed before any held-out record was written.
+- **More changes in `test_round4_documents.py`, which follow from the new report.**
+  `test_the_report_says_what_was_not_done` asked for the sentence "No held-out seed was run. Nothing
+  is locked. Nothing is merged." That sentence is gone from the report, so the test is now
+  `test_the_report_says_what_was_done_and_what_was_not`. Two tests were added.
+  `test_the_report_gives_the_held_out_result_as_the_locked_rule_scores_it` compares the report's
+  held-out section with `summary_heldout.json`, and that file with the scoring code run again on the
+  committed records. `test_the_report_says_how_the_lock_file_reads_and_what_is_authoritative` checks
+  the note the owner asked for against the lock file itself. The module's docstring and the docstring
+  of the fixture `held_a` in `test_round4.py` were updated. No other test was touched.
+- **`REPORT.md`, rebuilt by `logs/10_build_report.py`.**
+  - New first section, "The held-out result": the lock, the run, the result as the locked rule scores
+    it, the seed-by-seed figures (marked as descriptive), accuracy with wall time, the cost of
+    certification, what the result is and is not, and the independent check. Its numbers are those
+    of note N22, read from the same files.
+  - **The note the owner asked for** is in that section, under "The lock": the locked file's title
+    line and opening paragraph still read as a draft, and the status line and the SHA-256 are
+    authoritative. The builder reads the title line, the status line and the opening paragraph from
+    the lock file and stops if they are not as the note says.
+  - The title no longer says "dev seeds only". The opening lines say that the preregistration is
+    locked, that the held-out seeds were run once, the verdict, and that nothing is merged.
+  - Sentences of the dev record that said the held-out run had not been done now point to the new
+    section: two in part 1, one in part 2. One sentence of part 2 that said the draft still listed
+    open points now says they were settled. "Before the preregistration is locked" is now "was
+    locked". The limitation "Dev numbers only" is now "The numbers of this part are dev numbers".
+    The opening of part 2 says that two of its sentences were brought up to date.
+  - "Not done" no longer says that no held-out seed was run. It says that claim 2 was not scored on
+    held-out, that baseline (b) was not run on held-out seeds, and that no run was repeated. The
+    table of files names the lock file, the held-out folder and logs 19 and 20.
+  - **No dev number changed.** The diff of the report has 141 added and 22 removed lines, and every
+    removed line is one of the sentences above or a line of the header and the two closing sections.
+- **The builder, `logs/10_build_report.py`.** Two functions were added. `heldout_section` builds the
+  new section and stops if `summary_heldout.json` is not what the scoring code gives for the
+  records, if the lock file is not the approved draft with its status line changed, if a record
+  names another lock file or another revision, or if the records' revision is not a commit that
+  changes one line of the lock file and nothing else. `check_owner_reason_after_lock` checks the
+  facts of the owner's reason as `logs/14_build_prereg_draft.py` does, except its last line, "no
+  held-out folder exists", which is replaced as in test 4 above. `logs/14_build_prereg_draft.py` was
+  not changed and not run.
+- **The scoring code was run again on the committed records**, by the builder and by one test, to
+  compare its output with `summary_heldout.json`. It is the same code on the same files, it gives
+  the same content, and it writes nothing. No held-out seed was run, and no run was repeated.
+- **Not changed:** `continual/PREREG_R4.md` (SHA-256 as in note N21, read again after the rebuild);
+  `PREREG_DRAFT.md`; `summarize_round4.py` (hash `f9044d0d`); the frozen code (hash `b61c07fd`);
+  `heldout_commands.sh`; both declarations; `logs/14_build_prereg_draft.py`; `lid.py`; every result
+  file; `SUMMARY.md` and `summary_round4.json`.
+- **Tests.** The full suite was run after these changes: all 290 pass. That is the 288 of note N20 and
+  the two tests added here. The four tests that failed in note N22 pass in their new form.
+- **The PR description** is updated with the held-out result after this commit, from the report's own
+  lines. The PR's title still ends in "(not run)". It was left as it is, because the owner asked for
+  the description.
+- **Not done:** nothing is merged.

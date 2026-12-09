@@ -1,11 +1,18 @@
 """Tests of the round-4 documents that are generated from the committed result files: the
 preregistration draft, the held-out command file and the report. They check that the
-documents are current (they name the hashes of the code as it is now), that nothing is
-locked, that the command file only ever names held-out seeds behind the guard, and that no
-committed text names a machine-local path.
+documents are current (they name the hashes of the code as it is now), that the command
+file only ever names held-out seeds behind the guard, and that no committed text names a
+machine-local path.
+
+The preregistration was locked on 2026-12-09 and the held-out seeds were run once (LOG.md,
+notes N21 and N22). Until then these tests said that nothing is locked and that no held-out
+result exists. Since then they say what is locked: the lock file is the approved draft with
+its status line changed and nothing else, its hash is the one every held-out record names,
+and the report gives the held-out result as the locked scoring code gives it.
 
 From the repo root: python -m pytest continual/tests/test_round4_documents.py -q
 """
+import glob
 import json
 import os
 import re
@@ -23,6 +30,11 @@ ROOT4 = os.path.join(CONTINUAL, "results", "round4")
 DRAFT = os.path.join(ROOT4, "PREREG_DRAFT.md")
 COMMANDS = os.path.join(ROOT4, "heldout_commands.sh")
 REPORT = os.path.join(ROOT4, "REPORT.md")
+LOCK = os.path.join(CONTINUAL, run_round4.LOCK_FILE)
+HELD = os.path.join(ROOT4, "heldout")
+# The lock file's SHA-256 (LOG.md, note N21), typed here on purpose: a lock file that changes
+# after the lock must fail a test.
+LOCK_SHA256 = "17440fad48547832ce739e6856f55ead44e14a8d1dad8fb76a4a655ce299093d"
 
 
 # The owner's words of 2026-12-09 (LOG.md, note N19), typed here a second time on purpose: the
@@ -50,13 +62,26 @@ def _section(text, n):
     return _flat(parts[parts.index(str(n)) + 1])
 
 
-def test_the_draft_is_a_draft_and_nothing_is_locked():
+def _heldout_records():
+    """The result files of the held-out run: every JSON in a benchmark folder of heldout/."""
+    return sorted(glob.glob(os.path.join(HELD, "*", "*", "*", "s[0-9]*.json")))
+
+
+def test_the_draft_is_still_a_draft_and_the_lock_file_is_the_draft_with_its_status_line_changed():
+    """Until the lock (LOG.md, note N21) this test said that nothing is locked."""
     text = _read(DRAFT)
     assert "STATUS: DRAFT" in text.splitlines()
     assert not run_round4.is_locked(DRAFT)
-    assert not os.path.exists(os.path.join(CONTINUAL, run_round4.LOCK_FILE))
+    # the lock file: locked, unchanged since the lock, and the approved draft but for one line
+    assert run_round4.is_locked(LOCK) and run_round4.file_sha256(LOCK) == LOCK_SHA256
+    assert text.count("\nSTATUS: DRAFT\n") == 1
+    assert text.replace("\nSTATUS: DRAFT\n", "\nSTATUS: LOCKED\n") == _read(LOCK)
     assert not os.path.exists(os.path.join(CONTINUAL, "PREREG_S1.md"))
-    assert not os.path.exists(os.path.join(ROOT4, "heldout")), "no held-out result may exist"
+    # the held-out folder is the one run: 9 runner calls of 20 seeds, and the scoring call's two files
+    records = _heldout_records()
+    assert len(records) == 9 * len(S.HELDOUT_SEEDS) == 180
+    others = sorted(f for f in glob.glob(os.path.join(HELD, "**", "*"), recursive=True) if os.path.isfile(f) and f not in records)
+    assert [os.path.relpath(f, HELD) for f in others] == ["SUMMARY_HELDOUT.md", "summary_heldout.json"]
 
 
 def test_the_draft_names_the_hashes_of_the_code_as_it_is_now():
@@ -126,7 +151,10 @@ def test_the_reason_for_dropping_claim_2_is_the_owners_word_for_word():
     assert all(m["met"] is False and len(m["per_seed"]) == 5 for m in margins) and S.SEEDS == [0, 1, 2, 3, 4]
     cov = json.load(open(os.path.join(ROOT4, "logs", "17_bound_coverage.json")))
     assert cov["passes"] is True and cov["worst_miss_rate"]["claim2"] <= 0.05
-    assert not os.path.exists(os.path.join(ROOT4, "heldout"))
+    # "before any held-out run". Until the lock this line said that no held-out folder exists. Now:
+    # the locked file holds the owner's words, and every held-out record names that file's hash.
+    assert _flat(_read(LOCK)).count(OWNER_REASON) == 2
+    assert {json.load(open(f))["prereg_sha256"] for f in _heldout_records()} == {LOCK_SHA256}
     # the report gives the same words
     assert '"' + OWNER_REASON + '"' in _flat(_read(REPORT))
 
@@ -184,9 +212,55 @@ def test_a_baseline_that_was_not_reproduced_is_not_run_and_not_claimed_against()
         assert re.search(r"[Nn]o claim of beating (it|baseline \(b\)) is made", text)
 
 
-def test_the_report_says_what_was_not_done():
+def test_the_report_says_what_was_done_and_what_was_not():
+    """Until the lock this test asked for the sentence that no held-out seed was run."""
     text = _read(REPORT)
-    assert "No held-out seed was run. Nothing is locked. Nothing is merged." in text
+    assert "**The preregistration is locked. The held-out seeds were run once. Claim 1 holds on held-out. Nothing is merged.**" in text
+    for old in ("No held-out seed was run", "Nothing is locked", "has not been done", "dev seeds only", "no lock file was created"):
+        assert old not in text, old
+    flat = _flat(text)
+    assert "Claim 2 was not preregistered and was not scored on held-out." in flat
+    assert "No run was repeated. The result was not scored with another bound or another rule." in flat
+    assert "Nothing was merged." in flat
+
+
+def test_the_report_gives_the_held_out_result_as_the_locked_rule_scores_it():
+    """The held-out part of the report against summary_heldout.json, and that file against the
+    unchanged scoring code run again on the committed records."""
+    summ = json.load(open(os.path.join(HELD, "summary_heldout.json")))
+    assert run_round4.file_sha256(os.path.join(CONTINUAL, "summarize_round4.py")) in _read(LOCK), "the scoring code is the locked one"
+    assert json.loads(json.dumps({"frozen": S.FROZEN, **S.heldout_scores(HELD, S.FROZEN)})) == summ
+    r1 = summ["rule1"]
+    assert summ["complete"] is True and summ["claims"] == [1] and summ["rule2"] is None and summ["baseline_b_used"] is False
+    text = _read(REPORT)
+    held = _flat(text[text.index("# The held-out result"):text.index("# Before locking")])
+    for b in S.ALL_BENCHMARKS:
+        m = r1["margins"][b]["over_a"]
+        assert f"| {m:+.2f} | {m!r} |" in held, b  # the printed margin next to the unrounded one
+        assert (m >= S.MARGIN) is r1["per_benchmark"][b]["margin_met"] and (r1["bad_runs"][b] <= S.MAX_BAD_RUNS) is r1["per_benchmark"][b]["valid"]
+    # the verdict is the one the summary file gives, said once in this section and once in the head of the report
+    assert r1["holds"] is all(r1["per_benchmark"][b]["holds"] for b in S.BENCHMARKS)
+    verdict = "Claim 1 holds on held-out." if r1["holds"] else "Claim 1 does not hold on held-out."
+    other = "Claim 1 does not hold on held-out." if r1["holds"] else "Claim 1 holds on held-out."
+    assert held.count("**" + verdict + "**") == 1 and other not in text and verdict + " Nothing is merged.**" in text
+    assert "Split CIFAR-10 is secondary and decides nothing" in held
+    assert "NOT REPRODUCED" in held and "No claim of beating it" in held
+    assert "- **F" + OWNER_FLOORS[1:] + ".**" in held
+
+
+def test_the_report_says_how_the_lock_file_reads_and_what_is_authoritative():
+    """Asked for by the owner on 2026-12-09, after the held-out run: the locked file's title line and
+    opening paragraph still read as a draft; the status line and the SHA-256 are authoritative."""
+    text = _read(REPORT)
+    held = _flat(text[text.index("# The held-out result"):text.index("# Before locking")])
+    assert "title line and opening paragraph still read as a draft" in held
+    assert "**The status line and the SHA-256 are authoritative.**" in held
+    assert "`STATUS: LOCKED`" in held and "`" + LOCK_SHA256 + "`" in held
+    # the facts the note states, against the lock file itself
+    lines = _read(LOCK).splitlines()
+    assert lines[0] == "# Round 4 preregistration (DRAFT, not locked)" and lines[1] == "" and lines[2] == "STATUS: LOCKED"
+    assert lines[4].startswith("This is a draft for the owner. It is not the lock file")
+    assert '"' + lines[0][2:] + '"' in held
 
 
 def test_no_committed_text_of_round_4_names_a_machine_local_path():

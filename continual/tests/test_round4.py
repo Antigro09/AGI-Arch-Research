@@ -560,8 +560,18 @@ def test_the_existing_template_does_not_count_as_a_lock():
     assert os.path.exists(template) and not run_round4.is_locked(template)
 
 
-def test_round_4_does_not_ship_a_lock_file():
-    assert not os.path.exists(os.path.join(os.path.dirname(run_round4.__file__), run_round4.LOCK_FILE))
+# The owner had the preregistration locked on 2026-12-09 (LOG.md, note N21). The lock file's
+# SHA-256 is typed here on purpose: a lock file that changes after the lock must fail a test,
+# and not only the scoring.
+LOCK_SHA256 = "17440fad48547832ce739e6856f55ead44e14a8d1dad8fb76a4a655ce299093d"
+REAL_LOCK = os.path.join(os.path.dirname(run_round4.__file__), run_round4.LOCK_FILE)
+
+
+def test_round_4_ships_the_lock_file_and_it_is_the_one_that_was_locked():
+    """Until the lock this test said that round 4 ships no lock file."""
+    assert os.path.exists(REAL_LOCK) and run_round4.is_locked(REAL_LOCK)
+    assert run_round4.file_sha256(REAL_LOCK) == LOCK_SHA256, "the lock file changed after it was locked"
+    assert open(REAL_LOCK).read().splitlines().count("STATUS: LOCKED") == 1
 
 
 def _patch_runner(monkeypatch, tmp_path, *extra, layout="split"):
@@ -782,7 +792,7 @@ def both_claims(monkeypatch):
 @pytest.fixture
 def held_a(monkeypatch, tmp_path_factory):
     """Audit sizes of baseline (a) for the synthetic folders, whatever the dev runs chose, and
-    a lock file made up for the test (the real one does not exist and is never created here)."""
+    a lock file made up for the test (the real one is never edited or removed here)."""
     monkeypatch.setattr(S, "HELDOUT_A", TEST_A)
     lock = tmp_path_factory.mktemp("lock") / "PREREG_R4.md"
     lock.write_text("# a lock file made up for a test\n\nSTATUS: LOCKED\n")
@@ -1014,6 +1024,8 @@ def test_heldout_scoring_checks_the_records_against_the_lock_file_itself(tmp_pat
     frozen = _write_heldout(tmp_path, [570, 560, 590], [0.97, 0.96, 0.99])
     assert S.heldout_scores(str(tmp_path), frozen, use_b=False)["rule1"]["holds"]
     lock = S.LOCK_PATH
+    # this test edits and removes its lock file: the made-up one of the fixture, never the real one
+    assert os.path.dirname(os.path.realpath(lock)) != os.path.dirname(os.path.realpath(REAL_LOCK))
     original = open(lock).read()
     # the lock file is edited after the runs and still says it is locked
     open(lock, "w").write(original + "\nOne more sentence, added after the held-out run.\n")
@@ -1030,7 +1042,9 @@ def test_heldout_scoring_checks_the_records_against_the_lock_file_itself(tmp_pat
     other.write_text(original)
     assert S.heldout_scores(str(tmp_path), frozen, use_b=False, lock_path=str(other))["rule1"]["holds"]
     assert S.lock_hash(str(other)) == run_round4.file_sha256(str(other)), "the scoring and the runner hash the lock the same way"
-    assert run_round4.LOCK_FILE == os.path.basename(S.LOCK_PATH) and not os.path.exists(os.path.join(os.path.dirname(S.__file__), run_round4.LOCK_FILE))
+    assert run_round4.LOCK_FILE == os.path.basename(S.LOCK_PATH)
+    # until the lock this line said that no real lock file exists; now it says that the real one is untouched
+    assert run_round4.file_sha256(REAL_LOCK) == LOCK_SHA256
 
 
 def test_heldout_scoring_refuses_records_that_sit_in_another_runs_folder(tmp_path, held_a, both_claims):
