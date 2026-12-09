@@ -141,6 +141,39 @@ def test_the_draft_says_floors_certify_accuracy_on_the_audit_pool_distribution_n
     assert "- **F" + OWNER_FLOORS[1:] + ".**" in _flat(_read(REPORT))
 
 
+def test_every_point_put_to_the_owner_is_settled_and_none_reads_as_open():
+    """The owner accepted the resolutions of points 2 to 8 on 2026-12-09 (LOG.md, note N20)."""
+    text = _read(DRAFT)
+    eleven = _section(text, 11)
+    assert "## 11. Points put to the owner before locking (all settled)\n" in text and eleven.startswith("Nothing is open.")
+    points = re.split(r" (?=[1-8]\. \*\*)", eleven)[1:]
+    assert [p[0] for p in points] == list("12345678")
+    assert all("**Settled" in p for p in points), "a point is not marked settled"
+    for old in ("What is left", "The owner may want to say", "Confirm or correct", "Open points for the owner"):
+        assert old not in text
+    # the resolutions keep the draft as it was: nothing that is fixed has moved
+    assert S.FROZEN_CODE_SHA256 == run_round4.code_sha256() and S.MARGIN == 3.0 and S.MAX_BAD_RUNS == 3
+    assert S.HELDOUT_SEEDS == list(range(100, 120)) and S.BASELINE_B_REPRODUCED is False
+
+
+def test_the_reading_of_a_margin_of_exactly_3_is_the_declarations_and_the_codes():
+    """Section 5 of the draft quotes the declaration's rule and says what the scoring code does."""
+    five = _section(_read(DRAFT), 5)
+    declaration = _flat(_read(os.path.join(ROOT4, "DECLARATION.md")))
+    assert run_round4.file_sha256(os.path.join(ROOT4, "DECLARATION.md")) == S.DECLARATION_SHA256
+    for quote in ("its F1 is at least 3.0 points above the F1 of baseline (a)", "Means are compared unrounded."):
+        assert '"' + quote + '"' in five and quote in declaration
+    assert "a margin of exactly 3.0 meets the rule" in five and "No tolerance and no rounding step is added." in five
+    assert "A margin that prints as 3.00 and is below 3.0 unrounded is a miss." in five
+    # the comparison itself, on the means as numpy gives them: at the bar is met, a hair under is not
+    assert (3.0 >= S.MARGIN) and not (3.0 - 1e-12 >= S.MARGIN) and f"{3.0 - 1e-12:+.2f}" == "+3.00"
+    import inspect
+    source = inspect.getsource(S.heldout_scores)
+    assert "met = all(m >= MARGIN for b in names for m in margins[b].values())" in source
+    assert 'margins[b] = {"over_a": 100 * (res["frozen"][key] - res[f"a_claim{claim}"][key])}' in source
+    assert "summary_heldout.json" in _read(COMMANDS)
+
+
 def test_a_baseline_that_was_not_reproduced_is_not_run_and_not_claimed_against():
     assert S.BASELINE_B_REPRODUCED is False  # the outcome of the reproduction check (addendum 1, section D)
     calls = [ln for ln in _read(COMMANDS).splitlines() if not ln.lstrip().startswith("#")]

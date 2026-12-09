@@ -1019,3 +1019,56 @@ Means over 15 runs, as fractions. A difference in bold is outside the tolerance.
 - **Not done, on purpose:** nothing is locked, no `continual/PREREG_R4.md` exists, no held-out seed was
   run, nothing is merged. The owner asked to see the final diff before locking.
 
+### N20. The owner accepts the resolutions of points 2 to 8; the reading of a margin of exactly 3.0 (2026-12-09; not an attempt)
+
+- **Before this, the owner's words on the diff of note N19:** "Diff approved. Before locking, list open
+  points 2 to 8 with your recommended resolution for each, one line each. For point 8, quote the
+  rule's exact wording from DECLARATION.md and resolve the 3.00 tie from that text. Do not lock or
+  run held-out until I answer." This session gave the seven resolutions. Each one kept the draft as
+  it was.
+- **The owner's answer, word for word:** "Accept all recommended resolutions for points 2 to 8. Mark
+  them settled in section 11, add the tie reading to section 5, and show me the diff. Do not lock or
+  run held-out until I approve that diff."
+- **The resolutions, as accepted** (section 11 of the draft has them under each point):
+  2. No outside baseline: accepted. Addendum 1 states the rules against baseline (a) only when
+     baseline (b) is not reproduced. The result is reported as above the project's own round-3 arm,
+     never as beating prior art.
+  3. The lookup tables of the disjointness check stay uncharged, and the limitation stays. The
+     addendum reads them as the checker, not the system. Baseline (a) holds the same tables.
+     Charging them would need a new variant and new dev runs.
+  4. Baseline (a) stays uncharged for its ids. That favours the baseline.
+  5. The validity check stays on the frozen variant only. The baseline's counts are printed.
+  6. Nothing to decide: on dev, rule-1 margins are +6.24 on Split-MNIST (4.6 standard errors above
+     3.00) and +10.45 on Permuted-MNIST (21.8 above).
+  7. The charge for the ids of stored audit examples is kept.
+  8. A margin of exactly 3.0: read from the declaration's own text, below.
+- **The tie reading** (section 5 of the draft, new bullet). `DECLARATION.md`, section 7, says: "its F1
+  is at least 3.0 points above the F1 of baseline (a)" and "Means are compared unrounded." So a margin
+  of exactly 3.0 meets the rule, and the printed two-decimal figure decides nothing: a margin that
+  prints as 3.00 and is below 3.0 unrounded is a miss. The value compared is the one the scoring code
+  computes, 100 times the difference of the two means over the 20 seeds, tested with `>=` against
+  3.0. No tolerance and no rounding step is added. The declaration does not speak of floating point;
+  that the computed value stands as it is was this session's recommendation, and the owner accepted
+  it. The unrounded margins are saved in `heldout/summary_heldout.json`.
+- **Checked by the builder before it writes the draft:** both quoted sentences are in
+  `DECLARATION.md`, whose hash is the declared one; the held-out scoring compares with `>=` against
+  `MARGIN = 3.0`; the margin is 100 times the difference of two means that are not rounded; the
+  command file writes the summary file named above. It stops if a dev margin of rule 1 is within two
+  standard errors of the bar, because point 6 would then not be settled by this answer.
+- **Changed in the draft:** section 5 (the new bullet); section 11 (new title, "Points put to the
+  owner before locking (all settled)", new opening lines, and a line "Settled" under each of points
+  2 to 8; the sentence "The owner may want to say how such a tie is read." is gone from point 8);
+  section 12 (a new first block, "Since the draft of commit `fd95a03`"); the opening paragraph (it now
+  also replaces the draft of `fd95a03`). `REPORT.md` did not change.
+- **Not changed:** the frozen variant; the frozen code hash (`b61c07fd`); `summarize_round4.py` and its
+  hash (`f9044d0d`); the rule; the seeds; `heldout_commands.sh`, byte for byte; `SUMMARY.md` and
+  `summary_round4.json`; both declarations; `lid.py`; every result file. No run of any kind was made
+  for this change.
+- **Tests, this session's own only** (`tests/test_round4_documents.py`): two tests were added. One
+  checks that every point of section 11 is marked settled and that no sentence of the draft still
+  reads as open. The other checks the two quotes against `DECLARATION.md` and the comparison in the
+  scoring code, and that a margin a hair under 3.0 prints as 3.00 and is not met. No other test was
+  touched. All 288 tests pass.
+- **Not done, on purpose:** nothing is locked, no `continual/PREREG_R4.md` exists, no held-out seed was
+  run, nothing is merged. The owner asked to see this diff before locking.
+

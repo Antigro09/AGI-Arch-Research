@@ -10,9 +10,9 @@ line exists. A sentence that mentions the phrase, like this one, does not count.
 
 Nothing below may change after locking. A miss is reported as a miss.
 
-This draft replaces the drafts of commits `28037c9`, `cd84f6c` and `2077631`. It follows `DECLARATION.md`,
-`DECLARATION_ADDENDUM_1.md` and the owner's decisions of 2026-12-09 (section 1). Section 12 lists
-what changed and why.
+This draft replaces the drafts of commits `28037c9`, `cd84f6c`, `2077631` and `fd95a03`. It follows
+`DECLARATION.md`, `DECLARATION_ADDENDUM_1.md` and the owner's decisions of 2026-12-09 (sections 1
+and 11). Section 12 lists what changed and why.
 
 ## 1. What is tested
 
@@ -120,6 +120,14 @@ Means are over the 20 held-out seeds, unrounded.
 
 - **Claim 1 holds on held-out** if F1 of the frozen variant is at least 3.0 points above F1
   of baseline (a) on Split-MNIST and Permuted-MNIST, **and** the validity check passes on both.
+- **A margin of exactly 3.0 points.** The declaration's rule 1 says "its F1 is at least 3.0 points
+  above the F1 of baseline (a)", and then "Means are compared unrounded." (`DECLARATION.md`, section
+  7). Read from that text: a margin of exactly 3.0 meets the rule, and the printed two-decimal
+  figure decides nothing. A margin that prints as 3.00 and is below 3.0 unrounded is a miss. The
+  value compared is the one the scoring code computes: 100 times the difference of the two means
+  over the 20 seeds, tested with `>=` against 3.0. No tolerance and no rounding step is added. The
+  unrounded margins are saved in `heldout/summary_heldout.json`. The owner accepted this reading on
+  2026-12-09 (section 11, point 8). The rule and the rule code are unchanged.
 - **Validity check.** Per benchmark, count the runs in which a floor of the final system on
   an old task is above that task's measured test accuracy. More than 3 such runs out of 20
   on a benchmark means the certificate failed there, and the claim is reported as failed
@@ -269,11 +277,14 @@ so the 20 held-out seeds take about 2.3 hours on the machine used here, one proc
   Accuracy over all tasks on dev there: frozen variant 25.72, control 25.50,
   baseline (a) 20.19 (200 audit examples per task); chance is 10.00.
 
-## 11. Open points for the owner before locking
+## 11. Points put to the owner before locking (all settled)
 
-Decided by the owner on 2026-12-09 and no longer open: claim 1 only is preregistered; the two
+Nothing is open. Decided by the owner on 2026-12-09: claim 1 only is preregistered; the two
 MNIST benchmarks decide and Split CIFAR-10 is secondary; `lid.py` is not patched; the reason for
-dropping claim 2 (point 1, kept for the record). What is left: points 2 to 8.
+dropping claim 2 (point 1). Points 2 to 8 were settled the same day: the session that built this
+draft recommended a resolution for each, and the owner accepted all of them. Every one keeps the
+draft as it was; no setting, no code and no number changed. The points keep their numbers for
+the record.
 
 1. **Settled: the reason for dropping claim 2.** The owner gave it on 2026-12-09, in these words:
    "Claim 2 was dropped after inspecting dev results (seeds 0-4), before any held-out run: its rule
@@ -284,23 +295,51 @@ dropping claim 2 (point 1, kept for the record). What is left: points 2 to 8.
    session that built that draft had worded. Nothing is open here.
 2. **No outside baseline.** Baseline (b) is not reproduced and is left out of the held-out
    run. This draft accepts that and lists it as a limitation.
+   **Settled: accepted.** Addendum 1 states the rules against baseline (a) only when baseline (b)
+   is not reproduced. The result is to be reported as above the project's own round-3 arm, never
+   as beating prior art.
 3. **The disjointness check's lookup tables are not charged** (addendum, section A). Charging
    them would put every audited arm over the budget, baseline (a) included. An exact check
    that needs no table is possible, because ids are stored with the examples, and is slower.
+   **Settled: they stay uncharged**, and the limitation stays (section 10). The addendum reads
+   them as the checker, not the system. Baseline (a) holds the same tables. Charging them would
+   need a new variant and new dev runs.
 4. **Baseline (a) is not charged for its ids.** Charged, it would lose replay slots. Leaving
    it as it is favours the baseline.
+   **Settled: kept as it is.** It favours the baseline, so it can only make the claim harder to
+   meet.
 5. **Validity check on the frozen variant only.** The baseline's counts are printed next to
    its floors but do not decide anything.
+   **Settled: kept.** The declaration's check is on the certificate of the claim, which is the
+   frozen variant's. The baseline's counts are printed. Floors of the baseline that were too high
+   would only raise the bar.
 6. **Rule-1 margins within two standard errors of the 3.00 bar on dev, deciding benchmarks**: none.
+   **Settled: nothing to decide.** On dev: Split-MNIST +6.24, 4.6 standard errors above 3.00;
+   Permuted-MNIST +10.45, 21.8 standard errors above 3.00.
 7. **The ids of stored audit examples are charged, though nothing reads them.** The
    disjointness check uses its lookup tables. The charge is 4 bytes for each of the 600 audit
    examples per task and it only costs the frozen variant replay rows. Dropping the charge
    would be a new variant, so it is kept.
+   **Settled: the charge is kept.** It costs only the frozen variant, and dropping it would make
+   a new variant.
 8. **A margin of exactly 3.00 points.** The rule is "at least 3.0". A margin that is 3.00 on
    paper can come out a hair under 3.00 in floating point and read as not met. The rule code
-   is unchanged since the declaration. The owner may want to say how such a tie is read.
+   is unchanged since the declaration.
+   **Settled: read from the declaration's own text** (section 5). A margin of exactly 3.0 meets
+   the rule. Means are compared unrounded, so the printed figure decides nothing. The value the
+   scoring code computes stands, with no tolerance and no rounding step.
 
 ## 12. What changed since the earlier drafts
+
+**Since the draft of commit `fd95a03`** (the owner's acceptance of 2026-12-09):
+
+1. **Points 2 to 8 of section 11 are settled.** Each keeps the draft as it was. The section's
+   title and opening lines say that nothing is open.
+2. **Section 5 now says how a margin of exactly 3.0 is read**, from the declaration's own text.
+   The rule and the rule code are unchanged.
+3. Nothing else changed. The frozen variant, its code hash, the scoring code and its hash, the
+   rule, the seeds, the commands and every number are as in that draft. No run of any kind was
+   made for this change.
 
 **Since the draft of commit `2077631`** (the owner's answer of 2026-12-09, after reading that draft):
 

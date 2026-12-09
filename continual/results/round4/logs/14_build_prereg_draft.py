@@ -50,6 +50,26 @@ def wrapped(first, text, indent):
     return lines
 
 
+# The two sentences of DECLARATION.md, section 7, from which a margin of exactly 3.0 is read
+# (LOG.md, note N20). check_tie_reading() finds both in the declaration and checks the scoring code.
+DECL_AT_LEAST = "its F1 is at least 3.0 points above the F1 of baseline (a)"
+DECL_UNROUNDED = "Means are compared unrounded."
+
+
+def check_tie_reading():
+    """The quoted sentences are in the declaration, and the held-out scoring compares the way
+    section 5 of the draft says it does. Stops if not."""
+    import inspect
+    declaration = " ".join(open(os.path.join(ROOT4, "DECLARATION.md"), encoding="utf-8").read().split())
+    assert sha(os.path.join(ROOT4, "DECLARATION.md")) == S.DECLARATION_SHA256
+    assert DECL_AT_LEAST in declaration and DECL_UNROUNDED in declaration, "the quoted rule is not in the declaration"
+    source = inspect.getsource(S.heldout_scores)
+    assert S.MARGIN == 3.0 and "met = all(m >= MARGIN for b in names for m in margins[b].values())" in source
+    assert 'margins[b] = {"over_a": 100 * (res["frozen"][key] - res[f"a_claim{claim}"][key])}' in source
+    assert "float(np.mean(" in inspect.getsource(S.agg), "the means are not rounded before they are compared"
+    assert 'summary_heldout.json' in commands({b: [] for b in ALL})
+
+
 def check_owner_reason(add, cov):
     """Every fact the owner's reason names, against the result files. Stops if one does not hold."""
     assert S.SEEDS == [0, 1, 2, 3, 4] and "dev results (seeds 0-4)" in OWNER_REASON
@@ -189,9 +209,9 @@ def main():
     w("exactly `STATUS: LOCKED` and nothing else. The runner refuses held-out seeds until such a")
     w("line exists. A sentence that mentions the phrase, like this one, does not count.\n")
     w("Nothing below may change after locking. A miss is reported as a miss.\n")
-    w("This draft replaces the drafts of commits `28037c9`, `cd84f6c` and `2077631`. It follows `DECLARATION.md`,")
-    w("`DECLARATION_ADDENDUM_1.md` and the owner's decisions of 2026-12-09 (section 1). Section 12 lists")
-    w("what changed and why.\n")
+    w("This draft replaces the drafts of commits `28037c9`, `cd84f6c`, `2077631` and `fd95a03`. It follows")
+    w("`DECLARATION.md`, `DECLARATION_ADDENDUM_1.md` and the owner's decisions of 2026-12-09 (sections 1")
+    w("and 11). Section 12 lists what changed and why.\n")
 
     w("## 1. What is tested\n")
     w("**One claim: claim 1.**\n")
@@ -285,6 +305,15 @@ def main():
     w("Means are over the 20 held-out seeds, unrounded.\n")
     w("- **Claim 1 holds on held-out** if F1 of the frozen variant is at least 3.0 points above F1")
     w(f"  of baseline (a) on {TWO}, **and** the validity check passes on both.")
+    check_tie_reading()
+    out.extend(wrapped("- **A margin of exactly 3.0 points.** ", (
+        f"The declaration's rule 1 says \"{DECL_AT_LEAST}\", and then \"{DECL_UNROUNDED}\" (`DECLARATION.md`, section 7). "
+        "Read from that text: a margin of exactly 3.0 meets the rule, and the printed two-decimal figure decides nothing. "
+        "A margin that prints as 3.00 and is below 3.0 unrounded is a miss. "
+        "The value compared is the one the scoring code computes: 100 times the difference of the two means over the 20 seeds, "
+        "tested with `>=` against 3.0. No tolerance and no rounding step is added. "
+        "The unrounded margins are saved in `heldout/summary_heldout.json`. "
+        "The owner accepted this reading on 2026-12-09 (section 11, point 8). The rule and the rule code are unchanged."), "  "))
     w("- **Validity check.** Per benchmark, count the runs in which a floor of the final system on")
     w("  an old task is above that task's measured test accuracy. More than 3 such runs out of 20")
     w("  on a benchmark means the certificate failed there, and the claim is reported as failed")
@@ -443,39 +472,70 @@ def main():
     w("  baseline (a) " + " and ".join(f"{p(add[CIFAR]['a_cells'][str(a)]['acc'])} ({a} audit examples per task)" for a in sizes[CIFAR])
       + "; chance is 10.00.\n")
 
-    w("## 11. Open points for the owner before locking\n")
-    w("Decided by the owner on 2026-12-09 and no longer open: claim 1 only is preregistered; the two")
+    w("## 11. Points put to the owner before locking (all settled)\n")
+    w("Nothing is open. Decided by the owner on 2026-12-09: claim 1 only is preregistered; the two")
     w("MNIST benchmarks decide and Split CIFAR-10 is secondary; `lid.py` is not patched; the reason for")
-    w("dropping claim 2 (point 1, kept for the record). What is left: points 2 to 8.\n")
+    w("dropping claim 2 (point 1). Points 2 to 8 were settled the same day: the session that built this")
+    w("draft recommended a resolution for each, and the owner accepted all of them. Every one keeps the")
+    w("draft as it was; no setting, no code and no number changed. The points keep their numbers for")
+    w("the record.\n")
     w("1. **Settled: the reason for dropping claim 2.** The owner gave it on 2026-12-09, in these words:")
     out.extend(wrapped("   ", '"' + OWNER_REASON + '"', "   "))
     w("   Section 1 carries them word for word. They replace the reason of the earlier draft, which the")
     w("   session that built that draft had worded. Nothing is open here.")
     w("2. **No outside baseline.** Baseline (b) is not reproduced and is left out of the held-out")
     w("   run. This draft accepts that and lists it as a limitation.")
+    w("   **Settled: accepted.** Addendum 1 states the rules against baseline (a) only when baseline (b)")
+    w("   is not reproduced. The result is to be reported as above the project's own round-3 arm, never")
+    w("   as beating prior art.")
     w("3. **The disjointness check's lookup tables are not charged** (addendum, section A). Charging")
     w("   them would put every audited arm over the budget, baseline (a) included. An exact check")
     w("   that needs no table is possible, because ids are stored with the examples, and is slower.")
+    w("   **Settled: they stay uncharged**, and the limitation stays (section 10). The addendum reads")
+    w("   them as the checker, not the system. Baseline (a) holds the same tables. Charging them would")
+    w("   need a new variant and new dev runs.")
     w("4. **Baseline (a) is not charged for its ids.** Charged, it would lose replay slots. Leaving")
     w("   it as it is favours the baseline.")
+    w("   **Settled: kept as it is.** It favours the baseline, so it can only make the claim harder to")
+    w("   meet.")
     w("5. **Validity check on the frozen variant only.** The baseline's counts are printed next to")
     w("   its floors but do not decide anything.")
-    thin = []
+    w("   **Settled: kept.** The declaration's check is on the certificate of the claim, which is the")
+    w("   frozen variant's. The baseline's counts are printed. Floors of the baseline that were too high")
+    w("   would only raise the bar.")
+    thin, near = [], []
     for b in S.BENCHMARKS:
         mg = add[b]["margin1"]
         z = (mg["mean"] - S.MARGIN) / mg["se"]
+        near.append(f"{ALL[b]} {mg['mean']:+.2f}, {abs(z):.1f} standard errors {'above' if z >= 0 else 'below'} 3.00")
         if abs(z) < 2.0:
             thin.append(f"{ALL[b]} ({mg['mean']:+.2f}, {abs(z):.1f} standard errors {'above' if z >= 0 else 'below'} 3.00)")
     w("6. **Rule-1 margins within two standard errors of the 3.00 bar on dev, deciding benchmarks**: " + ("; ".join(thin) if thin else "none") + ".")
+    if thin:
+        sys.exit("a dev margin is within two standard errors of the bar: point 6 is not settled by the owner's answer")
+    out.extend(wrapped("   ", "**Settled: nothing to decide.** On dev: " + "; ".join(near) + ".", "   "))
     w("7. **The ids of stored audit examples are charged, though nothing reads them.** The")
     w("   disjointness check uses its lookup tables. The charge is 4 bytes for each of the 600 audit")
     w("   examples per task and it only costs the frozen variant replay rows. Dropping the charge")
     w("   would be a new variant, so it is kept.")
+    w("   **Settled: the charge is kept.** It costs only the frozen variant, and dropping it would make")
+    w("   a new variant.")
     w("8. **A margin of exactly 3.00 points.** The rule is \"at least 3.0\". A margin that is 3.00 on")
     w("   paper can come out a hair under 3.00 in floating point and read as not met. The rule code")
-    w("   is unchanged since the declaration. The owner may want to say how such a tie is read.\n")
+    w("   is unchanged since the declaration.")
+    w("   **Settled: read from the declaration's own text** (section 5). A margin of exactly 3.0 meets")
+    w("   the rule. Means are compared unrounded, so the printed figure decides nothing. The value the")
+    w("   scoring code computes stands, with no tolerance and no rounding step.\n")
 
     w("## 12. What changed since the earlier drafts\n")
+    w("**Since the draft of commit `fd95a03`** (the owner's acceptance of 2026-12-09):\n")
+    w("1. **Points 2 to 8 of section 11 are settled.** Each keeps the draft as it was. The section's")
+    w("   title and opening lines say that nothing is open.")
+    w("2. **Section 5 now says how a margin of exactly 3.0 is read**, from the declaration's own text.")
+    w("   The rule and the rule code are unchanged.")
+    w("3. Nothing else changed. The frozen variant, its code hash, the scoring code and its hash, the")
+    w("   rule, the seeds, the commands and every number are as in that draft. No run of any kind was")
+    w("   made for this change.\n")
     w("**Since the draft of commit `2077631`** (the owner's answer of 2026-12-09, after reading that draft):\n")
     w("1. **The reason for dropping claim 2 is now the owner's, word for word** (section 1). The earlier")
     w("   draft's reason was worded by the session that built it. Its sentence \"It was not expected to")
