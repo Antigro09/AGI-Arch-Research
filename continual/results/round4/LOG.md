@@ -354,3 +354,22 @@ written), and any change to the learner itself.
 
 No held-out seed was run. The preregistration draft is `PREREG_DRAFT.md`. The lock file
 `continual/PREREG_R4.md` does not exist and round 4 does not create it.
+
+- **Freeze committed as** `8b04f2b` (frozen variant fixed in `summarize_round4.py`, held-out
+  scoring and its tests on synthetic records). Attempt 5 and the stop are in `210d45e`.
+
+### Timing pass (2026-12-08, after the freeze; not an attempt)
+
+- **Why.** Wall time is reported next to every accuracy (declaration, section 9), and some dev
+  runs shared the machine with other processes (attempt 4 ran while the test suite ran).
+- **What.** Dev seeds 0 to 4 again, one process at a time with nothing else running, into
+  `timing/`: the frozen variant, baseline (a) at its claim-1 audit sizes (200 on Split-MNIST,
+  100 on Permuted-MNIST), and baseline (b) at the two configurations per benchmark that the
+  held-out protocol uses. 40 runs. Script and log: `logs/08_timing_pass.*`; table:
+  `logs/09_timing_table.py` and `logs/09_timing_table.txt`.
+- **Result.** All 40 runs are identical to their dev results (accuracy matrix, compute units,
+  bytes, audit counts, certificates). No number in any table changes. Wall seconds per run:
+  frozen variant 9.0 (Split-MNIST) and 170.3 (Permuted-MNIST); baseline (a) 7.9 and 165.5;
+  baseline (b) 57.1 and 1.6 on Split-MNIST, 9.8 and 15.6 on Permuted-MNIST.
+- Baseline (a) at its claim-2 audit size (50) was not timed again; its dev-run wall seconds
+  (7.9 and 184.6) stand.

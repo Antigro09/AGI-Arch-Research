@@ -17,6 +17,7 @@ cloud. Nothing here is evidence yet.
 | `arms.py` | `finetune`, `joint` (offline oracle), `cumulative` (unbounded-replay oracle), `er`, `ewc`, `si`, `lwf`, `cbr` (candidate: certified backtracking replay), `lid` (closest prior art, reimplemented from the paper's text). |
 | `lid.py` | The `lid` baseline: interval bounds over a box of weights, the box search, projected training. What is from the paper and what was chosen: [LID_NOTES.md](LID_NOTES.md). |
 | `run_dev.py` | Runs the grid; one JSON per (benchmark, arm, memory, seed) in `results/dev/`. |
+| `arms_round4.py`, `bounds_round4.py`, `run_round4.py`, `summarize_round4.py` | Round 4 (certified floors at total memory 2000): the audited replay arm with 1-bit storage, the bounds for the two claims, the runner with its held-out guard, and the scoring. Start with [results/round4/REPORT.md](results/round4/REPORT.md). |
 | `summarize.py` | Markdown table with 95% intervals, certificate checks, price of certification. |
 | `tests/test_gate.py` | Gate unit tests, no training and no download. |
 | `PREREG_S1_TEMPLATE.md` | Fill in after dev, then copy to `PREREG_S1.md` and lock. |

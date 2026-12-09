@@ -1,0 +1,54 @@
++ PY='.venv-continual/bin/python -I'
++ OUT=continual/results/round4/timing
++ for B in split permuted
++ .venv-continual/bin/python -I continual/run_round4.py --benchmark split --codec b1 --audit 600 --replay-bytes 99 --out continual/results/round4/timing --skip-existing
+split    runs/b1_a600_r99                   seed=0  acc=0.9100  wall=9s  over_budget=False 
+split    runs/b1_a600_r99                   seed=1  acc=0.9195  wall=9s  over_budget=False 
+split    runs/b1_a600_r99                   seed=2  acc=0.9219  wall=9s  over_budget=False 
+split    runs/b1_a600_r99                   seed=3  acc=0.8999  wall=9s  over_budget=False 
+split    runs/b1_a600_r99                   seed=4  acc=0.9179  wall=9s  over_budget=False 
++ for B in split permuted
++ .venv-continual/bin/python -I continual/run_round4.py --benchmark permuted --codec b1 --audit 600 --replay-bytes 99 --out continual/results/round4/timing --skip-existing
+permuted runs/b1_a600_r99                   seed=0  acc=0.9492  wall=171s  over_budget=False 
+permuted runs/b1_a600_r99                   seed=1  acc=0.9498  wall=170s  over_budget=False 
+permuted runs/b1_a600_r99                   seed=2  acc=0.9497  wall=170s  over_budget=False 
+permuted runs/b1_a600_r99                   seed=3  acc=0.9487  wall=170s  over_budget=False 
+permuted runs/b1_a600_r99                   seed=4  acc=0.9501  wall=171s  over_budget=False 
++ .venv-continual/bin/python -I continual/run_round4.py --benchmark split --baseline r3 --audit 200 --out continual/results/round4/timing --skip-existing
+split    baseline_r3/a200                   seed=0  acc=0.8815  wall=8s  over_budget=False 
+split    baseline_r3/a200                   seed=1  acc=0.8998  wall=8s  over_budget=False 
+split    baseline_r3/a200                   seed=2  acc=0.9098  wall=8s  over_budget=False 
+split    baseline_r3/a200                   seed=3  acc=0.9071  wall=8s  over_budget=False 
+split    baseline_r3/a200                   seed=4  acc=0.9017  wall=8s  over_budget=False 
++ .venv-continual/bin/python -I continual/run_round4.py --benchmark permuted --baseline r3 --audit 100 --out continual/results/round4/timing --skip-existing
+permuted baseline_r3/a100                   seed=0  acc=0.9234  wall=165s  over_budget=False 
+permuted baseline_r3/a100                   seed=1  acc=0.9311  wall=165s  over_budget=False 
+permuted baseline_r3/a100                   seed=2  acc=0.9308  wall=165s  over_budget=False 
+permuted baseline_r3/a100                   seed=3  acc=0.9284  wall=166s  over_budget=False 
+permuted baseline_r3/a100                   seed=4  acc=0.9273  wall=166s  over_budget=False 
++ for B in split permuted
++ .venv-continual/bin/python -I continual/run_round4.py --benchmark split --baseline lid --lid-memory 0 --lid-min-acc 0.65 --lid-literal --out continual/results/round4/timing --skip-existing
+split    baseline_lid/m0_acc65_literal200   seed=0  acc=0.1994  wall=2s  over_budget=True 
+split    baseline_lid/m0_acc65_literal200   seed=1  acc=0.1998  wall=2s  over_budget=True 
+split    baseline_lid/m0_acc65_literal200   seed=2  acc=0.1996  wall=2s  over_budget=True 
+split    baseline_lid/m0_acc65_literal200   seed=3  acc=0.1999  wall=2s  over_budget=True 
+split    baseline_lid/m0_acc65_literal200   seed=4  acc=0.1999  wall=2s  over_budget=True 
++ for B in split permuted
++ .venv-continual/bin/python -I continual/run_round4.py --benchmark permuted --baseline lid --lid-memory 0 --lid-min-acc 0.65 --lid-literal --out continual/results/round4/timing --skip-existing
+permuted baseline_lid/m0_acc65_literal200   seed=0  acc=0.1835  wall=10s  over_budget=True 
+permuted baseline_lid/m0_acc65_literal200   seed=1  acc=0.1949  wall=10s  over_budget=True 
+permuted baseline_lid/m0_acc65_literal200   seed=2  acc=0.1902  wall=17s  over_budget=True 
+permuted baseline_lid/m0_acc65_literal200   seed=3  acc=0.1994  wall=21s  over_budget=True 
+permuted baseline_lid/m0_acc65_literal200   seed=4  acc=0.1918  wall=21s  over_budget=True 
++ .venv-continual/bin/python -I continual/run_round4.py --benchmark split --baseline lid --lid-memory 2000 --lid-min-acc 0.80 --out continual/results/round4/timing --skip-existing
+split    baseline_lid/m2000_acc80           seed=0  acc=0.1998  wall=58s  over_budget=True 
+split    baseline_lid/m2000_acc80           seed=1  acc=0.1998  wall=55s  over_budget=True 
+split    baseline_lid/m2000_acc80           seed=2  acc=0.1998  wall=58s  over_budget=True 
+split    baseline_lid/m2000_acc80           seed=3  acc=0.1999  wall=57s  over_budget=True 
+split    baseline_lid/m2000_acc80           seed=4  acc=0.1998  wall=57s  over_budget=True 
++ .venv-continual/bin/python -I continual/run_round4.py --benchmark permuted --baseline lid --lid-memory 0 --lid-min-acc 0.90 --out continual/results/round4/timing --skip-existing
+permuted baseline_lid/m0_acc90              seed=0  acc=0.1840  wall=10s  over_budget=True 
+permuted baseline_lid/m0_acc90              seed=1  acc=0.1950  wall=10s  over_budget=True 
+permuted baseline_lid/m0_acc90              seed=2  acc=0.1901  wall=10s  over_budget=True 
+permuted baseline_lid/m0_acc90              seed=3  acc=0.1993  wall=10s  over_budget=True 
+permuted baseline_lid/m0_acc90              seed=4  acc=0.1917  wall=10s  over_budget=True 
