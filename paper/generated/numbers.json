@@ -1,0 +1,422 @@
+{
+ "HeldoutSeeds": {
+  "source": "continual/summarize_round4.py HELDOUT_SEEDS",
+  "text": "20",
+  "value": 20
+ },
+ "Margin": {
+  "source": "continual/summarize_round4.py MARGIN",
+  "text": "3.0",
+  "value": 3.0
+ },
+ "MaxBadRuns": {
+  "source": "continual/summarize_round4.py MAX_BAD_RUNS",
+  "text": "3",
+  "value": 3
+ },
+ "PermMNISTBadRuns": {
+  "source": "continual/results/round4/heldout/summary_heldout.json",
+  "text": "0",
+  "value": 0
+ },
+ "PermMNISTBaseAcc": {
+  "source": "continual/results/round4/heldout/summary_heldout.json",
+  "text": "92.94",
+  "value": 92.93565
+ },
+ "PermMNISTBaseAudit": {
+  "source": "continual/results/round4/heldout/summary_heldout.json",
+  "text": "100",
+  "value": 100
+ },
+ "PermMNISTBaseBadRuns": {
+  "source": "continual/results/round4/heldout/summary_heldout.json",
+  "text": "0",
+  "value": 0
+ },
+ "PermMNISTBaseFone": {
+  "source": "continual/results/round4/heldout/summary_heldout.json",
+  "text": "80.49",
+  "value": 80.48903150295429
+ },
+ "PermMNISTBaseTestOld": {
+  "source": "continual/results/round4/heldout/summary_heldout.json",
+  "text": "92.54",
+  "value": 92.54072222222224
+ },
+ "PermMNISTBaseWall": {
+  "source": "continual/results/round4/heldout/summary_heldout.json",
+  "text": "165.6",
+  "value": 165.57335402965546
+ },
+ "PermMNISTControlAcc": {
+  "source": "continual/results/round4/heldout/summary_heldout.json",
+  "text": "95.04",
+  "value": 95.0428
+ },
+ "PermMNISTControlTestOld": {
+  "source": "continual/results/round4/heldout/summary_heldout.json",
+  "text": "94.93",
+  "value": 94.92616666666669
+ },
+ "PermMNISTControlWall": {
+  "source": "continual/results/round4/heldout/summary_heldout.json",
+  "text": "9.1",
+  "value": 9.144506430625915
+ },
+ "PermMNISTCostAcc": {
+  "source": "continual/results/round4/heldout/summary_heldout.json",
+  "text": "0.19",
+  "value": 0.18719999999999848
+ },
+ "PermMNISTCostTestOld": {
+  "source": "continual/results/round4/heldout/summary_heldout.json",
+  "text": "0.21",
+  "value": 0.20611111111112912
+ },
+ "PermMNISTFrozenAcc": {
+  "source": "continual/results/round4/heldout/summary_heldout.json",
+  "text": "94.86",
+  "value": 94.8556
+ },
+ "PermMNISTFrozenFone": {
+  "source": "continual/results/round4/heldout/summary_heldout.json",
+  "text": "91.19",
+  "value": 91.19017109886421
+ },
+ "PermMNISTFrozenTestOld": {
+  "source": "continual/results/round4/heldout/summary_heldout.json",
+  "text": "94.72",
+  "value": 94.72005555555556
+ },
+ "PermMNISTFrozenWall": {
+  "source": "continual/results/round4/heldout/summary_heldout.json",
+  "text": "170.5",
+  "value": 170.47116171121598
+ },
+ "PermMNISTMargin": {
+  "source": "continual/results/round4/heldout/summary_heldout.json",
+  "text": "10.70",
+  "value": 10.701139595909925
+ },
+ "PermMNISTMarginMax": {
+  "source": "per-seed records under continual/results/round4/heldout",
+  "text": "13.95",
+  "value": 13.95275281229238
+ },
+ "PermMNISTMarginMin": {
+  "source": "per-seed records under continual/results/round4/heldout",
+  "text": "8.66",
+  "value": 8.662877360189135
+ },
+ "PermMNISTMarginSE": {
+  "source": "per-seed records under continual/results/round4/heldout",
+  "text": "0.32",
+  "value": 0.32129827581499654
+ },
+ "PermMNISTSeedsAhead": {
+  "source": "per-seed records under continual/results/round4/heldout",
+  "text": "20",
+  "value": 20
+ },
+ "PermMNISTWallRatio": {
+  "source": "continual/results/round4/heldout/summary_heldout.json",
+  "text": "18.6",
+  "value": 18.641920480288594
+ },
+ "RthreeGapFiveHundredTenKPermMNIST": {
+  "source": "continual/results/round3/summary_round3.json",
+  "text": "3.69",
+  "value": 3.690021188690742
+ },
+ "RthreeGapFiveHundredTenKSplitMNIST": {
+  "source": "continual/results/round3/summary_round3.json",
+  "text": "3.93",
+  "value": 3.930353767869039
+ },
+ "RthreeGapHundredTwoKPermMNIST": {
+  "source": "continual/results/round3/summary_round3.json",
+  "text": "11.62",
+  "value": 11.616278695123288
+ },
+ "RthreeGapHundredTwoKSplitMNIST": {
+  "source": "continual/results/round3/summary_round3.json",
+  "text": "10.30",
+  "value": 10.302868184582724
+ },
+ "RthreeGapTwoHundredTwoKSplitMNIST": {
+  "source": "continual/results/round3/summary_round3.json",
+  "text": "7.07",
+  "value": 7.073791038984874
+ },
+ "RthreeGivenUpFiveHundredTenKPermMNIST": {
+  "source": "continual/results/round3/summary_round3.json",
+  "text": "0.42",
+  "value": 0.42059999999999764
+ },
+ "RthreeGivenUpFiveHundredTenKSplitMNIST": {
+  "source": "continual/results/round3/summary_round3.json",
+  "text": "0.12",
+  "value": 0.11972853577294496
+ },
+ "RtwoLeakAPermMNIST": {
+  "source": "continual/results/round2/audit_gap (mean over M and seeds)",
+  "text": "1.65",
+  "value": 1.6491851851851846
+ },
+ "RtwoLeakASplitMNIST": {
+  "source": "continual/results/round2/audit_gap (mean over M and seeds)",
+  "text": "0.94",
+  "value": 0.9421759141697428
+ },
+ "RtwoLeakBPermMNIST": {
+  "source": "continual/results/round2/audit_gap (mean over M and seeds)",
+  "text": "2.95",
+  "value": 2.9474814814814816
+ },
+ "RtwoLeakBSplitMNIST": {
+  "source": "continual/results/round2/audit_gap (mean over M and seeds)",
+  "text": "1.31",
+  "value": 1.3094090523142217
+ },
+ "RtwoLeakCPermMNIST": {
+  "source": "continual/results/round2/audit_gap (mean over M and seeds)",
+  "text": "11.21",
+  "value": 11.20748148148148
+ },
+ "RtwoLeakCSplitMNIST": {
+  "source": "continual/results/round2/audit_gap (mean over M and seeds)",
+  "text": "13.55",
+  "value": 13.552142528081363
+ },
+ "RtwoLeakDPermMNIST": {
+  "source": "continual/results/round2/audit_gap (mean over M and seeds)",
+  "text": "11.19",
+  "value": 11.187037037037037
+ },
+ "RtwoLeakDSplitMNIST": {
+  "source": "continual/results/round2/audit_gap (mean over M and seeds)",
+  "text": "12.82",
+  "value": 12.824884267228512
+ },
+ "SplitCIFARBadRuns": {
+  "source": "continual/results/round4/heldout/summary_heldout.json",
+  "text": "0",
+  "value": 0
+ },
+ "SplitCIFARBaseAcc": {
+  "source": "continual/results/round4/heldout/summary_heldout.json",
+  "text": "19.09",
+  "value": 19.093
+ },
+ "SplitCIFARBaseAudit": {
+  "source": "continual/results/round4/heldout/summary_heldout.json",
+  "text": "200",
+  "value": 200
+ },
+ "SplitCIFARBaseBadRuns": {
+  "source": "continual/results/round4/heldout/summary_heldout.json",
+  "text": "2",
+  "value": 2
+ },
+ "SplitCIFARBaseFone": {
+  "source": "continual/results/round4/heldout/summary_heldout.json",
+  "text": "5.06",
+  "value": 5.055642374860088
+ },
+ "SplitCIFARBaseTestOld": {
+  "source": "continual/results/round4/heldout/summary_heldout.json",
+  "text": "7.74",
+  "value": 7.741249999999999
+ },
+ "SplitCIFARBaseWall": {
+  "source": "continual/results/round4/heldout/summary_heldout.json",
+  "text": "21.8",
+  "value": 21.764467787742614
+ },
+ "SplitCIFARControlAcc": {
+  "source": "continual/results/round4/heldout/summary_heldout.json",
+  "text": "25.01",
+  "value": 25.0075
+ },
+ "SplitCIFARControlTestOld": {
+  "source": "continual/results/round4/heldout/summary_heldout.json",
+  "text": "13.43",
+  "value": 13.426249999999998
+ },
+ "SplitCIFARControlWall": {
+  "source": "continual/results/round4/heldout/summary_heldout.json",
+  "text": "1.7",
+  "value": 1.6966336727142335
+ },
+ "SplitCIFARCostAcc": {
+  "source": "continual/results/round4/heldout/summary_heldout.json",
+  "text": "0.95",
+  "value": 0.9469999999999951
+ },
+ "SplitCIFARCostTestOld": {
+  "source": "continual/results/round4/heldout/summary_heldout.json",
+  "text": "1.05",
+  "value": 1.0456249999999971
+ },
+ "SplitCIFARFrozenAcc": {
+  "source": "continual/results/round4/heldout/summary_heldout.json",
+  "text": "24.06",
+  "value": 24.060500000000005
+ },
+ "SplitCIFARFrozenFone": {
+  "source": "continual/results/round4/heldout/summary_heldout.json",
+  "text": "9.25",
+  "value": 9.250278297902096
+ },
+ "SplitCIFARFrozenTestOld": {
+  "source": "continual/results/round4/heldout/summary_heldout.json",
+  "text": "12.38",
+  "value": 12.380625
+ },
+ "SplitCIFARFrozenWall": {
+  "source": "continual/results/round4/heldout/summary_heldout.json",
+  "text": "24.7",
+  "value": 24.735684669017793
+ },
+ "SplitCIFARMargin": {
+  "source": "continual/results/round4/heldout/summary_heldout.json",
+  "text": "4.19",
+  "value": 4.194635923042007
+ },
+ "SplitCIFARMarginMax": {
+  "source": "per-seed records under continual/results/round4/heldout",
+  "text": "11.20",
+  "value": 11.20089352295046
+ },
+ "SplitCIFARMarginMin": {
+  "source": "per-seed records under continual/results/round4/heldout",
+  "text": "-1.80",
+  "value": -1.8027945580514861
+ },
+ "SplitCIFARMarginSE": {
+  "source": "per-seed records under continual/results/round4/heldout",
+  "text": "0.70",
+  "value": 0.704256358246962
+ },
+ "SplitCIFARSeedsAhead": {
+  "source": "per-seed records under continual/results/round4/heldout",
+  "text": "19",
+  "value": 19
+ },
+ "SplitCIFARWallRatio": {
+  "source": "continual/results/round4/heldout/summary_heldout.json",
+  "text": "14.6",
+  "value": 14.579272512873239
+ },
+ "SplitMNISTBadRuns": {
+  "source": "continual/results/round4/heldout/summary_heldout.json",
+  "text": "0",
+  "value": 0
+ },
+ "SplitMNISTBaseAcc": {
+  "source": "continual/results/round4/heldout/summary_heldout.json",
+  "text": "89.64",
+  "value": 89.63530960585169
+ },
+ "SplitMNISTBaseAudit": {
+  "source": "continual/results/round4/heldout/summary_heldout.json",
+  "text": "200",
+  "value": 200
+ },
+ "SplitMNISTBaseBadRuns": {
+  "source": "continual/results/round4/heldout/summary_heldout.json",
+  "text": "0",
+  "value": 0
+ },
+ "SplitMNISTBaseFone": {
+  "source": "continual/results/round4/heldout/summary_heldout.json",
+  "text": "80.10",
+  "value": 80.09718881631882
+ },
+ "SplitMNISTBaseTestOld": {
+  "source": "continual/results/round4/heldout/summary_heldout.json",
+  "text": "87.99",
+  "value": 87.98841335628082
+ },
+ "SplitMNISTBaseWall": {
+  "source": "continual/results/round4/heldout/summary_heldout.json",
+  "text": "7.9",
+  "value": 7.89464350938797
+ },
+ "SplitMNISTControlAcc": {
+  "source": "continual/results/round4/heldout/summary_heldout.json",
+  "text": "92.38",
+  "value": 92.38109837803272
+ },
+ "SplitMNISTControlTestOld": {
+  "source": "continual/results/round4/heldout/summary_heldout.json",
+  "text": "91.60",
+  "value": 91.59525849952024
+ },
+ "SplitMNISTControlWall": {
+  "source": "continual/results/round4/heldout/summary_heldout.json",
+  "text": "1.1",
+  "value": 1.0696560621261597
+ },
+ "SplitMNISTCostAcc": {
+  "source": "continual/results/round4/heldout/summary_heldout.json",
+  "text": "0.25",
+  "value": 0.2516771405531637
+ },
+ "SplitMNISTCostTestOld": {
+  "source": "continual/results/round4/heldout/summary_heldout.json",
+  "text": "0.29",
+  "value": 0.2944249683036637
+ },
+ "SplitMNISTFrozenAcc": {
+  "source": "continual/results/round4/heldout/summary_heldout.json",
+  "text": "92.13",
+  "value": 92.12942123747956
+ },
+ "SplitMNISTFrozenFone": {
+  "source": "continual/results/round4/heldout/summary_heldout.json",
+  "text": "87.50",
+  "value": 87.49877915448197
+ },
+ "SplitMNISTFrozenTestOld": {
+  "source": "continual/results/round4/heldout/summary_heldout.json",
+  "text": "91.30",
+  "value": 91.30083353121657
+ },
+ "SplitMNISTFrozenWall": {
+  "source": "continual/results/round4/heldout/summary_heldout.json",
+  "text": "8.9",
+  "value": 8.945536768436432
+ },
+ "SplitMNISTMargin": {
+  "source": "continual/results/round4/heldout/summary_heldout.json",
+  "text": "7.40",
+  "value": 7.401590338163144
+ },
+ "SplitMNISTMarginMax": {
+  "source": "per-seed records under continual/results/round4/heldout",
+  "text": "10.97",
+  "value": 10.97330077938501
+ },
+ "SplitMNISTMarginMin": {
+  "source": "per-seed records under continual/results/round4/heldout",
+  "text": "4.36",
+  "value": 4.363006619596144
+ },
+ "SplitMNISTMarginSE": {
+  "source": "per-seed records under continual/results/round4/heldout",
+  "text": "0.40",
+  "value": 0.40497171063061577
+ },
+ "SplitMNISTSeedsAhead": {
+  "source": "per-seed records under continual/results/round4/heldout",
+  "text": "20",
+  "value": 20
+ },
+ "SplitMNISTWallRatio": {
+  "source": "continual/results/round4/heldout/summary_heldout.json",
+  "text": "8.4",
+  "value": 8.363002917643781
+ }
+}

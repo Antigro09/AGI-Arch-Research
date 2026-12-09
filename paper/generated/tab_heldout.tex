@@ -1,0 +1,18 @@
+% Generated from continual/results/round4/heldout/summary_heldout.json
+\begin{tabular}{llrrrrr}
+\toprule
+Benchmark & Arm & F1 & Test acc., old & Acc., all & Wall (s) & Floor $>$ test \\
+\midrule
+Split-MNIST & Certified variant & 87.50 & 91.30 & 92.13 & 8.9 & 0 \\
+ & Baseline (a), 200/task & 80.10 & 87.99 & 89.64 & 7.9 & 0 \\
+ & Uncertified control & -- & 91.60 & 92.38 & 1.1 & -- \\
+\midrule
+Permuted-MNIST & Certified variant & 91.19 & 94.72 & 94.86 & 170.5 & 0 \\
+ & Baseline (a), 100/task & 80.49 & 92.54 & 92.94 & 165.6 & 0 \\
+ & Uncertified control & -- & 94.93 & 95.04 & 9.1 & -- \\
+\midrule
+Split CIFAR-10$^{\dagger}$ & Certified variant & 9.25 & 12.38 & 24.06 & 24.7 & 0 \\
+ & Baseline (a), 200/task & 5.06 & 7.74 & 19.09 & 21.8 & 2 \\
+ & Uncertified control & -- & 13.43 & 25.01 & 1.7 & -- \\
+\bottomrule
+\end{tabular}
