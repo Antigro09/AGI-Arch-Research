@@ -36,8 +36,8 @@ Run configuration `b1_a600_r99`, frozen on 2026-12-08 after attempt 5 of the rou
 - Measured model: the current weights, 12-bit quantised, exact integer inference.
 - 600 held-out audit examples per task, drawn once from the task's audit pool by a
   generator that does not depend on the learner, stored at 99 bytes each, never trained on,
-  only counted. The disjointness assertion is on; a run in which it fires writes no result
-  and stops the whole run.
+  only counted. The disjointness assertion is on. A run in which it fires records the
+  violation in place of a result, and the command stops; scoring then gives no verdict.
 - Replay rows stored at 99 bytes each. Replay slots: 12,858 on Split-MNIST, 9,858 on
   Permuted-MNIST. Bytes used: 1,569,942 of 1,570,000 on both.
 - Bounds: Clopper-Pearson per task for claim 1; pooled Clopper-Pearson (with the guard in
@@ -67,7 +67,12 @@ Held-out seeds 100 to 119 (20 seeds), each run once. The exact commands are in
 - Every result file records the git revision, the code hash, the declaration's hash and the
   lock file's hash.
 - Scoring: `python continual/summarize_round4.py --heldout`. It needs all 20 seeds of all 10
-  runner calls. If any run is missing or failed it gives no verdict.
+  runner calls.
+- **No verdict.** Scoring gives no verdict, and neither claim is established, if any run is
+  missing, ended with an error, or recorded a disjointness violation, or if any record is
+  not a held-out run of the frozen code under the declaration and one lock file (section 7).
+  A run that was interrupted before it wrote its file may be run. A run that wrote an error
+  record is not run again.
 
 ## 5. Rules
 
@@ -106,6 +111,9 @@ process at a time, nothing else running).
 | Permuted-MNIST | baseline (b), `m0_acc65_literal200` | 11.76 | 12.04 | 20.14 | 19.20 | 15.6 |
 
 - Rule 1 on dev: met. Smallest margin 5.11 points (Split-MNIST, over baseline (a)).
+  Seed by seed, F1 minus baseline (a) on Split-MNIST is 6.08, 7.78, 3.89, 1.42, 6.37:
+  standard error 1.11, so the mean is 1.9 standard errors above 3.00. On
+  Permuted-MNIST: 11.21, 11.33, 9.57, 10.03, 11.14 (standard error 0.36).
 - Rule 2 on dev: not met. F2 is 3.11 points above baseline (a) on Permuted-MNIST and 1.52 on
   Split-MNIST. On dev numbers alone, claim 2 is expected to miss on held-out.
 - Floors above test accuracy on dev: 0 of 10 runs. Assertion fired: 0 of 10 runs.
@@ -121,8 +129,12 @@ seeds. One dev seed on Split-MNIST (seed 3, F1 83.40) is below the bar of 84.34 
   `bounds_round4.py`, `run_round4.py`):
   `f0daae5e30674ce538b8947f05b9b1c3a7cfa2823cc0451109277968a9a7df92`.
   Every held-out result must carry this hash.
+  The scoring code checks this, the declaration's hash and the lock file's hash in every
+  record, and gives no verdict otherwise.
 - Scoring code `summarize_round4.py`, SHA-256
-  `b582dd3fefe681722d1484707c5cc98211b72863241c7becb3db465c75119c8f`.
+  `a964e949a4f4f8393e8e19581eed0d23fa619aed30b82ea3e79e332089a4b45c`.
+  The scoring code was tightened after the freeze (log note N7). The system's code and its
+  hash did not change.
 - Declaration `results/round4/DECLARATION.md`, SHA-256
   `3783446fe1b5d1ad5301eb94478316b281286769fc2c2100fdeecec901fd459d`.
 - Environment of the dev runs: Python 3.12.14, torch 2.15.0, arm64, CPU.
@@ -151,8 +163,41 @@ so the 20 held-out seeds take about 3.4 hours on the machine used here, one proc
   accuracy on Split-MNIST (87.77 with 1,621 slots against 89.93 with 1,500 on raw pixels)
   and 0.5 on Permuted-MNIST (91.95 with 1,243 slots against 92.41 with 1,000).
 - **The memory count leaves out optimiser state** (Adam's moments, 3,827,280 bytes) for
-  every arm including both baselines, and the checker's bookkeeping.
+  every arm including both baselines.
+- **Two uncharged items are larger for the frozen variant than for baseline (a)**; see
+  section 10, points 1 and 2.
 - **Baseline (b) is a reimplementation** from the paper's text in a different architecture.
   It learns almost nothing after the first task here. Beating it means beating this
   reimplementation.
 - **Small scale**: two MNIST benchmarks, one architecture.
+
+## 10. Open points for the owner before locking
+
+An independent check of the frozen result (log note N7) confirmed the dev numbers and raised
+these. Each is a choice the declaration does not settle. Strike or change any of them
+before locking.
+
+1. **Outcome log, not charged.** The frozen variant keeps one bit per audit example and
+   floor (correct or not) until the run ends: 1,125 bytes on Split-MNIST and
+   4,125 on Permuted-MNIST. Section 4 of the declaration counts "per-example extras such as stored
+   outputs". Charged, the variant is over the budget by 1,067 and 4,067 bytes
+   (11 and 42 replay slots). Clopper-Pearson needs only the counts; the log exists so
+   that other bounds can be scored, and nothing reads it during training. Log note N6 said
+   before any attempt that it is not counted. Baseline (a) keeps no such log.
+   Options: accept it as a record, or have it charged or removed. The second changes the
+   variant's code and needs new dev runs before locking; round 4 did not make that change
+   because the stop rule had ended the attempts.
+2. **Example ids, not charged.** The harness holds each replay label with its example id as
+   one 8-byte integer and charges 1 byte. Only the disjointness assertion reads the ids. The
+   frozen variant has more replay slots, so it holds more: 90,006 uncharged bytes on
+   Split-MNIST and 69,006 on Permuted-MNIST, against 7,000 and 7,000 for baseline (a).
+3. **Baseline (b) is the higher of two configurations on held-out**, one of them the extra
+   configuration that is not among the six declared. Section 10 of the declaration says the
+   dev-best configuration. This draft's choice can only raise the bar.
+4. **Tie.** On Split-MNIST two declared configurations of baseline (b) are exactly tied on
+   dev (buffer 2000 with minimum accuracy 0.80 and 0.90). This draft runs the first.
+5. **Validity check on the frozen variant only.** The baselines' counts are printed next to
+   their floors but do not decide anything. On dev, baseline (a)'s bound for claim 2 was
+   above its own test accuracy in 1 of 5 runs on Permuted-MNIST and 0 of 5 on Split-MNIST.
+6. **Thin dev margin on Split-MNIST** (section 6). A held-out miss of rule 1 there is a
+   realistic outcome.

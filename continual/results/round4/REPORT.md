@@ -46,6 +46,11 @@ Only a learner that forgets less can.
 - One dev seed on Split-MNIST (seed 3) has F1 83.40, below the bar of 84.34 on its own. The
   rule is on the mean. The range over seeds is 83.40 to 88.46 on Split-MNIST and
   91.34 to 91.55 on Permuted-MNIST.
+- **With five seeds the Split-MNIST margin is not far from the bar.** Seed by seed, F1 minus
+  baseline (a) is 6.08, 7.78, 3.89, 1.42, 6.37: mean 5.11, standard error 1.11, so the mean
+  is 1.9 standard errors above 3.00. On Permuted-MNIST the differences are
+  11.21, 11.33, 9.57, 10.03, 11.14 (mean 10.65, standard error 0.36).
+- On Permuted-MNIST, F2 clears its 3.00 margin by 0.11 points. That is too little to count on.
 - The floors are for the 1-bit system, the one that is tested. They are not floors for a
   model on raw pixels.
 - The disjointness assertion stayed on and fired in 0 of 30 variant runs on dev
@@ -117,6 +122,8 @@ Where the gain over round 3 comes from, on Split-MNIST and Permuted-MNIST:
 **(a) Round-3 best.** Recomputed from the committed round-3 files; equal to the declared values.
 F1 81.34 (200 audit examples per task) and 80.79 (100); F2 87.54 and 91.23 (50 each).
 The round-3 arm run through the round-4 runner is identical to the round-3 files on all 10 runs.
+Runs in which baseline (a)'s own bound is above its own test accuracy, Split-MNIST and Permuted-MNIST:
+0 and 0 of 5 for claim 1, 0 and 1 of 5 for claim 2. That one run raises the bar for claim 2.
 
 **(b) Prior art, `lid`.** "Provably Safe Model Updates" (arXiv 2512.01899). Its code is not
 public. The stub was finished from the paper's text and committed (`23099c3`) before any
@@ -147,6 +154,9 @@ comparison; `LID_NOTES.md` lists what is from the paper and what had to be chose
   model cannot move. That higher value is used as baseline (b), in the baseline's favour.
 - Its box (3.8 MB) and its compute (1.4 to 169 times the budget) are reported and not counted.
 - A claim to beat the prior art here means beating this reimplementation in this harness.
+- The 70 dev runs were made under an earlier code hash (`126e5397`, before the review fixes
+  to the runner). The four configurations that the held-out protocol uses were run again in the
+  timing pass under the frozen code (`f0daae5e`) and are identical.
 
 ## Limitations
 
@@ -174,10 +184,39 @@ comparison; `LID_NOTES.md` lists what is from the paper and what had to be chose
   tasks for every arm, including both baselines. Section 4 of the declaration, read literally,
   would count them, and then no arm fits the budget. The harness's accounting was left as it is.
   The comparison is matched, but "1,570,000 bytes" is the stored examples, not all state.
+- **The frozen variant keeps a per-example outcome log that is not charged.** After every audit
+  it keeps one bit per audit example and floor (correct or not) until the run ends: 1,125 bytes on
+  Split-MNIST and 4,125 on Permuted-MNIST. Section 4 of the declaration counts "per-example extras
+  such as stored outputs". Charged, the variant would use 1,571,067 and 1,574,067 bytes: over the
+  budget by 1,067 and 4,067 bytes, or 11 and 42 replay slots. Clopper-Pearson needs only the
+  counts. The log exists so that other bounds can be scored, and nothing reads it during
+  training. Log note N6 said before any attempt that it is not counted. Baseline (a) keeps no
+  such log. Charging or removing it changes the variant's code and needs new dev runs, which
+  the stop rule did not allow. It is the first open point in the draft.
+- **Example ids are kept with every replay label and are not charged.** The harness holds each
+  label with its example id as one 8-byte integer and charges 1 byte. Only the disjointness
+  assertion reads the ids. More replay slots mean more of them: 90,006 uncharged bytes on
+  Split-MNIST and 69,006 on Permuted-MNIST for the frozen variant, against 7,000 and 7,000 for
+  baseline (a).
 - **`run_dev.py --arms lid --heldout`** would run baseline (b) on held-out seeds under the older
   lock file `PREREG_S1.md`, outside the round-4 guard. That file does not exist. Not changed.
 - **The round-4 held-out guard, as first written, accepted any file containing the lock phrase.**
   The review caught it before any attempt; it now needs a whole line (commit `9dc2f6a`).
+
+## Independent check
+
+After the freeze a separate verifier agent, which did not use the round-4 scoring or bound code,
+reported the following (log note N7). Its scripts were not committed.
+
+- Its own Clopper-Pearson and pooled bound reproduce F1 and F2 of all 10 frozen runs and of both
+  baselines; rule 1 met, rule 2 not met.
+- A rerun of Split-MNIST seed 0 is identical to the committed file.
+- It found no path from an audit example to training.
+- It found the uncharged outcome log and the id bytes above, the thin Split-MNIST margin, and
+  gaps in the held-out scoring. The scoring now refuses records of other code or another lock
+  file and prints the baselines' validity counts. The draft lists what is left for the owner.
+- One test runs seed 100 through the held-out path on a small synthetic dataset in a temporary
+  folder, with the lock check replaced. It reads no MNIST data and creates no lock file.
 
 ## Not done
 

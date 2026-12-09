@@ -373,3 +373,56 @@ No held-out seed was run. The preregistration draft is `PREREG_DRAFT.md`. The lo
   baseline (b) 57.1 and 1.6 on Split-MNIST, 9.8 and 15.6 on Permuted-MNIST.
 - Baseline (a) at its claim-2 audit size (50) was not timed again; its dev-run wall seconds
   (7.9 and 184.6) stand.
+
+### N7. Independent check of the frozen result (2026-12-08, after the freeze; not an attempt)
+
+A separate verifier agent checked the frozen variant's dev result without using
+`summarize_round4.py` or `bounds_round4.py`. It changed no file. Its scripts were not
+committed. What it reported:
+
+1. **The numbers reproduce.** Its own Clopper-Pearson and pooled bound give the same F1 and
+   F2 for all 10 runs of `b1_a600_r99`, for baseline (a) at audit sizes 200 / 100 (claim 1)
+   and 50 / 50 (claim 2), and for baseline (b). Rule 1 met, rule 2 not met. No floor of a
+   final system is above its test accuracy in any of the 10 runs; the closest is Split-MNIST
+   seed 1, task 3 (floor 91.481, test 91.490). A rerun of Split-MNIST seed 0 is identical to
+   the committed file. It found no path from an audit example to training.
+2. **Finding: an uncharged outcome log.** The frozen variant keeps one bit per audit example
+   and floor until the run ends: 1,125 bytes on Split-MNIST, 4,125 on Permuted-MNIST. The
+   slack under the budget is 58 bytes. Section 4 of the declaration counts "per-example
+   extras such as stored outputs", so on that reading the variant is 1,067 and 4,067 bytes
+   over, or 11 and 42 replay slots. Note N6 (point 8) said before any attempt that the
+   stored outcomes are not counted, and gave the reason: nothing but the scoring reads them.
+   Baseline (a) keeps no such log. **Not changed**: charging or removing the log changes
+   the variant's code and needs new dev runs, and the stop rule had ended the attempts. It
+   is the first open point in `PREREG_DRAFT.md`, for the owner.
+3. **Finding: uncharged id bytes differ between the arms.** Each replay label is held with
+   its example id as one 8-byte integer and charged 1 byte. Only the disjointness assertion
+   reads the ids. Frozen variant: 90,006 uncharged bytes on Split-MNIST and 69,006 on
+   Permuted-MNIST. Baseline (a): 7,000 on each. This sharpens point 8 of note N6, which
+   called the bookkeeping uncounted without giving sizes. Not changed.
+4. **Finding: the Split-MNIST margin is thin for five seeds.** Seed by seed, F1 minus
+   baseline (a) is 6.08, 7.78, 3.89, 1.42, 6.37: mean 5.11, standard error 1.11, so 1.9
+   standard errors above 3.00. On Permuted-MNIST F2 clears its margin by 0.11 points.
+5. **Finding: baseline (a)'s claim-2 bound is above its own test accuracy in one dev run**
+   (Permuted-MNIST, 50 audit examples per task, seed 2). It raises the bar for claim 2 and
+   was in no table. It is now in the report.
+6. **Findings on the held-out tooling, fixed in the scoring code (my own new code).**
+   `summarize_round4.py --heldout` now gives no verdict unless every record is marked
+   held-out, carries the frozen code hash and the declaration's hash, and names one lock
+   file; it prints the baselines' validity counts next to their floors. The system's code
+   hash (`f0daae5e`) is unchanged, and so is every dev number.
+7. **Findings left to the owner**, listed in section 10 of the draft: baseline (b) on
+   held-out is the higher of two configurations, one of them not among the six declared
+   (can only raise the bar); an exact dev tie between two configurations of baseline (b) on
+   Split-MNIST; the validity check applies to the frozen variant only; a run that wrote an
+   error record is not run again and leaves no verdict.
+8. **Provenance.** The 70 dev runs of baseline (b) and the reproduction run carry an earlier
+   code hash (`126e5397`, before the review fixes to the runner). The four configurations
+   of baseline (b) that the held-out protocol uses were run again in the timing pass under
+   `f0daae5e` and are identical.
+9. **One test runs seed 100** through the held-out path, on a small synthetic dataset in a
+   temporary folder with the lock check replaced. It reads no MNIST data and creates no
+   lock file. The verifier did not run it; it is part of the suite since `2f57dd1`.
+10. It could not check the theorem number of Hoeffding (1956) against the source. Its own
+    exact enumeration and 40,000 random cases found the pooled bound valid for unequal
+    means (largest failure probability 0.049987 at 5%).

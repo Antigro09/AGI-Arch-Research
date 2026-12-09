@@ -784,7 +784,9 @@ def _write_heldout(root, frozen_counts, frozen_test, bad_seeds=()):
             def put(what, rec):
                 d = root / what / b
                 d.mkdir(parents=True, exist_ok=True)
-                (d / f"s{seed}.json").write_text(json.dumps(dict(rec, seed=seed)))
+                (d / f"s{seed}.json").write_text(json.dumps(dict(
+                    rec, seed=seed, heldout=True, code_sha256=S.FROZEN_CODE_SHA256,
+                    declaration_sha256=S.DECLARATION_SHA256, prereg_sha256="lock-hash")))
 
             test = [0.0, 0.0, 0.9] if seed in bad_seeds else frozen_test
             put(f"runs/{frozen['run']}", fake_record(frozen_counts, 600, test))
@@ -867,3 +869,47 @@ def test_the_heldout_command_line_refuses_to_score_an_empty_folder(tmp_path, mon
     monkeypatch.setattr(sys, "argv", ["summarize_round4.py", "--heldout", "--root4", str(tmp_path)])
     S.main()
     assert "Incomplete: no verdict" in capsys.readouterr().out
+
+
+def _edit(path, **changes):
+    rec = json.load(open(path))
+    rec.update(changes)
+    path.write_text(json.dumps(rec))
+
+
+@pytest.mark.parametrize("changes, said", [
+    ({"code_sha256": "0" * 64}, "code hash is not the frozen one"),
+    ({"declaration_sha256": "0" * 64}, "declaration hash differs"),
+    ({"heldout": False}, "not marked as a held-out run"),
+    ({"prereg_sha256": None}, "no lock-file hash"),
+    ({"seed": 3}, "the record's seed is not the file's"),
+    ({"prereg_sha256": "another-lock"}, "more than one lock file"),
+])
+def test_heldout_scoring_gives_no_verdict_for_a_record_of_other_code_or_another_lock(tmp_path, changes, said, capsys):
+    frozen = _write_heldout(tmp_path, [570, 560, 590], [0.97, 0.96, 0.99])
+    assert S.heldout_scores(str(tmp_path), frozen)["rule1"]["holds"]
+    _edit(tmp_path / "baseline_r3" / f"a{S.HELDOUT_A[1]['split']}" / "split" / "s107.json", **changes)
+    h = S.heldout_scores(str(tmp_path), frozen)
+    assert not h["complete"] and h["rule1"] is None and h["rule2"] is None
+    assert any(said in line for line in h["provenance"])
+    S.print_heldout(h, frozen)
+    text = capsys.readouterr().out
+    assert "no verdict" in text and said in text and "holds on held-out" not in text
+
+
+def test_the_pinned_hashes_are_those_of_the_frozen_code_and_the_declaration():
+    here = os.path.dirname(S.__file__)
+    assert S.FROZEN_CODE_SHA256 == run_round4.code_sha256(), "the system's code changed after the freeze"
+    assert S.DECLARATION_SHA256 == run_round4.file_sha256(os.path.join(here, "results", "round4", "DECLARATION.md"))
+    for b in S.BENCHMARKS:  # the dev runs of the frozen variant, and their timing reruns, are that code
+        for folder in ("runs", os.path.join("timing", "runs")):
+            for rec in S.load_dir(os.path.join(here, "results", "round4", folder, S.FROZEN["run"], b)):
+                assert rec["code_sha256"] == S.FROZEN_CODE_SHA256 and rec["heldout"] is False
+
+
+def test_the_heldout_table_shows_the_baselines_own_validity_counts(tmp_path, capsys):
+    frozen = _write_heldout(tmp_path, [570, 560, 590], [0.97, 0.96, 0.99])
+    S.print_heldout(S.heldout_scores(str(tmp_path), frozen), frozen)
+    text = capsys.readouterr().out
+    assert "Runs with a floor above test accuracy, of 20" in text and "can only raise the bar" in text
+    assert text.count("holds on held-out") == 2

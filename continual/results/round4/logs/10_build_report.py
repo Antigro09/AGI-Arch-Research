@@ -5,8 +5,12 @@ timing pass (logs/09_timing_table.py). Nothing is typed in by hand.
 Run from the repo root, after summarize_round4.py and the timing pass:
   python -I continual/results/round4/logs/10_build_report.py
 """
+import collections
+import glob
+import hashlib
 import io
 import json
+import math
 import os
 import sys
 from contextlib import redirect_stdout
@@ -15,6 +19,7 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT4 = os.path.abspath(os.path.join(HERE, ".."))
+ROOT3 = os.path.abspath(os.path.join(ROOT4, "..", "round3"))
 CONTINUAL = os.path.abspath(os.path.join(ROOT4, "..", ".."))
 sys.path.insert(0, CONTINUAL)
 sys.path.insert(0, HERE)
@@ -96,6 +101,33 @@ def main():
         assert all(r["audit_examples_with_pixel_twin_in_own_training_data"] == 0 for r in recs)
         twins[b] = (min(t), max(t), sc(5, b)["audit_examples"] // len(S.SEEDS))
 
+    # seed by seed: the frozen variant's F1 minus baseline (a)'s, same seed
+    paired = {}
+    for b in B:
+        a_n = A[b]["best"]["1"]
+        fr = [S.score_run(json.load(open(os.path.join(ROOT4, "runs", S.FROZEN["run"], b, f"s{s}.json"))), "cp", "pooled_cp")["F1"] for s in S.SEEDS]
+        ba = [S.score_r3(json.load(open(os.path.join(ROOT3, b, f"a{a_n}_M2000_s{s}.json"))), a_n)["F1"] for s in S.SEEDS]
+        d = 100 * (np.array(fr) - np.array(ba))
+        assert abs(d.mean() - m(5, "rule1", b, "over_a")) < 1e-9
+        se = float(d.std(ddof=1) / math.sqrt(len(d)))
+        paired[b] = {"d": ", ".join(f"{x:.2f}" for x in d), "mean": float(d.mean()), "se": se, "z": float((d.mean() - S.MARGIN) / se)}
+    # what the frozen variant keeps and does not charge
+    unch = {}
+    for b in B:
+        rec = json.load(open(os.path.join(ROOT4, "runs", S.FROZEN["run"], b, "s0.json")))
+        log_bytes = sum(len(h) // 2 for e in rec["arm_extra"]["audit_outcomes"] for h in e["outcomes"].values())
+        by = sc(5, b)["bytes"]
+        slack = by["budget"] - by["total"]
+        slots, a_n = sc(5, b)["replay_slots"], A[b]["best"]["1"]
+        n_tasks = rec["config"]["n_tasks"]
+        unch[b] = {"log": log_bytes, "charged_total": by["total"] + log_bytes, "over": log_bytes - slack,
+                   "slots_over": math.ceil((log_bytes - slack) / 99), "ids": 7 * slots, "ids_a": 7 * (2000 - n_tasks * a_n)}
+    hashes = {d: dict(collections.Counter(json.load(open(f))["code_sha256"][:8] for f in glob.glob(os.path.join(ROOT4, d, "**", "*.json"), recursive=True)))
+              for d in ("baseline_lid", "runs/u8_a100_r785", "runs/b1_a600_r785", "runs/" + S.FROZEN["run"], "timing")}
+    frozen8 = S.FROZEN_CODE_SHA256[:8]
+    assert hashes["runs/" + S.FROZEN["run"]] == {frozen8: 10} and hashes["timing"] == {frozen8: 40} and len(hashes["baseline_lid"]) == 1
+    a_bad = {c: {b: A[b]["cells"][str(A[b]["best"][c])]["runs_with_floor_above_test" if c == "1" else "runs_with_f2_above_test"] for b in B} for c in ("1", "2")}
+
     out = []
     w = out.append
     w("# Round 4 report: certified continual learning, dev seeds only\n")
@@ -145,6 +177,11 @@ def main():
     w(f"- One dev seed on Split-MNIST (seed 3) has F1 {p(seed3_f1)}, below the bar of {bars['split']['F1']:.2f} on its own. The")
     w(f"  rule is on the mean. The range over seeds is {p(sc(5, 'split')['F1_range'][0])} to {p(sc(5, 'split')['F1_range'][1])} on Split-MNIST and")
     w(f"  {p(sc(5, 'permuted')['F1_range'][0])} to {p(sc(5, 'permuted')['F1_range'][1])} on Permuted-MNIST.")
+    w(f"- **With five seeds the Split-MNIST margin is not far from the bar.** Seed by seed, F1 minus")
+    w(f"  baseline (a) is {paired['split']['d']}: mean {paired['split']['mean']:.2f}, standard error {paired['split']['se']:.2f}, so the mean")
+    w(f"  is {paired['split']['z']:.1f} standard errors above 3.00. On Permuted-MNIST the differences are")
+    w(f"  {paired['permuted']['d']} (mean {paired['permuted']['mean']:.2f}, standard error {paired['permuted']['se']:.2f}).")
+    w(f"- On Permuted-MNIST, F2 clears its 3.00 margin by {m(5, 'rule2', 'permuted', 'over_a') - S.MARGIN:.2f} points. That is too little to count on.")
     w("- The floors are for the 1-bit system, the one that is tested. They are not floors for a")
     w("  model on raw pixels.")
     w(f"- The disjointness assertion stayed on and fired in 0 of {all_runs} variant runs on dev")
@@ -208,7 +245,9 @@ def main():
     w("## The baselines\n")
     w("**(a) Round-3 best.** Recomputed from the committed round-3 files; equal to the declared values.")
     w(f"F1 {p(A['split']['F1'])} (200 audit examples per task) and {p(A['permuted']['F1'])} (100); F2 {p(A['split']['F2'])} and {p(A['permuted']['F2'])} (50 each).")
-    w("The round-3 arm run through the round-4 runner is identical to the round-3 files on all 10 runs.\n")
+    w("The round-3 arm run through the round-4 runner is identical to the round-3 files on all 10 runs.")
+    w(f"Runs in which baseline (a)'s own bound is above its own test accuracy, Split-MNIST and Permuted-MNIST:")
+    w(f"{a_bad['1']['split']} and {a_bad['1']['permuted']} of 5 for claim 1, {a_bad['2']['split']} and {a_bad['2']['permuted']} of 5 for claim 2. That one run raises the bar for claim 2.\n")
     w("**(b) Prior art, `lid`.** \"Provably Safe Model Updates\" (arXiv 2512.01899). Its code is not")
     w("public. The stub was finished from the paper's text and committed (`23099c3`) before any")
     w(f"comparison; `LID_NOTES.md` lists what is from the paper and what had to be chosen. {lid_runs} dev runs, none failed.\n")
@@ -226,7 +265,10 @@ def main():
     w("  was run as an extra configuration. It scores highest, because its box is so small that the")
     w("  model cannot move. That higher value is used as baseline (b), in the baseline's favour.")
     w("- Its box (3.8 MB) and its compute (1.4 to 169 times the budget) are reported and not counted.")
-    w("- A claim to beat the prior art here means beating this reimplementation in this harness.\n")
+    w("- A claim to beat the prior art here means beating this reimplementation in this harness.")
+    w(f"- The {lid_runs} dev runs were made under an earlier code hash (`{list(hashes['baseline_lid'])[0]}`, before the review fixes")
+    w(f"  to the runner). The four configurations that the held-out protocol uses were run again in the")
+    w(f"  timing pass under the frozen code (`{frozen8}`) and are identical.\n")
 
     w("## Limitations\n")
     reuse = sc(5, "permuted")
@@ -253,11 +295,37 @@ def main():
     w("  tasks for every arm, including both baselines. Section 4 of the declaration, read literally,")
     w("  would count them, and then no arm fits the budget. The harness's accounting was left as it is.")
     w("  The comparison is matched, but \"1,570,000 bytes\" is the stored examples, not all state.")
+    w("- **The frozen variant keeps a per-example outcome log that is not charged.** After every audit")
+    w(f"  it keeps one bit per audit example and floor (correct or not) until the run ends: {unch['split']['log']:,} bytes on")
+    w(f"  Split-MNIST and {unch['permuted']['log']:,} on Permuted-MNIST. Section 4 of the declaration counts \"per-example extras")
+    w(f"  such as stored outputs\". Charged, the variant would use {unch['split']['charged_total']:,} and {unch['permuted']['charged_total']:,} bytes: over the")
+    w(f"  budget by {unch['split']['over']:,} and {unch['permuted']['over']:,} bytes, or {unch['split']['slots_over']} and {unch['permuted']['slots_over']} replay slots. Clopper-Pearson needs only the")
+    w("  counts. The log exists so that other bounds can be scored, and nothing reads it during")
+    w("  training. Log note N6 said before any attempt that it is not counted. Baseline (a) keeps no")
+    w("  such log. Charging or removing it changes the variant's code and needs new dev runs, which")
+    w("  the stop rule did not allow. It is the first open point in the draft.")
+    w("- **Example ids are kept with every replay label and are not charged.** The harness holds each")
+    w("  label with its example id as one 8-byte integer and charges 1 byte. Only the disjointness")
+    w(f"  assertion reads the ids. More replay slots mean more of them: {unch['split']['ids']:,} uncharged bytes on")
+    w(f"  Split-MNIST and {unch['permuted']['ids']:,} on Permuted-MNIST for the frozen variant, against {unch['split']['ids_a']:,} and {unch['permuted']['ids_a']:,} for")
+    w("  baseline (a).")
     w("- **`run_dev.py --arms lid --heldout`** would run baseline (b) on held-out seeds under the older")
     w("  lock file `PREREG_S1.md`, outside the round-4 guard. That file does not exist. Not changed.")
     w("- **The round-4 held-out guard, as first written, accepted any file containing the lock phrase.**")
     w("  The review caught it before any attempt; it now needs a whole line (commit `9dc2f6a`).\n")
 
+    w("## Independent check\n")
+    w("After the freeze a separate verifier agent, which did not use the round-4 scoring or bound code,")
+    w("reported the following (log note N7). Its scripts were not committed.\n")
+    w("- Its own Clopper-Pearson and pooled bound reproduce F1 and F2 of all 10 frozen runs and of both")
+    w("  baselines; rule 1 met, rule 2 not met.")
+    w("- A rerun of Split-MNIST seed 0 is identical to the committed file.")
+    w("- It found no path from an audit example to training.")
+    w("- It found the uncharged outcome log and the id bytes above, the thin Split-MNIST margin, and")
+    w("  gaps in the held-out scoring. The scoring now refuses records of other code or another lock")
+    w("  file and prints the baselines' validity counts. The draft lists what is left for the owner.")
+    w("- One test runs seed 100 through the held-out path on a small synthetic dataset in a temporary")
+    w("  folder, with the lock check replaced. It reads no MNIST data and creates no lock file.\n")
     w("## Not done\n")
     w("- No held-out seed was run, and no lock file was created. `PREREG_DRAFT.md` is a draft for the")
     w("  owner; `heldout_commands.sh` lists the commands and was not run.")
@@ -310,7 +378,21 @@ def main():
         hours = 20 * per_seed / 3600
         text = text.replace("@@WALL@@", "From the timing pass, all runs of one seed take " + " and ".join(parts) +
                             f",\nso the 20 held-out seeds take about {hours:.1f} hours on the machine used here, one process at a time.")
+    fill = {
+        "@@SCORING_SHA@@": hashlib.sha256(open(os.path.join(CONTINUAL, "summarize_round4.py"), "rb").read()).hexdigest(),
+        "@@PAIRED@@": (f"  Seed by seed, F1 minus baseline (a) on Split-MNIST is {paired['split']['d']}:\n"
+                       f"  standard error {paired['split']['se']:.2f}, so the mean is {paired['split']['z']:.1f} standard errors above 3.00. On\n"
+                       f"  Permuted-MNIST: {paired['permuted']['d']} (standard error {paired['permuted']['se']:.2f})."),
+        "@@LOG_BYTES@@": f"{unch['split']['log']:,} bytes on Split-MNIST and\n   {unch['permuted']['log']:,} on Permuted-MNIST",
+        "@@LOG_OVER@@": (f"{unch['split']['over']:,} and {unch['permuted']['over']:,} bytes\n   ({unch['split']['slots_over']} and {unch['permuted']['slots_over']} replay slots)"),
+        "@@ID_BYTES@@": (f"{unch['split']['ids']:,} uncharged bytes on\n   Split-MNIST and {unch['permuted']['ids']:,} on Permuted-MNIST, against "
+                         f"{unch['split']['ids_a']:,} and {unch['permuted']['ids_a']:,} for baseline (a)"),
+        "@@A_BAD@@": f"{a_bad['2']['permuted']} of 5 runs on Permuted-MNIST and {a_bad['2']['split']} of 5 on Split-MNIST",
+    }
+    for k, v in fill.items():
+        text = text.replace(k, v)
     assert "@@" not in text
+    assert fill["@@SCORING_SHA@@"] in text, "the draft names another version of summarize_round4.py"
     open(path, "w").write(text)
     print("wrote REPORT.md and filled PREREG_DRAFT.md")
 

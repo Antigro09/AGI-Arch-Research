@@ -259,12 +259,18 @@ HELDOUT_LID = {  # dev-best configuration of (b) among the six declared, and the
     "split": ["m2000_acc80", "m0_acc65_literal200"],
     "permuted": ["m0_acc90", "m0_acc65_literal200"],
 }
+# Every held-out record must carry these two hashes (run_round4.code_sha256() at the freeze and
+# the round-4 declaration), be marked held-out, and name one and the same lock file.
+FROZEN_CODE_SHA256 = "f0daae5e30674ce538b8947f05b9b1c3a7cfa2823cc0451109277968a9a7df92"
+DECLARATION_SHA256 = "3783446fe1b5d1ad5301eb94478316b281286769fc2c2100fdeecec901fd459d"
 
 
 def heldout_scores(root_heldout: str, frozen: dict) -> dict:
     """Means over the 20 held-out seeds, the two rules and the validity check. A missing or
-    failed run anywhere gives no verdict."""
-    out = {"complete": True, "missing": [], "benchmarks": {}}
+    failed run anywhere gives no verdict. Neither does a record that was not produced as a
+    held-out run of the frozen code under the declaration and one lock file."""
+    out = {"complete": True, "missing": [], "provenance": [], "benchmarks": {}}
+    locks = set()
 
     def load(what, b):
         recs = load_dir(os.path.join(root_heldout, what, b), HELDOUT_SEEDS)
@@ -272,6 +278,20 @@ def heldout_scores(root_heldout: str, frozen: dict) -> dict:
             out["complete"] = False
             out["missing"].append(f"{what}/{b}")
             return None
+        for seed, r in zip(HELDOUT_SEEDS, recs):
+            wrong = []
+            if r.get("seed") != seed:
+                wrong.append("the record's seed is not the file's")
+            if r.get("heldout") is not True:
+                wrong.append("not marked as a held-out run")
+            if r.get("code_sha256") != FROZEN_CODE_SHA256:
+                wrong.append("code hash is not the frozen one")
+            if r.get("declaration_sha256") != DECLARATION_SHA256:
+                wrong.append("declaration hash differs")
+            if not r.get("prereg_sha256"):
+                wrong.append("no lock-file hash")
+            locks.add(r.get("prereg_sha256"))
+            out["provenance"] += [f"{what}/{b} seed {seed}: {w}" for w in wrong]
         return recs
 
     for b in BENCHMARKS:
@@ -294,6 +314,10 @@ def heldout_scores(root_heldout: str, frozen: dict) -> dict:
             res["b"] = {key: max(c[key] for c in lid.values()) for key in ("F1", "F2")}
         out["benchmarks"][b] = res
 
+    if len(locks - {None, ""}) > 1:
+        out["provenance"].append("the records name more than one lock file")
+    if out["provenance"]:
+        out["complete"] = False
     if not out["complete"]:
         out["rule1"] = out["rule2"] = out["valid1"] = out["valid2"] = None
         return out
@@ -316,18 +340,26 @@ def print_heldout(h: dict, frozen: dict):
     print(f"Frozen variant: `{frozen['run']}`, bounds {frozen['bound1']} / {frozen['bound2']}. Means over 20 seeds, in points.")
     print("F1 is claim 1 (per-task floors, shared 95%). F2 is claim 2 (one bound on average old-task accuracy).\n")
     if not h["complete"]:
-        print("**Incomplete: no verdict.** Missing or failed: " + ", ".join(h["missing"]))
+        print("**Incomplete: no verdict.** Missing or failed: " + (", ".join(h["missing"]) or "none"))
+        if h["provenance"]:
+            print(f"\nRecords that are not held-out runs of the frozen code ({len(h['provenance'])} problems, first 10):\n")
+            for line in h["provenance"][:10]:
+                print(f"- {line}")
         return
-    print("| Benchmark | What | F1 | F2 | Test accuracy, old tasks | Accuracy | Wall s |")
-    print("|---|---|---|---|---|---|---|")
+    print("| Benchmark | What | F1 | F2 | Test accuracy, old tasks | Accuracy | Wall s | Runs with a floor above test accuracy, of 20 | Runs with F2 above test accuracy, of 20 |")
+    print("|---|---|---|---|---|---|---|---|---|")
     for b, (label, _) in BENCHMARKS.items():
         res = h["benchmarks"][b]
         rows = [("frozen variant", res["frozen"])]
         rows += [(f"baseline (a) for claim {c}, {res[f'a_claim{c}']['audit_per_task']} audit examples per task", res[f"a_claim{c}"]) for c in (1, 2)]
         rows += [(f"baseline (b), {name}", c) for name, c in res["b_configs"].items()]
         for what, c in rows:
-            print(f"| {label} | {what} | {pts(c['F1'])} | {pts(c['F2'])} | {pts(c['test_old'])} | {pts(c['acc'])} | {c['wall']:.0f} |")
+            print(f"| {label} | {what} | {pts(c['F1'])} | {pts(c['F2'])} | {pts(c['test_old'])} | {pts(c['acc'])} | {c['wall']:.0f} | "
+                  f"{c['runs_with_floor_above_test']} | {c['runs_with_f2_above_test']} |")
     print()
+    print("Baseline (b) is the higher of its two configurations per benchmark and claim. The second one is not")
+    print("among the six declared; using it can only raise the bar. The validity check below is on the frozen")
+    print("variant, whose certificate is the claim; the baselines' counts are in the table.\n")
     for claim in (1, 2):
         r = h[f"rule{claim}"]
         print(f"## Claim {claim}\n")
