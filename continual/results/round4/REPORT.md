@@ -5,7 +5,8 @@ Each was committed before the runs it covers. Floors and accuracies are means ov
 in points. Every number is built from committed result files by `logs/10_build_report.py`.
 **No held-out seed was run. Nothing is locked. Nothing is merged.**
 
-The report has two parts. Part 1 is where things stand after addendum 1. Part 2 is round 4 up to
+The report starts with the checks made before locking and the owner's decision of 2026-12-09.
+Then it has two parts. Part 1 is where things stand after addendum 1. Part 2 is round 4 up to
 attempt 5, as it was reported before the addendum.
 
 Terms used below:
@@ -21,6 +22,38 @@ Terms used below:
 - **Rule**: a claim's metric must be at least 3.00 points above the baseline on every benchmark.
 - **Control**: the same replay learner on the same inputs with no certification at all.
 - **Charged**: counted against the memory budget of 2000 examples in bytes.
+
+# Before locking: the checks and the owner's decision (2026-12-09)
+
+In one dev run, Split CIFAR-10 seed 4, the claim-2 bound of the frozen variant was above the measured
+old-task test accuracy: 12.45 against 12.44, a difference of 0.008 points. The owner asked
+for a coverage test of the bound code and a comparison of audit and test data before locking. Both
+scripts were committed before their runs (`05228d6`). Full record: `LOG.md`, note N16.
+
+1. **The bound code passes a brute-force coverage test** (`logs/17_bound_coverage.txt`). Audit outcomes were
+   simulated from known accuracies and put through the harness's own bound functions, in 196 settings.
+   A miss is a bound above the truth, and at most 5% of runs may miss. The largest observed share of misses
+   was 4.53% for claim 1 (any floor of a run) and 4.95% for claim 2. 196 of 196 settings pass the rule fixed before the run.
+2. **The dev run is what chance gives.** Its audit accuracy was 1.15 points above its test accuracy,
+   1.51 standard errors of that difference. Test accuracy is measured on a finite test set, so a correct
+   bound can be above it. In the simulation this happens to the claim-2 bound in 6.4% of runs with
+   CIFAR-like accuracies, so at least once in five runs with a chance of 28%.
+3. **Audit pool against test set** (`logs/18_audit_vs_test.txt`). By the rule fixed before the run, a
+   difference in distribution is detected on Split-MNIST; detected on Permuted-MNIST; not detected on Split CIFAR-10.
+   On the MNIST benchmarks a classifier tells pool rows from test rows with 52.2% and 52.0% accuracy on 1-bit inputs,
+   where 50% is chance. A reference model is not more accurate on the pool than on the test set on any
+   benchmark: the gaps are -0.22 points on Split-MNIST, -0.03 points on Permuted-MNIST, -0.46 points on Split CIFAR-10, all within noise.
+
+**The owner's decision, made before any held-out run:**
+
+- **Only claim 1 is preregistered.** Claim 2 was dropped, because on dev its rule was not met on either
+  deciding benchmark (+2.55 on Split-MNIST and +2.93 on Permuted-MNIST, against 3.00). It was not dropped
+  for a faulty bound: the bound passed. The held-out scoring now computes nothing for claim 2.
+- **Split-MNIST and Permuted-MNIST decide claim 1.** Split CIFAR-10 is reported as secondary.
+- **`lid.py` is not patched.** Its empty-box weakness and the non-reproduced baseline (b) are listed as
+  limitations.
+
+Everything below is the dev record, with both claims, as it was measured. It is kept unchanged.
 
 # Part 1. Where things stand after addendum 1
 
@@ -329,6 +362,13 @@ is measured. It is not the price of certifying. One run of each, timed in its pa
 - **Audit pools and test sets are shared between dev and held-out seeds.** A held-out seed draws new
   audit examples from the same pools.
 - **Optimiser state and the check's lookup tables are not counted as memory**, for any arm.
+- **Baseline (b) is not reproduced** (section D). No claim of beating it is made, and the variant
+  is compared with no method from outside this project.
+- **`lid.py` has an empty-box weakness, and it is not patched.** Its box search can end with no saved
+  box, and the model is then unprotected for the next task. It happened in none of the 1,640 box
+  searches of the committed baseline (b) runs (`lid_reproduction/NOTES.md`).
+- **A floor is a statement about the audit pool's distribution.** On the MNIST benchmarks a classifier
+  tells pool rows from test rows slightly better than chance (the section before part 1).
 - **Small scale.** Three benchmarks, one architecture (an MLP, also on CIFAR), five dev seeds.
 
 # Part 2. Round 4 up to attempt 5, as reported before addendum 1
@@ -566,7 +606,8 @@ reported the following (log note N7). Its scripts were not committed.
 # Not done
 
 - No held-out seed was run, and no lock file was created. `PREREG_DRAFT.md` is a draft for the
-  owner; `heldout_commands.sh` lists the commands and was not run.
+  owner, for claim 1 only; `heldout_commands.sh` lists the commands and was not run. The held-out
+  run waits for the owner's approval of the draft.
 - Direction 4 as written (replay plus distillation) was not tried. Neither were other audit sizes
   or other reductions. Rule 2 would need a learner that forgets less.
 - Nothing was tuned for Split CIFAR-10, and no convolutional model was tried there.
@@ -580,8 +621,8 @@ reported the following (log note N7). Its scripts were not committed.
 | `DECLARATION_ADDENDUM_1.md` | Charged memory, the control, Split CIFAR-10 and the reproduction check, fixed before their runs |
 | `LOG.md` | Notes, one entry per attempt (six), the stop, the freezes |
 | `SUMMARY.md`, `summary_round4.json` | Every dev number, from `summarize_round4.py` |
-| `PREREG_DRAFT.md`, `heldout_commands.sh` | Draft preregistration and the held-out commands, not run |
+| `PREREG_DRAFT.md`, `heldout_commands.sh` | Draft preregistration (claim 1 only) and the held-out commands, not run |
 | `runs/`, `control/`, `baseline_lid/`, `timing/`, `timing_addendum/` | One JSON per run |
 | `lid_reproduction/` | The reproduction check of baseline (b): notes, runs, the paper's values |
-| `logs/` | The scripts that produced the runs and their output |
+| `logs/` | The scripts that produced the runs and their output, with the coverage test (17) and the audit-versus-test checks (18) |
 | `../../LID_NOTES.md` | How the prior-art baseline was built |

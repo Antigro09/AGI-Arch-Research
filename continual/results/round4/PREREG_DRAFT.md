@@ -10,25 +10,41 @@ line exists. A sentence that mentions the phrase, like this one, does not count.
 
 Nothing below may change after locking. A miss is reported as a miss.
 
-This draft replaces the draft of commit `28037c9`. It follows `DECLARATION.md` and
-`DECLARATION_ADDENDUM_1.md`. Section 11 lists what changed and why.
+This draft replaces the drafts of commits `28037c9` and `cd84f6c`. It follows `DECLARATION.md`,
+`DECLARATION_ADDENDUM_1.md` and the owner's decision of 2026-12-09 (section 1). Section 12 lists
+what changed and why.
 
 ## 1. What is tested
 
-Two claims, each with its own rule. They are never merged.
+**One claim: claim 1.**
 
 - **Claim 1 (per-task floors, shared 95%).** For each run, one floor per task seen, after
   every task: 15 floors on Split-MNIST and on Split CIFAR-10, 55 on Permuted-MNIST. All floors of a
   run hold at once with probability at least 95%, each computed at 0.05 divided by the
   number of floors. **F1** is the mean, over old tasks, of the final system's floors.
-- **Claim 2 (one bound on the average).** One 95% lower bound on the unweighted mean of the
-  final system's true accuracy over old tasks. **F2** is that bound. It is not a per-task
-  floor and says nothing about any single task.
+- **Split-MNIST and Permuted-MNIST decide the claim.** They are the two benchmarks of the declaration.
+- **Split CIFAR-10 is secondary.** It is run and reported, whichever way it comes out. It
+  decides nothing: it can neither establish the claim nor fail it.
+
+**Claim 2 was dropped before any held-out run.** Claim 2 was one 95% lower bound on the average
+accuracy over old tasks (F2). It is not preregistered, by the owner's decision of 2026-12-09.
+At that time no held-out seed had been run, and none has been run since.
+
+- **Why.** On dev its rule was not met on either deciding benchmark. F2 was above baseline (a) by
+  +2.55 points on Split-MNIST and +2.93 points on Permuted-MNIST, against the 3.00 needed. It was not
+  expected to hold on held-out. (This wording is to be confirmed by the owner: section 11, point 1.)
+- **Not because the bound is faulty.** Both bounds passed a brute-force coverage test first (section 7): in 196
+  simulated settings with known accuracies, the largest share of runs with a bound above the truth was
+  4.95% for claim 2 and 4.53% for claim 1, against the 5% allowed.
+- **What follows.** The held-out scoring computes and prints nothing for claim 2. Baseline (a)
+  is not run at its claim-2 audit sizes. The run records keep the audit counts, as claim 1
+  needs them, but no claim-2 bound is computed from them and none is reported. The dev
+  numbers of claim 2 stay in `SUMMARY.md`, `REPORT.md` and `LOG.md` as a record. A result for
+  claim 2 is never presented as a per-task floor, on dev or anywhere else.
 
 The frozen variant is tested against baseline (a) at matched total memory (2000 examples in
-bytes) on three benchmarks: Split-MNIST and Permuted-MNIST, which the declaration names, and
-Split CIFAR-10, which addendum 1 added. An uncertified control is run next to it and is
-not part of any rule. Baseline (b) is not tested against (section 3).
+bytes). An uncertified control is run next to it and is not part of the rule. Baseline (b) is
+not tested against (section 3).
 
 ## 2. Frozen variant
 
@@ -49,8 +65,7 @@ Split CIFAR-10: one recipe, two input sizes. Frozen on 2026-12-08 after attempt 
   values, 1 label byte and 4 bytes for its example id. The outcome log costs 1 bit per audit
   example and floor, and each floor's count 2 bytes. The arm holds exactly these bytes and
   a run fails if it holds more.
-- Bounds: Clopper-Pearson per task for claim 1; pooled Clopper-Pearson (with the guard in
-  `bounds_round4.py`) for claim 2.
+- Bound: Clopper-Pearson per task, at 0.05 divided by the number of floors of the run.
 
 | Benchmark | Budget, bytes | Bytes per stored example | Replay slots | Replay rows | Audit examples | Outcome log | Counts | Total charged |
 |---|---|---|---|---|---|---|---|---|
@@ -60,15 +75,15 @@ Split CIFAR-10: one recipe, two input sizes. Frozen on 2026-12-08 after attempt 
 
 ## 3. Baseline, control, and what is not compared
 
-- **Baseline (a): the round-3 arm** at its dev-best audit size for each claim.
-  - Split-MNIST: 200 audit examples per task for claim 1 and 50 for claim 2 (the unchanged round-3 arm).
-  - Permuted-MNIST: 100 audit examples per task for claim 1 and 50 for claim 2 (the unchanged round-3 arm).
-  - Split CIFAR-10: 200 audit examples per task for claim 1 and 200 for claim 2 (the round-3 recipe on raw 8-bit inputs through the round-4 arm, because the round-3 arm is fixed to 784 inputs).
+- **Baseline (a): the round-3 arm** at its dev-best audit size for claim 1.
+  - Split-MNIST: 200 audit examples per task (the unchanged round-3 arm).
+  - Permuted-MNIST: 100 audit examples per task (the unchanged round-3 arm).
+  - Split CIFAR-10: 200 audit examples per task (the round-3 recipe on raw 8-bit inputs through the round-4 arm, because the round-3 arm is fixed to 784 inputs).
   Baseline (a) is not charged for its example ids (7 bytes per replay slot), as in round 3.
   That is in its favour.
 - **Control: uncertified replay on the same 1-bit rows.** The same learner, every byte of the
   budget in replay rows, no audit examples, no ids, no log, no floors. It is run on every
-  benchmark and reported as the accuracy cost of certification. It is not in any rule.
+  benchmark and reported as the accuracy cost of certification. It is not in the rule.
 - **Baseline (b), `lid` (arXiv 2512.01899), is NOT REPRODUCED and is not run on held-out.**
   The reimplementation could not be brought to the numbers the paper reports
   (`lid_reproduction/NOTES.md`). No claim of beating it is made, on dev or on held-out.
@@ -77,44 +92,42 @@ Split CIFAR-10: one recipe, two input sizes. Frozen on 2026-12-08 after attempt 
 ## 4. Seeds and commands
 
 Held-out seeds 100 to 119 (20 seeds), each run once. The exact commands are in
-`continual/results/round4/heldout_commands.sh`: 11 runner calls and one scoring call.
+`continual/results/round4/heldout_commands.sh`: 9 runner calls and one scoring call.
 
 - Results go to `continual/results/round4/heldout/`. An existing held-out result is never
   replaced; the runner stops instead.
 - Every result file records the git revision, the code hash, the hashes of the declaration
   and of the addendum, and the lock file's hash.
-- Scoring: `python continual/summarize_round4.py --heldout`. It needs all 20 seeds of all 11
+- Scoring: `python continual/summarize_round4.py --heldout`. It needs all 20 seeds of all 9
   runner calls.
-- **No verdict.** Scoring gives no verdict, and neither claim is established, if any run is
+- **No verdict.** Scoring gives no verdict, and the claim is not established, if any run is
   missing, ended with an error, or recorded a disjointness violation, or if any record is
   not a held-out run of the frozen code under the declaration, the addendum and one lock
-  file (section 7). This includes the runs on Split CIFAR-10 and the control runs.
+  file (section 8). This includes the runs on Split CIFAR-10 and the control runs.
   A run that was interrupted before it wrote its file may be run. A run that wrote an error
   record is not run again.
 
-## 5. Rules
+## 5. Rule
 
 Means are over the 20 held-out seeds, unrounded.
 
 - **Claim 1 holds on held-out** if F1 of the frozen variant is at least 3.0 points above F1
-  of baseline (a) on Split-MNIST and Permuted-MNIST, **and** the validity check for claim 1
-  passes on both. These are the two benchmarks of the declaration.
-- **Claim 2 holds on held-out** if the same is true with F2 and the validity check for
-  claim 2.
-- **Split CIFAR-10 is stated next to each verdict**, whichever way it comes out: whether the
-  same rule is met there, and whether it is met on all three benchmarks. The addendum says
-  the CIFAR result does not replace the declared verdict. Whether a claim should need all
-  three is an open point for the owner (section 10, point 1).
-- **Validity check.** Claim 1: per benchmark, count the runs in which a floor of the final
-  system on an old task is above that task's test accuracy. Claim 2: count the runs in
-  which F2 is above the mean test accuracy on old tasks. More than 3 such runs out of 20 on
-  a benchmark means the certificate failed there, and the claim is reported as failed there
-  whatever its margin.
+  of baseline (a) on Split-MNIST and Permuted-MNIST, **and** the validity check passes on both.
+- **Validity check.** Per benchmark, count the runs in which a floor of the final system on
+  an old task is above that task's measured test accuracy. More than 3 such runs out of 20
+  on a benchmark means the certificate failed there, and the claim is reported as failed
+  there whatever its margin.
+  A correct floor can be above measured test accuracy by chance, because test accuracy is itself measured on a
+  finite test set. In the simulation of section 7 this happens in 3.3% of runs with CIFAR-like accuracies, and
+  more than 3 times in 20 with a chance of 0.36%, if runs were independent. With MNIST-like accuracies
+  it happens in 2.4% of runs with 5 tasks and 0.8% with 10 tasks.
+- **Split CIFAR-10 is reported as secondary**: its margin, its count for the validity check,
+  and whether the same rule is met there. This is stated next to the verdict and does not
+  change it.
 - **Cost of certification** is reported per benchmark: the control's accuracy minus the
   variant's, over all tasks and over old tasks. It decides nothing.
-- Each claim is reported on its own, with its own verdict. A result for claim 2 is never
-  presented as a per-task floor.
-- No rerun, no re-scoring with another bound, no change to the frozen variant afterwards.
+- No rerun, no re-scoring with another bound, no added claim, no change to the frozen variant
+  afterwards.
 
 ## 6. Dev results this draft rests on (optimistic)
 
@@ -122,41 +135,73 @@ Means over dev seeds 0 to 4, in points. Wall seconds are per run, from runs made
 at a time. They include the harness measuring test accuracy after every task, which is slower
 for the audited arms (integer inference) than for the control (`logs/16_wall_breakdown.txt`).
 
-| Benchmark | What | F1 | F2 | Test accuracy, old tasks | Accuracy, all tasks | Wall s |
-|---|---|---|---|---|---|---|
-| Split-MNIST | frozen variant | 87.58 | 90.09 | 91.26 | 92.12 | 9.1 |
-| Split-MNIST | baseline (a) for claim 1, 200 audit examples per task | 81.34 | 86.53 | 88.42 | 90.00 | 7.9 |
-| Split-MNIST | baseline (a) for claim 2, 50 audit examples per task | 75.85 | 87.54 | 90.56 | 91.58 | 7.6 |
-| Split-MNIST | control (certifies nothing) | none | none | 92.09 | 92.72 | 1.1 |
-| Permuted-MNIST | frozen variant | 91.24 | 94.16 | 94.60 | 94.75 | 171.7 |
-| Permuted-MNIST | baseline (a) for claim 1, 100 audit examples per task | 80.79 | 90.76 | 92.41 | 92.82 | 165.3 |
-| Permuted-MNIST | baseline (a) for claim 2, 50 audit examples per task | 75.77 | 91.23 | 93.46 | 93.78 | 166.6 |
-| Permuted-MNIST | control (certifies nothing) | none | none | 94.93 | 95.04 | 9.4 |
-| Split CIFAR-10 | frozen variant | 11.09 | 13.09 | 14.09 | 25.72 | 25.7 |
-| Split CIFAR-10 | baseline (a) for claim 1, 200 audit examples per task | 4.88 | 6.66 | 8.39 | 20.19 | 21.9 |
-| Split CIFAR-10 | baseline (a) for claim 2, 200 audit examples per task | 4.88 | 6.66 | 8.39 | 20.19 | 21.9 |
-| Split CIFAR-10 | control (certifies nothing) | none | none | 14.07 | 25.50 | 1.7 |
+| Benchmark | What | F1 | Test accuracy, old tasks | Accuracy, all tasks | Wall s |
+|---|---|---|---|---|---|
+| Split-MNIST | frozen variant | 87.58 | 91.26 | 92.12 | 9.1 |
+| Split-MNIST | baseline (a), 200 audit examples per task | 81.34 | 88.42 | 90.00 | 7.9 |
+| Split-MNIST | control (certifies nothing) | none | 92.09 | 92.72 | 1.1 |
+| Permuted-MNIST | frozen variant | 91.24 | 94.60 | 94.75 | 171.7 |
+| Permuted-MNIST | baseline (a), 100 audit examples per task | 80.79 | 92.41 | 92.82 | 165.3 |
+| Permuted-MNIST | control (certifies nothing) | none | 94.93 | 95.04 | 9.4 |
+| Split CIFAR-10 (secondary) | frozen variant | 11.09 | 14.09 | 25.72 | 25.7 |
+| Split CIFAR-10 (secondary) | baseline (a), 200 audit examples per task | 4.88 | 8.39 | 20.19 | 21.9 |
+| Split CIFAR-10 (secondary) | control (certifies nothing) | none | 14.07 | 25.50 | 1.7 |
 
-- **Rule 1 against baseline (a) on dev: met on the two declared benchmarks; met on Split
-  CIFAR-10; met on all three.** F1 minus baseline (a), seed by seed:
+- **Rule 1 against baseline (a) on dev: met on the two deciding benchmarks.** F1 minus baseline (a), seed by seed:
   - Split-MNIST: 6.62, 8.54, 4.21, 6.08, 5.72. Mean 6.24, standard error 0.70: 4.6 standard errors above 3.00.
   - Permuted-MNIST: 11.61, 10.63, 9.87, 9.65, 10.49. Mean 10.45, standard error 0.34: 21.8 standard errors above 3.00.
-  - Split CIFAR-10: 9.04, 2.82, 6.82, 6.70, 5.66. Mean 6.21, standard error 1.01: 3.2 standard errors above 3.00.
-- **Rule 2 against baseline (a) on dev: not met on the two declared benchmarks; met on Split
-  CIFAR-10; not met on all three.** F2 minus baseline (a), seed by seed:
-  - Split-MNIST: 3.88, 1.74, 2.82, 1.28, 3.04. Mean 2.55, standard error 0.47: 1.0 standard errors below 3.00.
-  - Permuted-MNIST: 3.52, 2.51, 0.97, 3.19, 4.46. Mean 2.93, standard error 0.58: 0.1 standard errors below 3.00.
-  - Split CIFAR-10: 10.95, 2.32, 6.20, 5.90, 6.76. Mean 6.43, standard error 1.37: 2.5 standard errors above 3.00.
+  - Split CIFAR-10 (secondary): 9.04, 2.82, 6.82, 6.70, 5.66. Mean 6.21, standard error 1.01: 3.2 standard errors above 3.00.
 - Certification costs this much accuracy over all tasks (control minus variant): Split-MNIST +0.61; Permuted-MNIST +0.29; Split CIFAR-10 -0.22.
 - Runs in which a floor of the frozen variant is above test accuracy on dev: Split-MNIST 0 of 5, Permuted-MNIST 0 of 5, Split CIFAR-10 0 of 5.
-  Runs with F2 above mean old-task test accuracy: Split-MNIST 0 of 5, Permuted-MNIST 0 of 5, Split CIFAR-10 1 of 5.
 - The disjointness assertion fired in 0 of 15 runs of the frozen variant.
+- For the record, the dropped claim on dev: F2 minus baseline (a) was +2.55 on Split-MNIST, +2.93 on Permuted-MNIST, +6.43 on Split CIFAR-10. Rule 2 was not met on the two deciding benchmarks.
 
 These numbers are optimistic. On the MNIST benchmarks the variant's design was chosen among
 five attempts on the same five seeds, and attempt 6 is that design with its memory charged.
 On Split CIFAR-10 one configuration was run, with nothing tuned.
 
-## 7. Code that is fixed
+## 7. Checks made before locking
+
+The owner asked for these on 2026-12-09, because in one dev run on Split CIFAR-10 (seed 4) the
+claim-2 bound was above the measured old-task test accuracy. Both scripts were committed before
+they were run (`05228d6`). Full record: `LOG.md`, note N16.
+
+- **The run.** The bound was 12.45 and the measured test accuracy 12.44: above by 0.008 points.
+  The run's audit accuracy was 13.58, 1.15 points above its test accuracy, which is 1.51 standard errors of
+  that difference. No claim-1 floor of that run is above its test accuracy.
+- **Coverage of the bound code** (`logs/17_bound_coverage.txt`). Audit outcomes were simulated from known accuracies
+  and put through the harness's own bound functions, in 196 settings with 50,000 to 400,000 simulated runs each.
+  A miss is a bound above the truth; at most 5% of runs may miss. Largest observed share of misses: claim 1
+  4.53% (any of a run's floors), claim 2 4.95%. 196 of 196 settings pass the rule fixed before the run. **The bounds pass.**
+- **How often a correct bound is above measured test accuracy.** In the same simulation, with audit and test examples
+  from one distribution and CIFAR-like accuracies, the claim-2 bound is above the measured test accuracy in 6.4% of
+  runs, so at least once in five runs with a chance of 28%. The dev run is that kind of event.
+- **Audit pool against test set** (`logs/18_audit_vs_test.txt`). Audit examples come from a pool held back from the
+  training file; test accuracy is measured on the test file.
+  Two input forms were checked: raw 8-bit values and the 1-bit values the frozen variant uses.
+  The rule fixed before the run: a difference is detected on a benchmark if, for either form, a
+  number below is more than 3.09 standard errors from what equal distributions give.
+
+  | Benchmark | Inputs | A classifier told to tell pool rows from test rows: accuracy (50% is chance) | Standard errors above 50% | A reference model's accuracy on the pool minus on the test set, points | Standard errors from 0 | Difference on this benchmark (either form) |
+  |---|---|---|---|---|---|---|
+  | Split-MNIST | raw 8-bit | 52.48 | +3.83 | -0.18 | -0.64 | **detected** |
+  | Split-MNIST | 1-bit | 52.18 | +3.37 | -0.22 | -0.74 | **detected** |
+  | Permuted-MNIST (task 1 only) | raw 8-bit | 52.27 | +3.51 | -0.10 | -0.37 | **detected** |
+  | Permuted-MNIST (task 1 only) | 1-bit | 51.96 | +3.04 | -0.03 | -0.11 | **detected** |
+  | Split CIFAR-10 | raw 8-bit | 49.61 | -0.55 | -0.25 | -0.29 | not detected |
+  | Split CIFAR-10 | 1-bit | 49.48 | -0.73 | -0.46 | -0.53 | not detected |
+
+  On Permuted-MNIST the 1-bit row alone (+3.04) is under the 3.09 of the rule. The benchmark counts as
+  detected through its raw 8-bit row. The frozen variant uses 1-bit inputs.
+  On the MNIST benchmarks a classifier tells the pool from the test set slightly better than chance.
+  That is a real, small difference between MNIST's training file and its test file. It does not
+  show up as an accuracy gap: the reference model is not more accurate on the pool than on the
+  test set, on any benchmark or input form. On Split CIFAR-10 nothing was detected.
+  In the dev runs of the frozen variant, audit accuracy minus test accuracy of the final model was, on average over
+  the five seeds, -0.08 points on Split-MNIST, +0.09 points on Permuted-MNIST, +0.11 points on Split CIFAR-10.
+  Section 10 carries the detected difference as a limitation.
+
+## 8. Code that is fixed
 
 - Git revision of the dev runs of the frozen variant: `a5333a6` (branch `claude/project-thread-6cclqc`).
 - Code hash recorded by the runner (`code_sha256` over `arms.py`, `gate.py`, `data.py`, `run_dev.py`, `lid.py`, `arms_round3.py`, `run_round3.py`, `arms_round4.py`, `bounds_round4.py`, `run_round4.py`, `data_cifar.py`):
@@ -167,7 +212,7 @@ On Split CIFAR-10 one configuration was run, with nothing tuned.
   is and that no run is over a budget. It gives no verdict otherwise. So the lock file must
   not change after the held-out run.
 - Scoring code `summarize_round4.py`, SHA-256
-  `7d64c09258f58001e75f1b1669664dec890b78a7bc061b0e3f9cdef2563402f9`.
+  `f9044d0dfe099712355e00606b35c26cb10f406f416e53c6fda8056d7b40f1d1`.
 - Declaration `results/round4/DECLARATION.md`, SHA-256
   `3783446fe1b5d1ad5301eb94478316b281286769fc2c2100fdeecec901fd459d`.
 - Addendum `results/round4/DECLARATION_ADDENDUM_1.md`, SHA-256
@@ -176,73 +221,87 @@ On Split CIFAR-10 one configuration was run, with nothing tuned.
   SHA-256 `c4a38c50a1bc5f3a1c5537f2155ab9d68f9f25eb1ed8d9ddda3db29a59bca1dd`. The loader refuses any other file.
 - Environment of the dev runs: Python 3.12.14, torch 2.15.0, arm64, CPU.
 
-## 8. Cost
+## 9. Cost
 
-No paid compute. CPU only. One seed takes about 26 s on Split-MNIST, 513 s on Permuted-MNIST, 49 s on Split CIFAR-10,
-so the 20 held-out seeds take about 3.3 hours on the machine used here, one process at a time.
+No paid compute. CPU only. One seed takes about 18 s on Split-MNIST, 346 s on Permuted-MNIST, 49 s on Split CIFAR-10,
+so the 20 held-out seeds take about 2.3 hours on the machine used here, one process at a time.
 
-## 9. Limitations to carry into any report of the result
+## 10. Limitations to carry into any report of the result
 
+- **Baseline (b), the prior-art method `lid`, is NOT REPRODUCED.** The reimplementation was checked
+  against the numbers of its paper (arXiv 2512.01899, Fig. 3) and missed them: largest difference
+  0.075 without a buffer and 0.110 with the small buffer, against a tolerance of 0.05.
+  No claim of beating it is made. The held-out run therefore compares the variant with no method
+  from outside this project: baseline (a) is the project's own earlier arm.
+- **`lid.py` has an empty-box weakness, and it is not patched.** Its box search can end with no
+  saved box. The model is then unprotected for the next task. It happened in none of the 1,640
+  box searches of the committed baseline (b) runs, so no committed number is affected. The owner
+  decided not to patch it. Any later use of `lid.py` as a baseline carries this weakness.
+- **A floor is a statement about the audit pool's distribution.** The pool is held back from the
+  training file. Test accuracy is measured on the test file. On the MNIST benchmarks a classifier
+  tells the two apart slightly better than chance (section 7), so a floor is not exactly a
+  statement about the test file, and the validity check compares the two.
 - **Permuted-MNIST reuses images.** Every task uses the same MNIST images under its own
   pixel order. An audit example of one task is the same image, differently permuted, as a
   training example of the other tasks (30,000 of 30,000 audit examples in the dev runs of
   the frozen variant). Audit examples are disjoint from training as (task, image) pairs,
   not as images. On Split-MNIST and Split CIFAR-10 there is no such reuse.
-- **Claim 2 on Permuted-MNIST assumes independent audit outcomes across tasks**, but two old
-  tasks' audit sets share images (207 to 216 pairs of outcomes among 5,400 on dev seeds;
-  `logs/07_audit_image_overlap.txt`, which depends only on the seed and the audit size). If
-  the two outcomes of one image were perfectly correlated, the 5% would be at most 5.67%;
-  lowering F2 by 0.04 points would restore it. Claim 1 is not affected.
 - **The audit pools are the same for dev and held-out seeds.** A held-out seed draws new
   audit examples from the pools the dev seeds drew from, and trains with new randomness. It
-  does not test new pools. The test splits are also the same.
+  does not test new pools. The test splits are also the same. So the 20 held-out runs are not
+  independent in how the pool compares with the test set, and the validity check's count is not
+  a count of 20 independent trials.
 - **The floors refer to the 1-bit system**, not to a model on raw inputs.
 - **The control shows what certification costs in accuracy** (section 6). The control
   certifies nothing, so this is the price of having floors at all.
 - **The memory count leaves out optimiser state** (Adam's moments) and the two lookup tables
   of the disjointness check (600,000 bytes on Split-MNIST, 1,200,000 bytes on Permuted-MNIST, 500,000 bytes on Split CIFAR-10), for every arm.
-- **Baseline (a) is this project's own earlier arm.** With baseline (b) not reproduced, the
-  held-out run compares the variant with no method from outside the project.
 - **Small scale**: three benchmarks, one architecture. On Split CIFAR-10 the model is an MLP.
   Accuracy over all tasks on dev there: frozen variant 25.72, control 25.50,
   baseline (a) 20.19 (200 audit examples per task); chance is 10.00.
 
-## 10. Open points for the owner before locking
+## 11. Open points for the owner before locking
 
-Each is a choice the declaration and the addendum do not settle. Strike or change any of
-them before locking.
+Decided by the owner on 2026-12-09 and no longer open: claim 1 only is preregistered; the two
+MNIST benchmarks decide and Split CIFAR-10 is secondary; `lid.py` is not patched. What is left:
 
-1. **Which benchmarks decide a claim.** This draft keeps the declared verdict on the two MNIST
-   benchmarks and states Split CIFAR-10 next to it. On dev, rule 1 is met on the two and met on
-   Split CIFAR-10; rule 2 is not met on the two and met on Split CIFAR-10. The owner may want a claim to need all
-   three. The scoring prints both verdicts, so this is a choice of wording, to be made before locking.
+1. **The reason given for dropping claim 2** (section 1) was worded by the session that built
+   this draft, from the dev numbers. The owner's instruction said to state why, and did not give
+   the words. Confirm or correct it before locking.
 2. **No outside baseline.** Baseline (b) is not reproduced and is left out of the held-out
-   run. Options: accept that; keep it in the run as a labelled record with no claim; or
-   wait for the authors' code or another published method.
+   run. This draft accepts that and lists it as a limitation.
 3. **The disjointness check's lookup tables are not charged** (addendum, section A). Charging
    them would put every audited arm over the budget, baseline (a) included. An exact check
    that needs no table is possible, because ids are stored with the examples, and is slower.
 4. **Baseline (a) is not charged for its ids.** Charged, it would lose replay slots. Leaving
    it as it is favours the baseline.
-5. **Validity check on the frozen variant only.** The baselines' counts are printed next to
-   their floors but do not decide anything.
-6. **Margins within two standard errors of the 3.00 bar on dev**: rule 2 on Split-MNIST (+2.55, 1.0 standard errors below 3.00); rule 2 on Permuted-MNIST (+2.93, 0.1 standard errors below 3.00).
-   A held-out result on the other side of the bar is a realistic outcome for these.
-7. **Claim 2 is not expected to hold.** Rule 2 is not met on dev on the two declared benchmarks.
-   The owner may prefer to preregister claim 1 only.
-8. **A weak spot in `lid.py` is reported and not patched.** A box search can end with no saved
-   box, and the model is then unprotected for the next task. No committed run met it. A patch
-   is proposed in `lid_reproduction/NOTES.md`. With baseline (b) out of the run it decides
-   nothing here; whether to patch the baseline is the owner's call.
-9. **The ids of stored audit examples are charged, though nothing reads them.** The
+5. **Validity check on the frozen variant only.** The baseline's counts are printed next to
+   its floors but do not decide anything.
+6. **Rule-1 margins within two standard errors of the 3.00 bar on dev, deciding benchmarks**: none.
+7. **The ids of stored audit examples are charged, though nothing reads them.** The
    disjointness check uses its lookup tables. The charge is 4 bytes for each of the 600 audit
    examples per task and it only costs the frozen variant replay rows. Dropping the charge
    would be a new variant, so it is kept.
-10. **A margin of exactly 3.00 points.** The rule is "at least 3.0". A margin that is 3.00 on
-    paper can come out a hair under 3.00 in floating point and read as not met. The rule code
-    is unchanged since the declaration. The owner may want to say how such a tie is read.
+8. **A margin of exactly 3.00 points.** The rule is "at least 3.0". A margin that is 3.00 on
+   paper can come out a hair under 3.00 in floating point and read as not met. The rule code
+   is unchanged since the declaration. The owner may want to say how such a tie is read.
 
-## 11. What changed since the draft of commit `28037c9`
+## 12. What changed since the earlier drafts
+
+**Since the draft of commit `cd84f6c`** (the owner's instruction of 2026-12-09):
+
+1. **Claim 2 was dropped**, before any held-out run (section 1). The scoring and the command
+   file no longer contain it. Baseline (a) is run at its claim-1 audit size only.
+2. **The two MNIST benchmarks decide; Split CIFAR-10 is secondary.** The earlier draft also
+   printed a verdict on all three benchmarks together. That is gone.
+3. **The bound code was tested for coverage and the audit pool was compared with the test
+   set** (section 7). The bounds passed. No bound and no setting was changed.
+4. **Two limitations were added** (section 10): baseline (b) is not reproduced, and `lid.py`
+   has an empty-box weakness that is not patched.
+5. The frozen variant, its code hash and its dev runs are unchanged. The scoring code's hash
+   changed, because the scoring now scores claim 1 only.
+
+**Since the draft of commit `28037c9`** (addendum 1):
 
 The owner asked for four things before locking. Each was declared in
 `DECLARATION_ADDENDUM_1.md` before its runs.

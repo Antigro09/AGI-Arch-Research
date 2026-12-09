@@ -410,7 +410,8 @@ def part_one(f):
     w("Each was committed before the runs it covers. Floors and accuracies are means over dev seeds 0 to 4,")
     w("in points. Every number is built from committed result files by `logs/10_build_report.py`.")
     w("**No held-out seed was run. Nothing is locked. Nothing is merged.**\n")
-    w("The report has two parts. Part 1 is where things stand after addendum 1. Part 2 is round 4 up to")
+    w("The report starts with the checks made before locking and the owner's decision of 2026-12-09.")
+    w("Then it has two parts. Part 1 is where things stand after addendum 1. Part 2 is round 4 up to")
     w("attempt 5, as it was reported before the addendum.\n")
     w("Terms used below:\n")
     w("- **Floor**: a number the system's accuracy on a task stays above, with a stated probability.")
@@ -425,6 +426,7 @@ def part_one(f):
     w("- **Control**: the same replay learner on the same inputs with no certification at all.")
     w("- **Charged**: counted against the memory budget of 2000 examples in bytes.\n")
 
+    out += before_locking(add, ALL, B)
     w("# Part 1. Where things stand after addendum 1\n")
     w("## Summary\n")
     w("The owner asked for four things before the preregistration is locked. All four were declared in")
@@ -665,7 +667,55 @@ def part_one_end(f, t_table, facts):
     w("- **Audit pools and test sets are shared between dev and held-out seeds.** A held-out seed draws new")
     w("  audit examples from the same pools.")
     w("- **Optimiser state and the check's lookup tables are not counted as memory**, for any arm.")
+    w("- **Baseline (b) is not reproduced** (section D). No claim of beating it is made, and the variant")
+    w("  is compared with no method from outside this project.")
+    w("- **`lid.py` has an empty-box weakness, and it is not patched.** Its box search can end with no saved")
+    w("  box, and the model is then unprotected for the next task. It happened in none of the 1,640 box")
+    w("  searches of the committed baseline (b) runs (`lid_reproduction/NOTES.md`).")
+    w("- **A floor is a statement about the audit pool's distribution.** On the MNIST benchmarks a classifier")
+    w("  tells pool rows from test rows slightly better than chance (the section before part 1).")
     w("- **Small scale.** Three benchmarks, one architecture (an MLP, also on CIFAR), five dev seeds.\n")
+    return out
+
+
+def before_locking(add, ALL, B):
+    """The checks of 2026-12-09 (LOG.md, note N16) and the owner's decision (note N17)."""
+    cov = json.load(open(os.path.join(HERE, "17_bound_coverage.json")))
+    avt = json.load(open(os.path.join(HERE, "18_audit_vs_test.json")))
+    assert cov["passes"] and not cov["smoke"] and tuple(S.PREREGISTERED_CLAIMS) == (1,)
+    ra, ch = avt["A"], cov["chance"]
+    out = []
+    w = out.append
+    w("# Before locking: the checks and the owner's decision (2026-12-09)\n")
+    w("In one dev run, Split CIFAR-10 seed 4, the claim-2 bound of the frozen variant was above the measured")
+    w(f"old-task test accuracy: {100 * ra['f2']:.2f} against {100 * ra['test_old']:.2f}, a difference of {100 * (ra['f2'] - ra['test_old']):.3f} points. The owner asked")
+    w("for a coverage test of the bound code and a comparison of audit and test data before locking. Both")
+    w("scripts were committed before their runs (`05228d6`). Full record: `LOG.md`, note N16.\n")
+    w(f"1. **The bound code passes a brute-force coverage test** (`logs/17_bound_coverage.txt`). Audit outcomes were")
+    w(f"   simulated from known accuracies and put through the harness's own bound functions, in {cov['scenarios']} settings.")
+    w("   A miss is a bound above the truth, and at most 5% of runs may miss. The largest observed share of misses")
+    w(f"   was {100 * cov['worst_miss_rate']['claim1']:.2f}% for claim 1 (any floor of a run) and {100 * cov['worst_miss_rate']['claim2']:.2f}% for claim 2. "
+      f"{cov['scenarios_passing']} of {cov['scenarios']} settings pass the rule fixed before the run.")
+    w(f"2. **The dev run is what chance gives.** Its audit accuracy was {100 * (ra['audit_old'] - ra['test_old']):.2f} points above its test accuracy,")
+    w(f"   {ra['z']:.2f} standard errors of that difference. Test accuracy is measured on a finite test set, so a correct")
+    w(f"   bound can be above it. In the simulation this happens to the claim-2 bound in {100 * ch['claim2_cifar_like_per_run']:.1f}% of runs with")
+    w(f"   CIFAR-like accuracies, so at least once in five runs with a chance of {100 * ch['claim2_at_least_one_of_5']:.0f}%.")
+    w("3. **Audit pool against test set** (`logs/18_audit_vs_test.txt`). By the rule fixed before the run, a")
+    w("   difference in distribution is "
+      + "; ".join(f"{'detected' if avt['CD'][b]['detected'] else 'not detected'} on {ALL[b]}" for b in ALL) + ".")
+    w("   On the MNIST benchmarks a classifier tells pool rows from test rows with "
+      + " and ".join(f"{100 * avt['CD'][b]['D']['1-bit']['mean']:.1f}%" for b in B) + " accuracy on 1-bit inputs,")
+    w("   where 50% is chance. A reference model is not more accurate on the pool than on the test set on any")
+    w("   benchmark: the gaps are "
+      + ", ".join(f"{100 * avt['CD'][b]['C']['1-bit']['mean_gap']:+.2f} points on {ALL[b]}" for b in ALL) + ", all within noise.\n")
+    w("**The owner's decision, made before any held-out run:**\n")
+    w("- **Only claim 1 is preregistered.** Claim 2 was dropped, because on dev its rule was not met on either")
+    w("  deciding benchmark (" + " and ".join(f"{add[b]['margin2']['mean']:+.2f} on {ALL[b]}" for b in B) + ", against 3.00). It was not dropped")
+    w("  for a faulty bound: the bound passed. The held-out scoring now computes nothing for claim 2.")
+    w("- **Split-MNIST and Permuted-MNIST decide claim 1.** Split CIFAR-10 is reported as secondary.")
+    w("- **`lid.py` is not patched.** Its empty-box weakness and the non-reproduced baseline (b) are listed as")
+    w("  limitations.\n")
+    w("Everything below is the dev record, with both claims, as it was measured. It is kept unchanged.\n")
     return out
 
 
@@ -683,7 +733,8 @@ def main():
     w("")
     w("# Not done\n")
     w("- No held-out seed was run, and no lock file was created. `PREREG_DRAFT.md` is a draft for the")
-    w("  owner; `heldout_commands.sh` lists the commands and was not run.")
+    w("  owner, for claim 1 only; `heldout_commands.sh` lists the commands and was not run. The held-out")
+    w("  run waits for the owner's approval of the draft.")
     w("- Direction 4 as written (replay plus distillation) was not tried. Neither were other audit sizes")
     w("  or other reductions. Rule 2 would need a learner that forgets less.")
     w("- Nothing was tuned for Split CIFAR-10, and no convolutional model was tried there.")
@@ -695,10 +746,10 @@ def main():
     w("| `DECLARATION_ADDENDUM_1.md` | Charged memory, the control, Split CIFAR-10 and the reproduction check, fixed before their runs |")
     w("| `LOG.md` | Notes, one entry per attempt (six), the stop, the freezes |")
     w("| `SUMMARY.md`, `summary_round4.json` | Every dev number, from `summarize_round4.py` |")
-    w("| `PREREG_DRAFT.md`, `heldout_commands.sh` | Draft preregistration and the held-out commands, not run |")
+    w("| `PREREG_DRAFT.md`, `heldout_commands.sh` | Draft preregistration (claim 1 only) and the held-out commands, not run |")
     w("| `runs/`, `control/`, `baseline_lid/`, `timing/`, `timing_addendum/` | One JSON per run |")
     w("| `lid_reproduction/` | The reproduction check of baseline (b): notes, runs, the paper's values |")
-    w("| `logs/` | The scripts that produced the runs and their output |")
+    w("| `logs/` | The scripts that produced the runs and their output, with the coverage test (17) and the audit-versus-test checks (18) |")
     w("| `../../LID_NOTES.md` | How the prior-art baseline was built |")
     w("")
     with open(os.path.join(ROOT4, "REPORT.md"), "w") as fh:

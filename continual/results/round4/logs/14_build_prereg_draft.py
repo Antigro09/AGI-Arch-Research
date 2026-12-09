@@ -75,23 +75,28 @@ def commands(sizes):
         a(f"$PY continual/run_round4.py --benchmark {b} --codec b1 --audit 600 --replay-bytes 99 --charged --seeds $SEEDS --heldout")
     a(f"$PY continual/run_round4.py --benchmark {CIFAR} --codec b1 --audit 600 --replay-bytes 385 --charged --seeds $SEEDS --heldout")
     a("")
-    a("# 2. Baseline (a) at its dev-best audit size for claim 1 and for claim 2. On the MNIST benchmarks")
-    a("#    the unchanged round-3 arm; on Split CIFAR-10 the round-3 recipe on raw 8-bit inputs.")
+    a("# 2. Baseline (a) at its dev-best audit size for claim 1, the only preregistered claim. On the")
+    a("#    MNIST benchmarks the unchanged round-3 arm; on Split CIFAR-10 (secondary) the round-3 recipe")
+    a("#    on raw 8-bit inputs.")
     for b in S.BENCHMARKS:
         for n in sizes[b]:
             a(f"$PY continual/run_round4.py --benchmark {b} --baseline r3 --audit {n} --seeds $SEEDS --heldout")
     for n in sizes[CIFAR]:
         a(f"$PY continual/run_round4.py --benchmark {CIFAR} --codec u8 --audit {n} --seeds $SEEDS --heldout")
     a("")
-    a("# 3. The control: uncertified replay on the same 1-bit rows. Reported, not in any rule.")
+    a("# 3. The control: uncertified replay on the same 1-bit rows. Reported, not in the rule.")
     for b in ALL:
         a(f"$PY continual/run_round4.py --benchmark {b} --control --seeds $SEEDS --heldout")
     a("")
     a("# Baseline (b), lid, is not run: it was not reproduced against its paper's numbers, and no")
     a("# claim of beating it is made (addendum 1, section D).")
     a("")
-    a("# 4. Score. Prints the two claims separately, each with its rule and its validity check, the")
-    a("#    result on Split CIFAR-10 next to them, and the accuracy cost of certification.")
+    a("# Claim 2 was dropped before any held-out run. Baseline (a) is not run at its claim-2 audit")
+    a("# sizes, and the scoring computes nothing for claim 2.")
+    a("")
+    a("# 4. Score. Prints claim 1 with its rule and its validity check on Split-MNIST and")
+    a("#    Permuted-MNIST, which decide it, Split CIFAR-10 as secondary, and the accuracy cost of")
+    a("#    certification.")
     a("$PY continual/summarize_round4.py --heldout --json continual/results/round4/heldout/summary_heldout.json \\")
     a("  > continual/results/round4/heldout/SUMMARY_HELDOUT.md")
     a("")
@@ -123,7 +128,18 @@ def main():
     n_floors = {b: S.ALL_BENCHMARKS[b][1] * (S.ALL_BENCHMARKS[b][1] + 1) // 2 for b in ALL}
 
     # runner calls of the held-out run, per benchmark: the variant, baseline (a) at one or two sizes, the control
-    sizes = {b: sorted({S.HELDOUT_A[1][b], S.HELDOUT_A[2][b]}, reverse=True) for b in ALL}
+    if tuple(S.PREREGISTERED_CLAIMS) != (1,):
+        sys.exit("this draft is written for claim 1 only")
+    cov = json.load(open(os.path.join(HERE, "17_bound_coverage.json")))
+    avt = json.load(open(os.path.join(HERE, "18_audit_vs_test.json")))
+    repro = json.load(open(os.path.join(ROOT4, "lid_reproduction", "summary.json")))
+    assert repro["reproduced"] is False
+    if not cov["passes"] or cov["smoke"]:
+        sys.exit("the bounds did not pass the coverage test: the owner's instruction for this draft does not apply")
+    sizes = {b: sorted({S.HELDOUT_A[c][b] for c in S.PREREGISTERED_CLAIMS}, reverse=True) for b in ALL}
+    like = "MNIST-like: 0.99 when learned, 0.02 lower after each later task / independent"
+    mnist_like = {T: cov["claim1"][k]["named"][like]["a_final_floor_above_measured_test"]
+                  for T, k in ((5, "T = 5 (Split-MNIST, Split CIFAR-10)"), (10, "T = 10 (Permuted-MNIST)"))}
     n_calls = sum(2 + len(sizes[b]) for b in ALL)
     per_seed = {b: walls[(b, "variant")] + walls[(b, "control")] + sum(walls[a_what(b, a)] for a in sizes[b]) for b in ALL}
     hours = 20 * sum(per_seed.values()) / 3600
@@ -138,22 +154,36 @@ def main():
     w("exactly `STATUS: LOCKED` and nothing else. The runner refuses held-out seeds until such a")
     w("line exists. A sentence that mentions the phrase, like this one, does not count.\n")
     w("Nothing below may change after locking. A miss is reported as a miss.\n")
-    w("This draft replaces the draft of commit `28037c9`. It follows `DECLARATION.md` and")
-    w("`DECLARATION_ADDENDUM_1.md`. Section 11 lists what changed and why.\n")
+    w("This draft replaces the drafts of commits `28037c9` and `cd84f6c`. It follows `DECLARATION.md`,")
+    w("`DECLARATION_ADDENDUM_1.md` and the owner's decision of 2026-12-09 (section 1). Section 12 lists")
+    w("what changed and why.\n")
 
     w("## 1. What is tested\n")
-    w("Two claims, each with its own rule. They are never merged.\n")
+    w("**One claim: claim 1.**\n")
     w("- **Claim 1 (per-task floors, shared 95%).** For each run, one floor per task seen, after")
     w(f"  every task: {n_floors['split']} floors on Split-MNIST and on Split CIFAR-10, {n_floors['permuted']} on Permuted-MNIST. All floors of a")
     w("  run hold at once with probability at least 95%, each computed at 0.05 divided by the")
     w("  number of floors. **F1** is the mean, over old tasks, of the final system's floors.")
-    w("- **Claim 2 (one bound on the average).** One 95% lower bound on the unweighted mean of the")
-    w("  final system's true accuracy over old tasks. **F2** is that bound. It is not a per-task")
-    w("  floor and says nothing about any single task.\n")
+    w(f"- **{TWO} decide the claim.** They are the two benchmarks of the declaration.")
+    w("- **Split CIFAR-10 is secondary.** It is run and reported, whichever way it comes out. It")
+    w("  decides nothing: it can neither establish the claim nor fail it.\n")
+    w("**Claim 2 was dropped before any held-out run.** Claim 2 was one 95% lower bound on the average")
+    w("accuracy over old tasks (F2). It is not preregistered, by the owner's decision of 2026-12-09.")
+    w("At that time no held-out seed had been run, and none has been run since.\n")
+    w("- **Why.** On dev its rule was not met on either deciding benchmark. F2 was above baseline (a) by")
+    w("  " + " and ".join(f"{add[b]['margin2']['mean']:+.2f} points on {ALL[b]}" for b in S.BENCHMARKS) + ", against the 3.00 needed. It was not")
+    w("  expected to hold on held-out. (This wording is to be confirmed by the owner: section 11, point 1.)")
+    w(f"- **Not because the bound is faulty.** Both bounds passed a brute-force coverage test first (section 7): in {cov['scenarios']}")
+    w(f"  simulated settings with known accuracies, the largest share of runs with a bound above the truth was")
+    w(f"  {100 * cov['worst_miss_rate']['claim2']:.2f}% for claim 2 and {100 * cov['worst_miss_rate']['claim1']:.2f}% for claim 1, against the 5% allowed.")
+    w("- **What follows.** The held-out scoring computes and prints nothing for claim 2. Baseline (a)")
+    w("  is not run at its claim-2 audit sizes. The run records keep the audit counts, as claim 1")
+    w("  needs them, but no claim-2 bound is computed from them and none is reported. The dev")
+    w("  numbers of claim 2 stay in `SUMMARY.md`, `REPORT.md` and `LOG.md` as a record. A result for")
+    w("  claim 2 is never presented as a per-task floor, on dev or anywhere else.\n")
     w("The frozen variant is tested against baseline (a) at matched total memory (2000 examples in")
-    w("bytes) on three benchmarks: Split-MNIST and Permuted-MNIST, which the declaration names, and")
-    w("Split CIFAR-10, which addendum 1 added. An uncertified control is run next to it and is")
-    w("not part of any rule. Baseline (b) is not tested against (section 3).\n")
+    w("bytes). An uncertified control is run next to it and is not part of the rule. Baseline (b) is")
+    w("not tested against (section 3).\n")
 
     w("## 2. Frozen variant\n")
     w(f"Run configuration `{S.FROZEN['run']}` on the two MNIST benchmarks and `{S.FROZEN['run_cifar']}` on")
@@ -172,8 +202,7 @@ def main():
     w("  values, 1 label byte and 4 bytes for its example id. The outcome log costs 1 bit per audit")
     w("  example and floor, and each floor's count 2 bytes. The arm holds exactly these bytes and")
     w("  a run fails if it holds more.")
-    w("- Bounds: Clopper-Pearson per task for claim 1; pooled Clopper-Pearson (with the guard in")
-    w("  `bounds_round4.py`) for claim 2.\n")
+    w("- Bound: Clopper-Pearson per task, at 0.05 divided by the number of floors of the run.\n")
     w("| Benchmark | Budget, bytes | Bytes per stored example | Replay slots | Replay rows | Audit examples | Outcome log | Counts | Total charged |")
     w("|---|---|---|---|---|---|---|---|---|")
     for b in ALL:
@@ -183,15 +212,15 @@ def main():
     w("")
 
     w("## 3. Baseline, control, and what is not compared\n")
-    w("- **Baseline (a): the round-3 arm** at its dev-best audit size for each claim.")
+    w("- **Baseline (a): the round-3 arm** at its dev-best audit size for claim 1.")
     for b in ALL:
         how = "the unchanged round-3 arm" if b in S.BENCHMARKS else "the round-3 recipe on raw 8-bit inputs through the round-4 arm, because the round-3 arm is fixed to 784 inputs"
-        w(f"  - {ALL[b]}: {S.HELDOUT_A[1][b]} audit examples per task for claim 1 and {S.HELDOUT_A[2][b]} for claim 2 ({how}).")
+        w(f"  - {ALL[b]}: {S.HELDOUT_A[1][b]} audit examples per task ({how}).")
     w("  Baseline (a) is not charged for its example ids (7 bytes per replay slot), as in round 3.")
     w("  That is in its favour.")
     w("- **Control: uncertified replay on the same 1-bit rows.** The same learner, every byte of the")
     w("  budget in replay rows, no audit examples, no ids, no log, no floors. It is run on every")
-    w("  benchmark and reported as the accuracy cost of certification. It is not in any rule.")
+    w("  benchmark and reported as the accuracy cost of certification. It is not in the rule.")
     w("- **Baseline (b), `lid` (arXiv 2512.01899), is NOT REPRODUCED and is not run on held-out.**")
     w("  The reimplementation could not be brought to the numbers the paper reports")
     w("  (`lid_reproduction/NOTES.md`). No claim of beating it is made, on dev or on held-out.")
@@ -206,69 +235,114 @@ def main():
     w("  and of the addendum, and the lock file's hash.")
     w(f"- Scoring: `python continual/summarize_round4.py --heldout`. It needs all 20 seeds of all {n_calls}")
     w("  runner calls.")
-    w("- **No verdict.** Scoring gives no verdict, and neither claim is established, if any run is")
+    w("- **No verdict.** Scoring gives no verdict, and the claim is not established, if any run is")
     w("  missing, ended with an error, or recorded a disjointness violation, or if any record is")
     w("  not a held-out run of the frozen code under the declaration, the addendum and one lock")
-    w("  file (section 7). This includes the runs on Split CIFAR-10 and the control runs.")
+    w("  file (section 8). This includes the runs on Split CIFAR-10 and the control runs.")
     w("  A run that was interrupted before it wrote its file may be run. A run that wrote an error")
     w("  record is not run again.\n")
 
-    w("## 5. Rules\n")
+    w("## 5. Rule\n")
     w("Means are over the 20 held-out seeds, unrounded.\n")
     w("- **Claim 1 holds on held-out** if F1 of the frozen variant is at least 3.0 points above F1")
-    w(f"  of baseline (a) on {TWO}, **and** the validity check for claim 1")
-    w("  passes on both. These are the two benchmarks of the declaration.")
-    w("- **Claim 2 holds on held-out** if the same is true with F2 and the validity check for")
-    w("  claim 2.")
-    w("- **Split CIFAR-10 is stated next to each verdict**, whichever way it comes out: whether the")
-    w("  same rule is met there, and whether it is met on all three benchmarks. The addendum says")
-    w("  the CIFAR result does not replace the declared verdict. Whether a claim should need all")
-    w("  three is an open point for the owner (section 10, point 1).")
-    w("- **Validity check.** Claim 1: per benchmark, count the runs in which a floor of the final")
-    w("  system on an old task is above that task's test accuracy. Claim 2: count the runs in")
-    w("  which F2 is above the mean test accuracy on old tasks. More than 3 such runs out of 20 on")
-    w("  a benchmark means the certificate failed there, and the claim is reported as failed there")
-    w("  whatever its margin.")
+    w(f"  of baseline (a) on {TWO}, **and** the validity check passes on both.")
+    w("- **Validity check.** Per benchmark, count the runs in which a floor of the final system on")
+    w("  an old task is above that task's measured test accuracy. More than 3 such runs out of 20")
+    w("  on a benchmark means the certificate failed there, and the claim is reported as failed")
+    w("  there whatever its margin.")
+    w(f"  A correct floor can be above measured test accuracy by chance, because test accuracy is itself measured on a")
+    w(f"  finite test set. In the simulation of section 7 this happens in {100 * cov['chance']['claim1_cifar_like_per_run']:.1f}% of runs with CIFAR-like accuracies, and")
+    w(f"  more than 3 times in 20 with a chance of {100 * cov['chance']['claim1_more_than_3_of_20']:.2f}%, if runs were independent. With MNIST-like accuracies")
+    w(f"  it happens in {100 * mnist_like[5]:.1f}% of runs with 5 tasks and {100 * mnist_like[10]:.1f}% with 10 tasks.")
+    w("- **Split CIFAR-10 is reported as secondary**: its margin, its count for the validity check,")
+    w("  and whether the same rule is met there. This is stated next to the verdict and does not")
+    w("  change it.")
     w("- **Cost of certification** is reported per benchmark: the control's accuracy minus the")
     w("  variant's, over all tasks and over old tasks. It decides nothing.")
-    w("- Each claim is reported on its own, with its own verdict. A result for claim 2 is never")
-    w("  presented as a per-task floor.")
-    w("- No rerun, no re-scoring with another bound, no change to the frozen variant afterwards.\n")
+    w("- No rerun, no re-scoring with another bound, no added claim, no change to the frozen variant")
+    w("  afterwards.\n")
 
     w("## 6. Dev results this draft rests on (optimistic)\n")
     w("Means over dev seeds 0 to 4, in points. Wall seconds are per run, from runs made one process")
     w("at a time. They include the harness measuring test accuracy after every task, which is slower")
     w("for the audited arms (integer inference) than for the control (`logs/16_wall_breakdown.txt`).\n")
-    w("| Benchmark | What | F1 | F2 | Test accuracy, old tasks | Accuracy, all tasks | Wall s |")
-    w("|---|---|---|---|---|---|---|")
+    w("| Benchmark | What | F1 | Test accuracy, old tasks | Accuracy, all tasks | Wall s |")
+    w("|---|---|---|---|---|---|")
     for b in ALL:
-        w(f"| {ALL[b]} | frozen variant | {p(V[b]['F1'])} | {p(V[b]['F2'])} | {p(V[b]['test_old'])} | {p(V[b]['acc'])} | {walls[(b, 'variant')]:.1f} |")
-        for c in ("1", "2"):
-            a = A[b][c]
-            w(f"| {ALL[b]} | baseline (a) for claim {c}, {a['audit_per_task']} audit examples per task | {p(a['F1'])} | {p(a['F2'])} | "
-              f"{p(a['test_old'])} | {p(a['acc'])} | {walls[a_what(b, a['audit_per_task'])]:.1f} |")
-        w(f"| {ALL[b]} | control (certifies nothing) | none | none | {p(C[b]['test_old'])} | {p(C[b]['acc'])} | {walls[(b, 'control')]:.1f} |")
+        tag = "" if b in S.BENCHMARKS else " (secondary)"
+        w(f"| {ALL[b]}{tag} | frozen variant | {p(V[b]['F1'])} | {p(V[b]['test_old'])} | {p(V[b]['acc'])} | {walls[(b, 'variant')]:.1f} |")
+        a = A[b]["1"]
+        w(f"| {ALL[b]}{tag} | baseline (a), {a['audit_per_task']} audit examples per task | {p(a['F1'])} | "
+          f"{p(a['test_old'])} | {p(a['acc'])} | {walls[a_what(b, a['audit_per_task'])]:.1f} |")
+        w(f"| {ALL[b]}{tag} | control (certifies nothing) | none | {p(C[b]['test_old'])} | {p(C[b]['acc'])} | {walls[(b, 'control')]:.1f} |")
     w("")
-    for c, key in ((1, "F1"), (2, "F2")):
-        w(f"- **Rule {c} against baseline (a) on dev: {word(two[c])} on the two declared benchmarks; {word(met[c][CIFAR])} on Split")
-        w(f"  CIFAR-10; {word(three[c])} on all three.** {key} minus baseline (a), seed by seed:")
-        for b in ALL:
-            mg = add[b][f"margin{c}"]
-            z = (mg["mean"] - S.MARGIN) / mg["se"]
-            w(f"  - {ALL[b]}: {seeds(mg['per_seed'])}. Mean {mg['mean']:.2f}, standard error {mg['se']:.2f}: "
-              f"{abs(z):.1f} standard errors {'above' if z >= 0 else 'below'} 3.00.")
+    w(f"- **Rule 1 against baseline (a) on dev: {word(two[1])} on the two deciding benchmarks.** F1 minus baseline (a), seed by seed:")
+    for b in ALL:
+        mg = add[b]["margin1"]
+        z = (mg["mean"] - S.MARGIN) / mg["se"]
+        w(f"  - {ALL[b]}{'' if b in S.BENCHMARKS else ' (secondary)'}: {seeds(mg['per_seed'])}. Mean {mg['mean']:.2f}, standard error {mg['se']:.2f}: "
+          f"{abs(z):.1f} standard errors {'above' if z >= 0 else 'below'} 3.00.")
     w("- Certification costs this much accuracy over all tasks (control minus variant): "
       + "; ".join(f"{ALL[b]} {sgn(add[b]['cost_acc']['mean'])}" for b in ALL) + ".")
     w("- Runs in which a floor of the frozen variant is above test accuracy on dev: "
       + ", ".join(f"{ALL[b]} {V[b]['runs_with_floor_above_test']} of 5" for b in ALL) + ".")
-    w("  Runs with F2 above mean old-task test accuracy: "
-      + ", ".join(f"{ALL[b]} {V[b]['runs_with_f2_above_test']} of 5" for b in ALL) + ".")
-    w(f"- The disjointness assertion fired in 0 of {5 * len(ALL)} runs of the frozen variant.\n")
+    w(f"- The disjointness assertion fired in 0 of {5 * len(ALL)} runs of the frozen variant.")
+    w("- For the record, the dropped claim on dev: F2 minus baseline (a) was "
+      + ", ".join(f"{add[b]['margin2']['mean']:+.2f} on {ALL[b]}" for b in ALL)
+      + f". Rule 2 was {word(two[2])} on the two deciding benchmarks.\n")
     w("These numbers are optimistic. On the MNIST benchmarks the variant's design was chosen among")
     w("five attempts on the same five seeds, and attempt 6 is that design with its memory charged.")
     w("On Split CIFAR-10 one configuration was run, with nothing tuned.\n")
 
-    w("## 7. Code that is fixed\n")
+    w("## 7. Checks made before locking\n")
+    w("The owner asked for these on 2026-12-09, because in one dev run on Split CIFAR-10 (seed 4) the")
+    w("claim-2 bound was above the measured old-task test accuracy. Both scripts were committed before")
+    w("they were run (`05228d6`). Full record: `LOG.md`, note N16.\n")
+    ra = avt["A"]
+    w(f"- **The run.** The bound was {100 * ra['f2']:.2f} and the measured test accuracy {100 * ra['test_old']:.2f}: above by {100 * (ra['f2'] - ra['test_old']):.3f} points.")
+    w(f"  The run's audit accuracy was {100 * ra['audit_old']:.2f}, {100 * (ra['audit_old'] - ra['test_old']):.2f} points above its test accuracy, which is {ra['z']:.2f} standard errors of")
+    w("  that difference. No claim-1 floor of that run is above its test accuracy.")
+    w(f"- **Coverage of the bound code** (`logs/17_bound_coverage.txt`). Audit outcomes were simulated from known accuracies")
+    w(f"  and put through the harness's own bound functions, in {cov['scenarios']} settings with 50,000 to 400,000 simulated runs each.")
+    w(f"  A miss is a bound above the truth; at most 5% of runs may miss. Largest observed share of misses: claim 1")
+    w(f"  {100 * cov['worst_miss_rate']['claim1']:.2f}% (any of a run's floors), claim 2 {100 * cov['worst_miss_rate']['claim2']:.2f}%. "
+      f"{cov['scenarios_passing']} of {cov['scenarios']} settings pass the rule fixed before the run. **The bounds pass.**")
+    w(f"- **How often a correct bound is above measured test accuracy.** In the same simulation, with audit and test examples")
+    w(f"  from one distribution and CIFAR-like accuracies, the claim-2 bound is above the measured test accuracy in {100 * cov['chance']['claim2_cifar_like_per_run']:.1f}% of")
+    w(f"  runs, so at least once in five runs with a chance of {100 * cov['chance']['claim2_at_least_one_of_5']:.0f}%. The dev run is that kind of event.")
+    w("- **Audit pool against test set** (`logs/18_audit_vs_test.txt`). Audit examples come from a pool held back from the")
+    w("  training file; test accuracy is measured on the test file.")
+    w("  Two input forms were checked: raw 8-bit values and the 1-bit values the frozen variant uses.")
+    w("  The rule fixed before the run: a difference is detected on a benchmark if, for either form, a")
+    w("  number below is more than 3.09 standard errors from what equal distributions give.\n")
+    w("  | Benchmark | Inputs | A classifier told to tell pool rows from test rows: accuracy (50% is chance) | Standard errors above 50% | A reference model's accuracy on the pool minus on the test set, points | Standard errors from 0 | Difference on this benchmark (either form) |")
+    w("  |---|---|---|---|---|---|---|")
+    for b in ALL:
+        r = avt["CD"][b]
+        for form in ("raw 8-bit", "1-bit"):
+            c1, d1 = r["C"][form], r["D"][form]
+            w(f"  | {ALL[b]}{' (task 1 only)' if b == 'permuted' else ''} | {form} | {100 * d1['mean']:.2f} | {d1['z']:+.2f} | {100 * c1['mean_gap']:+.2f} | {c1['z']:+.2f} | "
+              f"{'**detected**' if r['detected'] else 'not detected'} |")
+    w("")
+    fin = [x for x in avt["B"] if x["arm"].startswith("frozen variant")]
+    assert [x["benchmark"] for x in fin] == list(ALL)
+    for b in ALL:  # which rows carry a detection, so that no row is read as more than it is
+        r = avt["CD"][b]
+        over = [form for form in ("raw 8-bit", "1-bit") if r["D"][form]["z"] > 3.09 or abs(r["C"][form]["z"]) > 3.09]
+        assert bool(over) == r["detected"], b
+        if r["detected"] and len(over) < 2:
+            under = [form for form in ("raw 8-bit", "1-bit") if form not in over][0]
+            w(f"  On {ALL[b]} the {under} row alone ({r['D'][under]['z']:+.2f}) is under the 3.09 of the rule. The benchmark counts as")
+            w(f"  detected through its {over[0]} row. The frozen variant uses 1-bit inputs.")
+    w("  On the MNIST benchmarks a classifier tells the pool from the test set slightly better than chance.")
+    w("  That is a real, small difference between MNIST's training file and its test file. It does not")
+    w("  show up as an accuracy gap: the reference model is not more accurate on the pool than on the")
+    w("  test set, on any benchmark or input form. On Split CIFAR-10 nothing was detected.")
+    w("  In the dev runs of the frozen variant, audit accuracy minus test accuracy of the final model was, on average over")
+    w("  the five seeds, " + ", ".join(f"{100 * float(sum(x['diff']) / len(x['diff'])):+.2f} points on {ALL[x['benchmark']]}" for x in fin) + ".")
+    w("  Section 10 carries the detected difference as a limitation.\n")
+
+    w("## 8. Code that is fixed\n")
     w(f"- Git revision of the dev runs of the frozen variant: `{revs[0][:7]}` (branch `claude/project-thread-6cclqc`).")
     w("- Code hash recorded by the runner (`code_sha256` over " + ", ".join(f"`{n}`" for n in run_round4.CODE_FILES) + "):")
     w(f"  `{S.FROZEN_CODE_SHA256}`.")
@@ -287,85 +361,90 @@ def main():
     w(f"  SHA-256 `{data_cifar.ARCHIVE_SHA256}`. The loader refuses any other file.")
     w(f"- Environment of the dev runs: {envs[0]}, CPU.\n")
 
-    w("## 8. Cost\n")
+    w("## 9. Cost\n")
     w("No paid compute. CPU only. One seed takes about "
       + ", ".join(f"{per_seed[b]:.0f} s on {ALL[b]}" for b in ALL) + ",")
     w(f"so the 20 held-out seeds take about {hours:.1f} hours on the machine used here, one process at a time.\n")
 
-    w("## 9. Limitations to carry into any report of the result\n")
+    w("## 10. Limitations to carry into any report of the result\n")
+    w("- **Baseline (b), the prior-art method `lid`, is NOT REPRODUCED.** The reimplementation was checked")
+    w("  against the numbers of its paper (arXiv 2512.01899, Fig. 3) and missed them: largest difference")
+    w(f"  {repro['confirmation']['no_buffer']['score']:.3f} without a buffer and {repro['confirmation']['small_buffer']['score']:.3f} with the small buffer, against a tolerance of {repro['tolerance']:.2f}.")
+    w("  No claim of beating it is made. The held-out run therefore compares the variant with no method")
+    w("  from outside this project: baseline (a) is the project's own earlier arm.")
+    w("- **`lid.py` has an empty-box weakness, and it is not patched.** Its box search can end with no")
+    w("  saved box. The model is then unprotected for the next task. It happened in none of the 1,640")
+    w("  box searches of the committed baseline (b) runs, so no committed number is affected. The owner")
+    w("  decided not to patch it. Any later use of `lid.py` as a baseline carries this weakness.")
+    w("- **A floor is a statement about the audit pool's distribution.** The pool is held back from the")
+    w("  training file. Test accuracy is measured on the test file. On the MNIST benchmarks a classifier")
+    w("  tells the two apart slightly better than chance (section 7), so a floor is not exactly a")
+    w("  statement about the test file, and the validity check compares the two.")
     reuse = V["permuted"]
     w("- **Permuted-MNIST reuses images.** Every task uses the same MNIST images under its own")
     w("  pixel order. An audit example of one task is the same image, differently permuted, as a")
     w(f"  training example of the other tasks ({reuse['audit_images_trained_elsewhere']:,} of {reuse['audit_examples']:,} audit examples in the dev runs of")
     w("  the frozen variant). Audit examples are disjoint from training as (task, image) pairs,")
     w("  not as images. On Split-MNIST and Split CIFAR-10 there is no such reuse.")
-    w("- **Claim 2 on Permuted-MNIST assumes independent audit outcomes across tasks**, but two old")
-    w("  tasks' audit sets share images (207 to 216 pairs of outcomes among 5,400 on dev seeds;")
-    w("  `logs/07_audit_image_overlap.txt`, which depends only on the seed and the audit size). If")
-    w("  the two outcomes of one image were perfectly correlated, the 5% would be at most 5.67%;")
-    w("  lowering F2 by 0.04 points would restore it. Claim 1 is not affected.")
     w("- **The audit pools are the same for dev and held-out seeds.** A held-out seed draws new")
     w("  audit examples from the pools the dev seeds drew from, and trains with new randomness. It")
-    w("  does not test new pools. The test splits are also the same.")
+    w("  does not test new pools. The test splits are also the same. So the 20 held-out runs are not")
+    w("  independent in how the pool compares with the test set, and the validity check's count is not")
+    w("  a count of 20 independent trials.")
     w("- **The floors refer to the 1-bit system**, not to a model on raw inputs.")
     w("- **The control shows what certification costs in accuracy** (section 6). The control")
     w("  certifies nothing, so this is the price of having floors at all.")
     w("- **The memory count leaves out optimiser state** (Adam's moments) and the two lookup tables")
     w("  of the disjointness check ("
       + ", ".join(f"{V[b]['bytes']['assertion_tables_not_charged']:,} bytes on {ALL[b]}" for b in ALL) + "), for every arm.")
-    w("- **Baseline (a) is this project's own earlier arm.** With baseline (b) not reproduced, the")
-    w("  held-out run compares the variant with no method from outside the project.")
     w("- **Small scale**: three benchmarks, one architecture. On Split CIFAR-10 the model is an MLP.")
     w(f"  Accuracy over all tasks on dev there: frozen variant {p(V[CIFAR]['acc'])}, control {p(add[CIFAR]['control']['acc'])},")
     w("  baseline (a) " + " and ".join(f"{p(add[CIFAR]['a_cells'][str(a)]['acc'])} ({a} audit examples per task)" for a in sizes[CIFAR])
       + "; chance is 10.00.\n")
 
-    w("## 10. Open points for the owner before locking\n")
-    w("Each is a choice the declaration and the addendum do not settle. Strike or change any of")
-    w("them before locking.\n")
-    w("1. **Which benchmarks decide a claim.** This draft keeps the declared verdict on the two MNIST")
-    w("   benchmarks and states Split CIFAR-10 next to it. On dev, rule 1 is "
-      f"{word(two[1])} on the two and {word(met[1][CIFAR])} on")
-    w(f"   Split CIFAR-10; rule 2 is {word(two[2])} on the two and {word(met[2][CIFAR])} on Split CIFAR-10. The owner may want a claim to need all")
-    w("   three. The scoring prints both verdicts, so this is a choice of wording, to be made before locking.")
+    w("## 11. Open points for the owner before locking\n")
+    w("Decided by the owner on 2026-12-09 and no longer open: claim 1 only is preregistered; the two")
+    w("MNIST benchmarks decide and Split CIFAR-10 is secondary; `lid.py` is not patched. What is left:\n")
+    w("1. **The reason given for dropping claim 2** (section 1) was worded by the session that built")
+    w("   this draft, from the dev numbers. The owner's instruction said to state why, and did not give")
+    w("   the words. Confirm or correct it before locking.")
     w("2. **No outside baseline.** Baseline (b) is not reproduced and is left out of the held-out")
-    w("   run. Options: accept that; keep it in the run as a labelled record with no claim; or")
-    w("   wait for the authors' code or another published method.")
+    w("   run. This draft accepts that and lists it as a limitation.")
     w("3. **The disjointness check's lookup tables are not charged** (addendum, section A). Charging")
     w("   them would put every audited arm over the budget, baseline (a) included. An exact check")
     w("   that needs no table is possible, because ids are stored with the examples, and is slower.")
     w("4. **Baseline (a) is not charged for its ids.** Charged, it would lose replay slots. Leaving")
     w("   it as it is favours the baseline.")
-    w("5. **Validity check on the frozen variant only.** The baselines' counts are printed next to")
-    w("   their floors but do not decide anything.")
+    w("5. **Validity check on the frozen variant only.** The baseline's counts are printed next to")
+    w("   its floors but do not decide anything.")
     thin = []
-    for c in (1, 2):
-        for b in ALL:
-            mg = add[b][f"margin{c}"]
-            z = (mg["mean"] - S.MARGIN) / mg["se"]
-            if abs(z) < 2.0:
-                thin.append(f"rule {c} on {ALL[b]} ({mg['mean']:+.2f}, {abs(z):.1f} standard errors {'above' if z >= 0 else 'below'} 3.00)")
-    w("6. **Margins within two standard errors of the 3.00 bar on dev**: " + ("; ".join(thin) if thin else "none") + ".")
-    w("   A held-out result on the other side of the bar is a realistic outcome for these.")
-    if two[2]:
-        w("7. **Both claims are in the run.** Rule 2 is met on dev on the two declared benchmarks.")
-        w("   The owner may still prefer to preregister one claim only.")
-    else:
-        w("7. **Claim 2 is not expected to hold.** Rule 2 is not met on dev on the two declared benchmarks.")
-        w("   The owner may prefer to preregister claim 1 only.")
-    w("8. **A weak spot in `lid.py` is reported and not patched.** A box search can end with no saved")
-    w("   box, and the model is then unprotected for the next task. No committed run met it. A patch")
-    w("   is proposed in `lid_reproduction/NOTES.md`. With baseline (b) out of the run it decides")
-    w("   nothing here; whether to patch the baseline is the owner's call.")
-    w("9. **The ids of stored audit examples are charged, though nothing reads them.** The")
+    for b in S.BENCHMARKS:
+        mg = add[b]["margin1"]
+        z = (mg["mean"] - S.MARGIN) / mg["se"]
+        if abs(z) < 2.0:
+            thin.append(f"{ALL[b]} ({mg['mean']:+.2f}, {abs(z):.1f} standard errors {'above' if z >= 0 else 'below'} 3.00)")
+    w("6. **Rule-1 margins within two standard errors of the 3.00 bar on dev, deciding benchmarks**: " + ("; ".join(thin) if thin else "none") + ".")
+    w("7. **The ids of stored audit examples are charged, though nothing reads them.** The")
     w("   disjointness check uses its lookup tables. The charge is 4 bytes for each of the 600 audit")
     w("   examples per task and it only costs the frozen variant replay rows. Dropping the charge")
     w("   would be a new variant, so it is kept.")
-    w("10. **A margin of exactly 3.00 points.** The rule is \"at least 3.0\". A margin that is 3.00 on")
-    w("    paper can come out a hair under 3.00 in floating point and read as not met. The rule code")
-    w("    is unchanged since the declaration. The owner may want to say how such a tie is read.\n")
+    w("8. **A margin of exactly 3.00 points.** The rule is \"at least 3.0\". A margin that is 3.00 on")
+    w("   paper can come out a hair under 3.00 in floating point and read as not met. The rule code")
+    w("   is unchanged since the declaration. The owner may want to say how such a tie is read.\n")
 
-    w("## 11. What changed since the draft of commit `28037c9`\n")
+    w("## 12. What changed since the earlier drafts\n")
+    w("**Since the draft of commit `cd84f6c`** (the owner's instruction of 2026-12-09):\n")
+    w("1. **Claim 2 was dropped**, before any held-out run (section 1). The scoring and the command")
+    w("   file no longer contain it. Baseline (a) is run at its claim-1 audit size only.")
+    w("2. **The two MNIST benchmarks decide; Split CIFAR-10 is secondary.** The earlier draft also")
+    w("   printed a verdict on all three benchmarks together. That is gone.")
+    w("3. **The bound code was tested for coverage and the audit pool was compared with the test")
+    w("   set** (section 7). The bounds passed. No bound and no setting was changed.")
+    w("4. **Two limitations were added** (section 10): baseline (b) is not reproduced, and `lid.py`")
+    w("   has an empty-box weakness that is not patched.")
+    w("5. The frozen variant, its code hash and its dev runs are unchanged. The scoring code's hash")
+    w("   changed, because the scoring now scores claim 1 only.\n")
+    w("**Since the draft of commit `28037c9`** (addendum 1):\n")
     w("The owner asked for four things before locking. Each was declared in")
     w("`DECLARATION_ADDENDUM_1.md` before its runs.\n")
     w("1. **The outcome log and the id bytes are charged** (old open points 1 and 2). The frozen")

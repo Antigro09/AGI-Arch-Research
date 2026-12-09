@@ -17,15 +17,14 @@ $PY continual/run_round4.py --benchmark split --codec b1 --audit 600 --replay-by
 $PY continual/run_round4.py --benchmark permuted --codec b1 --audit 600 --replay-bytes 99 --charged --seeds $SEEDS --heldout
 $PY continual/run_round4.py --benchmark split_cifar10 --codec b1 --audit 600 --replay-bytes 385 --charged --seeds $SEEDS --heldout
 
-# 2. Baseline (a) at its dev-best audit size for claim 1 and for claim 2. On the MNIST benchmarks
-#    the unchanged round-3 arm; on Split CIFAR-10 the round-3 recipe on raw 8-bit inputs.
+# 2. Baseline (a) at its dev-best audit size for claim 1, the only preregistered claim. On the
+#    MNIST benchmarks the unchanged round-3 arm; on Split CIFAR-10 (secondary) the round-3 recipe
+#    on raw 8-bit inputs.
 $PY continual/run_round4.py --benchmark split --baseline r3 --audit 200 --seeds $SEEDS --heldout
-$PY continual/run_round4.py --benchmark split --baseline r3 --audit 50 --seeds $SEEDS --heldout
 $PY continual/run_round4.py --benchmark permuted --baseline r3 --audit 100 --seeds $SEEDS --heldout
-$PY continual/run_round4.py --benchmark permuted --baseline r3 --audit 50 --seeds $SEEDS --heldout
 $PY continual/run_round4.py --benchmark split_cifar10 --codec u8 --audit 200 --seeds $SEEDS --heldout
 
-# 3. The control: uncertified replay on the same 1-bit rows. Reported, not in any rule.
+# 3. The control: uncertified replay on the same 1-bit rows. Reported, not in the rule.
 $PY continual/run_round4.py --benchmark split --control --seeds $SEEDS --heldout
 $PY continual/run_round4.py --benchmark permuted --control --seeds $SEEDS --heldout
 $PY continual/run_round4.py --benchmark split_cifar10 --control --seeds $SEEDS --heldout
@@ -33,7 +32,11 @@ $PY continual/run_round4.py --benchmark split_cifar10 --control --seeds $SEEDS -
 # Baseline (b), lid, is not run: it was not reproduced against its paper's numbers, and no
 # claim of beating it is made (addendum 1, section D).
 
-# 4. Score. Prints the two claims separately, each with its rule and its validity check, the
-#    result on Split CIFAR-10 next to them, and the accuracy cost of certification.
+# Claim 2 was dropped before any held-out run. Baseline (a) is not run at its claim-2 audit
+# sizes, and the scoring computes nothing for claim 2.
+
+# 4. Score. Prints claim 1 with its rule and its validity check on Split-MNIST and
+#    Permuted-MNIST, which decide it, Split CIFAR-10 as secondary, and the accuracy cost of
+#    certification.
 $PY continual/summarize_round4.py --heldout --json continual/results/round4/heldout/summary_heldout.json \
   > continual/results/round4/heldout/SUMMARY_HELDOUT.md

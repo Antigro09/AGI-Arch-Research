@@ -3,6 +3,8 @@ result files, so that no number in the log is copied by hand.
 
   python -I continual/results/round4/logs/15_log_entries.py repro   # the reproduction check
   python -I continual/results/round4/logs/15_log_entries.py runs    # attempt 6, control, CIFAR, timing
+  python -I continual/results/round4/logs/15_log_entries.py checks N   # notes N16 and N17; N is the
+                                                                       # number of tests that passed
 
 The output was appended to ../LOG.md as it is. The log is never rewritten; if a number here
 were ever to change, the change would go into the log as a new dated entry.
@@ -212,5 +214,157 @@ def runs():
     return "\n".join(L)
 
 
+def checks():
+    """Notes N16 (the diagnosis) and N17 (the owner's decision), from the two result files."""
+    import run_round4
+    cov = json.load(open(os.path.join(HERE, "17_bound_coverage.json")))
+    avt = json.load(open(os.path.join(HERE, "18_audit_vs_test.json")))
+    add = json.load(open(os.path.join(ROOT4, "summary_round4.json")))["addendum"]["benchmarks"]
+    n_tests = int(sys.argv[2])
+    assert cov["smoke"] is False and tuple(S.PREREGISTERED_CLAIMS) == (1,)
+    ra, ch = avt["A"], cov["chance"]
+    T5, T10 = "T = 5 (Split-MNIST, Split CIFAR-10)", "T = 10 (Permuted-MNIST)"
+    c1, c2 = cov["claim1"], cov["claim2"]
+    count = {k: sum(len(v["named"]) + len(v["random"]) for v in c.values()) for k, c in (("claim1", c1), ("claim2", c2))}
+    assert count["claim1"] + count["claim2"] == cov["scenarios"]
+    L = []
+    w = L.append
+    w("### N16. The CIFAR run with the claim-2 bound above its test accuracy: diagnosis (2026-12-09; not an attempt)\n")
+    w("- **Asked by the owner before locking:** diagnose the run; test the bound code by brute-force Monte")
+    w("  Carlo coverage for both claims; check whether audit and test sets differ in distribution; log it")
+    w("  either way.")
+    w("- **Declared first.** `logs/17_bound_coverage.py` and `logs/18_audit_vs_test.py` were committed as")
+    w("  `05228d6` before their runs, with the pass rule and the reading rule written in the files. Before")
+    w("  that commit each script was tried once in a small trial mode (1% of the simulated runs on another")
+    w("  seed; one repetition on another seed). A trial writes no file, and no trial number is used here.")
+    w("- **The run.** Split CIFAR-10, frozen variant, dev seed 4, from its committed record:\n")
+    w("| Old task | Audit: correct of 600 | Audit accuracy | Test accuracy (2,000 test images) | Audit minus test, points |")
+    w("|---|---|---|---|---|")
+    for j in range(4):
+        w(f"| {j + 1} | {ra['audit_correct'][j]} | {100 * ra['audit_correct'][j] / 600:.2f} | {100 * ra['test'][j]:.2f} | {100 * (ra['audit_correct'][j] / 600 - ra['test'][j]):+.2f} |")
+    w("")
+    w(f"  Old tasks together: audit accuracy {100 * ra['audit_old']:.2f} ({sum(ra['audit_correct'][:4])} of 2400), test accuracy {100 * ra['test_old']:.2f}")
+    w(f"  (8,000 test images). The claim-2 bound is {100 * ra['f2']:.4f} and the measured test accuracy {100 * ra['test_old']:.4f}: the bound")
+    w(f"  is above it by {100 * (ra['f2'] - ra['test_old']):.4f} points. The audit examples came out {100 * (ra['audit_old'] - ra['test_old']):.2f} points easier than the test")
+    w(f"  set, which is {ra['z']:.2f} standard errors of that difference. No claim-1 floor of the run is above its")
+    w("  task's test accuracy.")
+    w("- **Coverage test of the bound code: PASSED** (`logs/17_bound_coverage.txt`, `.json`).")
+    w("  - What: audit outcomes are simulated from known true accuracies, 600 per task, and put through the")
+    w("    harness's own functions `task_floor` (claim 1) and `avg_pooled_cp` (claim 2) of `bounds_round4.py`.")
+    w("    A miss is a bound above the true value. The claims allow misses in at most 5% of runs.")
+    w(f"  - Settings: {cov['scenarios']} in all, for 5 tasks and for 10 tasks. Claim 2: {count['claim2']} patterns of old-task accuracy")
+    w("    (equal accuracies from 0.02 to 0.97, the accuracies of this CIFAR run, tasks forgotten, one task")
+    w(f"    carrying the mean, a mean below 1/n, and 80 random patterns). Claim 1: {count['claim1']} settings (five patterns")
+    w("    of accuracy over time for each task count, each once with outcomes independent over time and once")
+    w("    with the same examples reused over time, and 80 random patterns). 400,000 simulated runs per")
+    w("    named pattern for claim 2, 200,000 for claim 1, 50,000 per random pattern.")
+    w(f"  - Pass rule, fixed before the run: {cov['pass_rule']}, in every setting.")
+    w(f"  - Result: {cov['scenarios_passing']} of {cov['scenarios']} settings pass, and {cov['scenarios_at_or_under_5_percent']} of {cov['scenarios']} have an observed miss rate at or under 5%.")
+    w(f"    Largest observed miss rate: claim 1 {100 * cov['worst_miss_rate']['claim1']:.2f}% (a run counts as a miss if any of its floors is above the")
+    w(f"    truth), claim 2 {100 * cov['worst_miss_rate']['claim2']:.2f}%.")
+    e = c2[T5]["named"]
+    w("  - Where an exact value can be computed (equal accuracies, claim 2), it agrees with the simulation: "
+      + "; ".join(f"{k}: exact {100 * e[k]['exact_miss_rate']:.2f}%, simulated {100 * e[k]['miss_rate']:.2f}%" for k in ("all 0.02", "all 0.50", "all 0.97")) + ".")
+    k = "CIFAR-like, as dev seed 4 (0.01, 0.07, 0.21, 0.21)"
+    w(f"  - With the accuracies of this CIFAR run as the truth, the claim-2 bound misses in {100 * e[k]['miss_rate']:.2f}% of runs.")
+    w("  - What this test covers: the arithmetic and the levels of the bound code. It does not test the")
+    w("    assumption behind the bounds, that audit outcomes are independent draws from the distribution the")
+    w("    claim is about.")
+    w("- **A correct bound can still be above MEASURED test accuracy**, because test accuracy is measured on a")
+    w("  finite test set. In the same simulation, with audit and test examples from one distribution:")
+    w(f"  - Claim 2, CIFAR-like accuracies, 2,000 test images per task: in {100 * ch['claim2_cifar_like_per_run']:.1f}% of runs. At least one such run")
+    w(f"    among 5: {100 * ch['claim2_at_least_one_of_5']:.0f}%. More than 3 among 20, which is the validity check: {100 * ch['claim2_more_than_3_of_20']:.1f}%.")
+    w(f"  - Claim 1, CIFAR-like accuracies: a final old-task floor is above its measured test accuracy in {100 * ch['claim1_cifar_like_per_run']:.2f}%")
+    w(f"    of runs. At least one among 5: {100 * ch['claim1_at_least_one_of_5']:.1f}%. More than 3 among 20: {100 * ch['claim1_more_than_3_of_20']:.2f}%.")
+    w("  - These chances assume independent runs. They are not: see the next point.")
+    w("- **Audit set against test set** (`logs/18_audit_vs_test.txt`, `.json`).")
+    w("  - How the data is laid out: the audit pool of a task is 10% of the task's rows in the training")
+    w("    file, held back and never trained on. The test set is the task's rows in the test file. Both are")
+    w("    fixed by the benchmark and are the same in every run, dev or held-out. Only which 600 pool rows")
+    w("    are audited depends on the run's seed.")
+    fin = [x for x in avt["B"] if x["arm"].startswith("frozen variant")]
+    over = sum(sum(z > 1.645 for z in x["z"]) for x in avt["B"])
+    total = sum(len(x["z"]) for x in avt["B"])
+    w("  - Final model, audit accuracy minus test accuracy over all tasks, mean over the five dev seeds: "
+      + ", ".join(f"{100 * sum(x['diff']) / len(x['diff']):+.2f} points on {ALL[x['benchmark']]}" for x in fin) + " for the frozen variant.")
+    w(f"    Over all {total} audited dev runs (variant and baseline (a)), {over} have a gap more than 1.645 standard errors")
+    w(f"    above zero. Chance alone gives {0.05 * total:.1f} on average. The gaps of every arm are in the file.")
+    w("  - A reference model (the harness's MLP, trained on all training rows, 5 repetitions), accuracy on")
+    w("    all pool rows minus on all test rows, and a classifier trained to tell pool rows from test rows")
+    w("    (50% is chance). Standard errors are those of one repetition, because the repetitions share rows:\n")
+    w("| Benchmark | Inputs | Reference model: pool minus test, points | Standard errors from 0 | Smallest gap it could detect | Classifier accuracy | Standard errors above 50% |")
+    w("|---|---|---|---|---|---|---|")
+    for b in ALL:
+        for form in ("raw 8-bit", "1-bit"):
+            c, d = avt["CD"][b]["C"][form], avt["CD"][b]["D"][form]
+            w(f"| {ALL[b]}{' (task 1 only)' if b == 'permuted' else ''} | {form} | {100 * c['mean_gap']:+.2f} | {c['z']:+.2f} | {100 * c['smallest_detectable_gap']:.2f} | {100 * d['mean']:.2f} | {d['z']:+.2f} |")
+    w("")
+    w("  - Reading rule, fixed before the run: a difference is detected on a benchmark if, for either input")
+    w("    form, one of the two numbers is more than 3.09 standard errors from what equal distributions give.")
+    w("    Result: " + "; ".join(f"**{'DETECTED' if avt['CD'][b]['detected'] else 'not detected'}** on {ALL[b]}" for b in ALL) + ".")
+    w("  - What the detection is: on the MNIST benchmarks a classifier tells pool rows from test rows with")
+    w("    about 52% accuracy. The pool comes from MNIST's training file and the test set from its test file,")
+    w("    and the two files differ slightly. Why they differ was not examined here. The difference does not")
+    w("    show as an accuracy gap: the reference model is not more accurate on the pool on any benchmark.")
+    w(f"  - What \"not detected\" on Split CIFAR-10 is worth: the reference check there could only have detected a gap of about")
+    w(f"    {100 * avt['CD'][CIFAR]['C']['1-bit']['smallest_detectable_gap']:.1f} points. The run in question has a gap of {100 * (ra['audit_old'] - ra['test_old']):.2f}. So a small difference on CIFAR is not excluded;")
+    w("    none was found.")
+    w("- **Diagnosis.** The bound code is correct by this test. The run is the kind of event a correct bound")
+    w(f"  gives in about {100 * ch['claim2_cifar_like_per_run']:.0f} of 100 runs with these accuracies: its 600 audit examples per task happened to be")
+    w(f"  easier than the test set by {ra['z']:.2f} standard errors, and the bound is above the measured test accuracy by")
+    w(f"  {100 * (ra['f2'] - ra['test_old']):.3f} points. No sign was found that the CIFAR audit pool is easier than the CIFAR test set.")
+    w("- **Carried forward as limitations:** a floor is a statement about the pool's distribution, which on")
+    w("  MNIST is slightly different from the test file's; all runs share one pool and one test set per")
+    w("  benchmark, so the validity check's count over 20 held-out runs is not a count of 20 independent trials.")
+    w("- **Nothing was changed by this note:** no bound, no setting, no result file, no hashed code file.\n")
+
+    w("### N17. The owner's decision: claim 1 only. What changed in the scoring, the draft and the tests (2026-12-09)\n")
+    w("- **The instruction, in the owner's words:** \"If the bounds pass coverage: edit PREREG_DRAFT.md to")
+    w("  preregister claim 1 only, MNIST benchmarks decide, CIFAR reported as secondary. State in the draft")
+    w("  that claim 2 was dropped before any held-out run, and why.\" And: \"Note lid.py's empty-box weakness")
+    w("  and the non-reproduced baseline (b) as limitations. Don't patch lid.py.\" And: \"Don't run held-out")
+    w("  until I approve the final draft.\"")
+    w("- **The condition is met:** the bounds passed the coverage test (note N16).")
+    w("- **When.** At the time of this decision no held-out seed had been run. There is no `heldout/` folder")
+    w("  and no lock file.")
+    w("- **The reason given in the draft for dropping claim 2:** on dev its rule was not met on either deciding")
+    w("  benchmark, " + " and ".join(f"{add[b]['margin2']['mean']:+.2f} points on {ALL[b]}" for b in S.BENCHMARKS) + " against the 3.00 needed. It was not dropped for a")
+    w("  faulty bound. The wording of this reason is this session's, taken from the dev numbers and from open")
+    w("  point 7 of the earlier draft. The owner may correct it before locking.")
+    w("- **Scoring** (`summarize_round4.py`, which is not one of the hashed code files):")
+    w("  - New constant `PREREGISTERED_CLAIMS = (1,)`. The held-out scoring scores only these claims.")
+    w("  - For claim 2 it now loads no baseline runs, computes no rule and no validity check, and removes")
+    w("    F2 from what it saves and prints.")
+    w("  - Split CIFAR-10 is printed as secondary. The verdict \"on all three benchmarks\" is gone.")
+    w("  - The rule of claim 1 is unchanged: F1 at least 3.00 points above baseline (a) on Split-MNIST and on")
+    w(f"    Permuted-MNIST, and at most {S.MAX_BAD_RUNS} of 20 runs per benchmark with a floor above test accuracy.")
+    w("  - The dev scoring is unchanged: `SUMMARY.md` and `summary_round4.json` come out byte for byte as committed.")
+    w(f"  - The frozen code hash is unchanged (`{S.FROZEN_CODE_SHA256[:8]}`). The scoring file's own hash changed and is")
+    w(f"    named in the draft (`{run_round4.file_sha256(os.path.join(CONTINUAL, 'summarize_round4.py'))[:8]}`).")
+    w("- **Commands** (`heldout_commands.sh`, never run): 9 runner calls, was 11. Baseline (a) is no longer run")
+    w("  at its claim-2 audit size (50 per task) on Split-MNIST and Permuted-MNIST.")
+    w("- **Draft** (`PREREG_DRAFT.md`, built by `logs/14_build_prereg_draft.py`): one claim; the two MNIST")
+    w("  benchmarks decide; Split CIFAR-10 secondary; claim 2 dropped before any held-out run, with the reason;")
+    w("  the checks of note N16; new limitations (baseline (b) not reproduced, the empty-box weakness of")
+    w("  `lid.py`, the pool against the test file, shared pools). The generator stops if the coverage result")
+    w("  is not a pass.")
+    w("- **`lid.py` was not patched.** It is unchanged since commit `28037c9`.")
+    w("- **Report** (`REPORT.md`): a section before part 1 with the checks and the decision, and three")
+    w("  limitations. The dev record below it keeps both claims as measured.")
+    w("- **Tests, this session's own only** (no test of rounds 1 to 3 and no harness test was touched):")
+    w("  - Held-out scoring tests in `tests/test_round4.py`: the tests of the two-claim machinery now ask for")
+    w("    both claims through a fixture and check what they checked. The test of the CIFAR result was")
+    w("    renamed and now also checks that CIFAR cannot rescue a miss on a deciding benchmark. The checks")
+    w("    of the verdict on all three benchmarks went with that verdict. Two tests were added: claim 2 is")
+    w("    neither scored, saved nor printed; a dropped claim needs no runs.")
+    w("  - `tests/test_round4_documents.py`: the command file is checked against the preregistered claims,")
+    w("    and a new test checks the draft's statements and that the coverage result is a pass.")
+    w(f"  - All {n_tests} tests pass.")
+    w("- **Not done, on purpose:** no held-out seed was run, nothing is locked, nothing is merged. The held-out")
+    w("  run waits for the owner's approval of the draft.")
+    w("")
+    return "\n".join(L)
+
+
 if __name__ == "__main__":
-    print({"repro": repro, "runs": runs}[sys.argv[1]]())
+    print({"repro": repro, "runs": runs, "checks": checks}[sys.argv[1]]())

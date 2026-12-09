@@ -387,6 +387,12 @@ FROZEN = {"run": VARIANT_RUN["split"], "run_cifar": VARIANT_RUN["split_cifar10"]
 # dev-best audit sizes of baseline (a), per claim and benchmark
 HELDOUT_A = {1: {"split": 200, "permuted": 100, "split_cifar10": 200},
              2: {"split": 50, "permuted": 50, "split_cifar10": 200}}
+# The owner's decision of 2026-12-09, made before any held-out run (LOG.md, note N17): only
+# claim 1 is preregistered. Claim 2 was dropped, because on dev its rule was not met on either
+# declared benchmark. Split-MNIST and Permuted-MNIST decide the claim. Split CIFAR-10 is
+# reported as secondary and decides nothing. The held-out scoring computes and prints nothing
+# for a claim that is not listed here.
+PREREGISTERED_CLAIMS = (1,)
 HELDOUT_LID = {  # used only if baseline (b) was reproduced (BASELINE_B_REPRODUCED is True)
     "split": ["m2000_acc80", "m0_acc65_literal200"],
     "permuted": ["m0_acc90", "m0_acc65_literal200"],
@@ -416,18 +422,32 @@ def frozen_run(frozen: dict, b: str) -> str:
     return frozen["run_cifar"] if b in EXTRA_BENCHMARKS else frozen["run"]
 
 
+CLAIM2_KEYS = ("F2", "F2_range", "runs_with_f2_above_test")
+
+
+def _without_claim2(d):
+    """A copy of a scored cell without the numbers of claim 2, so that the dropped claim is
+    neither printed nor saved by the held-out scoring."""
+    if isinstance(d, dict):
+        return {k: _without_claim2(v) for k, v in d.items() if k not in CLAIM2_KEYS}
+    return d
+
+
 def heldout_scores(root_heldout: str, frozen: dict, use_b=None, lock_path=None) -> dict:
-    """Means over the 20 held-out seeds, the rules and the validity check, on the two declared
-    benchmarks and on Split CIFAR-10. A missing or failed run anywhere gives no verdict.
+    """Means over the 20 held-out seeds, the rule and the validity check of each preregistered
+    claim (PREREGISTERED_CLAIMS) on the two declared benchmarks, which decide it, and on Split
+    CIFAR-10, which is secondary. A missing or failed run anywhere gives no verdict.
     Neither does a record that was not produced as a held-out run of the frozen code under
     the declaration, its addendum and the lock file as it is now; nor a record that sits in
     another run's folder, or a run over a budget. Baseline (b) takes part only if it was
     reproduced; otherwise the rules are against baseline (a) alone."""
     undecided = use_b is None and BASELINE_B_REPRODUCED is None
     use_b = (BASELINE_B_REPRODUCED is True) if use_b is None else bool(use_b)
-    out = {"complete": True, "missing": [], "provenance": [], "benchmarks": {}, "baseline_b_used": use_b}
+    claims = tuple(PREREGISTERED_CLAIMS)
+    assert claims in ((1,), (1, 2)), claims
+    out = {"complete": True, "missing": [], "provenance": [], "benchmarks": {}, "baseline_b_used": use_b, "claims": list(claims)}
     locks = set()
-    unset = [f"claim {c}, {b}" for c in (1, 2) for b in ALL_BENCHMARKS if HELDOUT_A[c][b] is None]
+    unset = [f"claim {c}, {b}" for c in claims for b in ALL_BENCHMARKS if HELDOUT_A[c][b] is None]
     if unset or undecided:  # nothing is scored before the protocol is complete
         out.update(complete=False, rule1=None, rule2=None, valid1=None, valid2=None)
         out["provenance"] = [f"baseline (a) has no dev-best audit size for {u}" for u in unset]
@@ -478,7 +498,7 @@ def heldout_scores(root_heldout: str, frozen: dict, use_b=None, lock_path=None) 
         if recs is not None:
             res["frozen"] = agg([score_run(r, frozen["bound1"], frozen["bound2"]) for r in recs])
             res["frozen"]["acc_float"] = float(np.mean([r["acc_float"] for r in recs]))
-        for claim in (1, 2):
+        for claim in claims:
             a = HELDOUT_A[claim][b]
             if b in BENCHMARKS:  # the unchanged round-3 arm and its own file format
                 recs = load(os.path.join("baseline_r3", f"a{a}"), b)
@@ -503,6 +523,8 @@ def heldout_scores(root_heldout: str, frozen: dict, use_b=None, lock_path=None) 
             res["b_configs"] = lid
             if lid and len(lid) == len(HELDOUT_LID[b]):
                 res["b"] = {key: max(c[key] for c in lid.values()) for key in ("F1", "F2")}
+        if 2 not in claims:  # nothing of the dropped claim is kept
+            res = _without_claim2(res)
         out["benchmarks"][b] = res
 
     if len(locks - {None, ""}) > 1:
@@ -512,7 +534,10 @@ def heldout_scores(root_heldout: str, frozen: dict, use_b=None, lock_path=None) 
     if not out["complete"]:
         out["rule1"] = out["rule2"] = out["valid1"] = out["valid2"] = None
         return out
+    out["rule1"] = out["rule2"] = None
     for claim, key in ((1, "F1"), (2, "F2")):
+        if claim not in claims:
+            continue
         margins, bad = {}, {}
         for b, res in out["benchmarks"].items():
             margins[b] = {"over_a": 100 * (res["frozen"][key] - res[f"a_claim{claim}"][key])}
@@ -525,10 +550,9 @@ def heldout_scores(root_heldout: str, frozen: dict, use_b=None, lock_path=None) 
             valid = all(bad[b] <= MAX_BAD_RUNS for b in names)
             return {"margin_met": bool(met), "valid": bool(valid), "holds": bool(met and valid)}
 
-        # the declared verdict is on the two MNIST benchmarks; CIFAR is stated next to it
+        # the two MNIST benchmarks decide; Split CIFAR-10 is secondary and decides nothing
         out[f"rule{claim}"] = {"margins": margins, "bad_runs": bad, **verdict(BENCHMARKS),
-                               "per_benchmark": {b: verdict([b]) for b in ALL_BENCHMARKS},
-                               "all_three": verdict(ALL_BENCHMARKS)}
+                               "per_benchmark": {b: verdict([b]) for b in ALL_BENCHMARKS}}
     out["cost"] = {b: {"acc": 100 * (res["control"]["acc"] - res["frozen"]["acc"]),
                        "test_old": 100 * (res["control"]["test_old"] - res["frozen"]["test_old"])}
                    for b, res in out["benchmarks"].items()}
@@ -536,10 +560,17 @@ def heldout_scores(root_heldout: str, frozen: dict, use_b=None, lock_path=None) 
 
 
 def print_heldout(h: dict, frozen: dict):
+    claims = h.get("claims", [1, 2])
+    two = 2 in claims
     print("# Round 4 held-out result (seeds 100 to 119, total memory 2000 examples)\n")
-    print(f"Frozen variant: `{frozen['run']}` (`{frozen['run_cifar']}` on Split CIFAR-10), bounds {frozen['bound1']} / "
-          f"{frozen['bound2']}. Means over 20 seeds, in points.")
-    print("F1 is claim 1 (per-task floors, shared 95%). F2 is claim 2 (one bound on average old-task accuracy).\n")
+    print(f"Frozen variant: `{frozen['run']}` (`{frozen['run_cifar']}` on Split CIFAR-10), bounds {frozen['bound1']}"
+          + (f" / {frozen['bound2']}" if two else "") + ". Means over 20 seeds, in points.")
+    if two:
+        print("F1 is claim 1 (per-task floors, shared 95%). F2 is claim 2 (one bound on average old-task accuracy).\n")
+    else:
+        print("F1 is claim 1 (per-task floors, shared 95%), the only preregistered claim. Claim 2 (one bound on the")
+        print("average) was dropped before any held-out run and is not scored here. Split-MNIST and Permuted-MNIST")
+        print("decide the claim. Split CIFAR-10 is secondary and decides nothing.\n")
     if not h["complete"]:
         print("**Incomplete: no verdict.** Missing or failed: " + (", ".join(h["missing"]) or "none"))
         if h["provenance"]:
@@ -547,42 +578,48 @@ def print_heldout(h: dict, frozen: dict):
             for line in h["provenance"][:10]:
                 print(f"- {line}")
         return
-    print("| Benchmark | What | F1 | F2 | Test accuracy, old tasks | Accuracy | Wall s | Runs with a floor above test accuracy, of 20 | Runs with F2 above test accuracy, of 20 |")
-    print("|---|---|---|---|---|---|---|---|---|")
+    f2h = " F2 |" if two else ""
+    f2b = " Runs with F2 above test accuracy, of 20 |" if two else ""
+    print(f"| Benchmark | What | F1 |{f2h} Test accuracy, old tasks | Accuracy | Wall s | Runs with a floor above test accuracy, of 20 |{f2b}")
+    print("|---|---|---|---|---|---|---|" + ("---|---|" if two else ""))
     for b, (label, _) in ALL_BENCHMARKS.items():
         res = h["benchmarks"][b]
         rows = [("frozen variant", res["frozen"])]
-        rows += [(f"baseline (a) for claim {c}, {res[f'a_claim{c}']['audit_per_task']} audit examples per task", res[f"a_claim{c}"]) for c in (1, 2)]
+        rows += [(f"baseline (a) for claim {c}, {res[f'a_claim{c}']['audit_per_task']} audit examples per task", res[f"a_claim{c}"]) for c in claims]
         rows += [(f"baseline (b), {name}", c) for name, c in res.get("b_configs", {}).items()]
         for what, c in rows:
-            print(f"| {label} | {what} | {pts(c['F1'])} | {pts(c['F2'])} | {pts(c['test_old'])} | {pts(c['acc'])} | {c['wall']:.0f} | "
-                  f"{c['runs_with_floor_above_test']} | {c['runs_with_f2_above_test']} |")
+            print(f"| {label}{'' if b in BENCHMARKS else ' (secondary)'} | {what} | {pts(c['F1'])} |" + (f" {pts(c['F2'])} |" if two else "")
+                  + f" {pts(c['test_old'])} | {pts(c['acc'])} | {c['wall']:.0f} | {c['runs_with_floor_above_test']} |"
+                  + (f" {c['runs_with_f2_above_test']} |" if two else ""))
         c = res["control"]
-        print(f"| {label} | control: uncertified 1-bit replay (certifies nothing) | none | none | {pts(c['test_old'])} | {pts(c['acc'])} | {c['wall']:.0f} | | |")
+        print(f"| {label}{'' if b in BENCHMARKS else ' (secondary)'} | control: uncertified 1-bit replay (certifies nothing) | none |" + (" none |" if two else "")
+              + f" {pts(c['test_old'])} | {pts(c['acc'])} | {c['wall']:.0f} | |" + (" |" if two else ""))
     print()
     if h["baseline_b_used"]:
         print("Baseline (b) is the higher of its two configurations per benchmark and claim. The second one is not")
         print("among the six declared; using it can only raise the bar.")
     else:
         print("Baseline (b) was not reproduced against its paper's numbers (addendum 1, section D). It was not run,")
-        print("and no claim of beating it is made. The rules below are against baseline (a) alone.")
+        print("and no claim of beating it is made. The rule below is against baseline (a) alone.")
     print("The validity check below is on the frozen variant, whose certificate is the claim; the baselines'")
     print("counts are in the table.\n")
-    for claim in (1, 2):
+    for claim in claims:
         r = h[f"rule{claim}"]
         print(f"## Claim {claim}\n")
-        for b, (label, _) in ALL_BENCHMARKS.items():
+        for b, (label, _) in BENCHMARKS.items():
             m = r["margins"][b]
             over_b = f", {m['over_b']:+.2f} over baseline (b)" if "over_b" in m else ""
             print(f"- {label}: {m['over_a']:+.2f} points over baseline (a){over_b}; "
                   f"runs with a bound above test accuracy: {r['bad_runs'][b]} of 20.")
         print(f"- Margin of {MARGIN:.2f} points on Split-MNIST and Permuted-MNIST: {'yes' if r['margin_met'] else 'no'}.")
         print(f"- Validity check (at most {MAX_BAD_RUNS} such runs of 20 per benchmark) on those two: {'passed' if r['valid'] else 'FAILED'}.")
-        print(f"- **Claim {claim} {'holds' if r['holds'] else 'does not hold'} on held-out** (the two declared benchmarks).")
-        c = r["per_benchmark"]["split_cifar10"]
-        print(f"- On Split CIFAR-10 alone the rule is {'met' if c['holds'] else 'not met'}"
-              f"{'' if c['valid'] else ' (validity check failed)'}. On all three benchmarks together: "
-              f"{'met' if r['all_three']['holds'] else 'not met'}.\n")
+        print(f"- **Claim {claim} {'holds' if r['holds'] else 'does not hold'} on held-out.** Split-MNIST and Permuted-MNIST decide it.")
+        for b in EXTRA_BENCHMARKS:
+            label, c, m = ALL_BENCHMARKS[b][0], r["per_benchmark"][b], r["margins"][b]
+            print(f"- Secondary, decides nothing: on {label} the margin is {m['over_a']:+.2f} points over baseline (a), with "
+                  f"{r['bad_runs'][b]} of 20 runs with a bound above test accuracy. The same rule there is "
+                  f"{'met' if c['holds'] else 'not met'}{'' if c['valid'] else ' (validity check failed)'}.")
+        print()
     print("## What certification cost in accuracy (control minus frozen variant, points)\n")
     for b, (label, _) in ALL_BENCHMARKS.items():
         c = h["cost"][b]

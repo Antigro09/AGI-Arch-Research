@@ -6,6 +6,7 @@ committed text names a machine-local path.
 
 From the repo root: python -m pytest continual/tests/test_round4_documents.py -q
 """
+import json
 import os
 import re
 import subprocess
@@ -55,12 +56,34 @@ def test_the_command_file_runs_the_frozen_settings_on_held_out_seeds_only():
     variant = [ln for ln in calls if "--codec b1" in ln]
     assert len(variant) == 3 and all("--audit 600" in ln and "--charged" in ln for ln in variant)
     assert sum("--control" in ln for ln in calls) == 3
+    # baseline (a) is run at the audit sizes of the preregistered claims only (LOG.md, note N17)
+    want = {b: sorted({S.HELDOUT_A[c][b] for c in S.PREREGISTERED_CLAIMS}) for b in S.ALL_BENCHMARKS}
     for b in S.BENCHMARKS:
         got = sorted(int(re.search(r"--audit (\d+)", ln).group(1)) for ln in calls if f"--benchmark {b} --baseline r3" in ln)
-        assert got == sorted({S.HELDOUT_A[1][b], S.HELDOUT_A[2][b]})
+        assert got == want[b]
     got = sorted(int(re.search(r"--audit (\d+)", ln).group(1)) for ln in calls if "--benchmark split_cifar10 --codec u8" in ln)
-    assert got == sorted({S.HELDOUT_A[1]["split_cifar10"], S.HELDOUT_A[2]["split_cifar10"]})
-    assert len(calls) == 3 + 3 + sum(len({S.HELDOUT_A[1][b], S.HELDOUT_A[2][b]}) for b in S.ALL_BENCHMARKS)
+    assert got == want["split_cifar10"]
+    assert len(calls) == 3 + 3 + sum(len(want[b]) for b in S.ALL_BENCHMARKS)
+
+
+def test_the_draft_preregisters_claim_1_only_and_says_why_claim_2_was_dropped():
+    """The owner's decision of 2026-12-09 (LOG.md, note N17)."""
+    assert S.PREREGISTERED_CLAIMS == (1,)
+    text = _read(DRAFT)
+    assert "**One claim: claim 1.**" in text
+    assert "**Claim 2 was dropped before any held-out run.**" in text and "- **Why.**" in text
+    assert "**Split-MNIST and Permuted-MNIST decide the claim.**" in text
+    assert "**Split CIFAR-10 is secondary.**" in text and "decides nothing" in text
+    assert "Claim 2 holds on held-out" not in text and "## 5. Rule\n" in text
+    # the two limitations the owner asked for, and no patch of lid.py
+    assert "is NOT REPRODUCED.**" in text and "**`lid.py` has an empty-box weakness, and it is not patched.**" in text
+    # the claim-1-only draft exists only because the bounds passed the coverage test
+    cov = json.load(open(os.path.join(ROOT4, "logs", "17_bound_coverage.json")))
+    assert cov["passes"] is True and cov["smoke"] is False
+    assert cov["scenarios_passing"] == cov["scenarios"] and max(cov["worst_miss_rate"].values()) <= 0.05
+    assert "**The bounds pass.**" in text
+    commands = _read(COMMANDS)
+    assert "Claim 2 was dropped before any held-out run" in commands
 
 
 def test_a_baseline_that_was_not_reproduced_is_not_run_and_not_claimed_against():

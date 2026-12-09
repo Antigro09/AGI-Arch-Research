@@ -766,8 +766,17 @@ def test_summary_runs_on_an_empty_round_4_folder(tmp_path, monkeypatch, capsys):
 # baseline (b) only if its reproduction check passed. What is checked is what round 4
 # checked: both rules, the validity check, a miss as a miss, no verdict for an incomplete or
 # foreign record.
+# Changed again on 2026-12-09 (LOG.md, note N17): the owner preregisters claim 1 only, the two
+# MNIST benchmarks decide and Split CIFAR-10 is secondary. The scoring now scores the claims
+# in PREREGISTERED_CLAIMS. Tests that check the machinery for both claims ask for both with
+# the `both_claims` fixture; the tests of what is preregistered are at the end of the file.
 TEST_A = {1: {"split": 200, "permuted": 100, "split_cifar10": 100},
           2: {"split": 50, "permuted": 50, "split_cifar10": 50}}
+
+
+@pytest.fixture
+def both_claims(monkeypatch):
+    monkeypatch.setattr(S, "PREREGISTERED_CLAIMS", (1, 2))
 
 
 @pytest.fixture
@@ -811,7 +820,7 @@ def _write_heldout(root, frozen_counts, frozen_test, bad_seeds=(), with_b=False,
             bad = seed in bad_seeds and (bad_on is None or b in bad_on)
             test = [0.0, 0.0, 0.9] if bad else frozen_test
             put(f"runs/{S.frozen_run(frozen, b)}", dict(fake_record(frozen_counts, 600, test), acc_float=float(np.mean(test))))
-            for claim in (1, 2):
+            for claim in S.PREREGISTERED_CLAIMS:
                 a = S.HELDOUT_A[claim][b]
                 if b in S.BENCHMARKS:
                     put(f"baseline_r3/a{a}", _r3_record([int(0.8 * a)] * 3, a, [0.85, 0.85, 0.85], 6))
@@ -824,7 +833,7 @@ def _write_heldout(root, frozen_counts, frozen_test, bad_seeds=(), with_b=False,
     return frozen
 
 
-def test_heldout_scoring_applies_both_rules_and_the_validity_check(tmp_path, held_a):
+def test_heldout_scoring_applies_both_rules_and_the_validity_check(tmp_path, held_a, both_claims):
     frozen = _write_heldout(tmp_path, [570, 560, 590], [0.97, 0.96, 0.99])
     h = S.heldout_scores(str(tmp_path), frozen, use_b=False)
     assert h["complete"] and h["missing"] == [] and h["baseline_b_used"] is False
@@ -842,7 +851,7 @@ def test_heldout_scoring_applies_both_rules_and_the_validity_check(tmp_path, hel
     assert h["rule1"]["holds"] and h["rule1"]["valid"] and h["rule1"]["margin_met"]
     assert h["rule2"]["holds"]
     assert h["rule1"]["bad_runs"] == {"split": 0, "permuted": 0, "split_cifar10": 0}
-    assert h["rule1"]["per_benchmark"]["split_cifar10"]["holds"] and h["rule1"]["all_three"]["holds"]
+    assert h["rule1"]["per_benchmark"]["split_cifar10"]["holds"] and "all_three" not in h["rule1"]
 
 
 def test_heldout_scoring_uses_baseline_b_only_when_it_was_reproduced(tmp_path, held_a):
@@ -863,7 +872,7 @@ def test_heldout_scoring_uses_baseline_b_only_when_it_was_reproduced(tmp_path, h
     assert S.heldout_scores(str(tmp_path / "without"), frozen)["complete"] is (S.BASELINE_B_REPRODUCED is False)
 
 
-def test_heldout_validity_check_fails_the_claim_at_four_bad_runs_of_twenty(tmp_path, held_a):
+def test_heldout_validity_check_fails_the_claim_at_four_bad_runs_of_twenty(tmp_path, held_a, both_claims):
     three = _write_heldout(tmp_path / "three", [570, 560, 590], [0.97, 0.96, 0.99], bad_seeds=(100, 101, 102))
     h3 = S.heldout_scores(str(tmp_path / "three"), three, use_b=False)
     assert h3["rule1"]["bad_runs"]["split"] == 3 and h3["rule1"]["valid"] and h3["rule1"]["holds"]
@@ -874,14 +883,18 @@ def test_heldout_validity_check_fails_the_claim_at_four_bad_runs_of_twenty(tmp_p
     assert not h4["rule2"]["valid"] and not h4["rule2"]["holds"]
 
 
-def test_heldout_cifar_is_stated_next_to_the_declared_verdict_and_does_not_replace_it(tmp_path, held_a):
+def test_heldout_cifar_is_secondary_and_decides_nothing(tmp_path, held_a):
     frozen = _write_heldout(tmp_path, [570, 560, 590], [0.97, 0.96, 0.99], bad_seeds=(100, 101, 102, 103),
                             bad_on=("split_cifar10",))
     h = S.heldout_scores(str(tmp_path), frozen, use_b=False)
     r = h["rule1"]
-    assert r["holds"], "the declared verdict is on Split-MNIST and Permuted-MNIST"
+    assert r["holds"], "Split-MNIST and Permuted-MNIST decide the claim"
     assert r["bad_runs"]["split_cifar10"] == 4 and not r["per_benchmark"]["split_cifar10"]["holds"]
-    assert not r["all_three"]["holds"] and r["per_benchmark"]["split"]["holds"]
+    assert r["per_benchmark"]["split"]["holds"] and r["per_benchmark"]["permuted"]["holds"]
+    # and the other way round: a miss on a deciding benchmark is not rescued by CIFAR
+    miss = _write_heldout(tmp_path / "miss", [570, 560, 590], [0.97, 0.96, 0.99], bad_seeds=(100, 101, 102, 103), bad_on=("permuted",))
+    r = S.heldout_scores(str(tmp_path / "miss"), miss, use_b=False)["rule1"]
+    assert not r["holds"] and r["per_benchmark"]["split_cifar10"]["holds"]
 
 
 def test_heldout_scoring_reports_a_miss_as_a_miss(tmp_path, held_a):
@@ -890,7 +903,7 @@ def test_heldout_scoring_reports_a_miss_as_a_miss(tmp_path, held_a):
     assert h["complete"] and not h["rule1"]["margin_met"] and not h["rule1"]["holds"] and h["rule1"]["valid"]
     assert h["rule1"]["margins"]["split"]["over_a"] < 3.0 < h["rule1"]["margins"]["split"]["over_b"]
     alone = S.heldout_scores(str(tmp_path), frozen, use_b=False)
-    assert not alone["rule1"]["holds"] and not alone["rule1"]["all_three"]["holds"]
+    assert not alone["rule1"]["holds"] and not alone["rule1"]["per_benchmark"]["split_cifar10"]["holds"]
 
 
 def test_heldout_scoring_gives_no_verdict_when_a_run_is_missing_or_failed(tmp_path, held_a):
@@ -1020,7 +1033,7 @@ def test_heldout_scoring_checks_the_records_against_the_lock_file_itself(tmp_pat
     assert run_round4.LOCK_FILE == os.path.basename(S.LOCK_PATH) and not os.path.exists(os.path.join(os.path.dirname(S.__file__), run_round4.LOCK_FILE))
 
 
-def test_heldout_scoring_refuses_records_that_sit_in_another_runs_folder(tmp_path, held_a):
+def test_heldout_scoring_refuses_records_that_sit_in_another_runs_folder(tmp_path, held_a, both_claims):
     """The baseline's files at one audit size, copied into the folder of another size."""
     frozen = _write_heldout(tmp_path, [570, 560, 590], [0.97, 0.96, 0.99])
     src = tmp_path / "runs" / S.CIFAR_A_RUN.format(a=TEST_A[2]["split_cifar10"]) / "split_cifar10"
@@ -1066,15 +1079,45 @@ def test_the_pinned_hashes_are_those_of_the_frozen_code_the_declaration_and_the_
     assert n in (0, 5 * len(folders)), "some runs of the addendum are missing"
 
 
-def test_the_heldout_table_shows_the_baselines_own_validity_counts(tmp_path, capsys, held_a):
+def test_the_heldout_table_shows_the_baselines_own_validity_counts(tmp_path, capsys, held_a, both_claims):
     frozen = _write_heldout(tmp_path, [570, 560, 590], [0.97, 0.96, 0.99])
     S.print_heldout(S.heldout_scores(str(tmp_path), frozen, use_b=False), frozen)
     text = capsys.readouterr().out
     assert "Runs with a floor above test accuracy, of 20" in text
     assert "no claim of beating it is made" in text and "over baseline (b)" not in text
-    assert text.count("holds on held-out") == 2 and "Split CIFAR-10 alone" in text
+    assert text.count("holds on held-out") == 2 and text.count("Secondary, decides nothing: on Split CIFAR-10") == 2
     assert "control: uncertified 1-bit replay" in text and "What certification cost in accuracy" in text
     with_b = _write_heldout(tmp_path / "b", [570, 560, 590], [0.97, 0.96, 0.99], with_b=True)
     S.print_heldout(S.heldout_scores(str(tmp_path / "b"), with_b, use_b=True), with_b)
     text = capsys.readouterr().out
     assert "can only raise the bar" in text and "over baseline (b)" in text
+
+
+# --- what is preregistered: claim 1 only (LOG.md, note N17) ---------------------------------
+def test_only_claim_1_is_preregistered_and_claim_2_is_neither_scored_nor_printed(tmp_path, capsys, held_a):
+    assert S.PREREGISTERED_CLAIMS == (1,)
+    frozen = _write_heldout(tmp_path, [570, 560, 590], [0.97, 0.96, 0.99])
+    # baseline (a) is run at its claim-1 audit size only
+    assert (tmp_path / "baseline_r3" / f"a{TEST_A[1]['split']}").exists()
+    assert not (tmp_path / "baseline_r3" / f"a{TEST_A[2]['split']}").exists()
+    h = S.heldout_scores(str(tmp_path), frozen, use_b=False)
+    assert h["complete"] and h["claims"] == [1] and h["rule1"]["holds"] and h["rule2"] is None
+    for b in S.ALL_BENCHMARKS:
+        assert h["benchmarks"][b]["frozen"]["F1"] == pytest.approx(np.mean([clopper_pearson_lb(k, 600, 0.05 / 6) for k in (570, 560)]))
+        assert "a_claim2" not in h["benchmarks"][b]
+    saved = json.dumps(h)
+    assert "F2" not in saved and "f2" not in saved, "nothing of the dropped claim is computed into the result"
+    S.print_heldout(h, frozen)
+    text = capsys.readouterr().out
+    assert "## Claim 1" in text and "Claim 2 (one bound on the" in text and "## Claim 2" not in text
+    assert "dropped before any held-out run" in text and "F2 |" not in text and "pooled_cp" not in text
+    assert text.count("holds on held-out") == 1
+    assert "Split-MNIST and Permuted-MNIST decide it" in text
+    assert "Secondary, decides nothing: on Split CIFAR-10" in text and "(secondary)" in text
+
+
+def test_a_dropped_claim_needs_no_audit_size_and_no_runs(tmp_path, monkeypatch, held_a):
+    unset = {1: dict(TEST_A[1]), 2: dict(TEST_A[2], split=None)}
+    monkeypatch.setattr(S, "HELDOUT_A", unset)
+    frozen = _write_heldout(tmp_path, [570, 560, 590], [0.97, 0.96, 0.99])
+    assert S.heldout_scores(str(tmp_path), frozen, use_b=False)["complete"]

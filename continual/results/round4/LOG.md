@@ -784,3 +784,183 @@ Means over 15 runs, as fractions. A difference in bold is outside the tolerance.
   attempt 5 and is not met with the memory charged (+2.55 and +2.93 against 3.00). Rule 1 is
   met on all three benchmarks. On Split CIFAR-10 one of five dev runs has F2 above its own
   old-task test accuracy.
+
+### N16. The CIFAR run with the claim-2 bound above its test accuracy: diagnosis (2026-12-09; not an attempt)
+
+- **Asked by the owner before locking:** diagnose the run; test the bound code by brute-force Monte
+  Carlo coverage for both claims; check whether audit and test sets differ in distribution; log it
+  either way.
+- **Declared first.** `logs/17_bound_coverage.py` and `logs/18_audit_vs_test.py` were committed as
+  `05228d6` before their runs, with the pass rule and the reading rule written in the files. Before
+  that commit each script was tried once in a small trial mode (1% of the simulated runs on another
+  seed; one repetition on another seed). A trial writes no file, and no trial number is used here.
+- **The run.** Split CIFAR-10, frozen variant, dev seed 4, from its committed record:
+
+| Old task | Audit: correct of 600 | Audit accuracy | Test accuracy (2,000 test images) | Audit minus test, points |
+|---|---|---|---|---|
+| 1 | 5 | 0.83 | 1.05 | -0.22 |
+| 2 | 46 | 7.67 | 6.85 | +0.82 |
+| 3 | 138 | 23.00 | 20.55 | +2.45 |
+| 4 | 137 | 22.83 | 21.30 | +1.53 |
+
+  Old tasks together: audit accuracy 13.58 (326 of 2400), test accuracy 12.44
+  (8,000 test images). The claim-2 bound is 12.4455 and the measured test accuracy 12.4375: the bound
+  is above it by 0.0080 points. The audit examples came out 1.15 points easier than the test
+  set, which is 1.51 standard errors of that difference. No claim-1 floor of the run is above its
+  task's test accuracy.
+- **Coverage test of the bound code: PASSED** (`logs/17_bound_coverage.txt`, `.json`).
+  - What: audit outcomes are simulated from known true accuracies, 600 per task, and put through the
+    harness's own functions `task_floor` (claim 1) and `avg_pooled_cp` (claim 2) of `bounds_round4.py`.
+    A miss is a bound above the true value. The claims allow misses in at most 5% of runs.
+  - Settings: 196 in all, for 5 tasks and for 10 tasks. Claim 2: 96 patterns of old-task accuracy
+    (equal accuracies from 0.02 to 0.97, the accuracies of this CIFAR run, tasks forgotten, one task
+    carrying the mean, a mean below 1/n, and 80 random patterns). Claim 1: 100 settings (five patterns
+    of accuracy over time for each task count, each once with outcomes independent over time and once
+    with the same examples reused over time, and 80 random patterns). 400,000 simulated runs per
+    named pattern for claim 2, 200,000 for claim 1, 50,000 per random pattern.
+  - Pass rule, fixed before the run: miss rate minus 3.09 standard errors at most 0.05, in every setting.
+  - Result: 196 of 196 settings pass, and 196 of 196 have an observed miss rate at or under 5%.
+    Largest observed miss rate: claim 1 4.53% (a run counts as a miss if any of its floors is above the
+    truth), claim 2 4.95%.
+  - Where an exact value can be computed (equal accuracies, claim 2), it agrees with the simulation: all 0.02: exact 3.80%, simulated 3.84%; all 0.50: exact 4.91%, simulated 4.92%; all 0.97: exact 4.96%, simulated 4.94%.
+  - With the accuracies of this CIFAR run as the truth, the claim-2 bound misses in 4.01% of runs.
+  - What this test covers: the arithmetic and the levels of the bound code. It does not test the
+    assumption behind the bounds, that audit outcomes are independent draws from the distribution the
+    claim is about.
+- **A correct bound can still be above MEASURED test accuracy**, because test accuracy is measured on a
+  finite test set. In the same simulation, with audit and test examples from one distribution:
+  - Claim 2, CIFAR-like accuracies, 2,000 test images per task: in 6.4% of runs. At least one such run
+    among 5: 28%. More than 3 among 20, which is the validity check: 3.6%.
+  - Claim 1, CIFAR-like accuracies: a final old-task floor is above its measured test accuracy in 3.26%
+    of runs. At least one among 5: 15.3%. More than 3 among 20: 0.36%.
+  - These chances assume independent runs. They are not: see the next point.
+- **Audit set against test set** (`logs/18_audit_vs_test.txt`, `.json`).
+  - How the data is laid out: the audit pool of a task is 10% of the task's rows in the training
+    file, held back and never trained on. The test set is the task's rows in the test file. Both are
+    fixed by the benchmark and are the same in every run, dev or held-out. Only which 600 pool rows
+    are audited depends on the run's seed.
+  - Final model, audit accuracy minus test accuracy over all tasks, mean over the five dev seeds: -0.08 points on Split-MNIST, +0.09 points on Permuted-MNIST, +0.11 points on Split CIFAR-10 for the frozen variant.
+    Over all 50 audited dev runs (variant and baseline (a)), 3 have a gap more than 1.645 standard errors
+    above zero. Chance alone gives 2.5 on average. The gaps of every arm are in the file.
+  - A reference model (the harness's MLP, trained on all training rows, 5 repetitions), accuracy on
+    all pool rows minus on all test rows, and a classifier trained to tell pool rows from test rows
+    (50% is chance). Standard errors are those of one repetition, because the repetitions share rows:
+
+| Benchmark | Inputs | Reference model: pool minus test, points | Standard errors from 0 | Smallest gap it could detect | Classifier accuracy | Standard errors above 50% |
+|---|---|---|---|---|---|---|
+| Split-MNIST | raw 8-bit | -0.18 | -0.64 | 0.88 | 52.48 | +3.83 |
+| Split-MNIST | 1-bit | -0.22 | -0.74 | 0.91 | 52.18 | +3.37 |
+| Permuted-MNIST (task 1 only) | raw 8-bit | -0.10 | -0.37 | 0.85 | 52.27 | +3.51 |
+| Permuted-MNIST (task 1 only) | 1-bit | -0.03 | -0.11 | 0.88 | 51.96 | +3.04 |
+| Split CIFAR-10 | raw 8-bit | -0.25 | -0.29 | 2.64 | 49.61 | -0.55 |
+| Split CIFAR-10 | 1-bit | -0.46 | -0.53 | 2.65 | 49.48 | -0.73 |
+
+  - Reading rule, fixed before the run: a difference is detected on a benchmark if, for either input
+    form, one of the two numbers is more than 3.09 standard errors from what equal distributions give.
+    Result: **DETECTED** on Split-MNIST; **DETECTED** on Permuted-MNIST; **not detected** on Split CIFAR-10.
+  - What the detection is: on the MNIST benchmarks a classifier tells pool rows from test rows with
+    about 52% accuracy. The pool comes from MNIST's training file and the test set from its test file,
+    and the two files differ slightly. Why they differ was not examined here. The difference does not
+    show as an accuracy gap: the reference model is not more accurate on the pool on any benchmark.
+  - What "not detected" on Split CIFAR-10 is worth: the reference check there could only have detected a gap of about
+    2.6 points. The run in question has a gap of 1.15. So a small difference on CIFAR is not excluded;
+    none was found.
+- **Diagnosis.** The bound code is correct by this test. The run is the kind of event a correct bound
+  gives in about 6 of 100 runs with these accuracies: its 600 audit examples per task happened to be
+  easier than the test set by 1.51 standard errors, and the bound is above the measured test accuracy by
+  0.008 points. No sign was found that the CIFAR audit pool is easier than the CIFAR test set.
+- **Carried forward as limitations:** a floor is a statement about the pool's distribution, which on
+  MNIST is slightly different from the test file's; all runs share one pool and one test set per
+  benchmark, so the validity check's count over 20 held-out runs is not a count of 20 independent trials.
+- **Nothing was changed by this note:** no bound, no setting, no result file, no hashed code file.
+
+### N17. The owner's decision: claim 1 only. What changed in the scoring, the draft and the tests (2026-12-09)
+
+- **The instruction, in the owner's words:** "If the bounds pass coverage: edit PREREG_DRAFT.md to
+  preregister claim 1 only, MNIST benchmarks decide, CIFAR reported as secondary. State in the draft
+  that claim 2 was dropped before any held-out run, and why." And: "Note lid.py's empty-box weakness
+  and the non-reproduced baseline (b) as limitations. Don't patch lid.py." And: "Don't run held-out
+  until I approve the final draft."
+- **The condition is met:** the bounds passed the coverage test (note N16).
+- **When.** At the time of this decision no held-out seed had been run. There is no `heldout/` folder
+  and no lock file.
+- **The reason given in the draft for dropping claim 2:** on dev its rule was not met on either deciding
+  benchmark, +2.55 points on Split-MNIST and +2.93 points on Permuted-MNIST against the 3.00 needed. It was not dropped for a
+  faulty bound. The wording of this reason is this session's, taken from the dev numbers and from open
+  point 7 of the earlier draft. The owner may correct it before locking.
+- **Scoring** (`summarize_round4.py`, which is not one of the hashed code files):
+  - New constant `PREREGISTERED_CLAIMS = (1,)`. The held-out scoring scores only these claims.
+  - For claim 2 it now loads no baseline runs, computes no rule and no validity check, and removes
+    F2 from what it saves and prints.
+  - Split CIFAR-10 is printed as secondary. The verdict "on all three benchmarks" is gone.
+  - The rule of claim 1 is unchanged: F1 at least 3.00 points above baseline (a) on Split-MNIST and on
+    Permuted-MNIST, and at most 3 of 20 runs per benchmark with a floor above test accuracy.
+  - The dev scoring is unchanged: `SUMMARY.md` and `summary_round4.json` come out byte for byte as committed.
+  - The frozen code hash is unchanged (`b61c07fd`). The scoring file's own hash changed and is
+    named in the draft (`f9044d0d`).
+- **Commands** (`heldout_commands.sh`, never run): 9 runner calls, was 11. Baseline (a) is no longer run
+  at its claim-2 audit size (50 per task) on Split-MNIST and Permuted-MNIST.
+- **Draft** (`PREREG_DRAFT.md`, built by `logs/14_build_prereg_draft.py`): one claim; the two MNIST
+  benchmarks decide; Split CIFAR-10 secondary; claim 2 dropped before any held-out run, with the reason;
+  the checks of note N16; new limitations (baseline (b) not reproduced, the empty-box weakness of
+  `lid.py`, the pool against the test file, shared pools). The generator stops if the coverage result
+  is not a pass.
+- **`lid.py` was not patched.** It is unchanged since commit `28037c9`.
+- **Report** (`REPORT.md`): a section before part 1 with the checks and the decision, and three
+  limitations. The dev record below it keeps both claims as measured.
+- **Tests, this session's own only** (no test of rounds 1 to 3 and no harness test was touched):
+  - Held-out scoring tests in `tests/test_round4.py`: the tests of the two-claim machinery now ask for
+    both claims through a fixture and check what they checked. The test of the CIFAR result was
+    renamed and now also checks that CIFAR cannot rescue a miss on a deciding benchmark. The checks
+    of the verdict on all three benchmarks went with that verdict. Two tests were added: claim 2 is
+    neither scored, saved nor printed; a dropped claim needs no runs.
+  - `tests/test_round4_documents.py`: the command file is checked against the preregistered claims,
+    and a new test checks the draft's statements and that the coverage result is a pass.
+  - All 284 tests pass.
+- **Not done, on purpose:** no held-out seed was run, nothing is locked, nothing is merged. The held-out
+  run waits for the owner's approval of the draft.
+
+### N18. Independent check of the coverage result and of the documents (2026-12-09; not an attempt)
+
+- **What.** The project's `verifier` agent, read-only, with its own Clopper-Pearson (bisection on
+  the exact binomial tail) and its own scripts. It did not trust the simulation of note N16. It ran
+  no runner and no training, and edited nothing. It checked the working files before their commit.
+- **Result: all seven checks passed.**
+  1. Its bound against the harness's bound functions: largest difference 8.9e-16. All 601 counts
+     with 600 audit examples at both claim-1 levels, and 73 counts each with 2400 and 5400 pooled
+     outcomes.
+  2. Exact miss rates of the claim-2 bound with equal accuracies, computed with no simulation:
+     0.037960, 0.048018, 0.049114, 0.046079 and 0.049557 for 5 tasks (accuracies 0.02, 0.14, 0.50,
+     0.90, 0.97), 0.047277 and 0.049816 for 10 tasks (0.95, 0.50). All are at most 0.05. They equal
+     the exact values in the result file, and the file's simulated values are within 1.6 standard
+     errors of them.
+  3. One claim-1 floor, exact miss rate: 0.0026863 and 0.0030932 with 15 floors per run (accuracies
+     0.90 and 0.50), 0.00058264 and 0.00082361 with 55 floors. Times the number of floors: 0.0403,
+     0.0464, 0.0320 and 0.0453, all under 0.05. The file's rates for whole runs are below these.
+  4. Its own simulation with its own seed, with the accuracies of the CIFAR run as the truth: the
+     claim-2 bound misses in 0.0409 of 200,000 runs (standard error 0.0004). The file has 0.0401.
+     Exact, by convolution: 0.0403.
+  5. The run in question, from its record: counts 5, 46, 138 and 137, confirmed from the stored
+     outcome bits. Claim-2 bound 0.124455, measured old-task test accuracy 0.124375: above by 0.0080
+     points. The four floors are 0.0016, 0.0502, 0.1851 and 0.1836, none above its task's test
+     accuracy.
+  6. The draft and the command file: the status line is DRAFT; one claim; the two MNIST benchmarks
+     decide and Split CIFAR-10 is secondary; claim 2 dropped before any held-out run, with a reason.
+     The draft's numbers agree with the two result files. The command file has 9 runner calls, all
+     on held-out seeds through the seed list, none at 50 audit examples.
+  7. No `heldout/` folder and no lock file. `lid.py` is unchanged since `28037c9`. The hashed code
+     files and both declarations are unchanged since `cd84f6c`. The two scripts are unchanged since
+     their commit `05228d6`, which is older than their output files.
+- **Beyond what was asked.** It recomputed all 96 claim-2 settings exactly: every miss rate is at
+  most 0.05 (largest 0.049816), and the file's simulation is within 2.44 standard errors. For one
+  floor it scanned 1,999 accuracies: the largest miss rate is 0.00333281 with 15 floors and
+  0.00090902 with 55, under the levels 0.00333333 and 0.00090909.
+- **Not checked by it:** the 80 random claim-1 patterns as such, because their accuracies are not
+  stored, and the training results of the audit-versus-test script.
+- **Two things it pointed out.**
+  - On Permuted-MNIST the 1-bit row of the classifier check is at +3.04 standard errors, under the
+    3.09 of the reading rule. The benchmark counts as detected through its raw 8-bit row (+3.51).
+    The frozen variant uses 1-bit inputs. The draft now says this in its section 7. That sentence
+    was added after the check; nothing else in the draft changed after it.
+  - `LOG.md` changed while it ran. That was this session appending notes N16 and N17.
+
