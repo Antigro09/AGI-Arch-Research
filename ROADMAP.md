@@ -1353,3 +1353,46 @@ The original frozen +0.05 gate is blocked by nonnegative cost: the amended fixed
 | CG5: prospectively frozen D2 and superiority | CG2–CG4 | Paired locked family comparisons | Public redesign if qualification fails | OPEN |
 
 Start with **CG1 on public development data**. Run the contradiction/reset regression before trusting any recovered history certificate. Do not open a holdout before qualification and freeze. The historical miss and all three superiority thresholds are unchanged.
+
+## Continual pillar · certified-gate learner (S1a) · CLOSED as a failure (owner decision, 2026-12-08)
+
+**Decision of the owner, recorded here; not a new measurement.** The
+certified-gate continual learner (candidate S1a, "certified backtracking
+replay", arm `cbr`, and its round-2 variants A to D) is **CLOSED** with outcome
+**FAILED**. Nothing above this section was edited. Every number below is from
+dev seeds 0 to 4 on Split-MNIST and Permuted-MNIST at memory budgets 200, 500
+and 2000, as recorded in
+[round 1](continual/results/RUN_NOTES.md) and
+[round 2](continual/results/round2/MORNING_REPORT.md).
+
+- **Every honest arm lost to replay at matched memory.** The arms whose audit
+  examples stay held out from training are the round-1 candidate, A (fallback)
+  and B (Clopper-Pearson). Each trails plain replay in all six cells, by
+  **7.2 to 39.2 points** (paired mean over 5 seeds; round 1: 7.2 to 31.4, A:
+  17.2 to 32.4, B: 13.7 to 39.2).
+- **C and D do not count as a pass.** C (audit reuse) and D (all three) met the
+  declared success rule (within 2 points of replay at one memory budget on both
+  benchmarks: C at 500, D at 200 and 500) only through leakage. They train on
+  their own audit examples, which voids the certificate. On Permuted-MNIST the
+  deployed model scores **100% on its audit examples** in every cell while its
+  **test accuracy on the same tasks is 83 to 94%** (on Split-MNIST: 88 to 100%
+  audit against 73 to 91% test). The harness's violation count stayed at 0 for
+  both arms and cannot detect this.
+- **The declaration had a hole.**
+  [The round-2 declaration](continual/results/round2/DECLARATION.md) fixed the
+  success rule on accuracy alone and never required audit data to stay disjoint
+  from training data. It named the problem with C and D in advance, but the
+  rule still let them "work". **Lesson, binding from here on: every future
+  declaration must state that audit data and training data are disjoint, and a
+  result that breaks this cannot satisfy a success rule.**
+- **Custody.** Held-out seeds were never opened: all 363 committed result files
+  under `continual/results/` carry seeds 0 to 4. No preregistration file was
+  created (`continual/PREREG_S1.md` does not exist; only the template does).
+  PR 2 is not merged.
+- **History.** The branch history was rewritten on 2026-12-08 to remove a local
+  machine path from one log. Result files still cite the old commit hashes;
+  the mapping is in
+  [PROVENANCE_HASH_REWRITE.md](continual/results/round2/PROVENANCE_HASH_REWRITE.md).
+- **Not closed by this record.** S1b, S1c and the later stages in
+  [PILLAR_PLAN.md](continual/PILLAR_PLAN.md) were never started and are not
+  judged here.

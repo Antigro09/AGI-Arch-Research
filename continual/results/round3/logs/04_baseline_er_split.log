@@ -1,0 +1,11 @@
+# unchanged er arm through unchanged run_dev.py, from the repo root:
+# python -I continual/run_dev.py --benchmark split --arms er --memory 10000 --out continual/results/round3/baseline_er
+split    er         M=10000 seed=0  acc=0.9240  bwt=-0.0674
+split    er         M=10000 seed=1  acc=0.9120  bwt=-0.0851
+split    er         M=10000 seed=2  acc=0.9365  bwt=-0.0569
+split    er         M=10000 seed=3  acc=0.9232  bwt=-0.0690
+split    er         M=10000 seed=4  acc=0.9272  bwt=-0.0643
+real 4.87
+user 4.92
+sys 1.46
+# exit status 0

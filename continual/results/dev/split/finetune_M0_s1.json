@@ -1,0 +1,90 @@
+{
+ "benchmark": "split",
+ "arm": "finetune",
+ "memory": 0,
+ "seed": 1,
+ "config": {
+  "hidden": 400,
+  "lr": 0.001,
+  "batch": 128,
+  "epochs": 2,
+  "ewc_lambda": 5000.0,
+  "ewc_gamma": 1.0,
+  "ewc_fisher_samples": 200,
+  "si_c": 1.0,
+  "si_xi": 0.1,
+  "lwf_alpha": 1.0,
+  "lwf_T": 2.0,
+  "cbr_K": 50,
+  "cbr_retries": 3,
+  "audit_share": 0.5,
+  "eps": 0.02,
+  "delta": 0.05,
+  "max_evaluations": 20000,
+  "bound": "hoeffding",
+  "memory": 0,
+  "n_tasks": 5
+ },
+ "git_rev": "e4a020ccf6cc509d8c687efd291f2dba9b800482",
+ "torch": "2.15.0",
+ "python": "3.12.14",
+ "machine": "arm64",
+ "prereg_sha256": null,
+ "acc": 0.19525970751386787,
+ "R": [
+  [
+   0.9985815602836879,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.9784524975514202,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   0.9946638207043756,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   0.9964753272910373,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.9762985375693394
+  ]
+ ],
+ "budget_units_per_task": [
+  68394,
+  65280,
+  60822,
+  65790,
+  63720
+ ],
+ "units_used_per_task": [
+  68352,
+  65280,
+  60672,
+  65664,
+  63360
+ ],
+ "memory_bytes": 0,
+ "wall_seconds": 0.7640807628631592,
+ "arm_extra": {},
+ "bwt": -0.9920433014576302,
+ "max_forgetting": 0.9985815602836879
+}

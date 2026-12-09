@@ -1,0 +1,17 @@
+# from the repo root: python -I continual/run_round3.py --benchmark split --memory 500 --skip-existing   (4 processes in parallel, one per total memory, 4 threads each)
+split    a=10   M=500    seed=0  acc=0.8704  mean_gap_old=0.4891  over_budget=False 
+split    a=10   M=500    seed=1  acc=0.8649  mean_gap_old=0.4236  over_budget=False 
+split    a=10   M=500    seed=2  acc=0.8561  mean_gap_old=0.4893  over_budget=False 
+split    a=10   M=500    seed=3  acc=0.8658  mean_gap_old=0.3985  over_budget=False 
+split    a=10   M=500    seed=4  acc=0.8632  mean_gap_old=0.4642  over_budget=False 
+split    a=25   M=500    seed=0  acc=0.8455  mean_gap_old=0.2517  over_budget=False 
+split    a=25   M=500    seed=1  acc=0.8435  mean_gap_old=0.2955  over_budget=False 
+split    a=25   M=500    seed=2  acc=0.8459  mean_gap_old=0.2675  over_budget=False 
+split    a=25   M=500    seed=3  acc=0.8073  mean_gap_old=0.3197  over_budget=False 
+split    a=25   M=500    seed=4  acc=0.8451  mean_gap_old=0.2370  over_budget=False 
+split    a=50   M=500    seed=0  acc=0.8143  mean_gap_old=0.2103  over_budget=False 
+split    a=50   M=500    seed=1  acc=0.8323  mean_gap_old=0.1433  over_budget=False 
+split    a=50   M=500    seed=2  acc=0.8266  mean_gap_old=0.2013  over_budget=False 
+split    a=50   M=500    seed=3  acc=0.8112  mean_gap_old=0.1958  over_budget=False 
+split    a=50   M=500    seed=4  acc=0.8071  mean_gap_old=0.2111  over_budget=False 
+# exit status 0

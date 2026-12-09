@@ -1,0 +1,234 @@
+{
+ "benchmark": "split_cifar10",
+ "what": "runs/b1_a600_r385_charged",
+ "memory": 2000,
+ "seed": 102,
+ "heldout": true,
+ "config": {
+  "hidden": 400,
+  "lr": 0.001,
+  "batch": 128,
+  "epochs": 2,
+  "ewc_lambda": 5000.0,
+  "ewc_gamma": 1.0,
+  "ewc_fisher_samples": 200,
+  "si_c": 1.0,
+  "si_xi": 0.1,
+  "lwf_alpha": 1.0,
+  "lwf_T": 2.0,
+  "cbr_K": 50,
+  "cbr_retries": 3,
+  "audit_share": 0.5,
+  "eps": 0.02,
+  "delta": 0.05,
+  "max_evaluations": 20000,
+  "bound": "hoeffding",
+  "r4_codec": "b1",
+  "r4_audit_per_task": 600,
+  "r4_replay_bytes": 385,
+  "r3_audit_seed": 102,
+  "r3_n_example_ids": 250000,
+  "r4_charged": true,
+  "r4_input_dim": 3072,
+  "memory": 2000,
+  "n_tasks": 5
+ },
+ "git_rev": "8a41e3a89d3d8cb0bca38629527e3316028de9c6",
+ "code_sha256": "b61c07fd354556cedac07f7701269bfef8c9ca7a83cdea4d33a1cbd64d8393ce",
+ "declaration_sha256": "3783446fe1b5d1ad5301eb94478316b281286769fc2c2100fdeecec901fd459d",
+ "addendum_sha256": "3677f1bd90c67a1547637dcb8077d34be93187ef33585f0718fd69e0fb9a1ec0",
+ "prereg_sha256": "17440fad48547832ce739e6856f55ead44e14a8d1dad8fb76a4a655ce299093d",
+ "torch": "2.15.0",
+ "python": "3.12.14",
+ "machine": "arm64",
+ "acc": 0.2113,
+ "R": [
+  [
+   0.814,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.54,
+   0.6315,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.5115,
+   0.0055,
+   0.671,
+   0.0,
+   0.0
+  ],
+  [
+   0.4535,
+   0.008,
+   0.005,
+   0.7505,
+   0.0
+  ],
+  [
+   0.019,
+   0.0365,
+   0.1655,
+   0.144,
+   0.6915
+  ]
+ ],
+ "budget_units_per_task": [
+  54000,
+  54000,
+  54000,
+  54000,
+  54000
+ ],
+ "units_used_per_task": [
+  53976,
+  53808,
+  53640,
+  53856,
+  53688
+ ],
+ "memory_bytes": 6145799,
+ "wall_seconds": 24.690811157226562,
+ "arm_extra": {
+  "audit_per_task": 600,
+  "replay_capacity": 12796,
+  "audit_examples_total": 3000,
+  "audit_counts": [
+   {
+    "after_task": 0,
+    "correct": {
+     "0": 462
+    }
+   },
+   {
+    "after_task": 1,
+    "correct": {
+     "0": 306,
+     "1": 376
+    }
+   },
+   {
+    "after_task": 2,
+    "correct": {
+     "0": 289,
+     "1": 1,
+     "2": 384
+    }
+   },
+   {
+    "after_task": 3,
+    "correct": {
+     "0": 231,
+     "1": 9,
+     "2": 1,
+     "3": 434
+    }
+   },
+   {
+    "after_task": 4,
+    "correct": {
+     "0": 7,
+     "1": 23,
+     "2": 88,
+     "3": 82,
+     "4": 416
+    }
+   }
+  ],
+  "bounds_declared": 15,
+  "bounds_used": 15,
+  "disjointness": {
+   "violations": 0,
+   "training_rows_checked": 86656,
+   "distinct_examples_trained": 43392,
+   "audit_examples_drawn": 3000,
+   "audit_rows_checked_at_draw": 3000,
+   "buffer_rows_checked": 72940
+  },
+  "codec": "b1",
+  "audit_bytes_per_example": 385,
+  "replay_bytes_per_slot": 385,
+  "bytes": {
+   "replay": 4977644,
+   "audit": 1167000,
+   "outcome_log": 1125,
+   "counts": 30,
+   "total": 6145799,
+   "budget": 6146000,
+   "replay_pixel_bytes_held": 4913664,
+   "held": {
+    "replay": 4977644,
+    "audit": 1167000,
+    "outcome_log": 1125,
+    "counts": 30
+   },
+   "of_which_ids": 63184,
+   "assertion_tables_not_charged": 500000
+  },
+  "audit_outcomes": [
+   {
+    "after_task": 0,
+    "n": 600,
+    "outcomes": {
+     "0": "626d7fbeffeffefb3dff33d77abfcdfd4ffbbffffbfefb354fffaf7e57fccbb6fbbfce7ff3fdcc25fff6fff977cff57ae9ffb6d577fcf9ffd7fafff4fff7dbb59bd4466ffffafffffbfeff"
+    }
+   },
+   {
+    "after_task": 1,
+    "n": 600,
+    "outcomes": {
+     "0": "c271d538bffa0c3d85fd3c9448a8263de25897ef5c7ddb2e82d5ba7e5130c6f268cd0a3e405db82437e7af504385bc006dd2105447eecaf56e8934be155799b543a2d27ff911e71cba9aa1",
+     "1": "9b87cdab6e77e72eff90be8ed6dddef53cf0ff9ff63dfebb998ad7edd42aebf079b76bb8ee2f9b0fbbc0dbde9d1c292faf7fffa66e17a37d53e9ba7cf791d4e57edf9abe55a6e4bfb0b2c3"
+    }
+   },
+   {
+    "after_task": 2,
+    "n": 600,
+    "outcomes": {
+     "0": "06793f785f204e798dbc38546a91095cca409b7de66ccb2c80f5b67651408a9269e60a1e431db924b727af484347351468c914960be8faa6050cfe3c684698a013c55e69bb3d7f3b3a9ee1",
+     "1": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000040000000000000000000000000000",
+     "2": "bdc96f7b9f9daa66b5f9e1fea8feb7fd94af3dbf799fdf6deceae7c6ff9abefee4547fd7ed5f74a25dedffa35b9437d36a58e6ab4efa99df567615eb90e7fee475db0193f74fb8f3fd0df5"
+    }
+   },
+   {
+    "after_task": 3,
+    "n": 600,
+    "outcomes": {
+     "0": "8a69bc1a4d70cc298c9c3c4052810145cb411273536c83204485827e110982126846ca02435c9160a6466fc8434554104cc1145406c9c8a685887c30404488901bc006299877363e3abc87",
+     "1": "000000000000000000008000000000000000000000000000000000000000000000030000000000000000000000000004000001400400000000000000041000000000000000000000000000",
+     "2": "000000000000000000000000000000000000000000000000000000000000000080000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+     "3": "dfef31ff099e2cdfe7df3f1ef57c7f9ff9d7ffffedf7fd237e7b6bffd95b1f3bcd4fe9feab7defd7fff353fbbbc66feffadff7ce7befa1ccfe47aafbf77b3ef7dcbf97f2fea3fbbb3d7cef"
+    }
+   },
+   {
+    "after_task": 4,
+    "n": 600,
+    "outcomes": {
+     "0": "000008000000000000001040000000000000000000000000000000000000000000000000021000000000000000000000000000000000000000000200000000000000000000000000000200",
+     "1": "000020000000000010000000004000000008600000010002000000800000800000800000000080000008000000000000000000000000000000200001000400000a00004000032000000800",
+     "2": "10014c03040800022000a000088203811000198240a4a80444002006a1100060800030004000050019804780059010004000800016008803001010800000c0800610000002090000400080",
+     "3": "042810800040080300000100204404810941581801004007a4000820800002430001001080050100001000200000052208000408600000800300010c8040008100a000b060205810004840",
+     "4": "b37377fe7deefcbb5e45f76dcf79e0bceffc7eaf767fd3f2dbef21cfab19fe85bbbfbab7ff7dc7dcd413f6fba68d77f5ecadaff4ffe7e3ff72f9f7adef3f1ffdfacbb5df4a6f33f7dc5ff7"
+    }
+   }
+  ],
+  "charged": true,
+  "input_dim": 3072,
+  "id_bytes_per_example": 4,
+  "charged_bytes_per_replay_slot": 389,
+  "charged_bytes_per_audit_example": 389
+ },
+ "bwt": -0.6255,
+ "max_forgetting": 0.7949999999999999,
+ "over_budget": false,
+ "acc_float": 0.2116,
+ "audit_examples_whose_image_was_trained_in_another_task": 0,
+ "audit_examples_with_pixel_twin_in_own_training_data": 0,
+ "audit_examples_with_reduced_input_twin_in_own_training_data": 2
+}

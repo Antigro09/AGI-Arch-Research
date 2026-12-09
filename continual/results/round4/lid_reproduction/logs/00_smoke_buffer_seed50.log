@@ -1,0 +1,1 @@
+nopool_acc80_literal_last_adam_size10_miss-search b=1000  seed=50  acc=0.998 0.670 0.462 0.349 0.281  cert=0.900 0.666 0.458 0.346 0.278  wall=2466s

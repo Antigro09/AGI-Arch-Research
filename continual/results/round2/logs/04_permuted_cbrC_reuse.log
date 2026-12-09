@@ -1,0 +1,15 @@
+permuted cbrC_reuse     M=200   seed=0  acc=0.8545  bwt=-0.1223  working=0.8545  over_budget=False 
+permuted cbrC_reuse     M=200   seed=1  acc=0.8468  bwt=-0.1308  working=0.8468  over_budget=False 
+permuted cbrC_reuse     M=200   seed=2  acc=0.8529  bwt=-0.1240  working=0.8529  over_budget=False 
+permuted cbrC_reuse     M=200   seed=3  acc=0.8347  bwt=-0.1455  working=0.8347  over_budget=False 
+permuted cbrC_reuse     M=200   seed=4  acc=0.8481  bwt=-0.1289  working=0.8481  over_budget=False 
+permuted cbrC_reuse     M=500   seed=0  acc=0.8950  bwt=-0.0783  working=0.8950  over_budget=False 
+permuted cbrC_reuse     M=500   seed=1  acc=0.9035  bwt=-0.0688  working=0.9035  over_budget=False 
+permuted cbrC_reuse     M=500   seed=2  acc=0.9059  bwt=-0.0646  working=0.9059  over_budget=False 
+permuted cbrC_reuse     M=500   seed=3  acc=0.9040  bwt=-0.0701  working=0.9040  over_budget=False 
+permuted cbrC_reuse     M=500   seed=4  acc=0.8990  bwt=-0.0729  working=0.8990  over_budget=False 
+permuted cbrC_reuse     M=2000  seed=0  acc=0.9370  bwt=-0.0309  working=0.9370  over_budget=False 
+permuted cbrC_reuse     M=2000  seed=1  acc=0.9385  bwt=-0.0301  working=0.9385  over_budget=False 
+permuted cbrC_reuse     M=2000  seed=2  acc=0.9345  bwt=-0.0350  working=0.9345  over_budget=False 
+permuted cbrC_reuse     M=2000  seed=3  acc=0.9373  bwt=-0.0313  working=0.9373  over_budget=False 
+permuted cbrC_reuse     M=2000  seed=4  acc=0.9412  bwt=-0.0264  working=0.9412  over_budget=False 

@@ -1,0 +1,56 @@
+{
+ "benchmark": "split",
+ "arm": "cbrC_reuse",
+ "memory": 2000,
+ "seed": 2,
+ "acc": 0.3940829344984637,
+ "matches_grid": true,
+ "audit_replay_draws": 11367,
+ "tasks": [
+  {
+   "task": 0,
+   "audit_n": 200,
+   "audit_correct_final": 200,
+   "audit_acc_final": 1.0,
+   "test_acc_final": 0.9919621749408983,
+   "test_acc_at_finish": 0.9995271867612293,
+   "floor": 0.8204225805808946
+  },
+  {
+   "task": 1,
+   "audit_n": 200,
+   "audit_correct_final": 192,
+   "audit_acc_final": 0.96,
+   "test_acc_final": 0.9784524975514202,
+   "test_acc_at_finish": 0.9828599412340843,
+   "floor": 0.7954225805808945
+  },
+  {
+   "task": 2,
+   "audit_n": 200,
+   "audit_correct_final": 0,
+   "audit_acc_final": 0.0,
+   "test_acc_final": 0.0,
+   "test_acc_at_finish": 0.0,
+   "floor": -0.1795774194191054
+  },
+  {
+   "task": 3,
+   "audit_n": 200,
+   "audit_correct_final": 0,
+   "audit_acc_final": 0.0,
+   "test_acc_final": 0.0,
+   "test_acc_at_finish": 0.0,
+   "floor": -0.1795774194191054
+  },
+  {
+   "task": 4,
+   "audit_n": 200,
+   "audit_correct_final": 0,
+   "audit_acc_final": 0.0,
+   "test_acc_final": 0.0,
+   "test_acc_at_finish": 0.0,
+   "floor": -0.1795774194191054
+  }
+ ]
+}

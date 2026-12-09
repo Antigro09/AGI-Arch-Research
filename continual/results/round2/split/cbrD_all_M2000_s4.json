@@ -1,0 +1,133 @@
+{
+ "benchmark": "split",
+ "arm": "cbrD_all",
+ "memory": 2000,
+ "seed": 4,
+ "config": {
+  "hidden": 400,
+  "lr": 0.001,
+  "batch": 128,
+  "epochs": 2,
+  "ewc_lambda": 5000.0,
+  "ewc_gamma": 1.0,
+  "ewc_fisher_samples": 200,
+  "si_c": 1.0,
+  "si_xi": 0.1,
+  "lwf_alpha": 1.0,
+  "lwf_T": 2.0,
+  "cbr_K": 50,
+  "cbr_retries": 3,
+  "audit_share": 0.5,
+  "eps": 0.02,
+  "delta": 0.05,
+  "max_evaluations": 20000,
+  "bound": "clopper_pearson",
+  "r2_fallback": true,
+  "r2_audit_reuse": true,
+  "memory": 2000,
+  "n_tasks": 5
+ },
+ "git_rev": "aba4512d619aee881c6d52aed7a890a4dcab5849",
+ "torch": "2.15.0",
+ "python": "3.12.14",
+ "machine": "arm64",
+ "prereg_sha256": null,
+ "acc": 0.8902402415774494,
+ "R": [
+  [
+   0.9990543735224586,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.9929078014184397,
+   0.9666993143976493,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.9914893617021276,
+   0.9378060724779628,
+   0.959445037353255,
+   0.0,
+   0.0
+  ],
+  [
+   0.9768321513002364,
+   0.9260528893241919,
+   0.9183564567769477,
+   0.9823766364551864,
+   0.0
+  ],
+  [
+   0.984869976359338,
+   0.9196865817825661,
+   0.9530416221985059,
+   0.9617321248741189,
+   0.6318709026727181
+  ]
+ ],
+ "budget_units_per_task": [
+  68394,
+  65280,
+  60822,
+  65790,
+  63720
+ ],
+ "units_used_per_task": [
+  68168,
+  64008,
+  58344,
+  61232,
+  60520
+ ],
+ "memory_bytes": 1570000,
+ "wall_seconds": 11.33887791633606,
+ "arm_extra": {
+  "audit_per_task": 200,
+  "replay_capacity": 1000,
+  "floors": {
+   "0": 0.9375397714752625,
+   "1": 0.867314885185032,
+   "2": 0.8436079968584618,
+   "3": 0.9130131981879817,
+   "4": 0.49737517410853094
+  },
+  "gate_queries": 38,
+  "gate_evaluations": 106,
+  "gate_accepts": 15,
+  "gate_rejects": 23,
+  "gate_exhausted": false,
+  "backtracks": 22,
+  "reverts": 0,
+  "delta_each": 2.5e-06,
+  "eps": 0.02,
+  "bound": "clopper_pearson",
+  "r2_fallback": true,
+  "r2_audit_reuse": true,
+  "fallbacks": 1,
+  "replay_draws_with_reuse": 37184,
+  "audit_replay_draws": 11545
+ },
+ "bwt": -0.02206126412850512,
+ "max_forgetting": 0.04701273261508321,
+ "cert_margins": {
+  "0": 0.05929237982497393,
+  "1": 0.07237169659753417,
+  "2": 0.0947484599184859,
+  "3": 0.06871892668613722,
+  "4": 0.15449572856418714
+ },
+ "over_budget": false,
+ "working_final_per_task": [
+  0.984869976359338,
+  0.9196865817825661,
+  0.9530416221985059,
+  0.9617321248741189,
+  0.6318709026727181
+ ],
+ "working_final_acc": 0.8902402415774494
+}

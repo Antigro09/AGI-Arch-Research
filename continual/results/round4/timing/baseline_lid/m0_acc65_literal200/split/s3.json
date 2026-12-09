@@ -1,0 +1,293 @@
+{
+ "benchmark": "split",
+ "what": "baseline_lid/m0_acc65_literal200",
+ "memory": 2000,
+ "seed": 3,
+ "heldout": false,
+ "config": {
+  "hidden": 400,
+  "lr": 0.001,
+  "batch": 128,
+  "epochs": 2,
+  "ewc_lambda": 5000.0,
+  "ewc_gamma": 1.0,
+  "ewc_fisher_samples": 200,
+  "si_c": 1.0,
+  "si_xi": 0.1,
+  "lwf_alpha": 1.0,
+  "lwf_T": 2.0,
+  "cbr_K": 50,
+  "cbr_retries": 3,
+  "audit_share": 0.5,
+  "eps": 0.02,
+  "delta": 0.05,
+  "max_evaluations": 20000,
+  "bound": "hoeffding",
+  "lid_min_acc": 0.65,
+  "lid_max_calls": 7,
+  "lid_cert_n": 1126,
+  "lid_max_iters": 200,
+  "memory": 0,
+  "n_tasks": 5
+ },
+ "git_rev": "8b04f2bcb5a57a3f60835c896641ad5560414ecf",
+ "code_sha256": "f0daae5e30674ce538b8947f05b9b1c3a7cfa2823cc0451109277968a9a7df92",
+ "declaration_sha256": "3783446fe1b5d1ad5301eb94478316b281286769fc2c2100fdeecec901fd459d",
+ "prereg_sha256": null,
+ "torch": "2.15.0",
+ "python": "3.12.14",
+ "machine": "arm64",
+ "acc": 0.19990543735224586,
+ "R": [
+  [
+   0.9995271867612293,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.9995271867612293,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.9995271867612293,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.9995271867612293,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.9995271867612293,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ ],
+ "budget_units_per_task": [
+  68394,
+  65280,
+  60822,
+  65790,
+  63720
+ ],
+ "units_used_per_task": [
+  1049256,
+  70184,
+  65576,
+  70568,
+  68264
+ ],
+ "memory_bytes": 3827280,
+ "wall_seconds": 1.565474033355713,
+ "arm_extra": {
+  "algorithm": 1,
+  "min_acc": 0.65,
+  "buffer_per_task": 0,
+  "fit_per_task": 0,
+  "certificates": [
+   {
+    "after_task": 0,
+    "tasks": {
+     "0": {
+      "certified": 1124,
+      "n": 1126
+     }
+    }
+   },
+   {
+    "after_task": 1,
+    "tasks": {
+     "1": {
+      "certified": 0,
+      "n": 1126
+     }
+    }
+   },
+   {
+    "after_task": 2,
+    "tasks": {
+     "2": {
+      "certified": 0,
+      "n": 1126
+     }
+    }
+   },
+   {
+    "after_task": 3,
+    "tasks": {
+     "3": {
+      "certified": 0,
+      "n": 1126
+     }
+    }
+   },
+   {
+    "after_task": 4,
+    "tasks": {
+     "4": {
+      "certified": 0,
+      "n": 1126
+     }
+    }
+   }
+  ],
+  "floors_declared": 5,
+  "buffer_calls_per_task": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "lid_units": 1000520,
+  "box_bytes": 3827280,
+  "buffer_bytes": 0,
+  "final_weights_inside_box": true,
+  "box_mean_radius_per_layer": [
+   0.00013790065713692456,
+   0.00013790576485916972,
+   0.000137892464408651,
+   0.000137884053401649,
+   0.00013790071534458548,
+   0.00013793850666843355
+  ],
+  "lid_log": [
+   {
+    "nominal_soft_acc": [
+     0.9999390244483948
+    ],
+    "active_constraints": [
+     0
+    ],
+    "min_acc": 0.65,
+    "checks": [
+     [
+      20,
+      0.9999,
+      2.75795810011914e-05
+     ],
+     [
+      40,
+      0.9999,
+      5.51591620023828e-05
+     ],
+     [
+      60,
+      0.9999,
+      8.273874846054241e-05
+     ],
+     [
+      80,
+      0.9999,
+      0.00011031833128072321
+     ],
+     [
+      100,
+      0.9998,
+      0.0001378979068249464
+     ],
+     [
+      120,
+      0.9998,
+      0.00016547749692108482
+     ],
+     [
+      140,
+      0.9998,
+      0.00019305708701722324
+     ],
+     [
+      160,
+      0.9997,
+      0.0002206366480095312
+     ],
+     [
+      180,
+      0.9996,
+      0.00024821620900183916
+     ],
+     [
+      200,
+      0.9995,
+      0.0002757958136498928
+     ]
+    ],
+    "units": 976400,
+    "iterations": 200,
+    "first_active_iteration": null,
+    "final_lam": [
+     0.0
+    ],
+    "mean_width": 0.0002757958136498928,
+    "mean_radius_per_layer": [
+     0.00013790065713692456,
+     0.00013790576485916972,
+     0.000137892464408651,
+     0.000137884053401649,
+     0.00013790071534458548,
+     0.00013793850666843355
+    ],
+    "why": "end of task 0"
+   },
+   {
+    "nominal_soft_acc": [
+     1.2409012706271483e-10
+    ],
+    "active_constraints": [],
+    "min_acc": 0.65,
+    "checks": [],
+    "units": 400,
+    "reason": "no constraint is met by the current weights",
+    "why": "end of task 1"
+   },
+   {
+    "nominal_soft_acc": [
+     1.4679285342822368e-08
+    ],
+    "active_constraints": [],
+    "min_acc": 0.65,
+    "checks": [],
+    "units": 400,
+    "reason": "no constraint is met by the current weights",
+    "why": "end of task 2"
+   },
+   {
+    "nominal_soft_acc": [
+     8.344258062287224e-10
+    ],
+    "active_constraints": [],
+    "min_acc": 0.65,
+    "checks": [],
+    "units": 400,
+    "reason": "no constraint is met by the current weights",
+    "why": "end of task 3"
+   },
+   {
+    "nominal_soft_acc": [
+     7.025744569455483e-11
+    ],
+    "active_constraints": [],
+    "min_acc": 0.65,
+    "checks": [],
+    "units": 400,
+    "reason": "no constraint is met by the current weights",
+    "why": "end of task 4"
+   }
+  ]
+ },
+ "bwt": 0.0,
+ "max_forgetting": 0.0,
+ "over_budget": true
+}

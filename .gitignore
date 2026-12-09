@@ -10,3 +10,7 @@
 *.swp
 *.swo
 *~
+# Continual-learning prototype
+continual/data/
+.venv-continual/
+__pycache__/

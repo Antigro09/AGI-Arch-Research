@@ -1,0 +1,977 @@
+{
+ "source": "arXiv 2512.01899v2, Fig. 3 (mnist.svg), read 2026-12-08",
+ "panels": {
+  "class-IL, no buffer: lines": [
+   {
+    "series": "SGD",
+    "kind": "accuracy (solid)",
+    "after_tasks_1_to_5": [
+     0.871,
+     0.408,
+     0.196,
+     0.132,
+     0.105
+    ]
+   },
+   {
+    "series": "EWC",
+    "kind": "accuracy (solid)",
+    "after_tasks_1_to_5": [
+     0.871,
+     0.44,
+     0.302,
+     0.229,
+     0.192
+    ]
+   },
+   {
+    "series": "LwF",
+    "kind": "accuracy (solid)",
+    "after_tasks_1_to_5": [
+     0.867,
+     0.546,
+     0.229,
+     0.13,
+     0.102
+    ]
+   },
+   {
+    "series": "ICN",
+    "kind": "accuracy (solid)",
+    "after_tasks_1_to_5": [
+     0.968,
+     0.491,
+     0.327,
+     0.245,
+     0.196
+    ]
+   },
+   {
+    "series": "ICN",
+    "kind": "certificate (dashed)",
+    "after_tasks_1_to_5": [
+     0.936,
+     0.474,
+     0.317,
+     0.238,
+     0.19
+    ]
+   },
+   {
+    "series": "PGD w/ LID",
+    "kind": "accuracy (solid)",
+    "after_tasks_1_to_5": [
+     0.991,
+     0.674,
+     0.463,
+     0.346,
+     0.277
+    ]
+   },
+   {
+    "series": "PGD w/ LID",
+    "kind": "certificate (dashed)",
+    "after_tasks_1_to_5": [
+     0.878,
+     0.595,
+     0.41,
+     0.308,
+     0.248
+    ]
+   }
+  ],
+  "class-IL, no buffer: final bars": [
+   {
+    "series": "SGD",
+    "kind": "final bar",
+    "x": 147.61,
+    "value": 0.105
+   },
+   {
+    "series": "EWC",
+    "kind": "final bar",
+    "x": 153.49,
+    "value": 0.192
+   },
+   {
+    "series": "LwF",
+    "kind": "final bar",
+    "x": 159.37,
+    "value": 0.102
+   },
+   {
+    "series": "ICN",
+    "kind": "final bar",
+    "x": 165.24,
+    "value": 0.196
+   },
+   {
+    "series": "PGD w/ LID",
+    "kind": "final bar",
+    "x": 171.12,
+    "value": 0.277
+   },
+   {
+    "series": "error bar",
+    "x": 149.96,
+    "low_high": [
+     0.102,
+     0.107
+    ]
+   },
+   {
+    "series": "error bar",
+    "x": 155.84,
+    "low_high": [
+     0.093,
+     0.291
+    ]
+   },
+   {
+    "series": "error bar",
+    "x": 161.72,
+    "low_high": [
+     0.097,
+     0.107
+    ]
+   },
+   {
+    "series": "error bar",
+    "x": 167.59,
+    "low_high": [
+     0.19,
+     0.202
+    ]
+   },
+   {
+    "series": "error bar",
+    "x": 173.47,
+    "low_high": [
+     0.181,
+     0.374
+    ]
+   }
+  ],
+  "class-IL, with buffer: lines": [
+   {
+    "series": "A-GEM",
+    "kind": "accuracy (solid)",
+    "after_tasks_1_to_5": [
+     0.993,
+     0.852,
+     0.798,
+     0.732,
+     0.608
+    ]
+   },
+   {
+    "series": "ZERO buf.",
+    "kind": "accuracy (solid)",
+    "after_tasks_1_to_5": [
+     0.99,
+     0.656,
+     0.435,
+     0.327,
+     0.261
+    ]
+   },
+   {
+    "series": "ZERO buf.",
+    "kind": "certificate (dashed)",
+    "after_tasks_1_to_5": [
+     0.872,
+     0.574,
+     0.387,
+     0.29,
+     0.232
+    ]
+   },
+   {
+    "series": "SMALL buf.",
+    "kind": "accuracy (solid)",
+    "after_tasks_1_to_5": [
+     0.996,
+     0.843,
+     0.718,
+     0.566,
+     0.455
+    ]
+   },
+   {
+    "series": "SMALL buf.",
+    "kind": "certificate (dashed)",
+    "after_tasks_1_to_5": [
+     0.844,
+     0.714,
+     0.579,
+     0.448,
+     0.38
+    ]
+   },
+   {
+    "series": "MEDIUM buf.",
+    "kind": "accuracy (solid)",
+    "after_tasks_1_to_5": [
+     0.997,
+     0.852,
+     0.778,
+     0.691,
+     0.577
+    ]
+   },
+   {
+    "series": "MEDIUM buf.",
+    "kind": "certificate (dashed)",
+    "after_tasks_1_to_5": [
+     0.847,
+     0.733,
+     0.659,
+     0.564,
+     0.486
+    ]
+   },
+   {
+    "series": "LARGE buf.",
+    "kind": "accuracy (solid)",
+    "after_tasks_1_to_5": [
+     0.996,
+     0.861,
+     0.799,
+     0.755,
+     0.699
+    ]
+   },
+   {
+    "series": "LARGE buf.",
+    "kind": "certificate (dashed)",
+    "after_tasks_1_to_5": [
+     0.812,
+     0.722,
+     0.665,
+     0.618,
+     0.599
+    ]
+   }
+  ],
+  "class-IL, with buffer: final bars": [
+   {
+    "series": "A-GEM",
+    "kind": "final bar",
+    "x": 147.61,
+    "value": 0.608
+   },
+   {
+    "series": "ZERO buf.",
+    "kind": "final bar",
+    "x": 153.49,
+    "value": 0.261
+   },
+   {
+    "series": "SMALL buf.",
+    "kind": "final bar",
+    "x": 159.37,
+    "value": 0.455
+   },
+   {
+    "series": "MEDIUM buf.",
+    "kind": "final bar",
+    "x": 165.24,
+    "value": 0.577
+   },
+   {
+    "series": "LARGE buf.",
+    "kind": "final bar",
+    "x": 171.12,
+    "value": 0.699
+   },
+   {
+    "series": "error bar",
+    "x": 149.96,
+    "low_high": [
+     0.511,
+     0.705
+    ]
+   },
+   {
+    "series": "error bar",
+    "x": 155.84,
+    "low_high": [
+     0.237,
+     0.285
+    ]
+   },
+   {
+    "series": "error bar",
+    "x": 161.72,
+    "low_high": [
+     0.409,
+     0.5
+    ]
+   },
+   {
+    "series": "error bar",
+    "x": 167.59,
+    "low_high": [
+     0.517,
+     0.638
+    ]
+   },
+   {
+    "series": "error bar",
+    "x": 173.47,
+    "low_high": [
+     0.64,
+     0.758
+    ]
+   }
+  ],
+  "domain-IL, no buffer: lines": [
+   {
+    "series": "SGD",
+    "kind": "accuracy (solid)",
+    "after_tasks_1_to_5": [
+     0.873,
+     0.725,
+     0.64,
+     0.623,
+     0.606
+    ]
+   },
+   {
+    "series": "EWC",
+    "kind": "accuracy (solid)",
+    "after_tasks_1_to_5": [
+     0.873,
+     0.752,
+     0.677,
+     0.658,
+     0.639
+    ]
+   },
+   {
+    "series": "LwF",
+    "kind": "accuracy (solid)",
+    "after_tasks_1_to_5": [
+     0.856,
+     0.772,
+     0.721,
+     0.709,
+     0.7
+    ]
+   },
+   {
+    "series": "ICN",
+    "kind": "accuracy (solid)",
+    "after_tasks_1_to_5": [
+     0.966,
+     0.769,
+     0.698,
+     0.661,
+     0.636
+    ]
+   },
+   {
+    "series": "ICN",
+    "kind": "certificate (dashed)",
+    "after_tasks_1_to_5": [
+     0.966,
+     0.77,
+     0.698,
+     0.661,
+     0.636
+    ]
+   },
+   {
+    "series": "PGD w/ LID",
+    "kind": "accuracy (solid)",
+    "after_tasks_1_to_5": [
+     0.988,
+     0.844,
+     0.756,
+     0.71,
+     0.678
+    ]
+   },
+   {
+    "series": "PGD w/ LID",
+    "kind": "certificate (dashed)",
+    "after_tasks_1_to_5": [
+     0.853,
+     0.721,
+     0.655,
+     0.625,
+     0.613
+    ]
+   }
+  ],
+  "domain-IL, no buffer: final bars": [
+   {
+    "series": "SGD",
+    "kind": "final bar",
+    "x": 308.29,
+    "value": 0.606
+   },
+   {
+    "series": "EWC",
+    "kind": "final bar",
+    "x": 314.16,
+    "value": 0.639
+   },
+   {
+    "series": "LwF",
+    "kind": "final bar",
+    "x": 320.04,
+    "value": 0.7
+   },
+   {
+    "series": "ICN",
+    "kind": "final bar",
+    "x": 325.92,
+    "value": 0.636
+   },
+   {
+    "series": "PGD w/ LID",
+    "kind": "final bar",
+    "x": 331.79,
+    "value": 0.678
+   },
+   {
+    "series": "error bar",
+    "x": 310.64,
+    "low_high": [
+     0.482,
+     0.731
+    ]
+   },
+   {
+    "series": "error bar",
+    "x": 316.52,
+    "low_high": [
+     0.522,
+     0.756
+    ]
+   },
+   {
+    "series": "error bar",
+    "x": 322.39,
+    "low_high": [
+     0.576,
+     0.824
+    ]
+   },
+   {
+    "series": "error bar",
+    "x": 328.27,
+    "low_high": [
+     0.552,
+     0.719
+    ]
+   },
+   {
+    "series": "error bar",
+    "x": 334.14,
+    "low_high": [
+     0.597,
+     0.76
+    ]
+   }
+  ],
+  "domain-IL, with buffer: lines": [
+   {
+    "series": "A-GEM",
+    "kind": "accuracy (solid)",
+    "after_tasks_1_to_5": [
+     0.993,
+     0.969,
+     0.93,
+     0.901,
+     0.827
+    ]
+   },
+   {
+    "series": "ZERO buf.",
+    "kind": "accuracy (solid)",
+    "after_tasks_1_to_5": [
+     0.959,
+     0.838,
+     0.78,
+     0.73,
+     0.69
+    ]
+   },
+   {
+    "series": "ZERO buf.",
+    "kind": "certificate (dashed)",
+    "after_tasks_1_to_5": [
+     0.806,
+     0.677,
+     0.647,
+     0.613,
+     0.601
+    ]
+   },
+   {
+    "series": "SMALL buf.",
+    "kind": "accuracy (solid)",
+    "after_tasks_1_to_5": [
+     0.996,
+     0.918,
+     0.841,
+     0.801,
+     0.739
+    ]
+   },
+   {
+    "series": "SMALL buf.",
+    "kind": "certificate (dashed)",
+    "after_tasks_1_to_5": [
+     0.85,
+     0.77,
+     0.7,
+     0.666,
+     0.638
+    ]
+   },
+   {
+    "series": "MEDIUM buf.",
+    "kind": "accuracy (solid)",
+    "after_tasks_1_to_5": [
+     0.996,
+     0.935,
+     0.864,
+     0.824,
+     0.765
+    ]
+   },
+   {
+    "series": "MEDIUM buf.",
+    "kind": "certificate (dashed)",
+    "after_tasks_1_to_5": [
+     0.88,
+     0.816,
+     0.756,
+     0.715,
+     0.681
+    ]
+   },
+   {
+    "series": "LARGE buf.",
+    "kind": "accuracy (solid)",
+    "after_tasks_1_to_5": [
+     0.996,
+     0.944,
+     0.881,
+     0.839,
+     0.789
+    ]
+   },
+   {
+    "series": "LARGE buf.",
+    "kind": "certificate (dashed)",
+    "after_tasks_1_to_5": [
+     0.849,
+     0.795,
+     0.751,
+     0.715,
+     0.699
+    ]
+   }
+  ],
+  "domain-IL, with buffer: final bars": [
+   {
+    "series": "A-GEM",
+    "kind": "final bar",
+    "x": 308.29,
+    "value": 0.827
+   },
+   {
+    "series": "ZERO buf.",
+    "kind": "final bar",
+    "x": 314.16,
+    "value": 0.69
+   },
+   {
+    "series": "SMALL buf.",
+    "kind": "final bar",
+    "x": 320.04,
+    "value": 0.739
+   },
+   {
+    "series": "MEDIUM buf.",
+    "kind": "final bar",
+    "x": 325.92,
+    "value": 0.765
+   },
+   {
+    "series": "LARGE buf.",
+    "kind": "final bar",
+    "x": 331.79,
+    "value": 0.789
+   },
+   {
+    "series": "error bar",
+    "x": 310.64,
+    "low_high": [
+     0.757,
+     0.896
+    ]
+   },
+   {
+    "series": "error bar",
+    "x": 316.52,
+    "low_high": [
+     0.611,
+     0.768
+    ]
+   },
+   {
+    "series": "error bar",
+    "x": 322.39,
+    "low_high": [
+     0.687,
+     0.791
+    ]
+   },
+   {
+    "series": "error bar",
+    "x": 328.27,
+    "low_high": [
+     0.693,
+     0.837
+    ]
+   },
+   {
+    "series": "error bar",
+    "x": 334.14,
+    "low_high": [
+     0.735,
+     0.843
+    ]
+   }
+  ],
+  "task-IL, no buffer: lines": [
+   {
+    "series": "SGD",
+    "kind": "accuracy (solid)",
+    "after_tasks_1_to_5": [
+     0.871,
+     0.846,
+     0.821,
+     0.808,
+     0.795
+    ]
+   },
+   {
+    "series": "EWC",
+    "kind": "accuracy (solid)",
+    "after_tasks_1_to_5": [
+     0.871,
+     0.863,
+     0.863,
+     0.855,
+     0.856
+    ]
+   },
+   {
+    "series": "LwF",
+    "kind": "accuracy (solid)",
+    "after_tasks_1_to_5": [
+     0.956,
+     0.935,
+     0.894,
+     0.861,
+     0.854
+    ]
+   },
+   {
+    "series": "ICN",
+    "kind": "accuracy (solid)",
+    "after_tasks_1_to_5": [
+     0.971,
+     0.967,
+     0.967,
+     0.967,
+     0.967
+    ]
+   },
+   {
+    "series": "ICN",
+    "kind": "certificate (dashed)",
+    "after_tasks_1_to_5": [
+     0.971,
+     0.967,
+     0.967,
+     0.967,
+     0.967
+    ]
+   },
+   {
+    "series": "PGD w/ LID",
+    "kind": "accuracy (solid)",
+    "after_tasks_1_to_5": [
+     0.991,
+     0.987,
+     0.987,
+     0.987,
+     0.986
+    ]
+   },
+   {
+    "series": "PGD w/ LID",
+    "kind": "certificate (dashed)",
+    "after_tasks_1_to_5": [
+     0.913,
+     0.905,
+     0.904,
+     0.903,
+     0.92
+    ]
+   }
+  ],
+  "task-IL, no buffer: final bars": [
+   {
+    "series": "SGD",
+    "kind": "final bar",
+    "x": 468.96,
+    "value": 0.795
+   },
+   {
+    "series": "EWC",
+    "kind": "final bar",
+    "x": 474.84,
+    "value": 0.856
+   },
+   {
+    "series": "LwF",
+    "kind": "final bar",
+    "x": 480.72,
+    "value": 0.854
+   },
+   {
+    "series": "ICN",
+    "kind": "final bar",
+    "x": 486.59,
+    "value": 0.967
+   },
+   {
+    "series": "PGD w/ LID",
+    "kind": "final bar",
+    "x": 492.47,
+    "value": 0.986
+   },
+   {
+    "series": "error bar",
+    "x": 471.31,
+    "low_high": [
+     0.621,
+     0.969
+    ]
+   },
+   {
+    "series": "error bar",
+    "x": 477.19,
+    "low_high": [
+     0.722,
+     0.991
+    ]
+   },
+   {
+    "series": "error bar",
+    "x": 483.07,
+    "low_high": [
+     0.739,
+     0.969
+    ]
+   },
+   {
+    "series": "error bar",
+    "x": 488.94,
+    "low_high": [
+     0.956,
+     0.977
+    ]
+   },
+   {
+    "series": "error bar",
+    "x": 494.82,
+    "low_high": [
+     0.981,
+     0.992
+    ]
+   }
+  ],
+  "task-IL, with buffer: lines": [
+   {
+    "series": "A-GEM",
+    "kind": "accuracy (solid)",
+    "after_tasks_1_to_5": [
+     0.993,
+     0.989,
+     0.988,
+     0.988,
+     0.986
+    ]
+   },
+   {
+    "series": "ZERO buf.",
+    "kind": "accuracy (solid)",
+    "after_tasks_1_to_5": [
+     0.99,
+     0.986,
+     0.987,
+     0.986,
+     0.986
+    ]
+   },
+   {
+    "series": "ZERO buf.",
+    "kind": "certificate (dashed)",
+    "after_tasks_1_to_5": [
+     0.904,
+     0.896,
+     0.901,
+     0.903,
+     0.919
+    ]
+   },
+   {
+    "series": "SMALL buf.",
+    "kind": "accuracy (solid)",
+    "after_tasks_1_to_5": [
+     0.996,
+     0.99,
+     0.989,
+     0.988,
+     0.987
+    ]
+   },
+   {
+    "series": "SMALL buf.",
+    "kind": "certificate (dashed)",
+    "after_tasks_1_to_5": [
+     0.862,
+     0.86,
+     0.859,
+     0.856,
+     0.882
+    ]
+   },
+   {
+    "series": "MEDIUM buf.",
+    "kind": "accuracy (solid)",
+    "after_tasks_1_to_5": [
+     0.997,
+     0.991,
+     0.989,
+     0.988,
+     0.987
+    ]
+   },
+   {
+    "series": "MEDIUM buf.",
+    "kind": "certificate (dashed)",
+    "after_tasks_1_to_5": [
+     0.864,
+     0.86,
+     0.862,
+     0.859,
+     0.884
+    ]
+   },
+   {
+    "series": "LARGE buf.",
+    "kind": "accuracy (solid)",
+    "after_tasks_1_to_5": [
+     0.996,
+     0.99,
+     0.989,
+     0.988,
+     0.986
+    ]
+   },
+   {
+    "series": "LARGE buf.",
+    "kind": "certificate (dashed)",
+    "after_tasks_1_to_5": [
+     0.872,
+     0.856,
+     0.857,
+     0.854,
+     0.88
+    ]
+   }
+  ],
+  "task-IL, with buffer: final bars": [
+   {
+    "series": "A-GEM",
+    "kind": "final bar",
+    "x": 468.96,
+    "value": 0.986
+   },
+   {
+    "series": "ZERO buf.",
+    "kind": "final bar",
+    "x": 474.84,
+    "value": 0.986
+   },
+   {
+    "series": "SMALL buf.",
+    "kind": "final bar",
+    "x": 480.72,
+    "value": 0.987
+   },
+   {
+    "series": "MEDIUM buf.",
+    "kind": "final bar",
+    "x": 486.59,
+    "value": 0.987
+   },
+   {
+    "series": "LARGE buf.",
+    "kind": "final bar",
+    "x": 492.47,
+    "value": 0.986
+   },
+   {
+    "series": "error bar",
+    "x": 471.31,
+    "low_high": [
+     0.983,
+     0.99
+    ]
+   },
+   {
+    "series": "error bar",
+    "x": 477.19,
+    "low_high": [
+     0.981,
+     0.991
+    ]
+   },
+   {
+    "series": "error bar",
+    "x": 483.07,
+    "low_high": [
+     0.982,
+     0.991
+    ]
+   },
+   {
+    "series": "error bar",
+    "x": 488.94,
+    "low_high": [
+     0.984,
+     0.99
+    ]
+   },
+   {
+    "series": "error bar",
+    "x": 494.82,
+    "low_high": [
+     0.982,
+     0.99
+    ]
+   }
+  ]
+ }
+}

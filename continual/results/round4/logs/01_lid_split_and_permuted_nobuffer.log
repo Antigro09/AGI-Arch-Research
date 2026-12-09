@@ -1,0 +1,76 @@
++ PY='.venv-continual/bin/python -I'
++ for ACC in 0.65 0.80 0.90
++ .venv-continual/bin/python -I continual/run_round4.py --benchmark split --baseline lid --lid-memory 0 --lid-min-acc 0.65 --skip-existing
+split    baseline_lid/m0_acc65              seed=0  acc=0.1996  wall=7s  over_budget=True 
+split    baseline_lid/m0_acc65              seed=1  acc=0.1998  wall=8s  over_budget=True 
+split    baseline_lid/m0_acc65              seed=2  acc=0.1999  wall=12s  over_budget=True 
+split    baseline_lid/m0_acc65              seed=3  acc=0.1998  wall=10s  over_budget=True 
+split    baseline_lid/m0_acc65              seed=4  acc=0.1999  wall=10s  over_budget=True 
++ for ACC in 0.65 0.80 0.90
++ .venv-continual/bin/python -I continual/run_round4.py --benchmark split --baseline lid --lid-memory 0 --lid-min-acc 0.80 --skip-existing
+split    baseline_lid/m0_acc80              seed=0  acc=0.1996  wall=8s  over_budget=True 
+split    baseline_lid/m0_acc80              seed=1  acc=0.1998  wall=8s  over_budget=True 
+split    baseline_lid/m0_acc80              seed=2  acc=0.1999  wall=10s  over_budget=True 
+split    baseline_lid/m0_acc80              seed=3  acc=0.1999  wall=9s  over_budget=True 
+split    baseline_lid/m0_acc80              seed=4  acc=0.1999  wall=9s  over_budget=True 
++ for ACC in 0.65 0.80 0.90
++ .venv-continual/bin/python -I continual/run_round4.py --benchmark split --baseline lid --lid-memory 0 --lid-min-acc 0.90 --skip-existing
+split    baseline_lid/m0_acc90              seed=0  acc=0.1996  wall=7s  over_budget=True 
+split    baseline_lid/m0_acc90              seed=1  acc=0.1998  wall=7s  over_budget=True 
+split    baseline_lid/m0_acc90              seed=2  acc=0.1999  wall=9s  over_budget=True 
+split    baseline_lid/m0_acc90              seed=3  acc=0.1999  wall=8s  over_budget=True 
+split    baseline_lid/m0_acc90              seed=4  acc=0.1999  wall=9s  over_budget=True 
++ .venv-continual/bin/python -I continual/run_round4.py --benchmark split --baseline lid --lid-memory 0 --lid-min-acc 0.65 --lid-literal --skip-existing
+split    baseline_lid/m0_acc65_literal200   seed=0  acc=0.1994  wall=3s  over_budget=True 
+split    baseline_lid/m0_acc65_literal200   seed=1  acc=0.1998  wall=3s  over_budget=True 
+split    baseline_lid/m0_acc65_literal200   seed=2  acc=0.1996  wall=3s  over_budget=True 
+split    baseline_lid/m0_acc65_literal200   seed=3  acc=0.1999  wall=3s  over_budget=True 
+split    baseline_lid/m0_acc65_literal200   seed=4  acc=0.1999  wall=3s  over_budget=True 
++ for ACC in 0.65 0.80 0.90
++ .venv-continual/bin/python -I continual/run_round4.py --benchmark split --baseline lid --lid-memory 2000 --lid-min-acc 0.65 --skip-existing
+split    baseline_lid/m2000_acc65           seed=0  acc=0.1998  wall=109s  over_budget=True 
+split    baseline_lid/m2000_acc65           seed=1  acc=0.1998  wall=120s  over_budget=True 
+split    baseline_lid/m2000_acc65           seed=2  acc=0.1998  wall=126s  over_budget=True 
+split    baseline_lid/m2000_acc65           seed=3  acc=0.1998  wall=117s  over_budget=True 
+split    baseline_lid/m2000_acc65           seed=4  acc=0.1998  wall=88s  over_budget=True 
++ for ACC in 0.65 0.80 0.90
++ .venv-continual/bin/python -I continual/run_round4.py --benchmark split --baseline lid --lid-memory 2000 --lid-min-acc 0.80 --skip-existing
+split    baseline_lid/m2000_acc80           seed=0  acc=0.1998  wall=58s  over_budget=True 
+split    baseline_lid/m2000_acc80           seed=1  acc=0.1998  wall=56s  over_budget=True 
+split    baseline_lid/m2000_acc80           seed=2  acc=0.1998  wall=62s  over_budget=True 
+split    baseline_lid/m2000_acc80           seed=3  acc=0.1999  wall=66s  over_budget=True 
+split    baseline_lid/m2000_acc80           seed=4  acc=0.1998  wall=62s  over_budget=True 
++ for ACC in 0.65 0.80 0.90
++ .venv-continual/bin/python -I continual/run_round4.py --benchmark split --baseline lid --lid-memory 2000 --lid-min-acc 0.90 --skip-existing
+split    baseline_lid/m2000_acc90           seed=0  acc=0.1999  wall=53s  over_budget=True 
+split    baseline_lid/m2000_acc90           seed=1  acc=0.1998  wall=52s  over_budget=True 
+split    baseline_lid/m2000_acc90           seed=2  acc=0.1998  wall=53s  over_budget=True 
+split    baseline_lid/m2000_acc90           seed=3  acc=0.1999  wall=53s  over_budget=True 
+split    baseline_lid/m2000_acc90           seed=4  acc=0.1998  wall=52s  over_budget=True 
++ for ACC in 0.65 0.80 0.90
++ .venv-continual/bin/python -I continual/run_round4.py --benchmark permuted --baseline lid --lid-memory 0 --lid-min-acc 0.65 --skip-existing
+permuted baseline_lid/m0_acc65              seed=0  acc=0.1854  wall=11s  over_budget=True 
+permuted baseline_lid/m0_acc65              seed=1  acc=0.1956  wall=11s  over_budget=True 
+permuted baseline_lid/m0_acc65              seed=2  acc=0.1903  wall=11s  over_budget=True 
+permuted baseline_lid/m0_acc65              seed=3  acc=0.2009  wall=18s  over_budget=True 
+permuted baseline_lid/m0_acc65              seed=4  acc=0.1915  wall=24s  over_budget=True 
++ for ACC in 0.65 0.80 0.90
++ .venv-continual/bin/python -I continual/run_round4.py --benchmark permuted --baseline lid --lid-memory 0 --lid-min-acc 0.80 --skip-existing
+permuted baseline_lid/m0_acc80              seed=0  acc=0.1844  wall=14s  over_budget=True 
+permuted baseline_lid/m0_acc80              seed=1  acc=0.1952  wall=20s  over_budget=True 
+permuted baseline_lid/m0_acc80              seed=2  acc=0.1900  wall=20s  over_budget=True 
+permuted baseline_lid/m0_acc80              seed=3  acc=0.2004  wall=20s  over_budget=True 
+permuted baseline_lid/m0_acc80              seed=4  acc=0.1913  wall=20s  over_budget=True 
++ for ACC in 0.65 0.80 0.90
++ .venv-continual/bin/python -I continual/run_round4.py --benchmark permuted --baseline lid --lid-memory 0 --lid-min-acc 0.90 --skip-existing
+permuted baseline_lid/m0_acc90              seed=0  acc=0.1840  wall=12s  over_budget=True 
+permuted baseline_lid/m0_acc90              seed=1  acc=0.1950  wall=19s  over_budget=True 
+permuted baseline_lid/m0_acc90              seed=2  acc=0.1901  wall=19s  over_budget=True 
+permuted baseline_lid/m0_acc90              seed=3  acc=0.1993  wall=19s  over_budget=True 
+permuted baseline_lid/m0_acc90              seed=4  acc=0.1917  wall=19s  over_budget=True 
++ .venv-continual/bin/python -I continual/run_round4.py --benchmark permuted --baseline lid --lid-memory 0 --lid-min-acc 0.65 --lid-literal --skip-existing
+permuted baseline_lid/m0_acc65_literal200   seed=0  acc=0.1835  wall=14s  over_budget=True 
+permuted baseline_lid/m0_acc65_literal200   seed=1  acc=0.1949  wall=19s  over_budget=True 
+permuted baseline_lid/m0_acc65_literal200   seed=2  acc=0.1902  wall=19s  over_budget=True 
+permuted baseline_lid/m0_acc65_literal200   seed=3  acc=0.1994  wall=19s  over_budget=True 
+permuted baseline_lid/m0_acc65_literal200   seed=4  acc=0.1918  wall=19s  over_budget=True 

@@ -1,0 +1,19 @@
+# Post hoc arithmetic (not a run). From the repo root:
+# python -I continual/results/round3/logs/07_reading_E_check.py continual
+| old tasks m | audit per task n | accuracy vectors tried | largest exact P(pooled floor > true average) | same accuracy on every task, largest |
+|---|---|---|---|---|
+| 4 | 10 | 307 | 0.0480 | 0.0497 |
+| 4 | 25 | 307 | 0.0490 | 0.0500 |
+| 4 | 50 | 307 | 0.0493 | 0.0498 |
+| 4 | 100 | 307 | 0.0491 | 0.0498 |
+| 4 | 200 | 307 | 0.0494 | 0.0499 |
+| 9 | 10 | 307 | 0.0480 | 0.0499 |
+| 9 | 25 | 307 | 0.0485 | 0.0499 |
+| 9 | 50 | 307 | 0.0478 | 0.0496 |
+| 9 | 100 | 307 | 0.0490 | 0.0500 |
+
+largest failure probability found: 0.0500 (must be at most delta = 0.05)
+PASS
+real 18.87
+user 18.81
+sys 0.03

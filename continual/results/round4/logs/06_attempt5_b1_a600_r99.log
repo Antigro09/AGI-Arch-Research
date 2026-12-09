@@ -1,0 +1,13 @@
++ PY='.venv-continual/bin/python -I'
++ .venv-continual/bin/python -I continual/run_round4.py --benchmark split --codec b1 --audit 600 --replay-bytes 99 --skip-existing
+split    runs/b1_a600_r99                   seed=0  acc=0.9100  wall=9s  over_budget=False 
+split    runs/b1_a600_r99                   seed=1  acc=0.9195  wall=9s  over_budget=False 
+split    runs/b1_a600_r99                   seed=2  acc=0.9219  wall=9s  over_budget=False 
+split    runs/b1_a600_r99                   seed=3  acc=0.8999  wall=9s  over_budget=False 
+split    runs/b1_a600_r99                   seed=4  acc=0.9179  wall=9s  over_budget=False 
++ .venv-continual/bin/python -I continual/run_round4.py --benchmark permuted --codec b1 --audit 600 --replay-bytes 99 --skip-existing
+permuted runs/b1_a600_r99                   seed=0  acc=0.9492  wall=171s  over_budget=False 
+permuted runs/b1_a600_r99                   seed=1  acc=0.9498  wall=170s  over_budget=False 
+permuted runs/b1_a600_r99                   seed=2  acc=0.9497  wall=170s  over_budget=False 
+permuted runs/b1_a600_r99                   seed=3  acc=0.9487  wall=170s  over_budget=False 
+permuted runs/b1_a600_r99                   seed=4  acc=0.9501  wall=171s  over_budget=False 

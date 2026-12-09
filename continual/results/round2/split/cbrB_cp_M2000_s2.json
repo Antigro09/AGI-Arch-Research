@@ -1,0 +1,131 @@
+{
+ "benchmark": "split",
+ "arm": "cbrB_cp",
+ "memory": 2000,
+ "seed": 2,
+ "config": {
+  "hidden": 400,
+  "lr": 0.001,
+  "batch": 128,
+  "epochs": 2,
+  "ewc_lambda": 5000.0,
+  "ewc_gamma": 1.0,
+  "ewc_fisher_samples": 200,
+  "si_c": 1.0,
+  "si_xi": 0.1,
+  "lwf_alpha": 1.0,
+  "lwf_T": 2.0,
+  "cbr_K": 50,
+  "cbr_retries": 3,
+  "audit_share": 0.5,
+  "eps": 0.02,
+  "delta": 0.05,
+  "max_evaluations": 20000,
+  "bound": "clopper_pearson",
+  "memory": 2000,
+  "n_tasks": 5
+ },
+ "git_rev": "aba4512d619aee881c6d52aed7a890a4dcab5849",
+ "torch": "2.15.0",
+ "python": "3.12.14",
+ "machine": "arm64",
+ "prereg_sha256": null,
+ "acc": 0.5496169624737614,
+ "R": [
+  [
+   0.9995271867612293,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.991016548463357,
+   0.9725759059745348,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.992434988179669,
+   0.9573947110675808,
+   0.6302027748132337,
+   0.0,
+   0.0
+  ],
+  [
+   0.9943262411347518,
+   0.9524975514201763,
+   0.743863393810032,
+   0.0,
+   0.0
+  ],
+  [
+   0.9957446808510638,
+   0.9471106758080313,
+   0.8052294557097118,
+   0.0,
+   0.0
+  ]
+ ],
+ "budget_units_per_task": [
+  68394,
+  65280,
+  60822,
+  65790,
+  63720
+ ],
+ "units_used_per_task": [
+  68168,
+  64008,
+  59176,
+  63176,
+  60872
+ ],
+ "memory_bytes": 1570000,
+ "wall_seconds": 12.460835695266724,
+ "arm_extra": {
+  "audit_per_task": 200,
+  "replay_capacity": 1000,
+  "floors": {
+   "0": 0.9375397714752625,
+   "1": 0.859213485739127,
+   "2": 0.4169335336952266,
+   "3": 0.0,
+   "4": 0.0
+  },
+  "gate_queries": 50,
+  "gate_evaluations": 137,
+  "gate_accepts": 10,
+  "gate_rejects": 40,
+  "gate_exhausted": false,
+  "backtracks": 34,
+  "reverts": 6,
+  "delta_each": 2.5e-06,
+  "eps": 0.02,
+  "bound": "clopper_pearson",
+  "r2_fallback": false,
+  "r2_audit_reuse": false,
+  "fallbacks": 0,
+  "replay_draws_with_reuse": 0,
+  "audit_replay_draws": 0
+ },
+ "bwt": 0.03644473620495228,
+ "max_forgetting": 0.025465230166503483,
+ "cert_margins": {
+  "0": 0.07347677698809452,
+  "1": 0.1078971900689043,
+  "2": 0.23326924111800712,
+  "3": 0.02,
+  "4": 0.02
+ },
+ "over_budget": false,
+ "working_final_per_task": [
+  0.9957446808510638,
+  0.9471106758080313,
+  0.8052294557097118,
+  0.0,
+  0.0
+ ],
+ "working_final_acc": 0.5496169624737614
+}

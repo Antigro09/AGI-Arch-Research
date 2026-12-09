@@ -1,0 +1,1413 @@
+{
+ "tolerance": 0.05,
+ "max_configurations": 24,
+ "runs_per_configuration": 5,
+ "paper": {
+  "accuracy": [
+   0.991,
+   0.674,
+   0.463,
+   0.346,
+   0.277
+  ],
+  "certificate": [
+   0.878,
+   0.595,
+   0.41,
+   0.308,
+   0.248
+  ]
+ },
+ "paper_small_buffer": {
+  "accuracy": [
+   0.996,
+   0.843,
+   0.718,
+   0.566,
+   0.455
+  ],
+  "certificate": [
+   0.844,
+   0.714,
+   0.579,
+   0.448,
+   0.38
+  ]
+ },
+ "configurations_run": 23,
+ "incomplete": [],
+ "configurations": [
+  {
+   "name": "nopool_acc80_literal_last_adam_size7_miss-search_cert-own",
+   "config": {
+    "layout": "nopool",
+    "min_acc": 0.8,
+    "iter_rule": "literal",
+    "select": "last",
+    "opt": "adam",
+    "debias": 0.01,
+    "l2": 0.01,
+    "buffer": 0,
+    "head": "all",
+    "size_scale": 7.0,
+    "on_miss": "search",
+    "cert_report": "own"
+   },
+   "accuracy": [
+    0.9964004397392273,
+    0.6675305485725402,
+    0.44495346546173087,
+    0.33374029994010923,
+    0.26695191860198975
+   ],
+   "certificate": [
+    0.9173204614635333,
+    0.632149414030236,
+    0.42143294268682396,
+    0.316074707015118,
+    0.2528597656120944
+   ],
+   "score": 0.039320461463533296,
+   "per_seed_final_accuracy": [
+    0.20907896608114243,
+    0.27452301383018496,
+    0.21754325181245804,
+    0.3131997466087341,
+    0.3204146146774292
+   ],
+   "per_seed_final_certificate": [
+    0.19571635869477164,
+    0.25746678853061833,
+    0.20613572062204316,
+    0.297520854204841,
+    0.3074591060081978
+   ],
+   "wall_seconds_per_run": 300.7337833881378,
+   "code_sha256": [
+    "5047c176a8bdd85b229cba9bc7f08d242b57a5c31e9aa0385aecab79ae35fcf6"
+   ]
+  },
+  {
+   "name": "nopool_acc80_literal_last_adam_size10_miss-search_cert-own",
+   "config": {
+    "layout": "nopool",
+    "min_acc": 0.8,
+    "iter_rule": "literal",
+    "select": "last",
+    "opt": "adam",
+    "debias": 0.01,
+    "l2": 0.01,
+    "buffer": 0,
+    "head": "all",
+    "size_scale": 10.0,
+    "on_miss": "search",
+    "cert_report": "own"
+   },
+   "accuracy": [
+    0.9964004397392273,
+    0.6915433548390866,
+    0.46086541563272476,
+    0.3456742625683546,
+    0.27659956068266184
+   ],
+   "certificate": [
+    0.9070996128324408,
+    0.6543155139841268,
+    0.43621034265608455,
+    0.3271577569920634,
+    0.26172620559365073
+   ],
+   "score": 0.05931551398412682,
+   "per_seed_final_accuracy": [
+    0.2129131466150284,
+    0.293928200006485,
+    0.217993326485157,
+    0.33096810581628233,
+    0.3271950244903564
+   ],
+   "per_seed_final_certificate": [
+    0.2004570972602518,
+    0.276766732085881,
+    0.20599301767644182,
+    0.3126170947616389,
+    0.3127970861840401
+   ],
+   "wall_seconds_per_run": 296.3671801567078,
+   "code_sha256": [
+    "5047c176a8bdd85b229cba9bc7f08d242b57a5c31e9aa0385aecab79ae35fcf6"
+   ]
+  },
+  {
+   "name": "nopool_acc80_literal_last_adam_size10_miss-search",
+   "config": {
+    "layout": "nopool",
+    "min_acc": 0.8,
+    "iter_rule": "literal",
+    "select": "last",
+    "opt": "adam",
+    "debias": 0.01,
+    "l2": 0.01,
+    "buffer": 0,
+    "head": "all",
+    "size_scale": 10.0,
+    "on_miss": "search"
+   },
+   "accuracy": [
+    0.9964004397392273,
+    0.6915433548390866,
+    0.46086541563272476,
+    0.3456742625683546,
+    0.27659956068266184
+   ],
+   "certificate": [
+    0.9070996128324408,
+    0.6909105993563082,
+    0.46060706623753883,
+    0.3454552996781541,
+    0.2763642397425233
+   ],
+   "score": 0.09591059935630819,
+   "per_seed_final_accuracy": [
+    0.2129131466150284,
+    0.293928200006485,
+    0.217993326485157,
+    0.33096810581628233,
+    0.3271950244903564
+   ],
+   "per_seed_final_certificate": [
+    0.21291314949530954,
+    0.29364451151685195,
+    0.2179933233238856,
+    0.3303776053894146,
+    0.3268926089871547
+   ],
+   "wall_seconds_per_run": 296.6080461978912,
+   "code_sha256": [
+    "640d9cc62b4776ea281079ebea11baa85443b1ef7470befafada9b5d5ca773d3"
+   ]
+  },
+  {
+   "name": "nopool_acc80_literal_last_adam_size30",
+   "config": {
+    "layout": "nopool",
+    "min_acc": 0.8,
+    "iter_rule": "literal",
+    "select": "last",
+    "opt": "adam",
+    "debias": 0.01,
+    "l2": 0.01,
+    "buffer": 0,
+    "head": "all",
+    "size_scale": 30.0
+   },
+   "accuracy": [
+    0.9964004397392273,
+    0.7618217274546624,
+    0.5272818744182587,
+    0.4366852045059204,
+    0.3345138494577259
+   ],
+   "certificate": [
+    0.799821102763188,
+    0.49689630063470264,
+    0.3312642004231351,
+    0.29428859942893887,
+    0.2354308795431511
+   ],
+   "score": 0.09810369936529734,
+   "per_seed_final_accuracy": [
+    0.2868854939937592,
+    0.2921090841293335,
+    0.32736138105392454,
+    0.41739035248756406,
+    0.3488229356240481
+   ],
+   "per_seed_final_certificate": [
+    0.17559015570065292,
+    0.15584415584415584,
+    0.1673425827107791,
+    0.3497157542504732,
+    0.32866174920969443
+   ],
+   "wall_seconds_per_run": 188.597336435318,
+   "code_sha256": [
+    "4a1530785ce9e9f4acca004850d4db02ab3cb0ff843bce2d5e0c8e33800999fe",
+    "f73c68981de40a6a03dff3e28a831da688966b47a6192219861f2d0b025b2519"
+   ]
+  },
+  {
+   "name": "nopool_acc80_literal_last_adam_size10",
+   "config": {
+    "layout": "nopool",
+    "min_acc": 0.8,
+    "iter_rule": "literal",
+    "select": "last",
+    "opt": "adam",
+    "debias": 0.01,
+    "l2": 0.01,
+    "buffer": 0,
+    "head": "all",
+    "size_scale": 10.0
+   },
+   "accuracy": [
+    0.9964004397392273,
+    0.6915433548390866,
+    0.43707061260938646,
+    0.372514908015728,
+    0.26227714657783513
+   ],
+   "certificate": [
+    0.9070996128324408,
+    0.4535498064162204,
+    0.3023665376108136,
+    0.2267749032081102,
+    0.18141992256648817
+   ],
+   "score": 0.14145019358377958,
+   "per_seed_final_accuracy": [
+    0.2449543297290802,
+    0.25366525650024413,
+    0.2855334639549255,
+    0.2823777496814728,
+    0.24485493302345276
+   ],
+   "per_seed_final_certificate": [
+    0.18473129080863887,
+    0.1784215784215784,
+    0.18569903948772679,
+    0.17922077922077922,
+    0.17902692489371752
+   ],
+   "wall_seconds_per_run": 175.6414358139038,
+   "code_sha256": [
+    "4a1530785ce9e9f4acca004850d4db02ab3cb0ff843bce2d5e0c8e33800999fe",
+    "f73c68981de40a6a03dff3e28a831da688966b47a6192219861f2d0b025b2519"
+   ]
+  },
+  {
+   "name": "nopool_acc80_literal_last_adam_size3",
+   "config": {
+    "layout": "nopool",
+    "min_acc": 0.8,
+    "iter_rule": "literal",
+    "select": "last",
+    "opt": "adam",
+    "debias": 0.01,
+    "l2": 0.01,
+    "buffer": 0,
+    "head": "all",
+    "size_scale": 3.0
+   },
+   "accuracy": [
+    0.9964004397392273,
+    0.5729784081224352,
+    0.38394097170482083,
+    0.29703421276062725,
+    0.22357863470911982
+   ],
+   "certificate": [
+    0.8981629618696376,
+    0.4490814809348188,
+    0.2993876539565459,
+    0.2245407404674094,
+    0.17963259237392754
+   ],
+   "score": 0.14591851906518116,
+   "per_seed_final_accuracy": [
+    0.2045160062611103,
+    0.21933213323354722,
+    0.24699517488479614,
+    0.22514674961566924,
+    0.22190310955047607
+   ],
+   "per_seed_final_certificate": [
+    0.17850326469111,
+    0.17652347652347652,
+    0.18249733191035217,
+    0.178021978021978,
+    0.18261691072272085
+   ],
+   "wall_seconds_per_run": 176.26380257606507,
+   "code_sha256": [
+    "4a1530785ce9e9f4acca004850d4db02ab3cb0ff843bce2d5e0c8e33800999fe",
+    "f73c68981de40a6a03dff3e28a831da688966b47a6192219861f2d0b025b2519"
+   ]
+  },
+  {
+   "name": "nopool_acc85_literal_largest_valid_adam",
+   "config": {
+    "layout": "nopool",
+    "min_acc": 0.85,
+    "iter_rule": "literal",
+    "select": "largest_valid",
+    "opt": "adam",
+    "debias": 0.01,
+    "l2": 0.01,
+    "buffer": 0
+   },
+   "accuracy": [
+    0.9964004397392273,
+    0.49825358390808105,
+    0.3322027246157328,
+    0.24910195767879487,
+    0.1993215250968933
+   ],
+   "certificate": [
+    0.9102072747102656,
+    0.4551036373551328,
+    0.30340242490342184,
+    0.2275518186775664,
+    0.18204145494205312
+   ],
+   "score": 0.175746416091919,
+   "per_seed_final_accuracy": [
+    0.19879457950592042,
+    0.19880119562149048,
+    0.2,
+    0.19920079708099364,
+    0.19981105327606202
+   ],
+   "per_seed_final_certificate": [
+    0.18171772978402814,
+    0.17592407592407594,
+    0.18228388473852722,
+    0.18161838161838162,
+    0.18866320264525271
+   ],
+   "wall_seconds_per_run": 140.50619416236879,
+   "code_sha256": [
+    "None"
+   ]
+  },
+  {
+   "name": "nopool_acc85_until_active_largest_valid_adam",
+   "config": {
+    "layout": "nopool",
+    "min_acc": 0.85,
+    "iter_rule": "until_active",
+    "select": "largest_valid",
+    "opt": "adam",
+    "debias": 0.01,
+    "l2": 0.01,
+    "buffer": 0
+   },
+   "accuracy": [
+    0.9964004397392273,
+    0.49825358390808105,
+    0.338311622540156,
+    0.24923290848964824,
+    0.19936219616793097
+   ],
+   "certificate": [
+    0.9062136583904532,
+    0.4531068291952266,
+    0.30207121946348436,
+    0.2265534145976133,
+    0.18124273167809063
+   ],
+   "score": 0.175746416091919,
+   "per_seed_final_accuracy": [
+    0.19879457950592042,
+    0.19880119562149048,
+    0.2,
+    0.19920079708099364,
+    0.20001440863125025
+   ],
+   "per_seed_final_certificate": [
+    0.18171772978402814,
+    0.17522477522477523,
+    0.1823906083244397,
+    0.18161838161838162,
+    0.18526216343882854
+   ],
+   "wall_seconds_per_run": 157.36951785087587,
+   "code_sha256": [
+    "None"
+   ]
+  },
+  {
+   "name": "pool_acc80_literal_last_adam_size3",
+   "config": {
+    "layout": "pool",
+    "min_acc": 0.8,
+    "iter_rule": "literal",
+    "select": "last",
+    "opt": "adam",
+    "debias": 0.01,
+    "l2": 0.01,
+    "buffer": 0,
+    "head": "all",
+    "size_scale": 3.0
+   },
+   "accuracy": [
+    0.992544686794281,
+    0.49643208691850305,
+    0.3407501717408498,
+    0.24881348363123834,
+    0.19845083713531494
+   ],
+   "certificate": [
+    0.9465605253640289,
+    0.47328026268201445,
+    0.31552017512134295,
+    0.23664013134100723,
+    0.18931210507280577
+   ],
+   "score": 0.177567913081497,
+   "per_seed_final_accuracy": [
+    0.19748870134353638,
+    0.19780219793319703,
+    0.19903948307037353,
+    0.19830169677734374,
+    0.19962210655212403
+   ],
+   "per_seed_final_certificate": [
+    0.1904570567553993,
+    0.18331668331668333,
+    0.1935965848452508,
+    0.18561438561438562,
+    0.19357581483230987
+   ],
+   "wall_seconds_per_run": 65.86119604110718,
+   "code_sha256": [
+    "4a1530785ce9e9f4acca004850d4db02ab3cb0ff843bce2d5e0c8e33800999fe",
+    "f73c68981de40a6a03dff3e28a831da688966b47a6192219861f2d0b025b2519"
+   ]
+  },
+  {
+   "name": "pool_acc85_literal_last_adam",
+   "config": {
+    "layout": "pool",
+    "min_acc": 0.85,
+    "iter_rule": "literal",
+    "select": "last",
+    "opt": "adam",
+    "debias": 0.01,
+    "l2": 0.01,
+    "buffer": 0,
+    "head": "all"
+   },
+   "accuracy": [
+    0.992544686794281,
+    0.4962375044822693,
+    0.3309983253479004,
+    0.24803870916366577,
+    0.19847092628479004
+   ],
+   "certificate": [
+    0.9403094969169645,
+    0.47015474845848226,
+    0.3134364989723215,
+    0.23507737422924113,
+    0.1880618993833929
+   ],
+   "score": 0.17776249551773077,
+   "per_seed_final_accuracy": [
+    0.19758914709091185,
+    0.19780219793319703,
+    0.19903948307037353,
+    0.19830169677734374,
+    0.19962210655212403
+   ],
+   "per_seed_final_certificate": [
+    0.18744349573078856,
+    0.1861138861138861,
+    0.19007470651013875,
+    0.18631368631368633,
+    0.19036372224846482
+   ],
+   "wall_seconds_per_run": 46.930489206314085,
+   "code_sha256": [
+    "37039c206dec73cf67c80caf2fa17742730143e410a5521ca4a1e4fcc093fe14"
+   ]
+  },
+  {
+   "name": "pool_acc65_literal_last_adam",
+   "config": {
+    "layout": "pool",
+    "min_acc": 0.65,
+    "iter_rule": "literal",
+    "select": "last",
+    "opt": "adam",
+    "debias": 0.01,
+    "l2": 0.01,
+    "buffer": 0,
+    "head": "all"
+   },
+   "accuracy": [
+    0.992544686794281,
+    0.49617759585380555,
+    0.33083182573318487,
+    0.24801387190818786,
+    0.19853086471557618
+   ],
+   "certificate": [
+    0.8116715146084404,
+    0.4058357573042202,
+    0.27055717153614683,
+    0.2029178786521101,
+    0.1623343029216881
+   ],
+   "score": 0.18916424269577975,
+   "per_seed_final_accuracy": [
+    0.19758914709091185,
+    0.19800199270248414,
+    0.19903948307037353,
+    0.1984015941619873,
+    0.19962210655212403
+   ],
+   "per_seed_final_certificate": [
+    0.15238573581115017,
+    0.16513486513486514,
+    0.16286019210245464,
+    0.16123876123876124,
+    0.17005196032120926
+   ],
+   "wall_seconds_per_run": 56.261791181564334,
+   "code_sha256": [
+    "37039c206dec73cf67c80caf2fa17742730143e410a5521ca4a1e4fcc093fe14"
+   ]
+  },
+  {
+   "name": "nopool_acc65_until_active_largest_valid_adam",
+   "config": {
+    "layout": "nopool",
+    "min_acc": 0.65,
+    "iter_rule": "until_active",
+    "select": "largest_valid",
+    "opt": "adam",
+    "debias": 0.01,
+    "l2": 0.01,
+    "buffer": 0
+   },
+   "accuracy": [
+    0.9964004397392273,
+    0.4986566353123635,
+    0.3426939934492111,
+    0.24985660910606383,
+    0.19946286376565697
+   ],
+   "certificate": [
+    0.7314983937416475,
+    0.36574919687082375,
+    0.24383279791388252,
+    0.18287459843541187,
+    0.1462996787483295
+   ],
+   "score": 0.22925080312917623,
+   "per_seed_final_accuracy": [
+    0.19879457950592042,
+    0.19880119562149048,
+    0.1998932719230652,
+    0.19920079708099364,
+    0.20062447469681502
+   ],
+   "per_seed_final_certificate": [
+    0.14475138121546963,
+    0.13826173826173827,
+    0.15048025613660618,
+    0.14675324675324675,
+    0.15125177137458667
+   ],
+   "wall_seconds_per_run": 163.35458912849427,
+   "code_sha256": [
+    "None"
+   ]
+  },
+  {
+   "name": "nopool_acc65_literal_largest_valid_adam",
+   "config": {
+    "layout": "nopool",
+    "min_acc": 0.65,
+    "iter_rule": "literal",
+    "select": "largest_valid",
+    "opt": "adam",
+    "debias": 0.01,
+    "l2": 0.01,
+    "buffer": 0
+   },
+   "accuracy": [
+    0.9964004397392273,
+    0.49835376143455506,
+    0.33216924269994097,
+    0.24907698333263398,
+    0.199341504573822
+   ],
+   "certificate": [
+    0.7306116618080107,
+    0.36530583090400537,
+    0.2435372206026702,
+    0.18265291545200268,
+    0.14612233236160216
+   ],
+   "score": 0.2296941690959946,
+   "per_seed_final_accuracy": [
+    0.19879457950592042,
+    0.19890109300613404,
+    0.2,
+    0.19920079708099364,
+    0.19981105327606202
+   ],
+   "per_seed_final_certificate": [
+    0.13992968357609242,
+    0.13936063936063936,
+    0.15378868729989328,
+    0.14675324675324675,
+    0.15077940481813887
+   ],
+   "wall_seconds_per_run": 140.70079364776612,
+   "code_sha256": [
+    "None"
+   ]
+  },
+  {
+   "name": "pool_acc65_literal_largest_valid_adam",
+   "config": {
+    "layout": "pool",
+    "min_acc": 0.65,
+    "iter_rule": "literal",
+    "select": "largest_valid",
+    "opt": "adam",
+    "debias": 0.01,
+    "l2": 0.01,
+    "buffer": 0
+   },
+   "accuracy": [
+    0.992544686794281,
+    0.4967875719070435,
+    0.3313695907592774,
+    0.24841890037059783,
+    0.19875607252120972
+   ],
+   "certificate": [
+    0.63776647244733,
+    0.3976739778391586,
+    0.2651159852261057,
+    0.1988369889195793,
+    0.15906959113566344
+   ],
+   "score": 0.24023352755267002,
+   "per_seed_final_accuracy": [
+    0.19758914709091185,
+    0.19800199270248414,
+    0.19903948307037353,
+    0.19952763319015504,
+    0.19962210655212403
+   ],
+   "per_seed_final_certificate": [
+    0.15288799598191863,
+    0.16513486513486514,
+    0.16254002134471718,
+    0.15758148323098725,
+    0.157203589985829
+   ],
+   "wall_seconds_per_run": 55.006402826309206,
+   "code_sha256": [
+    "None"
+   ]
+  },
+  {
+   "name": "pool_acc65_until_active_largest_valid_adam",
+   "config": {
+    "layout": "pool",
+    "min_acc": 0.65,
+    "iter_rule": "until_active",
+    "select": "largest_valid",
+    "opt": "adam",
+    "debias": 0.01,
+    "l2": 0.01,
+    "buffer": 0
+   },
+   "accuracy": [
+    0.992544686794281,
+    0.4967875719070435,
+    0.3313695907592774,
+    0.24841890037059783,
+    0.19875607252120972
+   ],
+   "certificate": [
+    0.63776647244733,
+    0.3962568781698152,
+    0.26417125211321013,
+    0.1981284390849076,
+    0.1585027512679261
+   ],
+   "score": 0.24023352755267002,
+   "per_seed_final_accuracy": [
+    0.19758914709091185,
+    0.19800199270248414,
+    0.19903948307037353,
+    0.19952763319015504,
+    0.19962210655212403
+   ],
+   "per_seed_final_certificate": [
+    0.15288799598191863,
+    0.16513486513486514,
+    0.16254002134471718,
+    0.15474728389230044,
+    0.157203589985829
+   ],
+   "wall_seconds_per_run": 56.611142587661746,
+   "code_sha256": [
+    "None"
+   ]
+  },
+  {
+   "name": "stride_acc65_literal_last_adam_head-seen",
+   "config": {
+    "layout": "stride",
+    "min_acc": 0.65,
+    "iter_rule": "literal",
+    "select": "last",
+    "opt": "adam",
+    "debias": 0.01,
+    "l2": 0.01,
+    "buffer": 0,
+    "head": "seen"
+   },
+   "accuracy": [
+    0.9886716961860657,
+    0.6488355964422226,
+    0.4072421444851595,
+    0.28723348341882227,
+    0.22248325805645436
+   ],
+   "certificate": [
+    0.7088497903315909,
+    0.34109800490400527,
+    0.1202564257156303,
+    0.01749624717460437,
+    0.013978103077425582
+   ],
+   "score": 0.29050375282539564,
+   "per_seed_final_accuracy": [
+    0.18176839351654053,
+    0.24787839204072953,
+    0.19078048393130304,
+    0.20375556179787963,
+    0.2882334589958191
+   ],
+   "per_seed_final_certificate": [
+    0.0,
+    0.0006993006993006993,
+    0.00032017075773745996,
+    0.0,
+    0.06887104393008975
+   ],
+   "wall_seconds_per_run": 27.92066421508789,
+   "code_sha256": [
+    "37039c206dec73cf67c80caf2fa17742730143e410a5521ca4a1e4fcc093fe14"
+   ]
+  },
+  {
+   "name": "nopool_acc65_literal_last_adam_head-seen",
+   "config": {
+    "layout": "nopool",
+    "min_acc": 0.65,
+    "iter_rule": "literal",
+    "select": "last",
+    "opt": "adam",
+    "debias": 0.01,
+    "l2": 0.01,
+    "buffer": 0,
+    "head": "seen"
+   },
+   "accuracy": [
+    0.9968006014823914,
+    0.7179654687643051,
+    0.4497268592317899,
+    0.3601738266646862,
+    0.2544509346783161
+   ],
+   "certificate": [
+    0.7010127154601121,
+    0.2837174814419395,
+    0.13342929336409545,
+    0.04465924444922151,
+    0.03555300216816757
+   ],
+   "score": 0.3112825185580605,
+   "per_seed_final_accuracy": [
+    0.22502050995826722,
+    0.20192877650260926,
+    0.3269806861877441,
+    0.2749150820076466,
+    0.24340961873531342
+   ],
+   "per_seed_final_certificate": [
+    0.034254143646408844,
+    0.00989010989010989,
+    0.0007470651013874066,
+    0.051248751248751244,
+    0.08162494095418045
+   ],
+   "wall_seconds_per_run": 136.4800003528595,
+   "code_sha256": [
+    "37039c206dec73cf67c80caf2fa17742730143e410a5521ca4a1e4fcc093fe14"
+   ]
+  },
+  {
+   "name": "pool_acc75_literal_last_adam_head-seen",
+   "config": {
+    "layout": "pool",
+    "min_acc": 0.75,
+    "iter_rule": "literal",
+    "select": "last",
+    "opt": "adam",
+    "debias": 0.01,
+    "l2": 0.01,
+    "buffer": 0,
+    "head": "seen"
+   },
+   "accuracy": [
+    0.9947916269302368,
+    0.6746572375297546,
+    0.4311929943117624,
+    0.3015237699728459,
+    0.2227047249209136
+   ],
+   "certificate": [
+    0.8094284322017076,
+    0.2204440344770327,
+    0.10243639718169668,
+    0.00019499855266691835,
+    0.0001559988421335347
+   ],
+   "score": 0.37455596552296727,
+   "per_seed_final_accuracy": [
+    0.1924244999885559,
+    0.1863783836364746,
+    0.33623323440551756,
+    0.1998572954442352,
+    0.19863021112978457
+   ],
+   "per_seed_final_certificate": [
+    0.00020090406830738325,
+    0.0,
+    0.00010672358591248666,
+    0.0,
+    0.00047236655644780347
+   ],
+   "wall_seconds_per_run": 52.93401403427124,
+   "code_sha256": [
+    "37039c206dec73cf67c80caf2fa17742730143e410a5521ca4a1e4fcc093fe14"
+   ]
+  },
+  {
+   "name": "pool_acc65_literal_last_adam_head-seen",
+   "config": {
+    "layout": "pool",
+    "min_acc": 0.65,
+    "iter_rule": "literal",
+    "select": "last",
+    "opt": "adam",
+    "debias": 0.01,
+    "l2": 0.01,
+    "buffer": 0,
+    "head": "seen"
+   },
+   "accuracy": [
+    0.9947916269302368,
+    0.6687982648611068,
+    0.4270505532273091,
+    0.29766535775270314,
+    0.22110635838937015
+   ],
+   "certificate": [
+    0.7060068460483352,
+    0.20920656181553277,
+    0.15714142090413424,
+    7.085498346717053e-05,
+    0.039693909506352196
+   ],
+   "score": 0.3857934381844672,
+   "per_seed_final_accuracy": [
+    0.19171748757362367,
+    0.1837837815284729,
+    0.3327039241790771,
+    0.19886372124310583,
+    0.19846287742257118
+   ],
+   "per_seed_final_certificate": [
+    0.0,
+    0.0,
+    0.0,
+    0.1981861275978923,
+    0.0002834199338686821
+   ],
+   "wall_seconds_per_run": 67.81441397666931,
+   "code_sha256": [
+    "37039c206dec73cf67c80caf2fa17742730143e410a5521ca4a1e4fcc093fe14"
+   ]
+  },
+  {
+   "name": "pool_acc65_literal_largest_valid_adam_head-seen",
+   "config": {
+    "layout": "pool",
+    "min_acc": 0.65,
+    "iter_rule": "literal",
+    "select": "largest_valid",
+    "opt": "adam",
+    "debias": 0.01,
+    "l2": 0.01,
+    "buffer": 0,
+    "head": "seen"
+   },
+   "accuracy": [
+    0.9947916269302368,
+    0.677081198990345,
+    0.48714161908525655,
+    0.3713215321302414,
+    0.2700318074226379
+   ],
+   "certificate": [
+    0.5790897078809147,
+    0.18212584456108155,
+    0.0009040683073832245,
+    0.0006780512305374184,
+    0.06246951129295014
+   ],
+   "score": 0.4128741554389184,
+   "per_seed_final_accuracy": [
+    0.20862088203430176,
+    0.18464864492416383,
+    0.33778746128082277,
+    0.3150689721107483,
+    0.30403307676315305
+   ],
+   "per_seed_final_certificate": [
+    0.0027122049221496736,
+    0.0,
+    0.0,
+    0.309635351542601,
+    0.0
+   ],
+   "wall_seconds_per_run": 67.87721877098083,
+   "code_sha256": [
+    "37039c206dec73cf67c80caf2fa17742730143e410a5521ca4a1e4fcc093fe14"
+   ]
+  },
+  {
+   "name": "pool_acc85_literal_last_adam_head-seen",
+   "config": {
+    "layout": "pool",
+    "min_acc": 0.85,
+    "iter_rule": "literal",
+    "select": "last",
+    "opt": "adam",
+    "debias": 0.01,
+    "l2": 0.01,
+    "buffer": 0,
+    "head": "seen"
+   },
+   "accuracy": [
+    0.9947916269302368,
+    0.6775641232728958,
+    0.44694685141245516,
+    0.3334514580667019,
+    0.24165668427944187
+   ],
+   "certificate": [
+    0.8997706033545564,
+    0.10782433028639211,
+    0.0015318667193405544,
+    0.0011489000395054157,
+    0.0009191200316043327
+   ],
+   "score": 0.4871756697136079,
+   "per_seed_final_accuracy": [
+    0.19477912187576293,
+    0.18648648262023926,
+    0.338141405582428,
+    0.23005230128765106,
+    0.25882411003112793
+   ],
+   "per_seed_final_certificate": [
+    0.0033149171270718232,
+    0.0,
+    0.0012806830309498398,
+    0.0,
+    0.0
+   ],
+   "wall_seconds_per_run": 58.67451910972595,
+   "code_sha256": [
+    "37039c206dec73cf67c80caf2fa17742730143e410a5521ca4a1e4fcc093fe14"
+   ]
+  },
+  {
+   "name": "pool_acc85_literal_largest_valid_adam",
+   "config": {
+    "layout": "pool",
+    "min_acc": 0.85,
+    "iter_rule": "literal",
+    "select": "largest_valid",
+    "opt": "adam",
+    "debias": 0.01,
+    "l2": 0.01,
+    "buffer": 0
+   },
+   "accuracy": [
+    0.992544686794281,
+    0.49476340413093567,
+    0.33156329790751143,
+    0.24846213757991792,
+    0.19880985021591185
+   ],
+   "certificate": [
+    0.3761885926240248,
+    0.37190164694513594,
+    0.3093886145636896,
+    0.23204146092276717,
+    0.18563316873821373
+   ],
+   "score": 0.5018114073759752,
+   "per_seed_final_accuracy": [
+    0.19798387289047242,
+    0.19780219793319703,
+    0.19903948307037353,
+    0.19962210655212403,
+    0.19960159063339233
+   ],
+   "per_seed_final_certificate": [
+    0.18225806451612903,
+    0.1861138861138861,
+    0.19007470651013875,
+    0.1853566367501181,
+    0.1843625498007968
+   ],
+   "wall_seconds_per_run": 62.13404817581177,
+   "code_sha256": [
+    "None"
+   ]
+  },
+  {
+   "name": "pool_acc85_until_active_largest_valid_adam",
+   "config": {
+    "layout": "pool",
+    "min_acc": 0.85,
+    "iter_rule": "until_active",
+    "select": "largest_valid",
+    "opt": "adam",
+    "debias": 0.01,
+    "l2": 0.01,
+    "buffer": 0
+   },
+   "accuracy": [
+    0.992544686794281,
+    0.4948642134666443,
+    0.3316182772318522,
+    0.24850575625896454,
+    0.1986524796485901
+   ],
+   "certificate": [
+    0.3761885926240248,
+    0.1880942963120124,
+    0.30867953266929826,
+    0.23150964950197367,
+    0.18520771960157895
+   ],
+   "score": 0.5018114073759752,
+   "per_seed_final_accuracy": [
+    0.19837838411331177,
+    0.19780219793319703,
+    0.19903948307037353,
+    0.1984407424926758,
+    0.19960159063339233
+   ],
+   "per_seed_final_certificate": [
+    0.18464864864864866,
+    0.1861138861138861,
+    0.19007470651013875,
+    0.18243243243243243,
+    0.18276892430278885
+   ],
+   "wall_seconds_per_run": 68.15978994369507,
+   "code_sha256": [
+    "None"
+   ]
+  }
+ ],
+ "best": {
+  "name": "nopool_acc80_literal_last_adam_size7_miss-search_cert-own",
+  "config": {
+   "layout": "nopool",
+   "min_acc": 0.8,
+   "iter_rule": "literal",
+   "select": "last",
+   "opt": "adam",
+   "debias": 0.01,
+   "l2": 0.01,
+   "buffer": 0,
+   "head": "all",
+   "size_scale": 7.0,
+   "on_miss": "search",
+   "cert_report": "own"
+  },
+  "accuracy": [
+   0.9964004397392273,
+   0.6675305485725402,
+   0.44495346546173087,
+   0.33374029994010923,
+   0.26695191860198975
+  ],
+  "certificate": [
+   0.9173204614635333,
+   0.632149414030236,
+   0.42143294268682396,
+   0.316074707015118,
+   0.2528597656120944
+  ],
+  "score": 0.039320461463533296,
+  "per_seed_final_accuracy": [
+   0.20907896608114243,
+   0.27452301383018496,
+   0.21754325181245804,
+   0.3131997466087341,
+   0.3204146146774292
+  ],
+  "per_seed_final_certificate": [
+   0.19571635869477164,
+   0.25746678853061833,
+   0.20613572062204316,
+   0.297520854204841,
+   0.3074591060081978
+  ],
+  "wall_seconds_per_run": 300.7337833881378,
+  "code_sha256": [
+   "5047c176a8bdd85b229cba9bc7f08d242b57a5c31e9aa0385aecab79ae35fcf6"
+  ]
+ },
+ "configurations_within_tolerance": [
+  "nopool_acc80_literal_last_adam_size7_miss-search_cert-own"
+ ],
+ "confirmation": {
+  "name": "nopool_acc80_literal_last_adam_size7_miss-search_cert-own",
+  "no_buffer_seeds": [
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24
+  ],
+  "small_buffer_seeds": [
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19
+  ],
+  "no_buffer": {
+   "accuracy": [
+    0.9960250109434128,
+    0.7007967658340931,
+    0.46717212845881784,
+    0.3503727447241545,
+    0.2803083023428917
+   ],
+   "certificate": [
+    0.9266893568030057,
+    0.6697949550905506,
+    0.4465299700603671,
+    0.3348974775452753,
+    0.2679179820362202
+   ],
+   "runs": 20,
+   "difference": {
+    "accuracy": [
+     0.005025010943412789,
+     0.026796765834093073,
+     0.004172128458817814,
+     0.004372744724154498,
+     0.0033083023428917002
+    ],
+    "certificate": [
+     0.04868935680300568,
+     0.07479495509055067,
+     0.03652997006036712,
+     0.026897477545275328,
+     0.019917982036220194
+    ]
+   },
+   "within": 9,
+   "score": 0.07479495509055067,
+   "sd_over_runs": {
+    "accuracy": [
+     0.002989278430803805,
+     0.10673617741418455,
+     0.0711305184500808,
+     0.05332836345714814,
+     0.042672948076865086
+    ],
+    "certificate": [
+     0.014159696153228212,
+     0.10451036361074804,
+     0.06967357574049869,
+     0.05225518180537402,
+     0.041804145444299216
+    ]
+   },
+   "final_accuracy_per_task": {
+    "mean": [
+     0.986992821097374,
+     0.4145486906170845,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "max": [
+     0.9967982769012451,
+     0.848743736743927,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "certificate_over_accuracy": [
+    0.9303876374803742,
+    0.9557620522026185,
+    0.9558146620035994,
+    0.9558319891832263,
+    0.9557975264981097
+   ],
+   "wall_seconds_per_run": 299.61467864513395
+  },
+  "small_buffer": {
+   "accuracy": [
+    0.9956230044364929,
+    0.848424349228541,
+    0.6238543075043708,
+    0.48522372549244513,
+    0.39530872996508454
+   ],
+   "certificate": [
+    0.9264658125589875,
+    0.8236902638684147,
+    0.6159154071946268,
+    0.4803696928200914,
+    0.39184366481306193
+   ],
+   "runs": 15,
+   "difference": {
+    "accuracy": [
+     -0.00037699556350712093,
+     0.00542434922854107,
+     -0.09414569249562921,
+     -0.08077627450755481,
+     -0.05969127003491548
+    ],
+    "certificate": [
+     0.08246581255898755,
+     0.10969026386841474,
+     0.036915407194626826,
+     0.03236969282009139,
+     0.011843664813061927
+    ]
+   },
+   "within": 5,
+   "score": 0.10969026386841474,
+   "sd_over_runs": {
+    "accuracy": [
+     0.0032672188241043296,
+     0.05582683832415224,
+     0.06780167142772457,
+     0.06780488208293382,
+     0.056896669973779894
+    ],
+    "certificate": [
+     0.015366227266463094,
+     0.04963754368303291,
+     0.06302330994437624,
+     0.06560880463461724,
+     0.05573701554315183
+    ]
+   },
+   "final_accuracy_per_task": {
+    "mean": [
+     0.8617433190345765,
+     0.8965591510136922,
+     0.20666923852016528,
+     0.007347925414796919,
+     0.004224015842191875
+    ],
+    "max": [
+     0.9321581125259399,
+     0.977849543094635,
+     0.845381498336792,
+     0.04723665490746498,
+     0.059255633503198624
+    ]
+   },
+   "certificate_over_accuracy": [
+    0.9305387766560825,
+    0.9708470349977383,
+    0.9872744321642944,
+    0.9899962998152503,
+    0.991234534202347
+   ],
+   "wall_seconds_per_run": 1957.9843219598135
+  }
+ },
+ "algorithm_1_reproduced": false,
+ "algorithm_2_reproduced": false,
+ "reproduced": false,
+ "notes": [
+  "Within the tolerance on the search runs: `nopool_acc80_literal_last_adam_size7_miss-search_cert-own`.",
+  "The confirmation step was run for `nopool_acc80_literal_last_adam_size7_miss-search_cert-own`.",
+  "The search score did not hold on new runs: 0.039 on 5 runs, 0.075 on 20 new ones. Over the 20 runs the accuracy after task 2 has a standard deviation of 0.107, so a mean of 5 runs has a standard error of about 0.048, as large as the tolerance.",
+  "Where the means are close, the runs still do not behave like the paper's. Without a buffer, no task after the second is learned: over the 20 runs the highest final accuracy on any of tasks 3 to 5 is 0.000. The certificate is 0.93 to 0.96 of the accuracy; in the paper's numbers it is 0.88 to 0.90.",
+  "With the small buffer, the third task ends at a mean accuracy of 0.207 over the 15 runs, and the accuracy over tasks seen falls short of the paper's from task 3 on (-0.094, -0.081, -0.060).",
+  "Three choices of the closest configuration are not in `lid.py`: a scale on the size objective, a box search for a task the model misses the minimum accuracy on, and a certificate counted over the task's own box. Each was added during the search, after earlier results had been seen, and scale 7 was picked after scale 10 on the same five seeds (`NOTES.md`, batches 3 and 4). This is inside the declared limit of 24 configurations, and it is why the search score was optimistic.",
+  "The code of the check changed during the search. One stored run of each of the five earlier versions was rerun with the final code, and each rerun equals the stored run (`checks/final_code/`). All confirmation runs were made with the final code.",
+  "Two trial runs on reproduction seed 50 (`smoke/`) were made to try the code and to time it. They are in no number here.",
+  "The minimum accuracy of 0.80 was read off the target line of the paper's Fig. 2. The script that read it was not kept, so that one reading cannot be rerun from the repo.",
+  "**No bug was found in `lid.py`, and `lid.py` was not changed.** Its box search matches the check's own step for step in a test, and the interval bounds are sound in the tests of both files. One weak spot was found and is reported, not patched: a box search can end with no saved box, and the model is then unprotected for the next task. That is the behaviour the function's own description states. It ended this way in none of the 1,640 box searches of the committed baseline (b) and timing runs (`NOTES.md` counts 2,015 searches; the recount from the `lid_log` of the 90 result files gives 1,640; neither count has one), so no committed number is affected. A patch is proposed in `NOTES.md` and was not run.",
+  "Five places were found where `lid.py` reads the paper differently from what the paper's figures and tables point to (`NOTES.md`, \"Findings about `lid.py`\"): the scale of the size objective, no box for a task that is learned only in part, no de-bias and L2 terms in the harness arm, the order of the buffer loop and the task's own box, and the minimum accuracy. None was applied to `lid.py`."
+ ],
+ "wall": {
+  "search": {
+   "run_files": 115,
+   "hours": 3.970567180249426
+  },
+  "confirm": {
+   "run_files": 35,
+   "hours": 9.822794000638856
+  },
+  "smoke": {
+   "run_files": 2,
+   "hours": 0.6978358935647541
+  },
+  "checks": {
+   "run_files": 7,
+   "hours": 0.21603487902217441
+  },
+  "all": {
+   "run_files": 159,
+   "hours": 14.70723195347521
+  }
+ }
+}

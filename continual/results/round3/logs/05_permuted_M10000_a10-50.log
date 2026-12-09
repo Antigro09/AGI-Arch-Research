@@ -1,0 +1,17 @@
+# from the repo root: python -I continual/run_round3.py --benchmark permuted --memory 10000 --audit 10 25 50 --skip-existing   (4 processes in parallel, 4 threads each)
+permuted a=10   M=10000  seed=0  acc=0.9563  mean_gap_old=0.4868  over_budget=False 
+permuted a=10   M=10000  seed=1  acc=0.9564  mean_gap_old=0.4729  over_budget=False 
+permuted a=10   M=10000  seed=2  acc=0.9581  mean_gap_old=0.5159  over_budget=False 
+permuted a=10   M=10000  seed=3  acc=0.9556  mean_gap_old=0.4967  over_budget=False 
+permuted a=10   M=10000  seed=4  acc=0.9548  mean_gap_old=0.5260  over_budget=False 
+permuted a=25   M=10000  seed=0  acc=0.9555  mean_gap_old=0.2441  over_budget=False 
+permuted a=25   M=10000  seed=1  acc=0.9536  mean_gap_old=0.2701  over_budget=False 
+permuted a=25   M=10000  seed=2  acc=0.9563  mean_gap_old=0.2742  over_budget=False 
+permuted a=25   M=10000  seed=3  acc=0.9573  mean_gap_old=0.3004  over_budget=False 
+permuted a=25   M=10000  seed=4  acc=0.9553  mean_gap_old=0.2881  over_budget=False 
+permuted a=50   M=10000  seed=0  acc=0.9558  mean_gap_old=0.1786  over_budget=False 
+permuted a=50   M=10000  seed=1  acc=0.9552  mean_gap_old=0.1349  over_budget=False 
+permuted a=50   M=10000  seed=2  acc=0.9550  mean_gap_old=0.1631  over_budget=False 
+permuted a=50   M=10000  seed=3  acc=0.9544  mean_gap_old=0.1664  over_budget=False 
+permuted a=50   M=10000  seed=4  acc=0.9548  mean_gap_old=0.1668  over_budget=False 
+# exit status 0

@@ -1,0 +1,15 @@
+permuted cbrA_fallback  M=200   seed=0  acc=0.7747  bwt=+0.1197  working=0.8194  over_budget=False 
+permuted cbrA_fallback  M=200   seed=1  acc=0.7114  bwt=+0.1544  working=0.7859  over_budget=False 
+permuted cbrA_fallback  M=200   seed=2  acc=0.7883  bwt=-0.0053  working=0.7704  over_budget=False 
+permuted cbrA_fallback  M=200   seed=3  acc=0.7157  bwt=-0.0048  working=0.7960  over_budget=False 
+permuted cbrA_fallback  M=200   seed=4  acc=0.4423  bwt=-0.0066  working=0.8281  over_budget=False 
+permuted cbrA_fallback  M=500   seed=0  acc=0.6547  bwt=-0.0103  working=0.8822  over_budget=False 
+permuted cbrA_fallback  M=500   seed=1  acc=0.7069  bwt=+0.1352  working=0.8518  over_budget=False 
+permuted cbrA_fallback  M=500   seed=2  acc=0.7203  bwt=+0.0815  working=0.8651  over_budget=False 
+permuted cbrA_fallback  M=500   seed=3  acc=0.5460  bwt=+0.2068  working=0.8133  over_budget=False 
+permuted cbrA_fallback  M=500   seed=4  acc=0.6255  bwt=-0.0024  working=0.8593  over_budget=False 
+permuted cbrA_fallback  M=2000  seed=0  acc=0.6501  bwt=+0.0292  working=0.8797  over_budget=False 
+permuted cbrA_fallback  M=2000  seed=1  acc=0.8707  bwt=-0.0079  working=0.9322  over_budget=False 
+permuted cbrA_fallback  M=2000  seed=2  acc=0.5766  bwt=-0.0034  working=0.9172  over_budget=False 
+permuted cbrA_fallback  M=2000  seed=3  acc=0.8406  bwt=+0.0140  working=0.9227  over_budget=False 
+permuted cbrA_fallback  M=2000  seed=4  acc=0.8332  bwt=+0.0012  working=0.9271  over_budget=False 

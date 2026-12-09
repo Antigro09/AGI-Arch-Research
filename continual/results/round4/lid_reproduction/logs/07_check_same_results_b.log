@@ -1,0 +1,7 @@
+nopool_acc80_literal_last_adam_size30        b=0     seed=3  acc=0.996 0.914 0.695 0.502 0.417  cert=0.779 0.874 0.583 0.437 0.350  wall=169s
+nopool_acc80_literal_last_adam_size10 seed 1: stored code 4a1530785ce9, final code 5047c176a8bd, identical (pairs, curves, per-task tables, every box search)
+nopool_acc80_literal_last_adam_size10_miss-search seed 1: stored code 640d9cc62b47, final code 5047c176a8bd, identical (pairs, curves, per-task tables, every box search)
+nopool_acc80_literal_last_adam_size30 seed 3: stored code f73c68981de4, final code 5047c176a8bd, identical (pairs, curves, per-task tables, every box search)
+pool_acc65_literal_largest_valid_adam seed 0: stored code not recorded, final code 5047c176a8bd, identical (pairs, curves, per-task tables, every box search)
+pool_acc65_literal_last_adam_head-seen seed 0: stored code 37039c206dec, final code 5047c176a8bd, identical (pairs, curves, per-task tables, every box search)
+all identical

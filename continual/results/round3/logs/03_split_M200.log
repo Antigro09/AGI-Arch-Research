@@ -1,0 +1,12 @@
+# from the repo root: python -I continual/run_round3.py --benchmark split --memory 200 --skip-existing   (4 processes in parallel, one per total memory, 4 threads each)
+split    a=10   M=200    seed=0  acc=0.7572  mean_gap_old=0.3995  over_budget=False 
+split    a=10   M=200    seed=1  acc=0.7779  mean_gap_old=0.4861  over_budget=False 
+split    a=10   M=200    seed=2  acc=0.7533  mean_gap_old=0.4681  over_budget=False 
+split    a=10   M=200    seed=3  acc=0.7363  mean_gap_old=0.3801  over_budget=False 
+split    a=10   M=200    seed=4  acc=0.7489  mean_gap_old=0.4903  over_budget=False 
+split    a=25   M=200    seed=0  acc=0.5990  mean_gap_old=0.2063  over_budget=False 
+split    a=25   M=200    seed=1  acc=0.6102  mean_gap_old=0.2257  over_budget=False 
+split    a=25   M=200    seed=2  acc=0.6713  mean_gap_old=0.2305  over_budget=False 
+split    a=25   M=200    seed=3  acc=0.6380  mean_gap_old=0.3028  over_budget=False 
+split    a=25   M=200    seed=4  acc=0.6383  mean_gap_old=0.2771  over_budget=False 
+# exit status 0

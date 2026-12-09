@@ -1,0 +1,5 @@
+pool_acc85_until_active_largest_valid_adam   b=0     seed=0  acc=0.989 0.496 0.332 0.249 0.198  cert=0.000 0.000 0.308 0.231 0.185  wall=75s
+pool_acc85_until_active_largest_valid_adam   b=0     seed=1  acc=0.988 0.494 0.330 0.247 0.198  cert=0.931 0.465 0.310 0.233 0.186  wall=53s
+pool_acc85_until_active_largest_valid_adam   b=0     seed=2  acc=0.995 0.498 0.333 0.249 0.199  cert=0.950 0.475 0.317 0.238 0.190  wall=55s
+pool_acc85_until_active_largest_valid_adam   b=0     seed=3  acc=0.992 0.499 0.331 0.248 0.198  cert=0.000 0.000 0.304 0.228 0.182  wall=82s
+pool_acc85_until_active_largest_valid_adam   b=0     seed=4  acc=0.999 0.487 0.333 0.250 0.200  cert=0.000 0.000 0.305 0.228 0.183  wall=76s

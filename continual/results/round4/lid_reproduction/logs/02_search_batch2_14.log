@@ -1,0 +1,5 @@
+pool_acc75_literal_last_adam_head-seen       b=0     seed=0  acc=0.991 0.587 0.417 0.358 0.192  cert=0.814 0.001 0.000 0.000 0.000  wall=48s
+pool_acc75_literal_last_adam_head-seen       b=0     seed=1  acc=0.993 0.564 0.313 0.227 0.186  cert=0.787 0.504 0.000 0.000 0.000  wall=60s
+pool_acc75_literal_last_adam_head-seen       b=0     seed=2  acc=0.998 0.849 0.578 0.439 0.336  cert=0.824 0.000 0.000 0.000 0.000  wall=47s
+pool_acc75_literal_last_adam_head-seen       b=0     seed=3  acc=0.993 0.617 0.333 0.246 0.200  cert=0.805 0.598 0.000 0.000 0.000  wall=55s
+pool_acc75_literal_last_adam_head-seen       b=0     seed=4  acc=0.999 0.756 0.515 0.238 0.199  cert=0.818 0.000 0.512 0.001 0.000  wall=54s
