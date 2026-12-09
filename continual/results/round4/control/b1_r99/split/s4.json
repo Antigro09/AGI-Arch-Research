@@ -1,0 +1,110 @@
+{
+ "benchmark": "split",
+ "what": "control/b1_r99",
+ "memory": 2000,
+ "seed": 4,
+ "heldout": false,
+ "config": {
+  "hidden": 400,
+  "lr": 0.001,
+  "batch": 128,
+  "epochs": 2,
+  "ewc_lambda": 5000.0,
+  "ewc_gamma": 1.0,
+  "ewc_fisher_samples": 200,
+  "si_c": 1.0,
+  "si_xi": 0.1,
+  "lwf_alpha": 1.0,
+  "lwf_T": 2.0,
+  "cbr_K": 50,
+  "cbr_retries": 3,
+  "audit_share": 0.5,
+  "eps": 0.02,
+  "delta": 0.05,
+  "max_evaluations": 20000,
+  "bound": "hoeffding",
+  "memory": 2000,
+  "n_tasks": 5
+ },
+ "git_rev": "a5333a632970461c37daf39d0ed021d642a1b67d",
+ "code_sha256": "b61c07fd354556cedac07f7701269bfef8c9ca7a83cdea4d33a1cbd64d8393ce",
+ "declaration_sha256": "3783446fe1b5d1ad5301eb94478316b281286769fc2c2100fdeecec901fd459d",
+ "addendum_sha256": "3677f1bd90c67a1547637dcb8077d34be93187ef33585f0718fd69e0fb9a1ec0",
+ "prereg_sha256": null,
+ "torch": "2.15.0",
+ "python": "3.12.14",
+ "machine": "arm64",
+ "acc": 0.9340956178302982,
+ "R": [
+  [
+   0.9981087470449173,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.9919621749408983,
+   0.9809010773751224,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.9872340425531915,
+   0.9309500489715965,
+   0.9834578441835645,
+   0.0,
+   0.0
+  ],
+  [
+   0.9763593380614657,
+   0.9260528893241919,
+   0.959445037353255,
+   0.9788519637462235,
+   0.0
+  ],
+  [
+   0.9810874704491725,
+   0.9064642507345739,
+   0.884204909284952,
+   0.9451158106747231,
+   0.9536056480080686
+  ]
+ ],
+ "budget_units_per_task": [
+  68394,
+  65280,
+  60822,
+  65790,
+  63720
+ ],
+ "units_used_per_task": [
+  68352,
+  65280,
+  60672,
+  65664,
+  63360
+ ],
+ "memory_bytes": 1569942,
+ "wall_seconds": 1.0810201168060303,
+ "arm_extra": {
+  "codec": "b1",
+  "input_dim": 784,
+  "replay_capacity": 15858,
+  "replay_bytes_per_slot": 99,
+  "bytes": {
+   "replay": 1569942,
+   "audit": 0,
+   "total": 1569942,
+   "budget": 1570000,
+   "held": {
+    "replay": 1569942
+   }
+  },
+  "certifies": "nothing"
+ },
+ "bwt": -0.056111797801601554,
+ "max_forgetting": 0.09925293489861253,
+ "over_budget": false
+}

@@ -385,8 +385,8 @@ MAX_BAD_RUNS = 3  # more than this many of 20 runs with a floor above test accur
 # task, 1-bit replay rows; Clopper-Pearson per task, pooled Clopper-Pearson for the average.
 FROZEN = {"run": VARIANT_RUN["split"], "run_cifar": VARIANT_RUN["split_cifar10"], "bound1": "cp", "bound2": "pooled_cp"}
 # dev-best audit sizes of baseline (a), per claim and benchmark
-HELDOUT_A = {1: {"split": 200, "permuted": 100, "split_cifar10": None},
-             2: {"split": 50, "permuted": 50, "split_cifar10": None}}
+HELDOUT_A = {1: {"split": 200, "permuted": 100, "split_cifar10": 200},
+             2: {"split": 50, "permuted": 50, "split_cifar10": 200}}
 HELDOUT_LID = {  # used only if baseline (b) was reproduced (BASELINE_B_REPRODUCED is True)
     "split": ["m2000_acc80", "m0_acc65_literal200"],
     "permuted": ["m0_acc90", "m0_acc65_literal200"],

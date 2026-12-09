@@ -653,3 +653,134 @@ Means over 15 runs, as fractions. A difference in bold is outside the tolerance.
   dev seeds 0 to 4, one process at a time on an otherwise idle machine. No held-out seed is
   run. The lock file `continual/PREREG_R4.md` does not exist and this round does not create
   it.
+
+### Attempt 6. Attempt 5's variant with the outcome log and the ids charged (addendum 1, section A)
+
+- **Idea.** Not a new idea: the owner's instruction. The variant of attempt 5, with every stored
+  byte charged to the same budget: 4 id bytes per stored example (audit and replay), 1 bit per
+  audit example and floor for the outcome log, 2 bytes per floor for its count. The arm holds
+  exactly these bytes. Replay slots: 12,231 on Split-MNIST, 9,201 on Permuted-MNIST (attempt 5: 12,858 and 9,858).
+  Nothing else changed and nothing was tuned. It counts as an attempt because a variant with
+  fewer replay slots is a different variant.
+- **Run.** `b1_a600_r99_charged`, 10 runs under commit `a5333a6`, code hash `b61c07fd`, one process
+  at a time. Script and log: `logs/11_addendum_dev_runs.*`.
+- **Dev numbers.** Baseline (a) is the round-3 arm at its dev-best audit size for the claim.
+
+| Benchmark | Audit per task | Replay slots | Bytes charged of 1,570,000 | F1 (range over seeds) | F1 minus baseline (a) (standard error) | F2 (range over seeds) | F2 minus baseline (a) (standard error) | Test accuracy, old tasks | Accuracy, all tasks | Wall s |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Split-MNIST | 600 | 12,231 | 1,569,948 | 87.58 (86.52 to 89.22) | +6.24 (0.70) | 90.09 (89.11 to 91.60) | +2.55 (0.47) | 91.26 | 92.12 | 9 |
+| Permuted-MNIST | 600 | 9,201 | 1,569,938 | 91.24 (90.81 to 91.74) | +10.45 (0.34) | 94.16 (93.79 to 94.58) | +2.93 (0.58) | 94.60 | 94.75 | 172 |
+
+- **Rule 1 (claim 1) against baseline (a): met** on the two declared benchmarks. Margins: Split-MNIST +6.24 (met; per seed +6.62, +8.54, +4.21, +6.08, +5.72); Permuted-MNIST +10.45 (met; per seed +11.61, +10.63, +9.87, +9.65, +10.49).
+- **Rule 2 (claim 2) against baseline (a): not met** on the two declared benchmarks. Margins: Split-MNIST +2.55 (not met; per seed +3.88, +1.74, +2.82, +1.28, +3.04); Permuted-MNIST +2.93 (not met; per seed +3.52, +2.51, +0.97, +3.19, +4.46).
+- **Against attempt 5** (same variant, ids and log not charged): Split-MNIST F1 86.45 then 87.58, F2 89.06 then 90.09, accuracy over all tasks 91.39 then 92.12; Permuted-MNIST F1 91.44 then 91.24, F2 94.34 then 94.16, accuracy over all tasks 94.95 then 94.75.
+- **No comparison with baseline (b)** is made (note N10).
+- **Checks.** Disjointness assertion fired in 0 of 10 runs (5,865,600 training rows and 868,470 buffer rows checked). Floors above test accuracy: 0 of 5 runs on Split-MNIST, 0 of 5 runs on Permuted-MNIST. F2 above mean old-task test accuracy: 0 of 5 on Split-MNIST, 0 of 5 on Permuted-MNIST. Over a budget: 0 of 10.
+  Bytes held equal bytes charged for every item in every run (the arm fails a run otherwise).
+- **Decision: this is the frozen variant, whatever its numbers.** The addendum fixed that before
+  the run (section A). Attempts used: 6 of 15. No further attempt is made in this round.
+- **Caveats.** Dev numbers, on the seeds the design was chosen on. Baseline (a) is not charged
+  for its ids, which favours the baseline. The two lookup tables of the disjointness check and
+  optimiser state are not charged for any arm.
+
+### N12. The uncertified control (addendum 1, section B; not an attempt)
+
+- **What.** The harness's replay learner on the same 1-bit inputs, every byte of the budget in
+  replay rows, no audit examples, no ids, no log. It certifies nothing and is in no rule.
+  Runs: `control/`, 5 per benchmark, same commit and code hash, in `logs/11_addendum_dev_runs.*`.
+- **Cost of certification** (control minus variant, seed by seed, in points):
+
+| Benchmark | Replay slots: control / variant | Accuracy, all tasks: control / variant | Cost (standard error) | Per seed | Accuracy, old tasks: control / variant | Cost (standard error) | Per seed | Wall s: control / variant |
+|---|---|---|---|---|---|---|---|---|
+| Split-MNIST | 15,858 / 12,231 | 92.72 / 92.12 | +0.61 (0.34) | +0.55, +0.17, +0.23, +0.15, +1.93 | 92.09 / 91.26 | +0.83 (0.45) | +0.67, +0.34, +0.47, +0.06, +2.59 | 1 / 9 |
+| Permuted-MNIST | 15,858 / 9,201 | 95.04 / 94.75 | +0.29 (0.12) | +0.21, +0.59, +0.54, +0.01, +0.10 | 94.93 / 94.60 | +0.33 (0.13) | +0.26, +0.67, +0.57, +0.02, +0.11 | 9 / 172 |
+| Split CIFAR-10 | 15,963 / 12,796 | 25.50 / 25.72 | -0.22 (1.55) | -2.94, +3.26, -4.69, +0.79, +2.48 | 14.07 / 14.09 | -0.02 (1.85) | -2.79, +3.68, -5.83, +1.50, +3.36 | 2 / 26 |
+
+- The variant predicts with 12-bit integer inference, the control with the float model. The
+  variant's own weights with the float forward pass score, over all tasks: Split-MNIST 92.12 (integer 92.12); Permuted-MNIST 94.75 (integer 94.75); Split CIFAR-10 25.73 (integer 25.72).
+
+### N13. Split CIFAR-10 (addendum 1, section C; one configuration, run once)
+
+- **What.** Declared before it was run. Five tasks of two classes, MLP with 3,072 inputs, budget
+  2000 x 3,073 bytes, every setting the MNIST one, nothing tuned. Variant `b1_a600_r385_charged`:
+  12,796 replay slots, 6,145,799 bytes charged. Baseline (a) there is the round-3 recipe on raw
+  8-bit inputs at 50, 100 and 200 audit examples per task; the best of the three is taken for each claim.
+- **Dev numbers.**
+
+| What | Audit per task | Replay slots | F1 (range over seeds) | F2 (range over seeds) | Test accuracy, old tasks | Accuracy, all tasks | Wall s | Runs with a floor above test accuracy | Runs with F2 above test accuracy |
+|---|---|---|---|---|---|---|---|---|---|
+| frozen variant (attempt 6) | 600 | 12,796 | 11.09 (7.79 to 13.75) | 13.09 (9.37 to 16.23) | 14.09 | 25.72 | 26 | 0 of 5 | 1 of 5 |
+| baseline (a) recipe, 50 audit examples per task | 50 | 1,750 | 3.19 (2.01 to 3.99) | 6.65 (5.08 to 8.41) | 10.58 | 22.63 | 22 | 0 of 5 | 0 of 5 |
+| baseline (a) recipe, 100 audit examples per task | 100 | 1,500 | 2.54 (0.00 to 6.54) | 3.72 (0.00 to 7.41) | 5.84 | 17.47 | 21 | 0 of 5 | 0 of 5 |
+| baseline (a) recipe, 200 audit examples per task | 200 | 1,000 | 4.88 (2.62 to 6.93) | 6.66 (3.14 to 10.04) | 8.39 | 20.19 | 22 | 0 of 5 | 0 of 5 |
+| control: uncertified 1-bit replay | none | 15,963 | none | none | 14.07 | 25.50 | 2 | | |
+
+- **Claim 1: it helps.** F1 11.09 against 4.88 for baseline (a) at 200 audit examples per task. Margin +6.21 (standard error 1.01; per seed +9.04, +2.82, +6.82, +6.70, +5.66), needed +3.00: rule 1 is met on Split CIFAR-10.
+- **Claim 2: it helps.** F2 13.09 against 6.66 for baseline (a) at 200 audit examples per task. Margin +6.43 (standard error 1.37; per seed +10.95, +2.32, +6.20, +5.90, +6.76), needed +3.00: rule 2 is met on Split CIFAR-10.
+- "Helps" means the rule is met on this benchmark too; "hurts" means it is not. Both are reported as they came out.
+- Rule 1 against baseline (a) on dev: met on the two declared benchmarks, met on Split CIFAR-10, met on all three.
+- Rule 2 against baseline (a) on dev: not met on the two declared benchmarks, met on Split CIFAR-10, not met on all three.
+- **Checks.** Disjointness assertion fired in 0 of 5 runs of the variant and 0 of 15 runs of baseline (a). Over a budget: 0 of 25 runs.
+- **No second configuration was run after seeing the result.** Baseline (b) was not run on CIFAR.
+
+### N14. Wall time: reruns of baseline (a) and where the seconds go (not an attempt)
+
+- **What.** The dev runs of the addendum were made one process at a time, so their wall seconds are
+  the reported ones. Baseline (a) on the two MNIST benchmarks was rerun the same way
+  (`logs/12_addendum_timing_baseline_a.*`, results in `timing_addendum/`). Each of the 4 reruns gives the same
+  accuracies, units and audit counts as its committed round-3 file (`logs/13_addendum_timing_table.txt`).
+- **Wall seconds per run** (mean over dev seeds): Split-MNIST: variant 9, control 1, baseline (a) 8 (50 audit examples per task), 8 (200 audit examples per task); Permuted-MNIST: variant 172, control 9, baseline (a) 167 (50 audit examples per task), 165 (100 audit examples per task); Split CIFAR-10: variant 26, control 2, baseline (a) 22 (50 audit examples per task), 21 (100 audit examples per task), 22 (200 audit examples per task).
+- **Where the seconds go.** The wall clock covers training, the audits, and the harness measuring test
+  accuracy on every test set after every task. The audited arms are measured with integer inference,
+  the control with the float model. One run of each on dev seed 0, timed in its parts
+  (`logs/16_wall_breakdown.*`; each rerun gives the accuracy of its committed dev run):
+
+| Benchmark | What | Wall s | Test measurement | Audits | Training and the rest | Same accuracy as the committed dev run |
+|---|---|---|---|---|---|---|
+| Split-MNIST | frozen variant (attempt 6) | 9.5 | 7.0 | 1.3 | 1.2 | yes |
+| Split-MNIST | control: uncertified 1-bit replay | 1.1 | 0.1 | 0.0 | 1.0 | yes |
+| Split-MNIST | baseline (a), 200 audit examples per task | 8.0 | 6.8 | 0.4 | 0.8 | yes |
+| Permuted-MNIST | frozen variant (attempt 6) | 171.0 | 158.3 | 4.5 | 8.2 | yes |
+| Permuted-MNIST | control: uncertified 1-bit replay | 9.2 | 1.0 | 0.0 | 8.2 | yes |
+| Permuted-MNIST | baseline (a), 100 audit examples per task | 165.4 | 157.3 | 0.7 | 7.4 | yes |
+| Split CIFAR-10 | frozen variant (attempt 6) | 24.8 | 19.5 | 3.8 | 1.5 | yes |
+| Split CIFAR-10 | control: uncertified 1-bit replay | 1.7 | 0.2 | 0.0 | 1.5 | yes |
+| Split CIFAR-10 | baseline (a) recipe, 200 audit examples per task | 21.7 | 19.4 | 1.2 | 1.1 | yes |
+
+- So the gap in wall seconds between the control and the variant is mostly the price of how test
+  accuracy is measured, not the price of certifying.
+
+
+### N15. Independent check of the addendum's dev numbers (2026-12-09; not an attempt)
+
+- **What.** The project's `verifier` agent, read-only, with its own script and its own
+  Clopper-Pearson (bisection on the binomial tail). It did not import `summarize_round4.py`,
+  ran no runner and no training, and edited nothing.
+- **Result: every check passed.**
+  1. F1, F2, old-task and all-task accuracy of the charged variant on the three benchmarks,
+     and F1 and F2 of baseline (a) on CIFAR at its three sizes, equal `SUMMARY.md` to two
+     decimals. So do the six margins, their standard errors and the per-seed values.
+  2. The accuracy cost against the control: +0.61 (0.34), +0.29 (0.12), -0.22 (1.55).
+  3. All 15 records of the variant: dev seed, not held-out, not over a budget, the frozen
+     code hash, bytes charged within the budget (1,569,948, 1,569,938 and 6,145,799), and
+     the final counts equal the stored outcome log. Replay slots 12,231, 9,201 and 12,796;
+     control 15,858, 15,858 and 15,963.
+  4. No `heldout/` folder, no lock file, no record marked held-out or with a seed of 100 or
+     more in 206 result files. The draft's status line is DRAFT.
+  5. The hashed code files and both declarations are unchanged since the freeze commit.
+     `lid.py` and the files of rounds 1 to 3 are unchanged since `28037c9`.
+  6. Part 1 of the report and the draft: no claim of beating baseline (b), claim 2 never
+     presented as claim 1, rule 2 never said to be met on the MNIST benchmarks. The
+     reproduction check's largest differences, recomputed: 0.075 and 0.110.
+  7. No machine-local path and no email address in any text file under `continual/`.
+- **One thing it pointed out.** Wall seconds of baseline (a) on MNIST differ between
+  `SUMMARY.md` (8, 8, 186, 185: the round-3 dev runs, which shared the machine) and the
+  report and draft (7.9, 7.6, 165.3, 166.6: the timing reruns of note N14). Both are measured.
+  The report's are the ones to use.
+- **A rounding tie.** One per-seed cost on CIFAR old tasks is exactly 3.675 and prints as
+  +3.68 here and +3.67 in the verifier's script.
+- **Not checked by it:** it reproduced no run and did not run the tests.
+- **Stated plainly for the owner.** Rule 2 was not met on the two declared benchmarks at
+  attempt 5 and is not met with the memory charged (+2.55 and +2.93 against 3.00). Rule 1 is
+  met on all three benchmarks. On Split CIFAR-10 one of five dev runs has F2 above its own
+  old-task test accuracy.

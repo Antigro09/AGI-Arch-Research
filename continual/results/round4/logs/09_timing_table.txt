@@ -1,10 +1,10 @@
 | Benchmark | What | F1 | F2 | Test accuracy, old tasks | Accuracy, all tasks | Wall s, timing pass (range) | Wall s, dev run | Identical to the dev result |
 |---|---|---|---|---|---|---|---|---|
-| Split-MNIST | frozen variant | 86.45 | 89.06 | 90.26 | 91.39 | 9.0 (9.0 to 9.0) | 9.0 | yes |
+| Split-MNIST | variant frozen at attempt 5 | 86.45 | 89.06 | 90.26 | 91.39 | 9.0 (9.0 to 9.0) | 9.0 | yes |
 | Split-MNIST | baseline (a), 200 audit examples per task | 81.34 | 86.53 | 88.42 | 90.00 | 7.9 (7.9 to 7.9) | 8.0 | yes |
 | Split-MNIST | baseline (b), buffer 2000, minimum accuracy 0.80 | 24.24 | 22.47 | 24.98 | 19.98 | 57.1 (55.4 to 58.1) | 60.6 | yes |
 | Split-MNIST | baseline (b), extra: literal 200 iterations | 24.76 | 23.86 | 24.97 | 19.97 | 1.6 (1.5 to 1.6) | 3.0 | yes |
-| Permuted-MNIST | frozen variant | 91.44 | 94.34 | 94.83 | 94.95 | 170.3 (169.6 to 170.9) | 170.4 | yes |
+| Permuted-MNIST | variant frozen at attempt 5 | 91.44 | 94.34 | 94.83 | 94.95 | 170.3 (169.6 to 170.9) | 170.4 | yes |
 | Permuted-MNIST | baseline (a), 100 audit examples per task | 80.79 | 90.76 | 92.41 | 92.82 | 165.5 (164.9 to 166.1) | 186.0 | yes |
 | Permuted-MNIST | baseline (b), no buffer, minimum accuracy 0.90 | 11.26 | 11.44 | 20.14 | 19.20 | 9.8 (9.7 to 9.9) | 17.5 | yes |
 | Permuted-MNIST | baseline (b), extra: literal 200 iterations | 11.76 | 12.04 | 20.14 | 19.20 | 15.6 (9.5 to 21.2) | 17.8 | yes |

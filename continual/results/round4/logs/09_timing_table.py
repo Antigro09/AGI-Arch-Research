@@ -19,10 +19,13 @@ import summarize_round4 as S  # noqa: E402
 ROOT4 = os.path.join(CONTINUAL, "results", "round4")
 ROOT3 = os.path.join(CONTINUAL, "results", "round3")
 TIMING = os.path.join(ROOT4, "timing")
-FROZEN = S.FROZEN["run"]
+# The variant that was frozen when this timing pass was made (attempt 5). Addendum 1 replaced it
+# with attempt 6, whose wall seconds are in 13_addendum_timing_table.py. Fixed here so that this
+# table stays the record of the pass it describes.
+FROZEN = "b1_a600_r99"
 ROWS = {  # benchmark -> [(label, path under timing/, dev file pattern, scorer)]
     "split": [
-        ("frozen variant", f"runs/{FROZEN}", os.path.join(ROOT4, "runs", FROZEN, "split", "s{s}.json"), "run"),
+        ("variant frozen at attempt 5", f"runs/{FROZEN}", os.path.join(ROOT4, "runs", FROZEN, "split", "s{s}.json"), "run"),
         ("baseline (a), 200 audit examples per task", "baseline_r3/a200", os.path.join(ROOT3, "split", "a200_M2000_s{s}.json"), "r3:200"),
         ("baseline (b), buffer 2000, minimum accuracy 0.80", "baseline_lid/m2000_acc80",
          os.path.join(ROOT4, "baseline_lid", "m2000_acc80", "split", "s{s}.json"), "lid"),
@@ -30,7 +33,7 @@ ROWS = {  # benchmark -> [(label, path under timing/, dev file pattern, scorer)]
          os.path.join(ROOT4, "baseline_lid", "m0_acc65_literal200", "split", "s{s}.json"), "lid"),
     ],
     "permuted": [
-        ("frozen variant", f"runs/{FROZEN}", os.path.join(ROOT4, "runs", FROZEN, "permuted", "s{s}.json"), "run"),
+        ("variant frozen at attempt 5", f"runs/{FROZEN}", os.path.join(ROOT4, "runs", FROZEN, "permuted", "s{s}.json"), "run"),
         ("baseline (a), 100 audit examples per task", "baseline_r3/a100", os.path.join(ROOT3, "permuted", "a100_M2000_s{s}.json"), "r3:100"),
         ("baseline (b), no buffer, minimum accuracy 0.90", "baseline_lid/m0_acc90",
          os.path.join(ROOT4, "baseline_lid", "m0_acc90", "permuted", "s{s}.json"), "lid"),
@@ -43,7 +46,7 @@ SAME = ("acc", "R", "units_used_per_task", "memory_bytes")
 
 def score(rec, how):
     if how == "run":
-        return S.score_run(rec, S.FROZEN["bound1"], S.FROZEN["bound2"])
+        return S.score_run(rec, "cp", "pooled_cp")
     if how == "lid":
         return S.score_lid(rec)
     return S.score_r3(rec, int(how.split(":")[1]))

@@ -18,6 +18,7 @@ cloud. Nothing here is evidence yet.
 | `lid.py` | The `lid` baseline: interval bounds over a box of weights, the box search, projected training. What is from the paper and what was chosen: [LID_NOTES.md](LID_NOTES.md). |
 | `run_dev.py` | Runs the grid; one JSON per (benchmark, arm, memory, seed) in `results/dev/`. |
 | `arms_round4.py`, `bounds_round4.py`, `run_round4.py`, `summarize_round4.py` | Round 4 (certified floors at total memory 2000): the audited replay arm with 1-bit storage, the bounds for the two claims, the runner with its held-out guard, and the scoring. Start with [results/round4/REPORT.md](results/round4/REPORT.md). |
+| `data_cifar.py`, `lid_paper.py`, `run_lid_paper.py` | Round 4, addendum 1: the Split CIFAR-10 loader (raw bytes, nothing unpickled), and the check of the `lid` reimplementation against its paper's own numbers. Result: not reproduced, so no claim of beating `lid` is made ([results/round4/lid_reproduction/NOTES.md](results/round4/lid_reproduction/NOTES.md)). |
 | `summarize.py` | Markdown table with 95% intervals, certificate checks, price of certification. |
 | `tests/test_gate.py` | Gate unit tests, no training and no download. |
 | `PREREG_S1_TEMPLATE.md` | Fill in after dev, then copy to `PREREG_S1.md` and lock. |
