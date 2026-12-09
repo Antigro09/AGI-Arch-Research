@@ -1072,3 +1072,116 @@ Means over 15 runs, as fractions. A difference in bold is outside the tolerance.
 - **Not done, on purpose:** nothing is locked, no `continual/PREREG_R4.md` exists, no held-out seed was
   run, nothing is merged. The owner asked to see this diff before locking.
 
+### N21. The preregistration is locked (2026-12-09; not an attempt)
+
+- **The owner's words on the diff of note N20, word for word:** "Diff approved. Lock it: set STATUS to
+  LOCKED, commit that change alone, and push it. Confirm the pushed lock commit hash before starting
+  any held-out run. Then run heldout_commands.sh exactly as written, once. Report the result exactly
+  as the locked rule scores it, pass or fail, including the validity check and the CIFAR secondary.
+  Do not change anything in the prereg after locking."
+- **Two commits, so that the lock itself is a change of one line:**
+  1. `ab50843`: `continual/PREREG_R4.md` is added as a byte-for-byte copy of
+     `results/round4/PREREG_DRAFT.md` as the owner approved it at `781cb66` (SHA-256
+     `912abf872746d733020c8fb5086b611ce5f33a0e414f990b5c4d54385f494f6c` for both). Its status line
+     still read `STATUS: DRAFT`, so this commit locked nothing.
+  2. `8a41e3a89d3d8cb0bca38629527e3316028de9c6`, the lock commit: line 3 of that file changes from
+     `STATUS: DRAFT` to `STATUS: LOCKED`. The commit holds nothing else.
+- **The lock file's SHA-256:** `17440fad48547832ce739e6856f55ead44e14a8d1dad8fb76a4a655ce299093d`.
+  Every held-out record stores it, and the scoring refuses a record that names another.
+- **Confirmed before any held-out command ran:** the branch tip on the remote was read back and was
+  the lock commit; the file at that commit has the hash above; the working tree was clean and at
+  that commit. The hash was given to the owner before the run started.
+- **Left as it is, because the owner said that nothing in the preregistration changes after
+  locking:** the file's title line still reads "(DRAFT, not locked)" and its opening paragraph
+  still speaks as a draft. Only the status line was changed, as asked. The runner reads the status
+  line and nothing else: the file is locked when one whole line is `STATUS: LOCKED`.
+  `results/round4/PREREG_DRAFT.md` is unchanged and still says `STATUS: DRAFT`.
+  `logs/14_build_prereg_draft.py` was not run again; it stops when a lock file exists.
+- **Why this note comes after the lock commit:** it was written after the held-out run, together
+  with note N22, so that no file changed between the lock commit and the end of the run.
+
+### N22. The held-out run: claim 1 holds (2026-12-09; seeds 100 to 119, each run once)
+
+- **What was run:** `sh continual/results/round4/heldout_commands.sh`, from the repository root, once,
+  as written. It is the file the locked preregistration names in section 4 (SHA-256
+  `112c8417414aea80380ee2fe00210ff3ad9cf95ea1d25beedeeb0dcbf6a0945f`). Its 9 runner calls wrote 180
+  result files, 20 seeds each. Its scoring call wrote `heldout/summary_heldout.json` and
+  `heldout/SUMMARY_HELDOUT.md`.
+- **When and where:** started 2026-12-09T20:49:16Z, ended 2026-12-09T23:07:02Z, exit code 0. That is 2
+  hours 18 minutes, on the machine of the dev runs (Python 3.12.14, torch 2.15.0, arm64, CPU). The
+  tree was clean and at the lock commit `8a41e3a`, and every record stores that revision. The
+  console output is `logs/19_heldout_run.log`: the start time and the revision, one line per run,
+  then the exit code and the end time. Those four framing lines were written by the shell line that
+  started the command file; the rest is the command file's own output.
+- **Nothing was run twice.** No run was interrupted. No run wrote an error record. The disjointness
+  assertion did not fire. No command was repeated, and nothing was scored a second way.
+- **As the locked rule scores it** (`summary_heldout.json`: complete, no run missing, no record refused):
+  - Split-MNIST: F1 87.50 (over seeds: 85.96 to 89.20) against 80.10 for baseline (a) with 200 audit examples per task. Margin +7.40 points (unrounded 7.401590338163144). Runs with a floor above test accuracy: 0 of 20.
+  - Permuted-MNIST: F1 91.19 (over seeds: 89.45 to 91.87) against 80.49 for baseline (a) with 100 audit examples per task. Margin +10.70 points (unrounded 10.701139595909925). Runs with a floor above test accuracy: 0 of 20.
+  - Margin of at least 3.0 points on both: yes. Validity check (at most 3 such runs of 20) on both: passed.
+  - **Claim 1 holds on held-out.**
+  - Secondary, decides nothing. Split CIFAR-10: F1 9.25 (over seeds: 5.86 to 12.72) against 5.06 for baseline (a) with 200 audit examples per task. Margin +4.19 points (unrounded 4.194635923042007). Runs with a floor above test accuracy: 0 of 20. The same rule there: met.
+- **Accuracy over all tasks with wall time per run next to it** (means over the 20 seeds; points and seconds):
+  - Split-MNIST: frozen variant 92.13 in 9 s; baseline (a) 89.64 in 8 s; uncertified control 92.38 in 1 s.
+  - Permuted-MNIST: frozen variant 94.86 in 170 s; baseline (a) 92.94 in 166 s; uncertified control 95.04 in 9 s.
+  - Split CIFAR-10: frozen variant 24.06 in 25 s; baseline (a) 19.09 in 22 s; uncertified control 25.01 in 2 s.
+- **Test accuracy on old tasks** (what the validity check compares the floors with; points):
+  - Split-MNIST: frozen variant 91.30; baseline (a) 87.99; control 91.60.
+  - Permuted-MNIST: frozen variant 94.72; baseline (a) 92.54; control 94.93.
+  - Split CIFAR-10: frozen variant 12.38; baseline (a) 7.74; control 13.43.
+- **Cost of certification** (control minus frozen variant, points; decides nothing):
+  - Split-MNIST: +0.25 over all tasks, +0.29 over old tasks.
+  - Permuted-MNIST: +0.19 over all tasks, +0.21 over old tasks.
+  - Split CIFAR-10: +0.95 over all tasks, +1.05 over old tasks.
+- **Baseline (a)'s own runs with a floor above test accuracy** (printed; the validity check is on the frozen variant): Split-MNIST 0 of 20, Permuted-MNIST 0 of 20, Split CIFAR-10 2 of 20.
+- **Disjointness assertion:** on in every run; violations recorded in the 180 records: 0.
+- **Image reuse in the frozen variant's held-out runs** (audit examples whose image was trained in another task, of those drawn): Split-MNIST 0 of 60,000; Permuted-MNIST 120,000 of 120,000; Split CIFAR-10 0 of 60,000.
+- **Independent check** (`logs/20_check_heldout.py`, standard library only, its own Clopper-Pearson floor; output in `logs/20_check_heldout.txt`):
+      records read: 180; git revisions in them: ['8a41e3a89d3d8cb0bca38629527e3316028de9c6']
+      lock file sha256: 17440fad48547832ce739e6856f55ead44e14a8d1dad8fb76a4a655ce299093d
+      problems: 0
+      split: F1 variant 87.4988, F1 baseline (a) 80.0972, margin +7.401590 (seed-wise: min +4.36, max +10.97, SE 0.405, seeds with margin >= 3.0: 20 of 20); runs with a floor above test: variant 0, baseline (a) 0; margin >= 3.0: True; valid: True
+      baseline (a) stored floors vs my recomputation, largest difference: 1.11e-16
+      wall seconds per run, mean: variant 8.9, baseline (a) 7.9, control 1.1; total 358
+      permuted: F1 variant 91.1902, F1 baseline (a) 80.4890, margin +10.701140 (seed-wise: min +8.66, max +13.95, SE 0.321, seeds with margin >= 3.0: 20 of 20); runs with a floor above test: variant 0, baseline (a) 0; margin >= 3.0: True; valid: True
+      baseline (a) stored floors vs my recomputation, largest difference: 1.11e-16
+      wall seconds per run, mean: variant 170.5, baseline (a) 165.6, control 9.1; total 6904
+      split_cifar10: F1 variant 9.2503, F1 baseline (a) 5.0556, margin +4.194636 (seed-wise: min -1.80, max +11.20, SE 0.704, seeds with margin >= 3.0: 12 of 20); runs with a floor above test: variant 0, baseline (a) 2; margin >= 3.0: True; valid: True
+      wall seconds per run, mean: variant 24.7, baseline (a) 21.8, control 1.7; total 964
+      largest difference between my recomputation and summary_heldout.json: 2.13e-14
+      claim 1 by my recomputation: holds; summary says holds = True, complete = True, provenance = [], missing = []
+- **What the result is, and what it is not** (section 10 of the locked file, carried here):
+  - The floors certify accuracy on the audit-pool (training-file) distribution, not the test file.
+  - The comparison is with baseline (a), the project's own round-3 arm. Baseline (b), the prior-art
+    method `lid`, is NOT REPRODUCED. It was not run on held-out seeds. No claim of beating it, or
+    any method from outside this project, is made.
+  - Permuted-MNIST reuses images. Every audit example of the frozen variant there is an image that
+    another task trained on, in another pixel order (the count is above). Audit examples are
+    disjoint from training as (task, image) pairs, not as images.
+  - The audit pools and the test splits are those of the dev seeds. The 20 runs are not 20
+    independent trials of the validity check.
+  - Split CIFAR-10 is secondary and decides nothing either way. Accuracy there is low for every arm
+    (the lines above; chance is 10.00), and the floors are low with it. Seed by seed, the margin
+    there was at or above 3.0 on 12 of the 20 seeds, and the smallest was below zero (the
+    independent check prints both). The locked rule compares the two means, and on the means the
+    rule is met there.
+  - Claim 2 was dropped before any held-out run (notes N17 and N19). It is not scored, and nothing
+    is said about it.
+  - The floors refer to the 1-bit system. The scale is small: three benchmarks, one architecture.
+- **Tests after the lock.** The full suite was run after the held-out run had ended: 284 pass, 4
+  fail. All four are round-4 tests, and each fails on a line that says no lock file exists or no
+  held-out folder exists:
+  `test_round4.py::test_round_4_does_not_ship_a_lock_file`;
+  `test_round4.py::test_heldout_scoring_checks_the_records_against_the_lock_file_itself` (its last line);
+  `test_round4_documents.py::test_the_draft_is_a_draft_and_nothing_is_locked`;
+  `test_round4_documents.py::test_the_reason_for_dropping_claim_2_is_the_owners_word_for_word`.
+  They were guards for the time before the lock. They are left failing and are reported to the
+  owner. No test was changed.
+- **Not changed:** `continual/PREREG_R4.md` (hash as in note N21, read again after the run);
+  `PREREG_DRAFT.md`; `summarize_round4.py` (hash `f9044d0d`, read again after the run); the frozen
+  code (hash `b61c07fd` in every record); both declarations; `heldout_commands.sh`; `lid.py`; every
+  earlier result file; every test.
+- **Out of date now, and left so until the owner says:** `REPORT.md` was written before the lock and
+  still says "No held-out seed was run. Nothing is locked." Its builder checks that no held-out
+  folder exists, so it was not run again. `SUMMARY.md` is the dev summary and is unchanged.
+- **Not done:** nothing is merged. No held-out seed was used for anything but the one run above.

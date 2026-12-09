@@ -1,0 +1,111 @@
+{
+ "benchmark": "split_cifar10",
+ "what": "control/b1_r385",
+ "memory": 2000,
+ "seed": 102,
+ "heldout": true,
+ "config": {
+  "hidden": 400,
+  "lr": 0.001,
+  "batch": 128,
+  "epochs": 2,
+  "ewc_lambda": 5000.0,
+  "ewc_gamma": 1.0,
+  "ewc_fisher_samples": 200,
+  "si_c": 1.0,
+  "si_xi": 0.1,
+  "lwf_alpha": 1.0,
+  "lwf_T": 2.0,
+  "cbr_K": 50,
+  "cbr_retries": 3,
+  "audit_share": 0.5,
+  "eps": 0.02,
+  "delta": 0.05,
+  "max_evaluations": 20000,
+  "bound": "hoeffding",
+  "r4_input_dim": 3072,
+  "memory": 2000,
+  "n_tasks": 5
+ },
+ "git_rev": "8a41e3a89d3d8cb0bca38629527e3316028de9c6",
+ "code_sha256": "b61c07fd354556cedac07f7701269bfef8c9ca7a83cdea4d33a1cbd64d8393ce",
+ "declaration_sha256": "3783446fe1b5d1ad5301eb94478316b281286769fc2c2100fdeecec901fd459d",
+ "addendum_sha256": "3677f1bd90c67a1547637dcb8077d34be93187ef33585f0718fd69e0fb9a1ec0",
+ "prereg_sha256": "17440fad48547832ce739e6856f55ead44e14a8d1dad8fb76a4a655ce299093d",
+ "torch": "2.15.0",
+ "python": "3.12.14",
+ "machine": "arm64",
+ "acc": 0.27359999999999995,
+ "R": [
+  [
+   0.823,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.571,
+   0.6075,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.4685,
+   0.0115,
+   0.7005,
+   0.0,
+   0.0
+  ],
+  [
+   0.402,
+   0.0325,
+   0.1015,
+   0.7815,
+   0.0
+  ],
+  [
+   0.007,
+   0.1285,
+   0.2475,
+   0.2905,
+   0.6945
+  ]
+ ],
+ "budget_units_per_task": [
+  54000,
+  54000,
+  54000,
+  54000,
+  54000
+ ],
+ "units_used_per_task": [
+  53760,
+  53760,
+  53760,
+  53760,
+  53760
+ ],
+ "memory_bytes": 6145755,
+ "wall_seconds": 1.6995368003845215,
+ "arm_extra": {
+  "codec": "b1",
+  "input_dim": 3072,
+  "replay_capacity": 15963,
+  "replay_bytes_per_slot": 385,
+  "bytes": {
+   "replay": 6145755,
+   "audit": 0,
+   "total": 6145755,
+   "budget": 6146000,
+   "held": {
+    "replay": 6145755
+   }
+  },
+  "certifies": "nothing"
+ },
+ "bwt": -0.55975,
+ "max_forgetting": 0.816,
+ "over_budget": false
+}

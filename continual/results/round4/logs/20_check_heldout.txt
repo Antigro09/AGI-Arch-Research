@@ -1,0 +1,15 @@
+records read: 180; git revisions in them: ['8a41e3a89d3d8cb0bca38629527e3316028de9c6']
+lock file sha256: 17440fad48547832ce739e6856f55ead44e14a8d1dad8fb76a4a655ce299093d
+problems: 0
+
+split: F1 variant 87.4988, F1 baseline (a) 80.0972, margin +7.401590 (seed-wise: min +4.36, max +10.97, SE 0.405, seeds with margin >= 3.0: 20 of 20); runs with a floor above test: variant 0, baseline (a) 0; margin >= 3.0: True; valid: True
+   baseline (a) stored floors vs my recomputation, largest difference: 1.11e-16
+   wall seconds per run, mean: variant 8.9, baseline (a) 7.9, control 1.1; total 358
+permuted: F1 variant 91.1902, F1 baseline (a) 80.4890, margin +10.701140 (seed-wise: min +8.66, max +13.95, SE 0.321, seeds with margin >= 3.0: 20 of 20); runs with a floor above test: variant 0, baseline (a) 0; margin >= 3.0: True; valid: True
+   baseline (a) stored floors vs my recomputation, largest difference: 1.11e-16
+   wall seconds per run, mean: variant 170.5, baseline (a) 165.6, control 9.1; total 6904
+split_cifar10: F1 variant 9.2503, F1 baseline (a) 5.0556, margin +4.194636 (seed-wise: min -1.80, max +11.20, SE 0.704, seeds with margin >= 3.0: 12 of 20); runs with a floor above test: variant 0, baseline (a) 2; margin >= 3.0: True; valid: True
+   wall seconds per run, mean: variant 24.7, baseline (a) 21.8, control 1.7; total 964
+
+largest difference between my recomputation and summary_heldout.json: 2.13e-14
+claim 1 by my recomputation: holds; summary says holds = True, complete = True, provenance = [], missing = []
