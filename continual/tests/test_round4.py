@@ -761,6 +761,25 @@ def test_summary_runs_on_an_empty_round_4_folder(tmp_path, monkeypatch, capsys):
 
 
 # --- held-out scoring (no held-out seed is run here; synthetic records only) ---------------
+# Rewritten on 2026-12-08 for addendum 1 to the declaration (LOG.md, note N9). The held-out
+# protocol now has three benchmarks, the control, the addendum's hash in every record, and
+# baseline (b) only if its reproduction check passed. What is checked is what round 4
+# checked: both rules, the validity check, a miss as a miss, no verdict for an incomplete or
+# foreign record.
+TEST_A = {1: {"split": 200, "permuted": 100, "split_cifar10": 100},
+          2: {"split": 50, "permuted": 50, "split_cifar10": 50}}
+
+
+@pytest.fixture
+def held_a(monkeypatch, tmp_path_factory):
+    """Audit sizes of baseline (a) for the synthetic folders, whatever the dev runs chose, and
+    a lock file made up for the test (the real one does not exist and is never created here)."""
+    monkeypatch.setattr(S, "HELDOUT_A", TEST_A)
+    lock = tmp_path_factory.mktemp("lock") / "PREREG_R4.md"
+    lock.write_text("# a lock file made up for a test\n\nSTATUS: LOCKED\n")
+    monkeypatch.setattr(S, "LOCK_PATH", str(lock))
+
+
 def _r3_record(counts, a, test_acc, T_floors):
     fin = {str(j): {"correct": k, "n": a, "floor": clopper_pearson_lb(k, a, 0.05 / T_floors), "test_acc": test_acc[j]}
            for j, k in enumerate(counts)}
@@ -776,92 +795,166 @@ def _lid_record(k, n, T=3):
                           "certificates": [{"after_task": t, "tasks": {str(t): {"certified": k if t == 0 else 0, "n": n}}} for t in range(T)]}}
 
 
-def _write_heldout(root, frozen_counts, frozen_test, bad_seeds=()):
-    """A complete synthetic held-out folder with T = 3 tasks."""
-    frozen = {"run": "b1_a600_r99", "bound1": "cp", "bound2": "pooled_cp"}
-    for b in S.BENCHMARKS:
+def _write_heldout(root, frozen_counts, frozen_test, bad_seeds=(), with_b=False, bad_on=None):
+    """A complete synthetic held-out folder with T = 3 tasks on all three benchmarks."""
+    frozen = dict(S.FROZEN)
+    for b in S.ALL_BENCHMARKS:
         for seed in S.HELDOUT_SEEDS:
             def put(what, rec):
                 d = root / what / b
                 d.mkdir(parents=True, exist_ok=True)
                 (d / f"s{seed}.json").write_text(json.dumps(dict(
-                    rec, seed=seed, heldout=True, code_sha256=S.FROZEN_CODE_SHA256,
-                    declaration_sha256=S.DECLARATION_SHA256, prereg_sha256="lock-hash")))
+                    rec, seed=seed, heldout=True, benchmark=b, what=what, over_budget=False,
+                    code_sha256=S.FROZEN_CODE_SHA256, declaration_sha256=S.DECLARATION_SHA256,
+                    addendum_sha256=S.ADDENDUM_SHA256, prereg_sha256=S.lock_hash(S.LOCK_PATH))))
 
-            test = [0.0, 0.0, 0.9] if seed in bad_seeds else frozen_test
-            put(f"runs/{frozen['run']}", fake_record(frozen_counts, 600, test))
+            bad = seed in bad_seeds and (bad_on is None or b in bad_on)
+            test = [0.0, 0.0, 0.9] if bad else frozen_test
+            put(f"runs/{S.frozen_run(frozen, b)}", dict(fake_record(frozen_counts, 600, test), acc_float=float(np.mean(test))))
             for claim in (1, 2):
                 a = S.HELDOUT_A[claim][b]
-                put(f"baseline_r3/a{a}", _r3_record([int(0.8 * a)] * 3, a, [0.85, 0.85, 0.85], 6))
-            for name in S.HELDOUT_LID[b]:
-                put(f"baseline_lid/{name}", _lid_record(180, 200))
+                if b in S.BENCHMARKS:
+                    put(f"baseline_r3/a{a}", _r3_record([int(0.8 * a)] * 3, a, [0.85, 0.85, 0.85], 6))
+                else:  # on CIFAR baseline (a) is the round-3 recipe through the round-4 arm
+                    put("runs/" + S.CIFAR_A_RUN.format(a=a), fake_record([int(0.8 * a)] * 3, a, [0.85, 0.85, 0.85]))
+            put(f"control/{S.CONTROL_RUN[b]}", {"R": [[None] * 3] * 2 + [[0.98, 0.97, 0.99]], "acc": 0.98, "wall_seconds": 1.5})
+            if with_b and b in S.HELDOUT_LID:
+                for name in S.HELDOUT_LID[b]:
+                    put(f"baseline_lid/{name}", _lid_record(180, 200))
     return frozen
 
 
-def test_heldout_scoring_applies_both_rules_and_the_validity_check(tmp_path):
+def test_heldout_scoring_applies_both_rules_and_the_validity_check(tmp_path, held_a):
     frozen = _write_heldout(tmp_path, [570, 560, 590], [0.97, 0.96, 0.99])
-    h = S.heldout_scores(str(tmp_path), frozen)
-    assert h["complete"] and h["missing"] == []
-    for b in S.BENCHMARKS:
+    h = S.heldout_scores(str(tmp_path), frozen, use_b=False)
+    assert h["complete"] and h["missing"] == [] and h["baseline_b_used"] is False
+    assert set(h["benchmarks"]) == {"split", "permuted", "split_cifar10"}
+    for b in S.ALL_BENCHMARKS:
         res = h["benchmarks"][b]
         assert res["frozen"]["F1"] == pytest.approx(np.mean([clopper_pearson_lb(k, 600, 0.05 / 6) for k in (570, 560)]))
         assert res["frozen"]["F2"] == pytest.approx(clopper_pearson_lb(1130, 1200, 0.05))
-        assert res["a_claim1"]["audit_per_task"] == S.HELDOUT_A[1][b] and res["a_claim2"]["audit_per_task"] == S.HELDOUT_A[2][b]
-        assert set(res["b_configs"]) == set(S.HELDOUT_LID[b])
+        assert res["a_claim1"]["audit_per_task"] == TEST_A[1][b] and res["a_claim2"]["audit_per_task"] == TEST_A[2][b]
+        assert "b" not in res and "b_configs" not in res, "an unreproduced baseline takes no part"
+        assert res["control"]["acc"] == pytest.approx(0.98) and res["control"]["test_old"] == pytest.approx(0.975)
+        assert set(h["rule1"]["margins"][b]) == {"over_a"}
+        assert h["cost"][b]["acc"] == pytest.approx(100 * (0.98 - np.mean([0.97, 0.96, 0.99])))
+        assert h["cost"][b]["test_old"] == pytest.approx(100 * (0.975 - 0.965))
     assert h["rule1"]["holds"] and h["rule1"]["valid"] and h["rule1"]["margin_met"]
     assert h["rule2"]["holds"]
-    assert h["rule1"]["bad_runs"] == {"split": 0, "permuted": 0}
+    assert h["rule1"]["bad_runs"] == {"split": 0, "permuted": 0, "split_cifar10": 0}
+    assert h["rule1"]["per_benchmark"]["split_cifar10"]["holds"] and h["rule1"]["all_three"]["holds"]
 
 
-def test_heldout_validity_check_fails_the_claim_at_four_bad_runs_of_twenty(tmp_path):
+def test_heldout_scoring_uses_baseline_b_only_when_it_was_reproduced(tmp_path, held_a):
+    frozen = _write_heldout(tmp_path / "with", [570, 560, 590], [0.97, 0.96, 0.99], with_b=True)
+    h = S.heldout_scores(str(tmp_path / "with"), frozen, use_b=True)
+    assert h["complete"] and h["baseline_b_used"] is True
+    for b in S.BENCHMARKS:
+        assert set(h["benchmarks"][b]["b_configs"]) == set(S.HELDOUT_LID[b])
+        assert set(h["rule1"]["margins"][b]) == {"over_a", "over_b"}
+    assert set(h["rule1"]["margins"]["split_cifar10"]) == {"over_a"}, "baseline (b) is not run on CIFAR in this protocol"
+    # without its files: complete when it takes no part, incomplete when it does
+    frozen = _write_heldout(tmp_path / "without", [570, 560, 590], [0.97, 0.96, 0.99])
+    assert S.heldout_scores(str(tmp_path / "without"), frozen, use_b=False)["complete"]
+    missing = S.heldout_scores(str(tmp_path / "without"), frozen, use_b=True)
+    assert not missing["complete"] and missing["rule1"] is None
+    # the default follows the recorded result of the reproduction check
+    assert S.heldout_scores(str(tmp_path / "without"), frozen)["baseline_b_used"] is (S.BASELINE_B_REPRODUCED is True)
+    assert S.heldout_scores(str(tmp_path / "without"), frozen)["complete"] is (S.BASELINE_B_REPRODUCED is False)
+
+
+def test_heldout_validity_check_fails_the_claim_at_four_bad_runs_of_twenty(tmp_path, held_a):
     three = _write_heldout(tmp_path / "three", [570, 560, 590], [0.97, 0.96, 0.99], bad_seeds=(100, 101, 102))
-    h3 = S.heldout_scores(str(tmp_path / "three"), three)
+    h3 = S.heldout_scores(str(tmp_path / "three"), three, use_b=False)
     assert h3["rule1"]["bad_runs"]["split"] == 3 and h3["rule1"]["valid"] and h3["rule1"]["holds"]
     four = _write_heldout(tmp_path / "four", [570, 560, 590], [0.97, 0.96, 0.99], bad_seeds=(100, 101, 102, 103))
-    h4 = S.heldout_scores(str(tmp_path / "four"), four)
+    h4 = S.heldout_scores(str(tmp_path / "four"), four, use_b=False)
     assert h4["rule1"]["bad_runs"]["split"] == 4 and not h4["rule1"]["valid"]
     assert h4["rule1"]["margin_met"] and not h4["rule1"]["holds"], "a margin does not rescue a failed certificate"
     assert not h4["rule2"]["valid"] and not h4["rule2"]["holds"]
 
 
-def test_heldout_scoring_reports_a_miss_as_a_miss(tmp_path):
-    frozen = _write_heldout(tmp_path, [450, 440, 590], [0.9, 0.9, 0.99])  # floors below baseline (a)'s
-    h = S.heldout_scores(str(tmp_path), frozen)
+def test_heldout_cifar_is_stated_next_to_the_declared_verdict_and_does_not_replace_it(tmp_path, held_a):
+    frozen = _write_heldout(tmp_path, [570, 560, 590], [0.97, 0.96, 0.99], bad_seeds=(100, 101, 102, 103),
+                            bad_on=("split_cifar10",))
+    h = S.heldout_scores(str(tmp_path), frozen, use_b=False)
+    r = h["rule1"]
+    assert r["holds"], "the declared verdict is on Split-MNIST and Permuted-MNIST"
+    assert r["bad_runs"]["split_cifar10"] == 4 and not r["per_benchmark"]["split_cifar10"]["holds"]
+    assert not r["all_three"]["holds"] and r["per_benchmark"]["split"]["holds"]
+
+
+def test_heldout_scoring_reports_a_miss_as_a_miss(tmp_path, held_a):
+    frozen = _write_heldout(tmp_path, [450, 440, 590], [0.9, 0.9, 0.99], with_b=True)  # floors below baseline (a)'s
+    h = S.heldout_scores(str(tmp_path), frozen, use_b=True)
     assert h["complete"] and not h["rule1"]["margin_met"] and not h["rule1"]["holds"] and h["rule1"]["valid"]
     assert h["rule1"]["margins"]["split"]["over_a"] < 3.0 < h["rule1"]["margins"]["split"]["over_b"]
+    alone = S.heldout_scores(str(tmp_path), frozen, use_b=False)
+    assert not alone["rule1"]["holds"] and not alone["rule1"]["all_three"]["holds"]
 
 
-def test_heldout_scoring_gives_no_verdict_when_a_run_is_missing_or_failed(tmp_path):
-    frozen = _write_heldout(tmp_path, [570, 560, 590], [0.97, 0.96, 0.99])
+def test_heldout_scoring_gives_no_verdict_when_a_run_is_missing_or_failed(tmp_path, held_a):
+    frozen = _write_heldout(tmp_path, [570, 560, 590], [0.97, 0.96, 0.99], with_b=True)
     (tmp_path / "runs" / frozen["run"] / "split" / "s119.json").unlink()
-    h = S.heldout_scores(str(tmp_path), frozen)
+    h = S.heldout_scores(str(tmp_path), frozen, use_b=False)
     assert not h["complete"] and h["rule1"] is None and h["rule2"] is None
     assert h["missing"] == [f"runs/{frozen['run']}/split"]
-    frozen = _write_heldout(tmp_path, [570, 560, 590], [0.97, 0.96, 0.99])
+    frozen = _write_heldout(tmp_path, [570, 560, 590], [0.97, 0.96, 0.99], with_b=True)
     bad = tmp_path / "baseline_lid" / S.HELDOUT_LID["permuted"][0] / "permuted" / "s105.json"
     bad.write_text(json.dumps({"seed": 105, "error": "boom"}))
-    assert S.heldout_scores(str(tmp_path), frozen)["rule1"] is None
+    assert S.heldout_scores(str(tmp_path), frozen, use_b=True)["rule1"] is None
+    # a missing or failed run on Split CIFAR-10, or of the control, also leaves no verdict
+    frozen = _write_heldout(tmp_path, [570, 560, 590], [0.97, 0.96, 0.99])
+    bad = tmp_path / "control" / S.CONTROL_RUN["split_cifar10"] / "split_cifar10" / "s105.json"
+    bad.write_text(json.dumps({"seed": 105, "error": "boom"}))
+    h = S.heldout_scores(str(tmp_path), frozen, use_b=False)
+    assert h["rule1"] is None and h["missing"] == [f"control/{S.CONTROL_RUN['split_cifar10']}/split_cifar10"]
+    frozen = _write_heldout(tmp_path, [570, 560, 590], [0.97, 0.96, 0.99])
+    (tmp_path / "runs" / frozen["run_cifar"] / "split_cifar10" / "s100.json").unlink()
+    assert S.heldout_scores(str(tmp_path), frozen, use_b=False)["rule1"] is None
+
+
+def test_heldout_scoring_gives_no_verdict_without_a_dev_best_audit_size(tmp_path, monkeypatch, held_a):
+    frozen = _write_heldout(tmp_path, [570, 560, 590], [0.97, 0.96, 0.99])
+    assert S.heldout_scores(str(tmp_path), frozen, use_b=False)["rule1"]["holds"]
+    unset = {1: dict(TEST_A[1], split_cifar10=None), 2: TEST_A[2]}
+    monkeypatch.setattr(S, "HELDOUT_A", unset)
+    h = S.heldout_scores(str(tmp_path), frozen, use_b=False)
+    assert not h["complete"] and h["rule1"] is None
+    assert any("no dev-best audit size" in line for line in h["provenance"])
 
 
 def test_heldout_baselines_are_the_dev_best_settings():
-    A = S.baseline_a(os.path.join(os.path.dirname(S.__file__), "results", "round3"))
+    root = os.path.join(os.path.dirname(S.__file__), "results")
+    A = S.baseline_a(os.path.join(root, "round3"))
+    cifar = S.baseline_a_cifar(os.path.join(root, "round4"))
     for claim in (1, 2):
         for b in S.BENCHMARKS:
             assert S.HELDOUT_A[claim][b] == A[b]["best"][claim]
+        # on Split CIFAR-10 the dev-best size exists once its three audit sizes have been run
+        assert S.HELDOUT_A[claim]["split_cifar10"] == (None if cifar is None else cifar["best"][claim])
     for b in S.BENCHMARKS:
         assert S.HELDOUT_LID[b][0] in S.LID_CONFIGS and S.HELDOUT_LID[b][1] in S.LID_EXTRA
 
 
-def test_the_frozen_variant_is_attempt_5_and_meets_rule_1_on_dev():
-    assert S.FROZEN == {"run": "b1_a600_r99", "bound1": "cp", "bound2": "pooled_cp"}
+def test_the_frozen_variant_is_attempt_6_the_charged_one():
+    assert S.FROZEN == {"run": "b1_a600_r99_charged", "run_cifar": "b1_a600_r385_charged", "bound1": "cp", "bound2": "pooled_cp"}
     last = S.ATTEMPTS[-1]
-    assert last["id"] == 5 and {k: last[k] for k in ("run", "bound1", "bound2")} == S.FROZEN
+    assert last["id"] == 6 and {k: last[k] for k in ("run", "bound1", "bound2")} == {k: S.FROZEN[k] for k in ("run", "bound1", "bound2")}
+    assert [a["id"] for a in S.ATTEMPTS] == [1, 2, 3, 4, 5, 6], "no attempt was removed"
+    assert S.VARIANT_RUN == {"split": S.FROZEN["run"], "permuted": S.FROZEN["run"], "split_cifar10": S.FROZEN["run_cifar"]}
+
+
+def test_attempt_5_still_scores_as_it_did():
+    """The uncharged variant's dev record is kept: rule 1 met against both baselines, rule 2 not."""
     root = os.path.join(os.path.dirname(S.__file__), "results")
     A, Bb = S.baseline_a(os.path.join(root, "round3")), S.baseline_b(os.path.join(root, "round4"))
-    sc = S.score_attempt(last, os.path.join(root, "round4"))
+    att5 = S.ATTEMPTS[4]
+    assert att5["id"] == 5 and att5["run"] == "b1_a600_r99"
+    sc = S.score_attempt(att5, os.path.join(root, "round4"))
     r1, r2 = S.rule(sc, A, Bb, "F1"), S.rule(sc, A, Bb, "F2")
-    assert r1["met"] is True and r1["worst_margin"] >= 3.0
-    assert r2["met"] is False, "claim 2 is reported as not met; it is never folded into claim 1"
+    assert r1["met"] is True and r1["met_a"] is True and r1["worst_margin"] >= 3.0
+    assert r2["met"] is False and r2["met_a"] is False, "claim 2 is reported as not met; it is never folded into claim 1"
     assert sc["split"]["bytes"]["total"] <= 1_570_000 and sc["permuted"]["bytes"]["total"] <= 1_570_000
 
 
@@ -880,16 +973,22 @@ def _edit(path, **changes):
 @pytest.mark.parametrize("changes, said", [
     ({"code_sha256": "0" * 64}, "code hash is not the frozen one"),
     ({"declaration_sha256": "0" * 64}, "declaration hash differs"),
+    ({"addendum_sha256": "0" * 64}, "addendum hash differs"),
+    ({"addendum_sha256": None}, "addendum hash differs"),
     ({"heldout": False}, "not marked as a held-out run"),
     ({"prereg_sha256": None}, "no lock-file hash"),
     ({"seed": 3}, "the record's seed is not the file's"),
-    ({"prereg_sha256": "another-lock"}, "more than one lock file"),
+    ({"prereg_sha256": "0" * 64}, "lock-file hash is not that of the lock file as it is now"),
+    ({"benchmark": "permuted"}, "the record is of another benchmark"),
+    ({"what": "baseline_r3/a999"}, "the record is of another run configuration"),
+    ({"over_budget": True}, "the run is over a budget"),
+    ({"over_budget": None}, "the run is over a budget"),
 ])
-def test_heldout_scoring_gives_no_verdict_for_a_record_of_other_code_or_another_lock(tmp_path, changes, said, capsys):
+def test_heldout_scoring_gives_no_verdict_for_a_record_of_other_code_or_another_lock(tmp_path, changes, said, capsys, held_a):
     frozen = _write_heldout(tmp_path, [570, 560, 590], [0.97, 0.96, 0.99])
-    assert S.heldout_scores(str(tmp_path), frozen)["rule1"]["holds"]
+    assert S.heldout_scores(str(tmp_path), frozen, use_b=False)["rule1"]["holds"]
     _edit(tmp_path / "baseline_r3" / f"a{S.HELDOUT_A[1]['split']}" / "split" / "s107.json", **changes)
-    h = S.heldout_scores(str(tmp_path), frozen)
+    h = S.heldout_scores(str(tmp_path), frozen, use_b=False)
     assert not h["complete"] and h["rule1"] is None and h["rule2"] is None
     assert any(said in line for line in h["provenance"])
     S.print_heldout(h, frozen)
@@ -897,19 +996,85 @@ def test_heldout_scoring_gives_no_verdict_for_a_record_of_other_code_or_another_
     assert "no verdict" in text and said in text and "holds on held-out" not in text
 
 
-def test_the_pinned_hashes_are_those_of_the_frozen_code_and_the_declaration():
-    here = os.path.dirname(S.__file__)
-    assert S.FROZEN_CODE_SHA256 == run_round4.code_sha256(), "the system's code changed after the freeze"
-    assert S.DECLARATION_SHA256 == run_round4.file_sha256(os.path.join(here, "results", "round4", "DECLARATION.md"))
-    for b in S.BENCHMARKS:  # the dev runs of the frozen variant, and their timing reruns, are that code
-        for folder in ("runs", os.path.join("timing", "runs")):
-            for rec in S.load_dir(os.path.join(here, "results", "round4", folder, S.FROZEN["run"], b)):
-                assert rec["code_sha256"] == S.FROZEN_CODE_SHA256 and rec["heldout"] is False
-
-
-def test_the_heldout_table_shows_the_baselines_own_validity_counts(tmp_path, capsys):
+def test_heldout_scoring_checks_the_records_against_the_lock_file_itself(tmp_path, held_a):
+    """Records that agree with each other are not enough: the lock file is read."""
     frozen = _write_heldout(tmp_path, [570, 560, 590], [0.97, 0.96, 0.99])
-    S.print_heldout(S.heldout_scores(str(tmp_path), frozen), frozen)
+    assert S.heldout_scores(str(tmp_path), frozen, use_b=False)["rule1"]["holds"]
+    lock = S.LOCK_PATH
+    original = open(lock).read()
+    # the lock file is edited after the runs and still says it is locked
+    open(lock, "w").write(original + "\nOne more sentence, added after the held-out run.\n")
+    h = S.heldout_scores(str(tmp_path), frozen, use_b=False)
+    assert h["rule1"] is None and any("not that of the lock file as it is now" in line for line in h["provenance"])
+    # the lock file no longer says it is locked, or is gone
+    open(lock, "w").write(original.replace("STATUS: LOCKED", "STATUS: DRAFT"))
+    h = S.heldout_scores(str(tmp_path), frozen, use_b=False)
+    assert h["rule1"] is None and any("no locked preregistration file" in line for line in h["provenance"])
+    os.remove(lock)
+    assert S.heldout_scores(str(tmp_path), frozen, use_b=False)["rule1"] is None
+    # another lock file can be named, and the unchanged one gives the verdict back
+    other = tmp_path / "PREREG_R4.md"
+    other.write_text(original)
+    assert S.heldout_scores(str(tmp_path), frozen, use_b=False, lock_path=str(other))["rule1"]["holds"]
+    assert S.lock_hash(str(other)) == run_round4.file_sha256(str(other)), "the scoring and the runner hash the lock the same way"
+    assert run_round4.LOCK_FILE == os.path.basename(S.LOCK_PATH) and not os.path.exists(os.path.join(os.path.dirname(S.__file__), run_round4.LOCK_FILE))
+
+
+def test_heldout_scoring_refuses_records_that_sit_in_another_runs_folder(tmp_path, held_a):
+    """The baseline's files at one audit size, copied into the folder of another size."""
+    frozen = _write_heldout(tmp_path, [570, 560, 590], [0.97, 0.96, 0.99])
+    src = tmp_path / "runs" / S.CIFAR_A_RUN.format(a=TEST_A[2]["split_cifar10"]) / "split_cifar10"
+    dst = tmp_path / "runs" / S.CIFAR_A_RUN.format(a=TEST_A[1]["split_cifar10"]) / "split_cifar10"
+    assert src != dst
+    for seed in S.HELDOUT_SEEDS:
+        (dst / f"s{seed}.json").write_text((src / f"s{seed}.json").read_text())
+    h = S.heldout_scores(str(tmp_path), frozen, use_b=False)
+    assert not h["complete"] and h["rule1"] is None
+    assert sum("another run configuration" in line for line in h["provenance"]) == len(S.HELDOUT_SEEDS)
+
+
+def test_heldout_scoring_gives_no_verdict_while_the_reproduction_check_has_no_result(tmp_path, monkeypatch, held_a):
+    frozen = _write_heldout(tmp_path, [570, 560, 590], [0.97, 0.96, 0.99])
+    monkeypatch.setattr(S, "BASELINE_B_REPRODUCED", None)
+    h = S.heldout_scores(str(tmp_path), frozen)
+    assert not h["complete"] and h["rule1"] is None and h["rule2"] is None
+    assert any("reproduction check of baseline (b) has no recorded result" in line for line in h["provenance"])
+    monkeypatch.setattr(S, "BASELINE_B_REPRODUCED", False)
+    assert S.heldout_scores(str(tmp_path), frozen)["rule1"]["holds"]
+
+
+def test_the_pinned_hashes_are_those_of_the_frozen_code_the_declaration_and_the_addendum():
+    here = os.path.dirname(S.__file__)
+    root4 = os.path.join(here, "results", "round4")
+    assert S.FROZEN_CODE_SHA256 == run_round4.code_sha256(), "the system's code changed after the freeze"
+    assert S.DECLARATION_SHA256 == run_round4.file_sha256(os.path.join(root4, "DECLARATION.md"))
+    assert S.ADDENDUM_SHA256 == run_round4.file_sha256(os.path.join(root4, run_round4.ADDENDUM))
+    # every dev run of the addendum, and its timing rerun, is that code under that addendum
+    folders = []
+    for b in S.ALL_BENCHMARKS:
+        folders += [os.path.join("runs", S.VARIANT_RUN[b], b), os.path.join("control", S.CONTROL_RUN[b], b)]
+    folders += [os.path.join("runs", S.CIFAR_A_RUN.format(a=a), "split_cifar10") for a in S.CIFAR_A_SIZES]
+    # the timing reruns of baseline (a) on the two MNIST benchmarks
+    for b in S.BENCHMARKS:
+        folders += [os.path.join("timing_addendum", "baseline_r3", f"a{a}", b) for a in {S.HELDOUT_A[1][b], S.HELDOUT_A[2][b]}]
+    n = 0
+    for folder in folders:
+        for rec in S.load_dir(os.path.join(root4, folder)) or []:
+            assert rec["code_sha256"] == S.FROZEN_CODE_SHA256 and rec["heldout"] is False
+            assert rec["addendum_sha256"] == S.ADDENDUM_SHA256 and rec["seed"] in S.SEEDS
+            n += 1
+    assert n in (0, 5 * len(folders)), "some runs of the addendum are missing"
+
+
+def test_the_heldout_table_shows_the_baselines_own_validity_counts(tmp_path, capsys, held_a):
+    frozen = _write_heldout(tmp_path, [570, 560, 590], [0.97, 0.96, 0.99])
+    S.print_heldout(S.heldout_scores(str(tmp_path), frozen, use_b=False), frozen)
     text = capsys.readouterr().out
-    assert "Runs with a floor above test accuracy, of 20" in text and "can only raise the bar" in text
-    assert text.count("holds on held-out") == 2
+    assert "Runs with a floor above test accuracy, of 20" in text
+    assert "no claim of beating it is made" in text and "over baseline (b)" not in text
+    assert text.count("holds on held-out") == 2 and "Split CIFAR-10 alone" in text
+    assert "control: uncertified 1-bit replay" in text and "What certification cost in accuracy" in text
+    with_b = _write_heldout(tmp_path / "b", [570, 560, 590], [0.97, 0.96, 0.99], with_b=True)
+    S.print_heldout(S.heldout_scores(str(tmp_path / "b"), with_b, use_b=True), with_b)
+    text = capsys.readouterr().out
+    assert "can only raise the bar" in text and "over baseline (b)" in text

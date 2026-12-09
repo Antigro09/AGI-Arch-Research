@@ -1,0 +1,5 @@
+04_search_22_s0 --layout nopool --min-acc 0.80 --iter-rule literal --select last --size-scale 10 --on-miss search --cert-report own --seeds 0
+04_search_22_s1 --layout nopool --min-acc 0.80 --iter-rule literal --select last --size-scale 10 --on-miss search --cert-report own --seeds 1
+04_search_22_s2 --layout nopool --min-acc 0.80 --iter-rule literal --select last --size-scale 10 --on-miss search --cert-report own --seeds 2
+04_search_22_s3 --layout nopool --min-acc 0.80 --iter-rule literal --select last --size-scale 10 --on-miss search --cert-report own --seeds 3
+04_search_22_s4 --layout nopool --min-acc 0.80 --iter-rule literal --select last --size-scale 10 --on-miss search --cert-report own --seeds 4

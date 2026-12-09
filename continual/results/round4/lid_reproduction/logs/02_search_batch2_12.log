@@ -1,0 +1,5 @@
+pool_acc65_literal_last_adam                 b=0     seed=0  acc=0.989 0.494 0.329 0.247 0.198  cert=0.762 0.381 0.254 0.190 0.152  wall=53s
+pool_acc65_literal_last_adam                 b=0     seed=1  acc=0.988 0.494 0.330 0.247 0.198  cert=0.826 0.413 0.275 0.206 0.165  wall=56s
+pool_acc65_literal_last_adam                 b=0     seed=2  acc=0.995 0.498 0.333 0.249 0.199  cert=0.814 0.407 0.271 0.204 0.163  wall=59s
+pool_acc65_literal_last_adam                 b=0     seed=3  acc=0.992 0.496 0.330 0.248 0.198  cert=0.806 0.403 0.269 0.202 0.161  wall=56s
+pool_acc65_literal_last_adam                 b=0     seed=4  acc=0.999 0.499 0.333 0.250 0.200  cert=0.850 0.425 0.283 0.213 0.170  wall=58s

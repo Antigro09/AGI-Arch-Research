@@ -124,3 +124,32 @@ look-ahead (its Table I: 0.20 accuracy on the second task).
 - The paper's figures with MNIST numbers were not read, so nothing here is checked against
   the authors' reported accuracy beyond the Table I value above.
 - Choices 1 to 9 could differ from the authors' code.
+
+## Added 2026-12-08: the reimplementation was checked against the paper's numbers and does not reproduce them
+
+This section is an addition. Nothing above was changed.
+
+- **The check.** Round 4, addendum 1, section D
+  (`results/round4/DECLARATION_ADDENDUM_1.md`). The paper's Split-MNIST numbers were read
+  from its Fig. 3. The paper's own setting was built in `lid_paper.py` around the same box
+  search as `lid.py`. 23 configurations of the choices the paper leaves open were run. The
+  closest one was then run again on new seeds. Without a buffer 9 of its 10 means are within
+  0.05 of the paper and the largest difference is 0.075. With the small buffer 5 of 10 are
+  and the largest difference is 0.110. **This reimplementation is marked "not reproduced",
+  and no claim of beating the paper's method is made from it.** Full record:
+  `results/round4/lid_reproduction/NOTES.md` and `summary.json`.
+- **Two statements above are now out of date.**
+  - "Limitations" says the paper's figures with MNIST numbers were not read. They were read
+    for this check.
+  - The notes say the de-biasing regulariser belongs to parts of the paper that are not this
+    baseline. The paper's table of settings lists a de-bias term of 0.01 and L2
+    regularisation of 0.01 for Split-MNIST, with a small convolutional network, batch 64 and
+    5 epochs. The harness's `lid` arm uses neither term and the harness's own network and
+    training settings. The check used the paper's.
+- **`lid.py` and the `lid` arm were not changed.** No arithmetic error was found. One weak
+  spot was found: a box search can end with no saved box, and the model is then unprotected
+  for the next task. It occurred in no committed run. Five readings of the paper in `lid.py`
+  differ from what the paper's figures and tables point to. All are listed in
+  `results/round4/lid_reproduction/NOTES.md` under "Findings about `lid.py`".
+- This does not show that the paper's results are wrong. It shows that this
+  reimplementation, with the choices tried, does not match them.

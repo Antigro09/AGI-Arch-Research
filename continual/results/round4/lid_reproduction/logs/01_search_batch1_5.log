@@ -1,0 +1,5 @@
+nopool_acc65_literal_largest_valid_adam      b=0     seed=0  acc=0.993 0.497 0.331 0.248 0.199  cert=0.700 0.350 0.233 0.175 0.140  wall=136s
+nopool_acc65_literal_largest_valid_adam      b=0     seed=1  acc=0.994 0.497 0.332 0.248 0.199  cert=0.697 0.348 0.232 0.174 0.139  wall=145s
+nopool_acc65_literal_largest_valid_adam      b=0     seed=2  acc=0.999 0.500 0.333 0.250 0.200  cert=0.769 0.384 0.256 0.192 0.154  wall=129s
+nopool_acc65_literal_largest_valid_adam      b=0     seed=3  acc=0.996 0.498 0.332 0.249 0.199  cert=0.734 0.367 0.245 0.183 0.147  wall=141s
+nopool_acc65_literal_largest_valid_adam      b=0     seed=4  acc=0.999 0.500 0.333 0.250 0.200  cert=0.754 0.377 0.251 0.188 0.151  wall=153s

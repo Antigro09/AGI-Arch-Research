@@ -426,3 +426,230 @@ committed. What it reported:
 10. It could not check the theorem number of Hoeffding (1956) against the source. Its own
     exact enumeration and 40,000 random cases found the pooled bound valid for unequal
     means (largest failure probability 0.049987 at 5%).
+
+## Addendum 1 (2026-12-08): four additions before the preregistration is locked
+
+The owner asked for four things before locking: charge the outcome log and the id bytes and
+rerun the frozen variant; add an uncertified control on the same 1-bit rows; add Split
+CIFAR-10; check baseline (b) against its paper's numbers. Their wording is in
+`DECLARATION_ADDENDUM_1.md`, section 0. Everything from here on belongs to that addendum.
+Nothing above this line was changed.
+
+### N8. The addendum was declared first (2026-12-08)
+
+- **What.** `DECLARATION_ADDENDUM_1.md` was written and committed alone (`ea6da96`) before any
+  code for it and before any of its runs. It fixes the charged accounting and the slot counts
+  that follow from it, the control, the CIFAR benchmark and its rule, and the procedure and
+  tolerance of the reproduction check.
+- **Readings chosen where the instruction left a choice** (addendum, section F): the id of
+  every stored example is charged at 4 bytes, audit examples included; the two lookup tables
+  of the disjointness check are not charged; baseline (a) is not charged again; the rerun is
+  attempt 6, because a variant with fewer replay slots is a different variant; the control
+  predicts with the float model; "same rules" on CIFAR means the declared metric, bounds,
+  error split, seeds, learner settings and a budget of 2000 examples in bytes.
+- **The paper's numbers.** The paper (arXiv 2512.01899 v2) gives its Split-MNIST results only
+  as Fig. 3. The values were read from the figure's vector file by script
+  (`lid_reproduction/paper_fig3/`) before the addendum was written. Until then no number of
+  this baseline had been compared with the paper beyond one value of its Table I.
+- **Correction to `LID_NOTES.md`.** It lists the paper's de-bias regulariser as not part of
+  this baseline. The paper's Split-MNIST setting uses it (weight 0.01), together with L2
+  regularisation 0.01, a small convolutional network, batch 64 and 5 epochs. The harness's
+  `lid` arm has none of these. The note is corrected by a dated section at its end, not by
+  rewriting it.
+- **CIFAR-10 was downloaded** from its authors' page, because the instruction needs it:
+  `cifar-10-binary.tar.gz`, 170,052,171 bytes, MD5 `c32a1d4ab5d03f1284b67883e8d87530` as
+  published, SHA-256 `c4a38c50a1bc5f3a1c5537f2155ab9d68f9f25eb1ed8d9ddda3db29a59bca1dd`. It
+  is read as raw bytes (one label byte and 3,072 pixel bytes per image). Nothing in it is
+  unpickled, extracted to disk or executed. The loader refuses any other file. The data
+  folder is not committed.
+
+### N9. Code for the addendum, and which of the round-4 tests were rewritten (2026-12-08)
+
+- **New code, all in round-4 files.**
+  - `arms_round4.py`: charged accounting (`r4_charged`): labels in 1 byte and ids in 4
+    (`PackedTags`), the outcome log as packed bits, counts in 2 bytes, and a check that fails
+    the run if any item holds more bytes than it is charged. `ControlReplay`, the uncertified
+    control. An input width other than 784 (`r4_input_dim`).
+  - `run_round4.py`: `--charged`, `--control`, `--benchmark split_cifar10`. Every record now
+    carries the addendum's hash. `data_cifar.py` is part of the code hash.
+  - `data_cifar.py`: the Split CIFAR-10 loader. `data.py` is not changed.
+- **Not changed:** `arms.py`, `gate.py`, `data.py`, `run_dev.py`, `lid.py`, `arms_round3.py`,
+  `run_round3.py`, `bounds_round4.py`, the compute ledger, the baselines, the seed guard.
+- **Earlier runs are untouched by the new code.** Without the new flags the arm and the
+  runner do what they did. The 82 tests of rounds 1 to 3 pass unchanged, and so do the 93
+  round-4 tests outside the held-out scoring section. A charged run trains exactly like an
+  uncharged run that is given the same number of slots (new test).
+- **Round-4 tests that were rewritten, and why.** The instruction changes what they pin, so
+  leaving them would have meant keeping the old protocol. They are my own tests of my own
+  scoring code. No test of rounds 1 to 3 and no file of the old harness was changed.
+  - The held-out scoring tests on synthetic records (`test_round4.py`, last section): the
+    protocol now has three benchmarks, the control, the addendum's hash in every record, and
+    baseline (b) only if it was reproduced. What they check is what they checked before:
+    both rules, the validity check, a miss as a miss, no verdict for an incomplete or foreign
+    record. Cases were added for CIFAR next to the declared verdict, baseline (b) in or out,
+    the addendum's hash, a missing dev-best audit size, and the review's findings of note
+    N11 (the lock file, the record's own benchmark and run, a budget, an undecided
+    reproduction check). The section now has 28 tests.
+  - "The frozen variant is attempt 5 and meets rule 1 on dev" became two tests: the frozen
+    variant is attempt 6, and attempt 5 still scores as it did.
+  - The test of the pinned hashes now also pins the addendum's hash and covers the runs of
+    the addendum.
+- **New tests:** `tests/test_round4_addendum.py` (41 tests): the charged arm holds what it
+  is charged and no more; the slot counts of the addendum, from the arm itself; the control
+  is the harness's replay learner on reduced inputs; wider inputs; the CIFAR loader on a
+  made-up archive and, when it is on disk, on the real one; the runner's new paths; held-out
+  seeds are still refused on the new paths; the margins, costs and rules of the addendum on
+  made-up result folders. `tests/test_lid_paper.py` (31 tests) covers the reproduction
+  check's code.
+- **`logs/09_timing_table.py`** names the variant of attempt 5 directly instead of "the
+  frozen variant", so that it stays the record of the timing pass it describes. Its table is
+  unchanged apart from that label.
+
+### N10. Reproduction check of baseline (b) against its paper's numbers (2026-12-08)
+
+- **What.** Section D of the addendum. The check runs in the paper's own Split-MNIST setting
+  (`lid_paper.py`, `run_lid_paper.py`), not in the harness, with the same box search as `lid.py`.
+  It was made by a separate session of the same assistant. Plan, batches and findings were
+  written to `lid_reproduction/NOTES.md` as the work went, each batch listed before it was run.
+  The numbers below are scored from the run files by `lid_reproduction/summarize.py`, which uses
+  none of the check's code. The check's own scorer gives the same means and the same verdict.
+- **Verdict: baseline (b) is NOT REPRODUCED.** Algorithm 1 (no buffer): not reproduced. Algorithm 2 (small buffer): not reproduced.
+
+**Search.** 23 configurations of at most 24 were run, 5 runs each (reproduction seeds 0 to 4).
+The search stopped at the first one within 0.05 of the paper, as declared: `nopool_acc80_literal_last_adam_size7_miss-search_cert-own`, largest difference 0.039.
+
+| After task | Paper: accuracy | Search, 5 runs: accuracy | Difference | Paper: certificate | Search, 5 runs: certificate | Difference |
+|---|---|---|---|---|---|---|
+| 1 | 0.991 | 0.996 | +0.005 | 0.878 | 0.917 | +0.039 |
+| 2 | 0.674 | 0.668 | -0.006 | 0.595 | 0.632 | +0.037 |
+| 3 | 0.463 | 0.445 | -0.018 | 0.410 | 0.421 | +0.011 |
+| 4 | 0.346 | 0.334 | -0.012 | 0.308 | 0.316 | +0.008 |
+| 5 | 0.277 | 0.267 | -0.010 | 0.248 | 0.253 | +0.005 |
+
+**Confirmation without a buffer.** The same configuration, with no more tuning, on 20 new runs (seeds 5 to 24). 9 of 10 means are within 0.05 of the paper. The largest difference is 0.075. **Not reproduced.**
+
+| After task | Paper: accuracy | Ours: accuracy | Difference | Paper: certificate | Ours: certificate | Difference |
+|---|---|---|---|---|---|---|
+| 1 | 0.991 | 0.996 | +0.005 | 0.878 | 0.927 | +0.049 |
+| 2 | 0.674 | 0.701 | +0.027 | 0.595 | 0.670 | **+0.075** |
+| 3 | 0.463 | 0.467 | +0.004 | 0.410 | 0.447 | +0.037 |
+| 4 | 0.346 | 0.350 | +0.004 | 0.308 | 0.335 | +0.027 |
+| 5 | 0.277 | 0.280 | +0.003 | 0.248 | 0.268 | +0.020 |
+
+Means over 20 runs, as fractions. A difference in bold is outside the tolerance. About 300 seconds per run.
+
+**Confirmation with the small buffer of 1,000 samples.** The same configuration, with no more tuning, on 15 new runs (seeds 5 to 19). 5 of 10 means are within 0.05 of the paper. The largest difference is 0.110. **Not reproduced.**
+
+| After task | Paper: accuracy | Ours: accuracy | Difference | Paper: certificate | Ours: certificate | Difference |
+|---|---|---|---|---|---|---|
+| 1 | 0.996 | 0.996 | -0.000 | 0.844 | 0.926 | **+0.082** |
+| 2 | 0.843 | 0.848 | +0.005 | 0.714 | 0.824 | **+0.110** |
+| 3 | 0.718 | 0.624 | **-0.094** | 0.579 | 0.616 | +0.037 |
+| 4 | 0.566 | 0.485 | **-0.081** | 0.448 | 0.480 | +0.032 |
+| 5 | 0.455 | 0.395 | **-0.060** | 0.380 | 0.392 | +0.012 |
+
+Means over 15 runs, as fractions. A difference in bold is outside the tolerance. About 1958 seconds per run.
+
+- Within the tolerance on the search runs: `nopool_acc80_literal_last_adam_size7_miss-search_cert-own`.
+- The confirmation step was run for `nopool_acc80_literal_last_adam_size7_miss-search_cert-own`.
+- The search score did not hold on new runs: 0.039 on 5 runs, 0.075 on 20 new ones. Over the 20 runs the accuracy after task 2 has a standard deviation of 0.107, so a mean of 5 runs has a standard error of about 0.048, as large as the tolerance.
+- Where the means are close, the runs still do not behave like the paper's. Without a buffer, no task after the second is learned: over the 20 runs the highest final accuracy on any of tasks 3 to 5 is 0.000. The certificate is 0.93 to 0.96 of the accuracy; in the paper's numbers it is 0.88 to 0.90.
+- With the small buffer, the third task ends at a mean accuracy of 0.207 over the 15 runs, and the accuracy over tasks seen falls short of the paper's from task 3 on (-0.094, -0.081, -0.060).
+- Three choices of the closest configuration are not in `lid.py`: a scale on the size objective, a box search for a task the model misses the minimum accuracy on, and a certificate counted over the task's own box. Each was added during the search, after earlier results had been seen, and scale 7 was picked after scale 10 on the same five seeds (`NOTES.md`, batches 3 and 4). This is inside the declared limit of 24 configurations, and it is why the search score was optimistic.
+- The code of the check changed during the search. One stored run of each of the five earlier versions was rerun with the final code, and each rerun equals the stored run (`checks/final_code/`). All confirmation runs were made with the final code.
+- Two trial runs on reproduction seed 50 (`smoke/`) were made to try the code and to time it. They are in no number here.
+- The minimum accuracy of 0.80 was read off the target line of the paper's Fig. 2. The script that read it was not kept, so that one reading cannot be rerun from the repo.
+- **No bug was found in `lid.py`, and `lid.py` was not changed.** Its box search matches the check's own step for step in a test, and the interval bounds are sound in the tests of both files. One weak spot was found and is reported, not patched: a box search can end with no saved box, and the model is then unprotected for the next task. That is the behaviour the function's own description states. It ended this way in none of the 1,640 box searches of the committed baseline (b) and timing runs (`NOTES.md` counts 2,015 searches; the recount from the `lid_log` of the 90 result files gives 1,640; neither count has one), so no committed number is affected. A patch is proposed in `NOTES.md` and was not run.
+- Five places were found where `lid.py` reads the paper differently from what the paper's figures and tables point to (`NOTES.md`, "Findings about `lid.py`"): the scale of the size objective, no box for a task that is learned only in part, no de-bias and L2 terms in the harness arm, the order of the buffer loop and the task's own box, and the minimum accuracy. None was applied to `lid.py`.
+- **Decision, as declared.** Baseline (b) is marked not reproduced in the report and the draft.
+  No claim of beating it is made anywhere, on dev or on held-out. The rules are stated against
+  baseline (a) alone. The dev numbers of note N4 and the margins "over baseline (b)" in attempts
+  1 to 5 above stay as they were written. They are numbers of this reimplementation in the
+  harness's setting, not of the paper's method, and from here on they support no claim.
+- **On item 5 of the declared procedure** ("a bug found in `lid.py` on the way is fixed"): no bug
+  was found, so nothing was fixed and no baseline (b) run was redone. The weak spot above is
+  documented behaviour that no committed run met. Whether to patch it is left to the owner,
+  because the owner asked that baselines be reported on, not changed.
+- This does not show the paper's results are wrong. It shows that this reimplementation, with
+  the choices tried, does not match them.
+- **Compute.** The 159 run files of the check sum to 14.7 hours of wall time, one thread per run
+  (search 4.0, confirmation 9.8, trial runs and reruns 0.9).
+
+### N11. Independent adversarial review of the addendum's code, before the freeze (2026-12-08)
+
+- **What.** A separate reviewer (the project's `falsifier` agent) was given the addendum and the
+  uncommitted code for sections A, B and C, and asked to break it: bytes held against bytes
+  charged, leakage of audit data, the outcome log, the behaviour of old runs, the control, the
+  CIFAR loader, the scoring, the seed guard, and tests that pass for the wrong reason. It could
+  not edit anything.
+- **Result: it found no wrong number.** On real data for dev seed 0 and on toy data it checked:
+  the slot counts, from the arm itself; every array the charged arm holds (the charged bytes
+  and the two declared lookup tables, nothing else); that a charged run trains exactly like
+  an uncharged run with the same slots; that the new code reproduces three committed round-4
+  runs bit for bit (`b1_a600_r99`, `u8_a100_r785`, `b1_a600_r785`, Split-MNIST seed 0); that
+  leaks are caught at both input widths; that ids survive storage; that the log equals an
+  independent recount; that the CIFAR split is disjoint, covers all 50,000 training images
+  and takes test images from the test file only; and that 12 commands with seeds outside 0
+  to 4 are all refused.
+- **It ran dev seed 0 before the freeze**, into a scratch folder that is not kept: the charged
+  variant and the control on Split-MNIST, and the variant, the control and baseline (a) at 200
+  audit examples on Split CIFAR-10. It reported structure and wall time and withheld the
+  accuracies and floors, so I did not see them. They are not results, and nothing below was
+  changed because of an accuracy.
+- **Findings, and what was done.** All fixes are in round-4 files written for this round. No
+  file of the old harness was changed.
+  1. *Wall seconds.* Most of an audited run's wall time is the harness measuring test accuracy
+     with integer inference, not certifying. The control's wall time next to the variant's
+     read as a time cost of certification. Done: the summary, the report and the draft say
+     so, and `logs/16_wall_breakdown.py` measures the parts (note N14).
+  2. *Held-out scoring did not read the lock file.* Records only had to agree with each other.
+     Done: every record is compared with the hash of the lock file as it is when the scoring
+     runs, and there is no verdict without a locked file.
+  3. *Held-out scoring trusted the folder, not the record.* Done: a record must name its
+     folder's benchmark and run, and must not be over a budget; otherwise no verdict.
+  4. *With the reproduction check undecided, the scoring treated baseline (b) as not
+     reproduced.* Done: no verdict until the check's result is recorded.
+  5. *The code behind the dev numbers of the addendum had no test.* Done: tests on made-up
+     result folders whose expected values are worked out independently in the test. In a
+     scratch copy, nine deliberate breakages of the scoring code (among them a wrong standard
+     error, worst instead of best of three, a rule that is always met, a reversed sign, a lock
+     file that is not read) each make a test fail. The slot-count test now builds the arm.
+     The seed guard is tested on the new paths, CIFAR included.
+  6. *The charged arm kept a small list (one pair of numbers per floor) that was not charged.*
+     Done: removed. Which row of the log is which floor follows from the row number.
+  7. *Stored audit ids are charged but nothing reads them.* The check uses its lookup tables.
+     Left as it is: the charge is 4 bytes for each of the 600 audit examples per task, and
+     it only costs the variant replay rows.
+  8. *The float-inference accuracy is recorded over all tasks only.* It is reported as that.
+  9. *Small.* Flags that the runner silently ignored are now refused. A stale comment was
+     corrected. A margin of exactly 3.00 can come out as 2.9999999999999916 in floating
+     point and read as not met; the rule code is unchanged since round 4.
+- **Not checked by the reviewer:** the charged variant on Permuted-MNIST with real data (too
+  long for its time limit), dev seeds other than 0, and the report scripts.
+
+## Second freeze: the code of addendum 1 (2026-12-08)
+
+- **What is frozen.** The variant of attempt 5 with its memory charged as the addendum says:
+  `--codec b1 --audit 600 --replay-bytes 99 --charged` on the two MNIST benchmarks and
+  `--replay-bytes 385` on Split CIFAR-10. The bounds are as before: Clopper-Pearson per task
+  for claim 1, pooled Clopper-Pearson for claim 2. It is logged below as attempt 6, and it is
+  the frozen variant whatever its numbers. No attempt follows it.
+- **Frozen code hash:** `b61c07fd354556cedac07f7701269bfef8c9ca7a83cdea4d33a1cbd64d8393ce`
+  (`run_round4.code_sha256()`). It is pinned in `summarize_round4.py` together with the
+  addendum's hash, `3677f1bd90c67a1547637dcb8077d34be93187ef33585f0718fd69e0fb9a1ec0`. The
+  first freeze had `f0daae5e`. The hash differs because `arms_round4.py` and `run_round4.py`
+  gained the charged accounting, the control and the CIFAR path, and `data_cifar.py` is now
+  one of the hashed files. `lid.py` and the files of rounds 1 to 3 are unchanged.
+- **Order kept (addendum, section E).** The addendum was committed alone (`ea6da96`). This
+  commit holds the code, the tests, the review fixes and the reproduction check. No run of
+  sections A, B or C is in the result folders at this commit. The only runs of this code so
+  far are the reviewer's on dev seed 0 (note N11), whose accuracies and floors I have not
+  seen.
+- **Result of the reproduction check as the scoring code holds it:**
+  `BASELINE_B_REPRODUCED = False` (note N10).
+- **Tests at the freeze:** 275 pass. Six more tests check the regenerated report, the draft
+  and the command file. They are committed with those documents, after the runs.
+- **Next.** `logs/11_addendum_dev_runs.sh`, then `logs/12_addendum_timing_baseline_a.sh`:
+  dev seeds 0 to 4, one process at a time on an otherwise idle machine. No held-out seed is
+  run. The lock file `continual/PREREG_R4.md` does not exist and this round does not create
+  it.

@@ -1,0 +1,5 @@
+04_search_21_s0 --layout nopool --min-acc 0.80 --iter-rule literal --select last --size-scale 10 --on-miss search --seeds 0
+04_search_21_s1 --layout nopool --min-acc 0.80 --iter-rule literal --select last --size-scale 10 --on-miss search --seeds 1
+04_search_21_s2 --layout nopool --min-acc 0.80 --iter-rule literal --select last --size-scale 10 --on-miss search --seeds 2
+04_search_21_s3 --layout nopool --min-acc 0.80 --iter-rule literal --select last --size-scale 10 --on-miss search --seeds 3
+04_search_21_s4 --layout nopool --min-acc 0.80 --iter-rule literal --select last --size-scale 10 --on-miss search --seeds 4

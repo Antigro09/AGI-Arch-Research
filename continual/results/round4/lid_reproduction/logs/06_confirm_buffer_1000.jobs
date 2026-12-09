@@ -1,0 +1,15 @@
+06_confirm_buffer_1000_s5 --layout nopool --min-acc 0.80 --iter-rule literal --select last --size-scale 7 --on-miss search --cert-report own --buffer 1000 --seeds 5
+06_confirm_buffer_1000_s6 --layout nopool --min-acc 0.80 --iter-rule literal --select last --size-scale 7 --on-miss search --cert-report own --buffer 1000 --seeds 6
+06_confirm_buffer_1000_s7 --layout nopool --min-acc 0.80 --iter-rule literal --select last --size-scale 7 --on-miss search --cert-report own --buffer 1000 --seeds 7
+06_confirm_buffer_1000_s8 --layout nopool --min-acc 0.80 --iter-rule literal --select last --size-scale 7 --on-miss search --cert-report own --buffer 1000 --seeds 8
+06_confirm_buffer_1000_s9 --layout nopool --min-acc 0.80 --iter-rule literal --select last --size-scale 7 --on-miss search --cert-report own --buffer 1000 --seeds 9
+06_confirm_buffer_1000_s10 --layout nopool --min-acc 0.80 --iter-rule literal --select last --size-scale 7 --on-miss search --cert-report own --buffer 1000 --seeds 10
+06_confirm_buffer_1000_s11 --layout nopool --min-acc 0.80 --iter-rule literal --select last --size-scale 7 --on-miss search --cert-report own --buffer 1000 --seeds 11
+06_confirm_buffer_1000_s12 --layout nopool --min-acc 0.80 --iter-rule literal --select last --size-scale 7 --on-miss search --cert-report own --buffer 1000 --seeds 12
+06_confirm_buffer_1000_s13 --layout nopool --min-acc 0.80 --iter-rule literal --select last --size-scale 7 --on-miss search --cert-report own --buffer 1000 --seeds 13
+06_confirm_buffer_1000_s14 --layout nopool --min-acc 0.80 --iter-rule literal --select last --size-scale 7 --on-miss search --cert-report own --buffer 1000 --seeds 14
+06_confirm_buffer_1000_s15 --layout nopool --min-acc 0.80 --iter-rule literal --select last --size-scale 7 --on-miss search --cert-report own --buffer 1000 --seeds 15
+06_confirm_buffer_1000_s16 --layout nopool --min-acc 0.80 --iter-rule literal --select last --size-scale 7 --on-miss search --cert-report own --buffer 1000 --seeds 16
+06_confirm_buffer_1000_s17 --layout nopool --min-acc 0.80 --iter-rule literal --select last --size-scale 7 --on-miss search --cert-report own --buffer 1000 --seeds 17
+06_confirm_buffer_1000_s18 --layout nopool --min-acc 0.80 --iter-rule literal --select last --size-scale 7 --on-miss search --cert-report own --buffer 1000 --seeds 18
+06_confirm_buffer_1000_s19 --layout nopool --min-acc 0.80 --iter-rule literal --select last --size-scale 7 --on-miss search --cert-report own --buffer 1000 --seeds 19
