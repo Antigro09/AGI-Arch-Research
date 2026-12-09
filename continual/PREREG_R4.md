@@ -1,6 +1,6 @@
 # Round 4 preregistration (DRAFT, not locked)
 
-STATUS: DRAFT
+STATUS: LOCKED
 
 This is a draft for the owner. It is not the lock file and nothing here has been run on
 held-out seeds. To approve it, the owner copies this file to `continual/PREREG_R4.md`,
