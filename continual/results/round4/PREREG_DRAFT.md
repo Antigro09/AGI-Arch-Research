@@ -10,8 +10,8 @@ line exists. A sentence that mentions the phrase, like this one, does not count.
 
 Nothing below may change after locking. A miss is reported as a miss.
 
-This draft replaces the drafts of commits `28037c9` and `cd84f6c`. It follows `DECLARATION.md`,
-`DECLARATION_ADDENDUM_1.md` and the owner's decision of 2026-12-09 (section 1). Section 12 lists
+This draft replaces the drafts of commits `28037c9`, `cd84f6c` and `2077631`. It follows `DECLARATION.md`,
+`DECLARATION_ADDENDUM_1.md` and the owner's decisions of 2026-12-09 (section 1). Section 12 lists
 what changed and why.
 
 ## 1. What is tested
@@ -22,6 +22,9 @@ what changed and why.
   every task: 15 floors on Split-MNIST and on Split CIFAR-10, 55 on Permuted-MNIST. All floors of a
   run hold at once with probability at least 95%, each computed at 0.05 divided by the
   number of floors. **F1** is the mean, over old tasks, of the final system's floors.
+  **The floors certify accuracy on the audit-pool (training-file) distribution, not the test file.**
+  A task's audit pool is held back from the training file. Nothing is certified about accuracy
+  on the test file (section 10).
 - **Split-MNIST and Permuted-MNIST decide the claim.** They are the two benchmarks of the declaration.
 - **Split CIFAR-10 is secondary.** It is run and reported, whichever way it comes out. It
   decides nothing: it can neither establish the claim nor fail it.
@@ -30,12 +33,16 @@ what changed and why.
 accuracy over old tasks (F2). It is not preregistered, by the owner's decision of 2026-12-09.
 At that time no held-out seed had been run, and none has been run since.
 
-- **Why.** On dev its rule was not met on either deciding benchmark. F2 was above baseline (a) by
-  +2.55 points on Split-MNIST and +2.93 points on Permuted-MNIST, against the 3.00 needed. It was not
-  expected to hold on held-out. (This wording is to be confirmed by the owner: section 11, point 1.)
-- **Not because the bound is faulty.** Both bounds passed a brute-force coverage test first (section 7): in 196
-  simulated settings with known accuracies, the largest share of runs with a bound above the truth was
-  4.95% for claim 2 and 4.53% for claim 1, against the 5% allowed.
+- **Why.** Claim 2 was dropped after inspecting dev results (seeds 0-4), before any held-out run:
+  its rule was not met on either deciding benchmark (+2.55 and +2.93 vs 3.00 required). The claim-2
+  bound itself passed the coverage test; the drop reflects insufficient margin, not a defect. This
+  decision was informed by dev data and is disclosed as such.
+- **About these words.** They are the owner's, of 2026-12-09 (section 11, point 1). The two numbers
+  in them are F2 minus baseline (a) on Split-MNIST and on Permuted-MNIST, in points: means over
+  the five dev seeds (section 6).
+- **The coverage test** (section 7). In 196 simulated settings with known accuracies, the largest
+  share of runs with a bound above the truth was 4.95% for claim 2 and 4.53% for claim 1,
+  against the 5% allowed.
 - **What follows.** The held-out scoring computes and prints nothing for claim 2. Baseline (a)
   is not run at its claim-2 audit sizes. The run records keep the audit counts, as claim 1
   needs them, but no claim-2 bound is computed from them and none is reported. The dev
@@ -237,10 +244,12 @@ so the 20 held-out seeds take about 2.3 hours on the machine used here, one proc
   saved box. The model is then unprotected for the next task. It happened in none of the 1,640
   box searches of the committed baseline (b) runs, so no committed number is affected. The owner
   decided not to patch it. Any later use of `lid.py` as a baseline carries this weakness.
-- **A floor is a statement about the audit pool's distribution.** The pool is held back from the
-  training file. Test accuracy is measured on the test file. On the MNIST benchmarks a classifier
-  tells the two apart slightly better than chance (section 7), so a floor is not exactly a
-  statement about the test file, and the validity check compares the two.
+- **Floors certify accuracy on the audit-pool (training-file) distribution, not the test file.**
+  The audit pool is held back from the training file. Test accuracy is measured on the test
+  file. On the MNIST benchmarks a classifier tells the two apart slightly better than chance
+  (section 7). So a floor is not a statement about accuracy on the test file. The validity
+  check still compares each floor with measured test accuracy: that is a check across the two
+  distributions, not what a floor certifies.
 - **Permuted-MNIST reuses images.** Every task uses the same MNIST images under its own
   pixel order. An audit example of one task is the same image, differently permuted, as a
   training example of the other tasks (30,000 of 30,000 audit examples in the dev runs of
@@ -263,11 +272,16 @@ so the 20 held-out seeds take about 2.3 hours on the machine used here, one proc
 ## 11. Open points for the owner before locking
 
 Decided by the owner on 2026-12-09 and no longer open: claim 1 only is preregistered; the two
-MNIST benchmarks decide and Split CIFAR-10 is secondary; `lid.py` is not patched. What is left:
+MNIST benchmarks decide and Split CIFAR-10 is secondary; `lid.py` is not patched; the reason for
+dropping claim 2 (point 1, kept for the record). What is left: points 2 to 8.
 
-1. **The reason given for dropping claim 2** (section 1) was worded by the session that built
-   this draft, from the dev numbers. The owner's instruction said to state why, and did not give
-   the words. Confirm or correct it before locking.
+1. **Settled: the reason for dropping claim 2.** The owner gave it on 2026-12-09, in these words:
+   "Claim 2 was dropped after inspecting dev results (seeds 0-4), before any held-out run: its rule
+   was not met on either deciding benchmark (+2.55 and +2.93 vs 3.00 required). The claim-2 bound
+   itself passed the coverage test; the drop reflects insufficient margin, not a defect. This
+   decision was informed by dev data and is disclosed as such."
+   Section 1 carries them word for word. They replace the reason of the earlier draft, which the
+   session that built that draft had worded. Nothing is open here.
 2. **No outside baseline.** Baseline (b) is not reproduced and is left out of the held-out
    run. This draft accepts that and lists it as a limitation.
 3. **The disjointness check's lookup tables are not charged** (addendum, section A). Charging
@@ -287,6 +301,18 @@ MNIST benchmarks decide and Split CIFAR-10 is secondary; `lid.py` is not patched
    is unchanged since the declaration. The owner may want to say how such a tie is read.
 
 ## 12. What changed since the earlier drafts
+
+**Since the draft of commit `2077631`** (the owner's answer of 2026-12-09, after reading that draft):
+
+1. **The reason for dropping claim 2 is now the owner's, word for word** (section 1). The earlier
+   draft's reason was worded by the session that built it. Its sentence "It was not expected to
+   hold on held-out." is gone.
+2. **The wording of claim 1 and section 10 now say what a floor certifies**: accuracy on the
+   audit-pool (training-file) distribution, not the test file.
+3. **Open point 1 of section 11 is settled.**
+4. Nothing else changed. The frozen variant, its code hash, the scoring code and its hash, the
+   rule, the seeds, the commands and every number are as in that draft. No run of any kind was
+   made for this change.
 
 **Since the draft of commit `cd84f6c`** (the owner's instruction of 2026-12-09):
 

@@ -1,8 +1,12 @@
 """Builds results/round4/PREREG_DRAFT.md after addendum 1. Every number comes from
 summary_round4.json (written by summarize_round4.py), from the timing table of the addendum
-(logs/13_addendum_timing_table.py) and from the hashes of the files themselves. Nothing is
+(logs/13_addendum_timing_table.py) and from the hashes of the files themselves. No number is
 typed in by hand. The file it writes is a draft: it is not the lock file, and this script
 never writes continual/PREREG_R4.md.
+
+Two pieces of text are the owner's own words of 2026-12-09 and are kept word for word
+(OWNER_REASON and OWNER_FLOORS below; LOG.md, note N19). The reason names numbers. main()
+checks each of them against the result files and stops if one does not hold.
 
 Run from the repo root, after summarize_round4.py:
   python -I continual/results/round4/logs/14_build_prereg_draft.py
@@ -11,6 +15,7 @@ import hashlib
 import json
 import os
 import sys
+import textwrap
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT4 = os.path.abspath(os.path.join(HERE, ".."))
@@ -25,6 +30,35 @@ import summarize_round4 as S  # noqa: E402
 ALL = {b: S.ALL_BENCHMARKS[b][0] for b in S.ALL_BENCHMARKS}
 TWO = "Split-MNIST and Permuted-MNIST"
 CIFAR = "split_cifar10"
+
+# The owner's words of 2026-12-09, word for word (LOG.md, note N19). OWNER_REASON is the reason
+# this draft gives for dropping claim 2. It replaces the reason the earlier draft gave, which
+# this session had worded. OWNER_FLOORS says what a floor certifies; it goes into the wording of
+# claim 1 and into the limitations.
+OWNER_REASON = ("Claim 2 was dropped after inspecting dev results (seeds 0-4), before any held-out run: "
+                "its rule was not met on either deciding benchmark (+2.55 and +2.93 vs 3.00 required). "
+                "The claim-2 bound itself passed the coverage test; the drop reflects insufficient margin, "
+                "not a defect. This decision was informed by dev data and is disclosed as such.")
+OWNER_FLOORS = "floors certify accuracy on the audit-pool (training-file) distribution, not the test file"
+
+
+def wrapped(first, text, indent):
+    """One bullet: `first` and then `text`, wrapped like the rest of the draft. Only the line
+    breaks are new; no word of `text` is changed."""
+    lines = textwrap.wrap(text, width=100, initial_indent=first, subsequent_indent=indent, break_on_hyphens=False, break_long_words=False)
+    assert " ".join(ln.strip() for ln in lines) == (first + text).strip(), "wrapping changed the text"
+    return lines
+
+
+def check_owner_reason(add, cov):
+    """Every fact the owner's reason names, against the result files. Stops if one does not hold."""
+    assert S.SEEDS == [0, 1, 2, 3, 4] and "dev results (seeds 0-4)" in OWNER_REASON
+    margins = [add[b]["margin2"] for b in S.BENCHMARKS]
+    assert all(len(m["per_seed"]) == len(S.SEEDS) and m["met"] is False for m in margins), "rule 2 on the deciding benchmarks"
+    named = "(" + " and ".join(f"{m['mean']:+.2f}" for m in margins) + f" vs {S.MARGIN:.2f} required)"
+    assert named in OWNER_REASON, f"the result files give {named}"
+    assert cov["passes"] is True and cov["smoke"] is False and cov["worst_miss_rate"]["claim2"] <= 0.05, "coverage of the claim-2 bound"
+    assert not os.path.exists(os.path.join(ROOT4, "heldout")), "a held-out result exists"
 
 
 def p(x):
@@ -136,6 +170,7 @@ def main():
     assert repro["reproduced"] is False
     if not cov["passes"] or cov["smoke"]:
         sys.exit("the bounds did not pass the coverage test: the owner's instruction for this draft does not apply")
+    check_owner_reason(add, cov)
     sizes = {b: sorted({S.HELDOUT_A[c][b] for c in S.PREREGISTERED_CLAIMS}, reverse=True) for b in ALL}
     like = "MNIST-like: 0.99 when learned, 0.02 lower after each later task / independent"
     mnist_like = {T: cov["claim1"][k]["named"][like]["a_final_floor_above_measured_test"]
@@ -154,8 +189,8 @@ def main():
     w("exactly `STATUS: LOCKED` and nothing else. The runner refuses held-out seeds until such a")
     w("line exists. A sentence that mentions the phrase, like this one, does not count.\n")
     w("Nothing below may change after locking. A miss is reported as a miss.\n")
-    w("This draft replaces the drafts of commits `28037c9` and `cd84f6c`. It follows `DECLARATION.md`,")
-    w("`DECLARATION_ADDENDUM_1.md` and the owner's decision of 2026-12-09 (section 1). Section 12 lists")
+    w("This draft replaces the drafts of commits `28037c9`, `cd84f6c` and `2077631`. It follows `DECLARATION.md`,")
+    w("`DECLARATION_ADDENDUM_1.md` and the owner's decisions of 2026-12-09 (section 1). Section 12 lists")
     w("what changed and why.\n")
 
     w("## 1. What is tested\n")
@@ -164,18 +199,22 @@ def main():
     w(f"  every task: {n_floors['split']} floors on Split-MNIST and on Split CIFAR-10, {n_floors['permuted']} on Permuted-MNIST. All floors of a")
     w("  run hold at once with probability at least 95%, each computed at 0.05 divided by the")
     w("  number of floors. **F1** is the mean, over old tasks, of the final system's floors.")
+    w(f"  **The {OWNER_FLOORS}.**")
+    w("  A task's audit pool is held back from the training file. Nothing is certified about accuracy")
+    w("  on the test file (section 10).")
     w(f"- **{TWO} decide the claim.** They are the two benchmarks of the declaration.")
     w("- **Split CIFAR-10 is secondary.** It is run and reported, whichever way it comes out. It")
     w("  decides nothing: it can neither establish the claim nor fail it.\n")
     w("**Claim 2 was dropped before any held-out run.** Claim 2 was one 95% lower bound on the average")
     w("accuracy over old tasks (F2). It is not preregistered, by the owner's decision of 2026-12-09.")
     w("At that time no held-out seed had been run, and none has been run since.\n")
-    w("- **Why.** On dev its rule was not met on either deciding benchmark. F2 was above baseline (a) by")
-    w("  " + " and ".join(f"{add[b]['margin2']['mean']:+.2f} points on {ALL[b]}" for b in S.BENCHMARKS) + ", against the 3.00 needed. It was not")
-    w("  expected to hold on held-out. (This wording is to be confirmed by the owner: section 11, point 1.)")
-    w(f"- **Not because the bound is faulty.** Both bounds passed a brute-force coverage test first (section 7): in {cov['scenarios']}")
-    w(f"  simulated settings with known accuracies, the largest share of runs with a bound above the truth was")
-    w(f"  {100 * cov['worst_miss_rate']['claim2']:.2f}% for claim 2 and {100 * cov['worst_miss_rate']['claim1']:.2f}% for claim 1, against the 5% allowed.")
+    out.extend(wrapped("- **Why.** ", OWNER_REASON, "  "))
+    w("- **About these words.** They are the owner's, of 2026-12-09 (section 11, point 1). The two numbers")
+    w("  in them are F2 minus baseline (a) on " + " and on ".join(ALL[b] for b in S.BENCHMARKS) + ", in points: means over")
+    w("  the five dev seeds (section 6).")
+    w(f"- **The coverage test** (section 7). In {cov['scenarios']} simulated settings with known accuracies, the largest")
+    w(f"  share of runs with a bound above the truth was {100 * cov['worst_miss_rate']['claim2']:.2f}% for claim 2 and {100 * cov['worst_miss_rate']['claim1']:.2f}% for claim 1,")
+    w("  against the 5% allowed.")
     w("- **What follows.** The held-out scoring computes and prints nothing for claim 2. Baseline (a)")
     w("  is not run at its claim-2 audit sizes. The run records keep the audit counts, as claim 1")
     w("  needs them, but no claim-2 bound is computed from them and none is reported. The dev")
@@ -376,10 +415,12 @@ def main():
     w("  saved box. The model is then unprotected for the next task. It happened in none of the 1,640")
     w("  box searches of the committed baseline (b) runs, so no committed number is affected. The owner")
     w("  decided not to patch it. Any later use of `lid.py` as a baseline carries this weakness.")
-    w("- **A floor is a statement about the audit pool's distribution.** The pool is held back from the")
-    w("  training file. Test accuracy is measured on the test file. On the MNIST benchmarks a classifier")
-    w("  tells the two apart slightly better than chance (section 7), so a floor is not exactly a")
-    w("  statement about the test file, and the validity check compares the two.")
+    w(f"- **F{OWNER_FLOORS[1:]}.**")
+    w("  The audit pool is held back from the training file. Test accuracy is measured on the test")
+    w("  file. On the MNIST benchmarks a classifier tells the two apart slightly better than chance")
+    w("  (section 7). So a floor is not a statement about accuracy on the test file. The validity")
+    w("  check still compares each floor with measured test accuracy: that is a check across the two")
+    w("  distributions, not what a floor certifies.")
     reuse = V["permuted"]
     w("- **Permuted-MNIST reuses images.** Every task uses the same MNIST images under its own")
     w("  pixel order. An audit example of one task is the same image, differently permuted, as a")
@@ -404,10 +445,12 @@ def main():
 
     w("## 11. Open points for the owner before locking\n")
     w("Decided by the owner on 2026-12-09 and no longer open: claim 1 only is preregistered; the two")
-    w("MNIST benchmarks decide and Split CIFAR-10 is secondary; `lid.py` is not patched. What is left:\n")
-    w("1. **The reason given for dropping claim 2** (section 1) was worded by the session that built")
-    w("   this draft, from the dev numbers. The owner's instruction said to state why, and did not give")
-    w("   the words. Confirm or correct it before locking.")
+    w("MNIST benchmarks decide and Split CIFAR-10 is secondary; `lid.py` is not patched; the reason for")
+    w("dropping claim 2 (point 1, kept for the record). What is left: points 2 to 8.\n")
+    w("1. **Settled: the reason for dropping claim 2.** The owner gave it on 2026-12-09, in these words:")
+    out.extend(wrapped("   ", '"' + OWNER_REASON + '"', "   "))
+    w("   Section 1 carries them word for word. They replace the reason of the earlier draft, which the")
+    w("   session that built that draft had worded. Nothing is open here.")
     w("2. **No outside baseline.** Baseline (b) is not reproduced and is left out of the held-out")
     w("   run. This draft accepts that and lists it as a limitation.")
     w("3. **The disjointness check's lookup tables are not charged** (addendum, section A). Charging")
@@ -433,6 +476,16 @@ def main():
     w("   is unchanged since the declaration. The owner may want to say how such a tie is read.\n")
 
     w("## 12. What changed since the earlier drafts\n")
+    w("**Since the draft of commit `2077631`** (the owner's answer of 2026-12-09, after reading that draft):\n")
+    w("1. **The reason for dropping claim 2 is now the owner's, word for word** (section 1). The earlier")
+    w("   draft's reason was worded by the session that built it. Its sentence \"It was not expected to")
+    w("   hold on held-out.\" is gone.")
+    w("2. **The wording of claim 1 and section 10 now say what a floor certifies**: accuracy on the")
+    w("   audit-pool (training-file) distribution, not the test file.")
+    w("3. **Open point 1 of section 11 is settled.**")
+    w("4. Nothing else changed. The frozen variant, its code hash, the scoring code and its hash, the")
+    w("   rule, the seeds, the commands and every number are as in that draft. No run of any kind was")
+    w("   made for this change.\n")
     w("**Since the draft of commit `cd84f6c`** (the owner's instruction of 2026-12-09):\n")
     w("1. **Claim 2 was dropped**, before any held-out run (section 1). The scoring and the command")
     w("   file no longer contain it. Baseline (a) is run at its claim-1 audit size only.")

@@ -964,3 +964,58 @@ Means over 15 runs, as fractions. A difference in bold is outside the tolerance.
     was added after the check; nothing else in the draft changed after it.
   - `LOG.md` changed while it ran. That was this session appending notes N16 and N17.
 
+### N19. The owner's answer to the claim-1-only draft: the reason in the owner's words, and what a floor certifies (2026-12-09; not an attempt)
+
+- **The answer, in the owner's words**, passed on word for word by the session that started this one:
+  "Approved: claim-1-only preregistration. Replace the reason in section 11 point 1 with: "Claim 2 was
+  dropped after inspecting dev results (seeds 0-4), before any held-out run: its rule was not met on
+  either deciding benchmark (+2.55 and +2.93 vs 3.00 required). The claim-2 bound itself passed the
+  coverage test; the drop reflects insufficient margin, not a defect. This decision was informed by
+  dev data and is disclosed as such." Also state in section 10 and in the claim wording that floors
+  certify accuracy on the audit-pool (training-file) distribution, not the test file. Then show me
+  the final diff before locking. Do not lock or run held-out yet."
+- **How "the reason in section 11 point 1" was read.** Point 1 of section 11 was the open point about
+  the reason that section 1 gave. So the owner's text is now that reason: the bullet "Why" of section 1
+  is the owner's text, word for word, and nothing else. Point 1 of section 11 keeps its number, is
+  marked settled, and quotes the same text. The text stands in both places, so that either reading of
+  the instruction is met. Both come from one constant in the builder of the draft.
+- **What went.** The reason of the draft of commit `2077631`, which this session had worded (note
+  N17): "On dev its rule was not met on either deciding benchmark. F2 was above baseline (a) by +2.55
+  points on Split-MNIST and +2.93 points on Permuted-MNIST, against the 3.00 needed. It was not
+  expected to hold on held-out." The remark that the wording was to be confirmed by the owner went
+  with it. The bullet "Not because the bound is faulty" restated part of the reason in this session's
+  words. It is now the bullet "The coverage test" and keeps only its figures: 196 settings, 4.95% for
+  claim 2 and 4.53% for claim 1.
+- **The numbers in the owner's text are checked against the result files.** The builder stops unless
+  all of this holds: rule 2 is not met on Split-MNIST and on Permuted-MNIST; its two margins print as
+  +2.55 and +2.93; the bar is 3.00; the dev seeds are 0 to 4; the coverage test passed, with the
+  claim-2 bound's largest miss rate at most 0.05; no `heldout/` folder exists. All of it held. From
+  `summary_round4.json`, in points: F2 of the frozen variant 90.09 and of baseline (a) 87.54 on
+  Split-MNIST, 94.16 and 91.23 on Permuted-MNIST. The unrounded margins are 2.549 and 2.930.
+- **What a floor certifies.** The wording of claim 1 (section 1) now says: "The floors certify accuracy
+  on the audit-pool (training-file) distribution, not the test file." The bullet of section 10 that
+  began "A floor is a statement about the audit pool's distribution" now begins with the owner's
+  sentence. It also says that the validity check compares floors with test accuracy across the two
+  distributions, and that this is a check, not what a floor certifies. Section 5, the rule, is not
+  changed: it does not say what a floor certifies.
+- **Brought in line with the two changes:**
+  - The draft's opening paragraph (it now also replaces the draft of `2077631`), the opening lines of
+    section 11, and section 12 (a new first block, "Since the draft of commit `2077631`").
+  - `REPORT.md`: the bullet on the owner's decision quotes the owner's reason in place of this
+    session's wording, and the limitation on what a floor certifies begins with the owner's sentence.
+    Nothing else in the report changed.
+- **Not changed:** the frozen variant; the frozen code hash (`b61c07fd`); `summarize_round4.py` and its
+  hash (`f9044d0d`); the rule; the seeds; `heldout_commands.sh`, byte for byte; `SUMMARY.md` and
+  `summary_round4.json`; both declarations; `lid.py`; every result file. No run of any kind was made
+  for this change: no training, no simulation, no scoring.
+- **Tests, this session's own only** (`tests/test_round4_documents.py`): two tests were added. One
+  checks that the reason in sections 1 and 11 of the draft and in the report is the owner's text word
+  for word, that the old wording is gone, and that each fact in it agrees with the result files. The
+  test has its own typed copy of the owner's text, apart from the builder's. The other checks the
+  sentence on what a floor certifies in the wording of claim 1, in section 10 and in the report. No
+  other test was touched. All 286 tests pass.
+- **Still open for the owner:** points 2 to 8 of section 11 are as they were. The answer did not speak
+  to them.
+- **Not done, on purpose:** nothing is locked, no `continual/PREREG_R4.md` exists, no held-out seed was
+  run, nothing is merged. The owner asked to see the final diff before locking.
+

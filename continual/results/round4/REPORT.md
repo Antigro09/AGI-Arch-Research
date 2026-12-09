@@ -46,9 +46,13 @@ scripts were committed before their runs (`05228d6`). Full record: `LOG.md`, not
 
 **The owner's decision, made before any held-out run:**
 
-- **Only claim 1 is preregistered.** Claim 2 was dropped, because on dev its rule was not met on either
-  deciding benchmark (+2.55 on Split-MNIST and +2.93 on Permuted-MNIST, against 3.00). It was not dropped
-  for a faulty bound: the bound passed. The held-out scoring now computes nothing for claim 2.
+- **Only claim 1 is preregistered.** The reason, in the owner's words (`LOG.md`, note N19):
+  "Claim 2 was dropped after inspecting dev results (seeds 0-4), before any held-out run: its rule
+  was not met on either deciding benchmark (+2.55 and +2.93 vs 3.00 required). The claim-2 bound
+  itself passed the coverage test; the drop reflects insufficient margin, not a defect. This
+  decision was informed by dev data and is disclosed as such."
+  The two numbers are F2 minus baseline (a) on Split-MNIST and on Permuted-MNIST, in points.
+  The held-out scoring now computes nothing for claim 2.
 - **Split-MNIST and Permuted-MNIST decide claim 1.** Split CIFAR-10 is reported as secondary.
 - **`lid.py` is not patched.** Its empty-box weakness and the non-reproduced baseline (b) are listed as
   limitations.
@@ -367,8 +371,9 @@ is measured. It is not the price of certifying. One run of each, timed in its pa
 - **`lid.py` has an empty-box weakness, and it is not patched.** Its box search can end with no saved
   box, and the model is then unprotected for the next task. It happened in none of the 1,640 box
   searches of the committed baseline (b) runs (`lid_reproduction/NOTES.md`).
-- **A floor is a statement about the audit pool's distribution.** On the MNIST benchmarks a classifier
-  tells pool rows from test rows slightly better than chance (the section before part 1).
+- **Floors certify accuracy on the audit-pool (training-file) distribution, not the test file.** On the
+  MNIST benchmarks a classifier tells pool rows from test rows slightly better than chance (the
+  section before part 1).
 - **Small scale.** Three benchmarks, one architecture (an MLP, also on CIFAR), five dev seeds.
 
 # Part 2. Round 4 up to attempt 5, as reported before addendum 1

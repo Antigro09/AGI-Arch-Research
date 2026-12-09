@@ -672,8 +672,9 @@ def part_one_end(f, t_table, facts):
     w("- **`lid.py` has an empty-box weakness, and it is not patched.** Its box search can end with no saved")
     w("  box, and the model is then unprotected for the next task. It happened in none of the 1,640 box")
     w("  searches of the committed baseline (b) runs (`lid_reproduction/NOTES.md`).")
-    w("- **A floor is a statement about the audit pool's distribution.** On the MNIST benchmarks a classifier")
-    w("  tells pool rows from test rows slightly better than chance (the section before part 1).")
+    w("- **Floors certify accuracy on the audit-pool (training-file) distribution, not the test file.** On the")
+    w("  MNIST benchmarks a classifier tells pool rows from test rows slightly better than chance (the")
+    w("  section before part 1).")
     w("- **Small scale.** Three benchmarks, one architecture (an MLP, also on CIFAR), five dev seeds.\n")
     return out
 
@@ -683,6 +684,11 @@ def before_locking(add, ALL, B):
     cov = json.load(open(os.path.join(HERE, "17_bound_coverage.json")))
     avt = json.load(open(os.path.join(HERE, "18_audit_vs_test.json")))
     assert cov["passes"] and not cov["smoke"] and tuple(S.PREREGISTERED_CLAIMS) == (1,)
+    # the owner's words of 2026-12-09 are kept in one place, the builder of the draft, and checked there
+    spec = importlib.util.spec_from_file_location("t14", os.path.join(HERE, "14_build_prereg_draft.py"))
+    t14 = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(t14)
+    t14.check_owner_reason(add, cov)
     ra, ch = avt["A"], cov["chance"]
     out = []
     w = out.append
@@ -709,9 +715,10 @@ def before_locking(add, ALL, B):
     w("   benchmark: the gaps are "
       + ", ".join(f"{100 * avt['CD'][b]['C']['1-bit']['mean_gap']:+.2f} points on {ALL[b]}" for b in ALL) + ", all within noise.\n")
     w("**The owner's decision, made before any held-out run:**\n")
-    w("- **Only claim 1 is preregistered.** Claim 2 was dropped, because on dev its rule was not met on either")
-    w("  deciding benchmark (" + " and ".join(f"{add[b]['margin2']['mean']:+.2f} on {ALL[b]}" for b in B) + ", against 3.00). It was not dropped")
-    w("  for a faulty bound: the bound passed. The held-out scoring now computes nothing for claim 2.")
+    w("- **Only claim 1 is preregistered.** The reason, in the owner's words (`LOG.md`, note N19):")
+    out.extend(t14.wrapped("  ", '"' + t14.OWNER_REASON + '"', "  "))
+    w("  The two numbers are F2 minus baseline (a) on " + " and on ".join(ALL[b] for b in B) + ", in points.")
+    w("  The held-out scoring now computes nothing for claim 2.")
     w("- **Split-MNIST and Permuted-MNIST decide claim 1.** Split CIFAR-10 is reported as secondary.")
     w("- **`lid.py` is not patched.** Its empty-box weakness and the non-reproduced baseline (b) are listed as")
     w("  limitations.\n")

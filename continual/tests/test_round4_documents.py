@@ -25,8 +25,29 @@ COMMANDS = os.path.join(ROOT4, "heldout_commands.sh")
 REPORT = os.path.join(ROOT4, "REPORT.md")
 
 
+# The owner's words of 2026-12-09 (LOG.md, note N19), typed here a second time on purpose: the
+# builder of the draft has its own copy, and the two must agree with the draft word for word.
+OWNER_REASON = (
+    "Claim 2 was dropped after inspecting dev results (seeds 0-4), before any held-out run: its rule was not met on either "
+    "deciding benchmark (+2.55 and +2.93 vs 3.00 required). The claim-2 bound itself passed the coverage test; the drop "
+    "reflects insufficient margin, not a defect. This decision was informed by dev data and is disclosed as such."
+)
+OWNER_FLOORS = "floors certify accuracy on the audit-pool (training-file) distribution, not the test file"
+
+
 def _read(path):
     return open(path, encoding="utf-8").read()
+
+
+def _flat(text):
+    """The text with its line breaks and indents taken out, as a reader of the rendered page sees it."""
+    return " ".join(text.split())
+
+
+def _section(text, n):
+    """Section n of the draft: from its heading to the next one."""
+    parts = re.split(r"(?m)^## (\d+)\. .*$", text)
+    return _flat(parts[parts.index(str(n)) + 1])
 
 
 def test_the_draft_is_a_draft_and_nothing_is_locked():
@@ -84,6 +105,40 @@ def test_the_draft_preregisters_claim_1_only_and_says_why_claim_2_was_dropped():
     assert "**The bounds pass.**" in text
     commands = _read(COMMANDS)
     assert "Claim 2 was dropped before any held-out run" in commands
+
+
+def test_the_reason_for_dropping_claim_2_is_the_owners_word_for_word():
+    """The owner's answer of 2026-12-09 to the claim-1-only draft (LOG.md, note N19)."""
+    text = _read(DRAFT)
+    one, eleven = _section(text, 1), _section(text, 11)
+    assert "- **Why.** " + OWNER_REASON + " - **About these words.**" in one, "the Why bullet is the owner's text and nothing else"
+    assert '"' + OWNER_REASON + '"' in eleven and "**Settled: the reason for dropping claim 2.**" in eleven
+    assert _flat(text).count(OWNER_REASON) == 2
+    # the reason the earlier draft gave, worded by the session that built it, is gone
+    for old in ("to be confirmed by the owner", "Confirm or correct", "Not because the bound is faulty", "against the 3.00 needed"):
+        assert old not in text
+    assert _flat(text).count("not expected to hold") == 1  # once, where section 12 names the sentence as gone
+    assert 'Its sentence "It was not expected to hold on held-out." is gone.' in _section(text, 12)
+    # every fact the reason names, against the committed result files
+    add = json.load(open(os.path.join(ROOT4, "summary_round4.json")))["addendum"]["benchmarks"]
+    margins = [add[b]["margin2"] for b in S.BENCHMARKS]
+    assert [f"{m['mean']:+.2f}" for m in margins] == ["+2.55", "+2.93"] and f"{S.MARGIN:.2f}" == "3.00"
+    assert all(m["met"] is False and len(m["per_seed"]) == 5 for m in margins) and S.SEEDS == [0, 1, 2, 3, 4]
+    cov = json.load(open(os.path.join(ROOT4, "logs", "17_bound_coverage.json")))
+    assert cov["passes"] is True and cov["worst_miss_rate"]["claim2"] <= 0.05
+    assert not os.path.exists(os.path.join(ROOT4, "heldout"))
+    # the report gives the same words
+    assert '"' + OWNER_REASON + '"' in _flat(_read(REPORT))
+
+
+def test_the_draft_says_floors_certify_accuracy_on_the_audit_pool_distribution_not_the_test_file():
+    """Asked for by the owner on 2026-12-09, in the wording of the claim and in section 10."""
+    text = _read(DRAFT)
+    one, ten = _section(text, 1), _section(text, 10)
+    claim = one[one.index("- **Claim 1 (per-task floors, shared 95%).**"):one.index("- **Split-MNIST and Permuted-MNIST decide the claim.**")]
+    assert "**The " + OWNER_FLOORS + ".**" in claim
+    assert "- **F" + OWNER_FLOORS[1:] + ".**" in ten
+    assert "- **F" + OWNER_FLOORS[1:] + ".**" in _flat(_read(REPORT))
 
 
 def test_a_baseline_that_was_not_reproduced_is_not_run_and_not_claimed_against():
