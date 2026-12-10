@@ -1,6 +1,6 @@
 # Phase 0 preregistration: the round-4 claim under an image-level audit split
 
-STATUS: DRAFT
+STATUS: LOCKED
 
 Written 2026-12-10, before any phase-0 run. Nothing below may change after the lock. A miss is
 reported as a miss. No rerun, no re-scoring with another bound, no change to the frozen
