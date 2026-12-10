@@ -4,32 +4,27 @@ Written 2026-12-10. Branch `claude/project-thread-1kd3lg`, stacked on Phase 0
 (`claude/project-thread-g15dqr`, PR 4). Worktree on the Mac: `../AGI-phase1` (the shared
 `AGI` checkout belongs to the Phase 0 thread; do not switch branches there).
 
-## State
+## State (updated 2026-12-10, 16:45 EST)
 
-- Harness, baselines, byte ledger, quantised-feature representation and 26 tests are
-  written: `continual/phase1/`, `continual/tests/test_phase1.py`.
-- **Verified:** `python -m pytest -q continual/tests/test_phase1.py` gives 26 passed
-  (torch 2.15.0, Python 3.12.14, M5 Max, CPU and MPS smoke runs on synthetic pixels).
-- **Not done, no evidence yet:** no run on CIFAR-100. The archive is not on disk.
-  The frozen-encoder runner (track B) is not written; only its representation and
-  quantiser are. The audited arms are not written.
-- `PREREG_PHASE1_DRAFT.md` is a draft. Not locked. Anthony reviews before any lock.
+- **Gate G0: PASS.** `continual/results/phase1/G0_RESULT.md`. DER++ 36.48 / 51.93 and
+  ER-ACE 38.28 / 50.41 at buffers 500 / 2000 (3-seed means; published 38.25 / 53.63 and
+  38.75 / 49.72). DER++ is systematically about 1.7 low; not diagnosed.
+- **The authors' `lid` code reproduces its paper**: `results/phase1/external_psmu/NOTES.md`.
+- CIFAR-100 archive is at `continual/data/CIFAR100/` (checksums in `data_c100.py`).
+- Tests: `python -m pytest -q continual/tests/test_phase1.py`, 26 passed.
+- **Not written:** the audited arms (track A), the frozen-encoder runner (track B).
+- `PREREG_PHASE1_DRAFT.md` is a draft. Not locked. Anthony reviews before any lock; his
+  blanket approval of Phase 1 (2026-12-10) did not say he had reviewed it, so it was not
+  treated as a review.
 
 ## Unresolved gates
 
-1. Anthony's go-ahead to download CIFAR-100 (binary archive, MD5
-   `03b5dce01913d631647c71ecec9e9cb8` from the CIFAR page) and, later, an encoder.
-2. Gate G0: DER++ and ER-ACE within 2.0 points of X-DER Table I (see `phase1/README.md`).
-3. Anthony's go-ahead to clone and run `leoelm/ProvablySafeModelUpdates` and Mammoth.
-4. The open decisions in section 9 of the draft.
+1. Anthony's decisions on section 9 of the draft (encoder, whether track A is a claim,
+   tolerances), then the lock.
+2. Optional: one Mammoth DER++ run on this machine to explain the 1.7-point gap.
 
-## Next command (after the archive is at continual/data/CIFAR100/)
+## Next command
 
-```bash
-cd ../AGI-phase1 && source .venv-continual/bin/activate
-python continual/phase1/run.py --method derpp --buffer 500 --seed 0 --role protocol
-```
-
-Output: `continual/results/phase1/protocol/derpp_m500_s0.json`. Expected about 55 minutes
-on MPS (estimated from synthetic-data timing, not measured). Published target 38.25.
-On first load, record the archive's size and SHA-256 in `data_c100.py`.
+Reproduce the score: `python continual/phase1/score_g0.py`. Rerun the gate from scratch:
+`caffeinate -i -s continual/phase1/run_g0.sh 3` (about 8 hours; skips existing JSONs).
+Next work: write the track A audited arms and run them on dev seeds with `--role dev`.
