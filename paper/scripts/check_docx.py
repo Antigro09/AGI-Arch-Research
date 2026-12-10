@@ -104,6 +104,8 @@ dt = docx_text()
 pt = subprocess.run(["pdftotext", os.path.join(PAPER, "main.pdf"), "-"], capture_output=True, text=True,
                     check=True).stdout
 # drop LaTeX page numbers (lines that are a bare number) and join hyphenated line breaks
+# the running footer (template text and page number) sits just before each form feed
+pt = re.sub(r"\n*July 2026\nVol 3\. No 1\.\n+Princeton Journal of Pre-Collegiate Research\nhttps://princeton-jpcr\.org/\n+\d+\s*\n\f", "\n", pt)
 pt = re.sub(r"\n\s*\d+\s*\n\f", "\n", pt)  # page numbers sit just before each form feed
 pt = re.sub(r"([a-z])-\n([a-z])", r"\1\2", pt)
 pt = re.sub(r"\b(Permuted|Split)(MNIST|CIFAR)", r"\1-\2", pt)  # pdftotext drops a hyphen at a line end  # hyphenation; keeps "Permuted-MNIST" apart
@@ -115,9 +117,16 @@ _cursor = {}
 def section_words(text, start, end):
     """Words from heading `start` to heading `end`, searching forward from the previous section,
     so a phrase that also occurs earlier in the prose is not taken for the heading."""
-    up = text.upper()
-    i = up.find(start.upper(), _cursor.get(id(text), 0))
-    j = up.find(end.upper(), i + 1)
+    def find(name, pos):
+        if name == "\u0000":
+            return -1
+        # a heading starts its own line, optionally after its number; a name ending in a
+        # newline must fill the whole line (so "methods" ending a wrapped line does not match)
+        pat = r"(?mi)^\f?(?:[\d.]+\s+)?" + re.escape(name.strip()) + (r"[ \t]*$" if name.endswith("\n") else "")
+        m = re.compile(pat).search(text, pos)
+        return m.start() if m else -1
+    i = find(start, _cursor.get(id(text), 0))
+    j = find(end, i + 1)
     _cursor[id(text)] = i + 1
     return tokens(text[i:j] if j > 0 else text[i:])
 
@@ -130,7 +139,7 @@ SECTIONS = [("Abstract", "Keywords"), ("Introduction", "Methods\n"), ("Benchmark
             ("Earlier studies", "Discussion\n"),
             ("Discussion\n", "Limitations\n"), ("Limitations\n", "Future work"), ("Future work", "Conclusion\n"),
             ("Conclusion\n", "Declaration on the Use"), ("Declaration on the Use", "Data and Code"),
-            ("References", "\u0000")]
+            ("References", "Appendix A"), ("Appendix A", "\u0000")]
 # Math: the docx holds Word equations, whose text is left out of the comparison; the PDF's
 # math comes through pdftotext as loose symbols. Words that occur in any equation (both as
 # Word renders them and as the LaTeX source spells them) may therefore differ.
@@ -152,12 +161,20 @@ FIG_WORDS = Counter()
 for f in ("fig_heldout_seeds.pdf", "fig_round3_curve.pdf", "fig_round2_leak.pdf"):
     FIG_WORDS += Counter(tokens(subprocess.run(["pdftotext", os.path.join(GEN, f), "-"], capture_output=True,
                                                text=True, check=True).stdout))
+# Table cells are checked one by one above; pdftotext reads a LaTeX table column by column,
+# so their words are left out of the order comparison. Subsection numbers (e.g. 3.3) can be
+# separated from their heading by a float in the PDF text.
+W_NS_ = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
+TABLE_WORDS = set()
+for tbl in doc.element.body.iter(W_NS_ + "tbl"):
+    TABLE_WORDS |= set(tokens("\n".join(t.text or "" for t in tbl.iter(W_T))))
+HEAD_NUMS = Counter(re.findall(r"(?m)^(\d+\.\d+) ", dt))
 for a, b in SECTIONS:
     d = section_words(dt, a, b)
     p = section_words(pt, a, b)
     # tables and captions sit in different places in the two layouts; compare the prose
     # words only, as a multiset difference plus an order ratio
-    keep = lambda w: w not in MATH_WORDS and w not in FIG_WORDS  # noqa: E731
+    keep = lambda w: w not in MATH_WORDS and w not in FIG_WORDS and w not in TABLE_WORDS  # noqa: E731
     sm = SequenceMatcher(None, [w for w in d if keep(w)], [w for w in p if keep(w)], autojunk=False)
     ratio = sm.ratio()
     dd, pp = [w for w in d if keep(w)], [w for w in p if keep(w)]
@@ -171,8 +188,8 @@ for a, b in SECTIONS:
         continue  # the LaTeX PDF breaks long URLs across lines; checked by eye
     # words in the docx but not the PDF: none allowed. Words in the PDF but not the docx: only
     # the text inside the vector figures (axis labels, ticks), which the PNGs carry as pixels.
-    only_d = Counter(d) - Counter(p) - MATH_WORDS
-    only_p = Counter(p) - Counter(d) - FIG_WORDS - MATH_WORDS
+    only_d = Counter(d) - Counter(p) - MATH_WORDS - HEAD_NUMS
+    only_p = Counter(p) - Counter(d) - FIG_WORDS - MATH_WORDS - HEAD_NUMS
     if only_d or only_p:
         fail.append(f"section {a.strip()}: words differ: docx {dict(only_d)}, pdf {dict(only_p)}")
     elif ratio < 0.98:

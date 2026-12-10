@@ -5,13 +5,17 @@
 \usepackage{amsthm}
 \usepackage{newtxtext,newtxmath}   % Times
 \usepackage[margin=1in]{geometry}
-\usepackage[doublespacing]{setspace}
+\usepackage{setspace}\setstretch{1.15}% template: line spacing 1.15
+\usepackage{parskip}% template: space between paragraphs, no indent
 \usepackage{fancyhdr}
 \pagestyle{fancy}
 \fancyhf{}
-\cfoot{\thepage}
+% template footer: issue month and year, volume and number, journal, web address, page
+\lfoot{\footnotesize July 2026\\ Vol 3. No 1.}
+\cfoot{\footnotesize Princeton Journal of Pre-Collegiate Research\\ \url{https://princeton-jpcr.org/}}
+\rfoot{\thepage}
 \renewcommand{\headrulewidth}{0pt}
-\fancypagestyle{plain}{\fancyhf{}\cfoot{\thepage}\renewcommand{\headrulewidth}{0pt}}
+\fancypagestyle{plain}{}
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{caption}

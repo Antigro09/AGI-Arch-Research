@@ -13,9 +13,9 @@ Needs python-docx. Sources, and nothing else:
   paper/template/PJPCR_Manuscript_Template.docx   page size, margins, header, footer, page
                                       numbers and the type sizes the template uses
 
-The journal's submission guidelines are applied over the template: Times New Roman 12 pt,
-double spacing, justified body text, page numbers on every page. The template's footer
-metadata (issue date, volume, journal name) is replaced by the page number alone. Math is
+The template is followed exactly: Times New Roman, 11 pt body text, justified, line spacing
+1.15, and the template's own header and footer (issue month and year, volume and number,
+journal name, web address, page number). Math is
 converted to native Word equations (OMML) with pandoc, which must be installed. Captions are numbered with Word SEQ fields and every cross-reference is a
 Word REF field to a bookmark, so both stay live if the document is edited in Word.
 
@@ -46,9 +46,9 @@ TEMPLATE = os.path.join(PAPER, "template", "PJPCR_Manuscript_Template.docx")
 OUT = os.path.join(PAPER, "main.docx")
 
 FONT = "Times New Roman"
-BODY_PT, TITLE_PT, HEAD_PT, SMALL_PT = 12, 21, 12, 10  # body 12 pt (guidelines); title as template
-LINE = 2.0  # double spacing (guidelines)
-INDENT_IN = 0.5
+BODY_PT, TITLE_PT, HEAD_PT, SMALL_PT = 11, 21, 12, 10  # sizes used by the template
+LINE = 1.15  # the template: "Line spacing must be set to 1.15"
+INDENT_IN = 0  # the template separates paragraphs with space, not indents
 TEXT_WIDTH_IN = 6.5
 
 
@@ -225,7 +225,7 @@ def set_run_font(run, size=BODY_PT, bold=None, italic=None, sup=False, mono=Fals
         run.font.superscript = True
 
 
-def para(doc, align=WD_ALIGN_PARAGRAPH.JUSTIFY, after=0, before=0, keep_next=False, indent=None,
+def para(doc, align=WD_ALIGN_PARAGRAPH.JUSTIFY, after=BODY_PT, before=0, keep_next=False, indent=None,
          hanging=None, first=None):
     p = doc.add_paragraph()
     pf = p.paragraph_format
@@ -662,7 +662,6 @@ def build():
     convert_math(collect_math([body] + tab_texts), nums)
 
     doc = Document(TEMPLATE)
-    page_number_footer(doc)
     # keep the template's section properties (page, margins, header, footer, page numbers)
     b = doc.element.body
     sect = copy.deepcopy(next(p for p in b.iter(qn("w:sectPr"))))
@@ -706,20 +705,6 @@ def build():
         handle_block(doc, ctx, blk)
 
     return doc, ctx
-
-
-def page_number_footer(doc):
-    """Replace the template's footer (issue date, volume, journal name) with the page number."""
-    sec = doc.sections[0]
-    for footer in (sec.footer, sec.first_page_footer, sec.even_page_footer):
-        if footer.is_linked_to_previous and footer is not sec.footer:
-            continue
-        el = footer._element
-        for child in list(el):
-            el.remove(child)
-        p = footer.add_paragraph()
-        p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-        field(p, "PAGE", "1", size=BODY_PT)
 
 
 def heading(doc, ctx, kind, title, star, label=None):
@@ -829,7 +814,7 @@ def handle_block(doc, ctx, blk):
                 label = None
                 if it.startswith("["):  # \item[(A1)]: an explicit label
                     label, it = it[1:it.index("]")], it[it.index("]") + 1:].strip()
-                p = para(doc, hanging=0.45)
+                p = para(doc, after=4 if k < len(items) else BODY_PT, hanging=0.45)
                 lead = p.add_run((label if label else (f"{k}." if numbered else "•")) + "\t")
                 set_run_font(lead)
                 emit(p, inline(it, ctx))

@@ -1,6 +1,6 @@
 % Full draft. Numbers come from generated/numbers.tex (scripts/make_figures.py), which is
 % built only from committed result files; FACTS.md maps each claim to its file.
-\documentclass[12pt]{article}
+\documentclass[11pt]{article}
 \input{preamble}
 
 \begin{document}
@@ -381,8 +381,8 @@ Two earlier studies, run on development seeds 0 to 4 only, explain the design.
 
 \paragraph{Audit-size sweep: how many audit examples a tight floor needs.} The 8-bit
 audited-replay learner was run over a grid of storage budgets and audit sizes, and the gap
-between each old task's test accuracy and its floor was measured (Figure~\ref{fig:curve},
-Table~\ref{tab:round3}). The gap shrank steadily as the audit size grew. At a budget of 2000
+between each old task's test accuracy and its floor was measured (Figure~\ref{fig:curve};
+full grid in Appendix~A, Table~\ref{tab:round3}). The gap shrank steadily as the audit size grew. At a budget of 2000
 examples the smallest gap was \NumRthreeGapTwoHundredTwoKSplitMNIST{} points on Split-MNIST, at 200
 audit examples per task, and \NumRthreeGapHundredTwoKPermMNIST{} points on Permuted-MNIST, at 100
 per task (the largest audit size that fit). A gap under 5 points first appeared at 500 audit
@@ -402,14 +402,6 @@ Right: accuracy given up relative to replay with the whole budget, against audit
 task, at budgets of 2000 and 10{,}000 examples.}
 \label{fig:curve}
 \end{figure}
-
-\begin{table}[H]
-\centering\small
-\caption{Audit-size sweep at budgets of 2000 and 10{,}000 examples, development seeds 0--4, in
-percent or points.}
-\label{tab:round3}
-\input{generated/tab_round3.tex}
-\end{table}
 
 \paragraph{Gated replay: a success rule that could be met by leaking.} An earlier study tested a
 gated replay learner, in which a gate checks the working weights against floors from the audit
@@ -544,5 +536,19 @@ recomputes every number in this paper from the committed records.
 [Optional.]
 
 \printbibliography
+
+\section*{Appendix A: Audit-Size Sweep}
+
+Table~\ref{tab:round3} gives the full grid of the audit-size sweep summarised in
+Figure~\ref{fig:curve}.
+
+\begin{table}[H]
+\centering\small
+\caption{Audit-size sweep at budgets of 2000 and 10{,}000 examples, development seeds 0--4, in
+percent or points.}
+\label{tab:round3}
+\input{generated/tab_round3.tex}
+\end{table}
+
 
 \end{document}

@@ -20,9 +20,11 @@ https://princeton-jpcr.org/submission-guidelines (re-read it; rules change).
 
 ## Format
 - [ ] Submit the .docx built on the journal's template (`main.docx`). The guidelines page
-      (checked 2026-12-10) asks for Times New Roman or Arial, 12 pt, double spaced; `main.docx`
-      follows it. The template's footer metadata (issue date, volume, journal name) was replaced
-      by the page number; put it back only if the journal asks for it.
+      (checked 2026-12-10) asks for Times New Roman or Arial, 12 pt, double spaced, but the
+      template itself says line spacing 1.15. On 2026-12-10 Anthony chose to follow the template
+      exactly: `main.docx` uses Times New Roman 11 pt body, 1.15 spacing, justified text and the
+      template's own footer (July 2026, Vol 3. No 1., journal name, web address, page number).
+      Ask the editors which rule wins if in doubt.
 - [ ] Page numbers on every page (the template's footer has them).
 - [ ] Title page: title, author, school, city, state, country, corresponding email.
 - [ ] Abstract 150-300 words (count it in the PDF).
