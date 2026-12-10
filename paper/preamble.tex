@@ -1,0 +1,32 @@
+% Shared preamble: PJPCR format (Times New Roman 12 pt, double spaced, page numbers, APA).
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{newtxtext,newtxmath}   % Times
+\usepackage[margin=1in]{geometry}
+\usepackage{setspace}\setstretch{1.15}% template: line spacing 1.15
+\usepackage{parskip}% template: space between paragraphs, no indent
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+% template footer: issue month and year, volume and number, journal, web address, page
+\lfoot{\footnotesize July 2026\\ Vol 3. No 1.}
+\cfoot{\footnotesize Princeton Journal of Pre-Collegiate Research\\ \url{https://princeton-jpcr.org/}}
+\rfoot{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\fancypagestyle{plain}{}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+\usepackage{float}
+\usepackage[american]{babel}
+\usepackage{csquotes}
+\usepackage[style=apa,backend=biber]{biblatex}
+\addbibresource{references.bib}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{generated/}}
+\newtheorem{proposition}{Proposition}
+\input{generated/numbers.tex}
