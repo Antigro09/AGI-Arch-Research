@@ -1,0 +1,10 @@
+split    variant  seed=200 ok wall=12s
+split    variant  seed=201 ok wall=12s
+split    variant  seed=202 ok wall=13s
+split    variant  seed=203 ok wall=13s
+split    variant  seed=204 ok wall=13s
+split    variant  seed=205 ok wall=13s
+split    variant  seed=206 ok wall=13s
+split    variant  seed=207 ok wall=13s
+split    variant  seed=208 ok wall=13s
+split    variant  seed=209 ok wall=12s

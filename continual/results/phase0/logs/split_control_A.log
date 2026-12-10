@@ -1,0 +1,10 @@
+split    control  seed=200 ok wall=12s
+split    control  seed=201 ok wall=12s
+split    control  seed=202 ok wall=12s
+split    control  seed=203 ok wall=13s
+split    control  seed=204 ok wall=13s
+split    control  seed=205 ok wall=13s
+split    control  seed=206 ok wall=13s
+split    control  seed=207 ok wall=13s
+split    control  seed=208 ok wall=12s
+split    control  seed=209 ok wall=12s

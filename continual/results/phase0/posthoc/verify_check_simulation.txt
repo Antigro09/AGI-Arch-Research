@@ -1,0 +1,7 @@
+Split-MNIST observed 4 expected under correct floors and equal distributions 1.6
+  seed,task,floor,verify,n_verify,audit (204, 2, np.float64(85.86), 84.98, 526, 89.67)
+  seed,task,floor,verify,n_verify,audit (213, 1, np.float64(88.15), 87.68, 609, 91.67)
+  seed,task,floor,verify,n_verify,audit (214, 2, np.float64(86.81), 86.5, 526, 90.5)
+  seed,task,floor,verify,n_verify,audit (216, 1, np.float64(86.05), 85.06, 609, 89.83)
+Permuted-MNIST observed 1 expected under correct floors and equal distributions 0.19
+  seed,task,floor,verify,n_verify,audit (215, 6, np.float64(94.84), 94.7, 5400, 97.5)
