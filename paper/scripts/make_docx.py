@@ -13,8 +13,10 @@ Needs python-docx. Sources, and nothing else:
   paper/template/PJPCR_Manuscript_Template.docx   page size, margins, header, footer, page
                                       numbers and the type sizes the template uses
 
-The template's own formatting rules are applied: Times New Roman, body text justified,
-line spacing 1.15. Captions are numbered with Word SEQ fields and every cross-reference is a
+The journal's submission guidelines are applied over the template: Times New Roman 12 pt,
+double spacing, justified body text, page numbers on every page. The template's footer
+metadata (issue date, volume, journal name) is replaced by the page number alone. Math is
+converted to native Word equations (OMML) with pandoc, which must be installed. Captions are numbered with Word SEQ fields and every cross-reference is a
 Word REF field to a bookmark, so both stay live if the document is edited in Word.
 
 This converter handles the LaTeX that main.tex uses and stops on anything else, so a new
@@ -23,6 +25,9 @@ construct cannot be dropped silently.
 from __future__ import annotations
 
 import copy
+import subprocess
+import tempfile
+import zipfile
 import os
 import re
 import sys
@@ -30,7 +35,7 @@ import sys
 from docx import Document
 from docx.enum.table import WD_TABLE_ALIGNMENT
 from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_BREAK
-from docx.oxml import OxmlElement
+from docx.oxml import OxmlElement, parse_xml
 from docx.oxml.ns import qn
 from docx.shared import Inches, Pt
 
@@ -41,8 +46,9 @@ TEMPLATE = os.path.join(PAPER, "template", "PJPCR_Manuscript_Template.docx")
 OUT = os.path.join(PAPER, "main.docx")
 
 FONT = "Times New Roman"
-BODY_PT, TITLE_PT, HEAD_PT, SMALL_PT = 11, 21, 12, 10  # sizes used by the template
-LINE = 1.15
+BODY_PT, TITLE_PT, HEAD_PT, SMALL_PT = 12, 21, 12, 10  # body 12 pt (guidelines); title as template
+LINE = 2.0  # double spacing (guidelines)
+INDENT_IN = 0.5
 TEXT_WIDTH_IN = 6.5
 
 
@@ -219,8 +225,8 @@ def set_run_font(run, size=BODY_PT, bold=None, italic=None, sup=False, mono=Fals
         run.font.superscript = True
 
 
-def para(doc, align=WD_ALIGN_PARAGRAPH.JUSTIFY, after=BODY_PT, before=0, keep_next=False, indent=None,
-         hanging=None):
+def para(doc, align=WD_ALIGN_PARAGRAPH.JUSTIFY, after=0, before=0, keep_next=False, indent=None,
+         hanging=None, first=None):
     p = doc.add_paragraph()
     pf = p.paragraph_format
     pf.alignment = align
@@ -234,6 +240,8 @@ def para(doc, align=WD_ALIGN_PARAGRAPH.JUSTIFY, after=BODY_PT, before=0, keep_ne
     if hanging is not None:
         pf.left_indent = Inches(hanging)
         pf.first_line_indent = Inches(-hanging)
+    if first is not None:
+        pf.first_line_indent = Inches(first)
     return p
 
 
@@ -424,8 +432,10 @@ def inline(src, ctx):
             j = s.index("$", i + 1)
             text(buf, **style)
             buf = ""
-            for t, it, sup in math_runs(s[i + 1:j]):
-                items.append(dict(kind="text", text=t, italic=it or None, sup=sup))
+            if s[i + 1:j].strip() == "^{\\dagger}":  # a footnote mark, not math
+                items.append(dict(kind="text", text="†", sup=True))
+            else:
+                items.append(dict(kind="math", tex=s[i + 1:j]))
             i = j + 1
             continue
         if c == "~":
@@ -445,6 +455,8 @@ def emit(p, items, size=BODY_PT, bold=None, italic=None):
     for it in items:
         if it["kind"] == "break":
             p.add_run().add_break()
+        elif it["kind"] == "math":
+            p._p.append(copy.deepcopy(omml(it["tex"], size)))
         elif it["kind"] == "ref":
             field(p, f"REF {it['label_bm']} \\h" if "label_bm" in it else f"REF {bm_name(it['label'])} \\h",
                   it["text"], size=size, bold=bold)
@@ -456,6 +468,82 @@ def emit(p, items, size=BODY_PT, bold=None, italic=None):
 
 def bm_name(label):
     return "_Ref_" + re.sub(r"[^A-Za-z0-9]", "_", label)
+
+
+# ---------------------------------------------------------------- math (pandoc -> OMML)
+_OMML: dict = {}
+M_NS = "http://schemas.openxmlformats.org/officeDocument/2006/math"
+W_NS = "http://schemas.openxmlformats.org/wordprocessingml/2006/main"
+
+
+def math_source(tex, nums):
+    tex = re.sub(r"\\label\{[^}]*\}", "", tex)
+    return re.sub(r"\\(Num\w+)(\{\})?", lambda m: nums[m.group(1)], tex).strip()
+
+
+def convert_math(snippets, nums):
+    """Convert every math snippet with one pandoc call. Keys are (tex, display)."""
+    todo = [k for k in dict.fromkeys(snippets) if k not in _OMML]
+    if not todo:
+        return
+    md = []
+    for n, (tex, display) in enumerate(todo):
+        src = math_source(tex, nums)
+        md.append(f"MATHMARK{n}\n\n" + (f"$${src}$$" if display else f"${src}$") + "\n")
+    with tempfile.TemporaryDirectory() as tmp:
+        src_md, out = os.path.join(tmp, "m.md"), os.path.join(tmp, "m.docx")
+        open(src_md, "w").write("\n".join(md))
+        try:
+            subprocess.run(["pandoc", "-f", "markdown", src_md, "-o", out], check=True, capture_output=True)
+        except FileNotFoundError:
+            raise Unsupported("pandoc is needed to convert math to Word equations")
+        xml = zipfile.ZipFile(out).read("word/document.xml")
+    root = parse_xml(xml)
+    current = None
+    for p in root.iter(f"{{{W_NS}}}p"):
+        txt = "".join(t.text or "" for t in p.iter(f"{{{W_NS}}}t"))
+        m = re.fullmatch(r"MATHMARK(\d+)", txt.strip())
+        if m:
+            current = int(m.group(1))
+            continue
+        om = next(p.iter(f"{{{M_NS}}}oMath"), None)
+        if om is not None and current is not None:
+            _OMML[todo[current]] = om
+            current = None
+    missing = [t for t in todo if t not in _OMML]
+    if missing:
+        raise Unsupported(f"pandoc did not convert: {missing[0][0][:60]}")
+
+
+def omml(tex, size=BODY_PT, display=False):
+    el = copy.deepcopy(_OMML[(tex, display)])
+    # set the font size of every math run
+    for r in el.iter(f"{{{M_NS}}}r"):
+        rpr = r.find(f"{{{W_NS}}}rPr")
+        if rpr is None:
+            rpr = OxmlElement("w:rPr")
+            t = r.find(f"{{{M_NS}}}t")
+            r.insert(list(r).index(t) if t is not None else len(r), rpr)
+        for tag in ("w:sz", "w:szCs"):
+            old = rpr.find(qn(tag))
+            if old is not None:
+                rpr.remove(old)
+        for tag in ("w:sz", "w:szCs"):
+            e = OxmlElement(tag)
+            e.set(qn("w:val"), str(int(size * 2)))
+            rpr.append(e)
+    return el
+
+
+def collect_math(tex_texts):
+    found = []
+    for t in tex_texts:
+        for m in re.finditer(r"\\begin\{equation\}(.*?)\\end\{equation\}", t, re.S):
+            found.append((m.group(1).strip(), True))
+        t2 = re.sub(r"\\begin\{equation\}.*?\\end\{equation\}", "", t, flags=re.S)
+        for m in re.finditer(r"(?<!\\)\$(.+?)(?<!\\)\$", t2, re.S):
+            found.append((m.group(1), False))
+    return found
 
 
 # ---------------------------------------------------------------- tables
@@ -532,7 +620,8 @@ def number_labels(body):
     labels, sec, sub = {}, 0, 0
     tab = fig = 0
     last = None
-    for m in re.finditer(r"\\(section|subsection)(\*?)\{|\\begin\{(table|figure)\}|\\label\{([^}]+)\}", body):
+    eq = prop = 0
+    for m in re.finditer(r"\\(section|subsection)(\*?)\{|\\begin\{(table|figure|equation|proposition)\}|\\label\{([^}]+)\}", body):
         if m.group(1) and not m.group(2):
             if m.group(1) == "section":
                 sec, sub = sec + 1, 0
@@ -548,6 +637,12 @@ def number_labels(body):
         elif m.group(3) == "figure":
             fig += 1
             last = ("fig", str(fig))
+        elif m.group(3) == "equation":
+            eq += 1
+            last = ("eq", str(eq))
+        elif m.group(3) == "proposition":
+            prop += 1
+            last = ("prop", str(prop))
         elif m.group(4):
             if last is None:
                 raise Unsupported(f"label {m.group(4)} has nothing to number")
@@ -563,7 +658,11 @@ def build():
     labels = number_labels(body)
     ctx = Ctx(nums, bib, labels)
 
+    tab_texts = [open(os.path.join(GEN, f)).read() for f in sorted(os.listdir(GEN)) if f.startswith("tab_")]
+    convert_math(collect_math([body] + tab_texts), nums)
+
     doc = Document(TEMPLATE)
+    page_number_footer(doc)
     # keep the template's section properties (page, margins, header, footer, page numbers)
     b = doc.element.body
     sect = copy.deepcopy(next(p for p in b.iter(qn("w:sectPr"))))
@@ -590,12 +689,12 @@ def build():
         if not blk:
             continue
         # text followed by an environment in one block: handle the text first
-        m = re.search(r"\\begin\{(table|figure|enumerate|itemize)\}", blk)
+        m = re.search(r"\\begin\{(table|figure|enumerate|itemize|equation|proposition)\}", blk)
         if m and m.start() > 0:
             blocks.insert(i, blk[m.start():])
             blk = blk[:m.start()].strip()
         # environments may span blank lines: join until closed
-        for env in ("table", "figure", "enumerate", "itemize"):
+        for env in ("table", "figure", "enumerate", "itemize", "equation", "proposition"):
             if blk.startswith(f"\\begin{{{env}}}"):
                 while f"\\end{{{env}}}" not in blk:
                     blk += "\n\n" + blocks[i]
@@ -607,6 +706,20 @@ def build():
         handle_block(doc, ctx, blk)
 
     return doc, ctx
+
+
+def page_number_footer(doc):
+    """Replace the template's footer (issue date, volume, journal name) with the page number."""
+    sec = doc.sections[0]
+    for footer in (sec.footer, sec.first_page_footer, sec.even_page_footer):
+        if footer.is_linked_to_previous and footer is not sec.footer:
+            continue
+        el = footer._element
+        for child in list(el):
+            el.remove(child)
+        p = footer.add_paragraph()
+        p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        field(p, "PAGE", "1", size=BODY_PT)
 
 
 def heading(doc, ctx, kind, title, star, label=None):
@@ -662,6 +775,33 @@ def get_arg(s, start):
 
 
 def handle_block(doc, ctx, blk):
+    if blk.startswith("\\begin{equation}"):
+        tex = blk[len("\\begin{equation}"):blk.index("\\end{equation}")].strip()
+        label = re.search(r"\\label\{([^}]+)\}", tex).group(1)
+        p = para(doc, align=WD_ALIGN_PARAGRAPH.LEFT, before=4, after=4)
+        p.paragraph_format.tab_stops.add_tab_stop(Inches(TEXT_WIDTH_IN / 2), 1)  # center
+        p.paragraph_format.tab_stops.add_tab_stop(Inches(TEXT_WIDTH_IN), 2)  # right
+        p.add_run("\t")
+        p._p.append(omml(tex, display=True))
+        r = p.add_run("\t(")
+        set_run_font(r)
+        bookmark(p, bm_name(label), lambda q: field(q, "SEQ Equation \\* ARABIC", ctx.labels[label]["num"]))
+        r = p.add_run(")")
+        set_run_font(r)
+        return
+    if blk.startswith("\\begin{proposition}"):
+        inner = blk[len("\\begin{proposition}"):blk.index("\\end{proposition}")].strip()
+        label = re.search(r"\\label\{([^}]+)\}", inner).group(1)
+        inner = re.sub(r"\\label\{[^}]+\}", "", inner).strip()
+        p = para(doc, before=6, after=6)
+        r = p.add_run("Proposition ")
+        set_run_font(r, bold=True)
+        bookmark(p, bm_name(label), lambda q: field(q, "SEQ Proposition \\* ARABIC", ctx.labels[label]["num"],
+                                                    bold=True))
+        r = p.add_run(". ")
+        set_run_font(r, bold=True)
+        emit(p, inline(inner, ctx), italic=True)
+        return
     if blk.startswith("\\begin{table}") or blk.startswith("\\begin{figure}"):
         kind = "table" if blk.startswith("\\begin{table}") else "figure"
         cap, _ = get_arg(blk, blk.index("\\caption") + len("\\caption"))
@@ -683,13 +823,16 @@ def handle_block(doc, ctx, blk):
     for env, numbered in (("enumerate", True), ("itemize", False)):
         if blk.startswith(f"\\begin{{{env}}}"):
             inner = blk[len(f"\\begin{{{env}}}"):blk.rindex(f"\\end{{{env}}}")]
-            items = [x.strip() for x in re.split(r"\\item\b", inner) if x.strip()]
+            items = [x for x in re.split(r"\\item\b", inner) if x.strip()]
             for k, it in enumerate(items, 1):
-                p = para(doc, after=4, hanging=0.3)
-                lead = p.add_run(f"{k}.\t" if numbered else "•\t")
+                it = it.strip()
+                label = None
+                if it.startswith("["):  # \item[(A1)]: an explicit label
+                    label, it = it[1:it.index("]")], it[it.index("]") + 1:].strip()
+                p = para(doc, hanging=0.45)
+                lead = p.add_run((label if label else (f"{k}." if numbered else "•")) + "\t")
                 set_run_font(lead)
                 emit(p, inline(it, ctx))
-            doc.paragraphs[-1].paragraph_format.space_after = Pt(BODY_PT)
             return
     m = re.match(r"\\(section|subsection)(\*?)\{(.*?)\}(\\label\{([^}]+)\})?\s*(.*)$", blk, re.S)
     if m:
@@ -708,7 +851,7 @@ def handle_block(doc, ctx, blk):
                 set_run_font(r, italic=it or None)
         return
     m = re.match(r"\\paragraph\{(.*?)\}\s*(.*)$", blk, re.S)
-    p = para(doc)
+    p = para(doc, first=0 if (blk.startswith("\\noindent") or m) else INDENT_IN)
     if m:
         emit(p, inline(m.group(1), ctx), bold=True)
         r = p.add_run(" ")

@@ -144,6 +144,13 @@ for b in ORDER:
     put(f"{k}CostAcc", committed["cost"][b]["acc"], SRC4)
     put(f"{k}CostTestOld", committed["cost"][b]["test_old"], SRC4)
     put(f"{k}WallRatio", res["frozen"]["wall"] / res["control"]["wall"], SRC4, "{:.1f}")
+for b in ("split", "permuted"):
+    k, res = KEY[b], committed["benchmarks"][b]
+    gain = 100 * (res["frozen"]["test_old"] - res["a_claim1"]["test_old"])
+    put(f"{k}TestOldGain", gain, SRC4)
+    put(f"{k}GapCut", committed["rule1"]["margins"][b]["over_a"] - gain, SRC4)
+n_seeds = len(S.HELDOUT_SEEDS)
+put("ExceedUpper", 100 * (1 - 0.05 ** (1 / n_seeds)), "exact one-sided 95% bound for 0 of n_seeds, 1 - 0.05^(1/n)", "{:.1f}")
 put("HeldoutSeeds", len(S.HELDOUT_SEEDS), "continual/summarize_round4.py HELDOUT_SEEDS", "{:d}")
 put("Margin", S.MARGIN, "continual/summarize_round4.py MARGIN", "{:.1f}")
 put("MaxBadRuns", S.MAX_BAD_RUNS, "continual/summarize_round4.py MAX_BAD_RUNS", "{:d}")
@@ -179,6 +186,7 @@ for f in sorted(glob.glob(os.path.join(RES, "round2", "audit_gap", "*", "*.json"
     leak.setdefault((r["benchmark"], r["arm"], r["memory"]), []).append(gap)
 SRC2 = rel(os.path.join(RES, "round2", "audit_gap"))
 ARMS2 = [("cbrA_fallback", "A"), ("cbrB_cp", "B"), ("cbrC_reuse", "C"), ("cbrD_all", "D")]
+ARM2_NAME = {"A": "step-back", "B": "exact-bound", "C": "audit-reuse", "D": "combined"}
 for b, k in (("split", "SplitMNIST"), ("permuted", "PermMNIST")):
     for arm, tag in ARMS2:
         vals = [np.mean(leak[(b, arm, M)]) for M in (200, 500, 2000)]
@@ -200,13 +208,13 @@ def f2(x):
 with open(os.path.join(OUT, "tab_heldout.tex"), "w") as fh:
     fh.write("% Generated from " + SRC4 + "\n")
     fh.write("\\begin{tabular}{llrrrrr}\n\\toprule\n")
-    fh.write("Benchmark & Arm & F1 & Test acc., old & Acc., all & Wall (s) & Floor $>$ test \\\\\n\\midrule\n")
+    fh.write("Benchmark & Arm & $\\bar{L}_{\\mathrm{old}}$ & Test acc., old & Acc., all & Wall (s) & Exceed. \\\\\n\\midrule\n")
     for b in ORDER:
         res = committed["benchmarks"][b]
         name = LABEL[b] + ("$^{\\dagger}$" if b == "split_cifar10" else "")
-        rows = [("Certified variant", res["frozen"], True),
-                (f"Baseline (a), {res['a_claim1']['audit_per_task']}/task", res["a_claim1"], True),
-                ("Uncertified control", res["control"], False)]
+        rows = [("1-bit audited replay", res["frozen"], True),
+                (f"8-bit audited replay, {res['a_claim1']['audit_per_task']}/task", res["a_claim1"], True),
+                ("1-bit replay, no audits", res["control"], False)]
         for i, (arm, r, has) in enumerate(rows):
             fh.write(f"{name if i == 0 else ''} & {arm} & {f2(r['F1']) if has else '--'} & {f2(r['test_old'])} & "
                      f"{f2(r['acc'])} & {r['wall']:.1f} & {r['runs_with_floor_above_test'] if has else '--'} \\\\\n")
@@ -216,7 +224,7 @@ with open(os.path.join(OUT, "tab_heldout.tex"), "w") as fh:
 with open(os.path.join(OUT, "tab_cost.tex"), "w") as fh:
     fh.write("% Generated from " + SRC4 + "\n")
     fh.write("\\begin{tabular}{lrrrr}\n\\toprule\n")
-    fh.write("Benchmark & F1 margin over (a) & Acc. cost, all & Acc. cost, old & Wall-time ratio \\\\\n\\midrule\n")
+    fh.write("Benchmark & Margin & Acc. diff., all & Acc. diff., old & Wall-time ratio \\\\\n\\midrule\n")
     for b in ORDER:
         k = KEY[b]
         fh.write(f"{LABEL[b]} & {NUM[k + 'Margin']['text']} $\\pm$ {NUM[k + 'MarginSE']['text']} & "
@@ -248,10 +256,10 @@ for ax, b in zip(axs, ORDER):
     for x, v, c in ((0, ba, C_BA), (1, fz, C_FZ)):
         ax.scatter(x + rng.uniform(-0.12, 0.12, len(v)), 100 * v, s=10, color=c, alpha=0.8, lw=0)
         ax.hlines(100 * v.mean(), x - 0.25, x + 0.25, color="black", lw=1.2)
-    ax.set_xticks([0, 1], ["Baseline (a)", "Certified\nvariant"])
+    ax.set_xticks([0, 1], ["8-bit\naudited", "1-bit\naudited"])
     ax.set_title(LABEL[b] + (" (secondary)" if b == "split_cifar10" else ""), fontsize=9)
     ax.set_xlim(-0.6, 1.6)
-axs[0].set_ylabel("F1, old tasks (%)")
+axs[0].set_ylabel("Mean old-task floor (%)")
 fig.tight_layout()
 fig.savefig(os.path.join(OUT, "fig_heldout_seeds.pdf"), metadata={"CreationDate": None})
 fig.savefig(os.path.join(OUT, "fig_heldout_seeds.png"), dpi=300)
@@ -285,7 +293,7 @@ for i, (arm, tag) in enumerate(ARMS2):
         vals = [np.mean(leak[(b, arm, M)]) for M in (200, 500, 2000)]
         ax.bar(j + (i - 1.5) * w, np.mean(vals), w, color=[C_GR, C_GR, C_BA, C_BA][i],
                edgecolor="black", lw=0.4)
-        ax.text(j + (i - 1.5) * w, max(np.mean(vals), 0) + 0.4, tag, ha="center", fontsize=7)
+        ax.text(j + (i - 1.5) * w, max(np.mean(vals), 0) + 0.4, ARM2_NAME[tag], ha="center", fontsize=6, rotation=90, va="bottom")
 ax.set_xticks([0, 1], [LABEL["split"], LABEL["permuted"]])
 ax.axhline(0, color="black", lw=0.6)
 ax.set_ylabel("Audit acc. minus test acc.,\nold tasks (points)")

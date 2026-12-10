@@ -19,9 +19,10 @@ https://princeton-jpcr.org/submission-guidelines (re-read it; rules change).
       `references.bib`; two entries note details still to confirm).
 
 ## Format
-- [ ] Submit the .docx built on the journal's template (`main.docx`). The template asks for
-      Times New Roman, justified body text and line spacing 1.15; the guidelines page was read
-      earlier as 12 pt double spaced. Confirm which one the journal wants and follow it.
+- [ ] Submit the .docx built on the journal's template (`main.docx`). The guidelines page
+      (checked 2026-12-10) asks for Times New Roman or Arial, 12 pt, double spaced; `main.docx`
+      follows it. The template's footer metadata (issue date, volume, journal name) was replaced
+      by the page number; put it back only if the journal asks for it.
 - [ ] Page numbers on every page (the template's footer has them).
 - [ ] Title page: title, author, school, city, state, country, corresponding email.
 - [ ] Abstract 150-300 words (count it in the PDF).
@@ -34,7 +35,8 @@ https://princeton-jpcr.org/submission-guidelines (re-read it; rules change).
 - [ ] Every table and figure is numbered, captioned and referred to in the text.
 - [ ] Every number comes from `generated/numbers.tex`, regenerated after the last change to any
       result file (`python paper/scripts/make_figures.py`).
-- [ ] Every limitation L1-L12 in `FACTS.md` appears in the paper.
+- [ ] Every limitation L0-L12 in `FACTS.md` appears in the paper.
+- [ ] Data and code availability: the repository is public or archived, and the link works.
 - [ ] Dev-only results (rounds 2 and 3) are labelled as such.
 - [ ] Data and code availability statement with repository link and commits `8a41e3a`, `be03496`.
 

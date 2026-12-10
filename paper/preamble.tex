@@ -1,6 +1,8 @@
 % Shared preamble: PJPCR format (Times New Roman 12 pt, double spaced, page numbers, APA).
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
+\usepackage{amsmath}
+\usepackage{amsthm}
 \usepackage{newtxtext,newtxmath}   % Times
 \usepackage[margin=1in]{geometry}
 \usepackage[doublespacing]{setspace}
@@ -12,7 +14,6 @@
 \fancypagestyle{plain}{\fancyhf{}\cfoot{\thepage}\renewcommand{\headrulewidth}{0pt}}
 \usepackage{graphicx}
 \usepackage{booktabs}
-\usepackage{amsmath}
 \usepackage{caption}
 \captionsetup{font=small,labelfont=bf}
 \usepackage{float}
@@ -23,4 +24,5 @@
 \usepackage{xurl}
 \usepackage[hidelinks]{hyperref}
 \graphicspath{{generated/}}
+\newtheorem{proposition}{Proposition}
 \input{generated/numbers.tex}

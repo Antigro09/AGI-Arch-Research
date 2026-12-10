@@ -22,23 +22,23 @@ Corresponding author: [email address]\par
 A neural network trained on a sequence of tasks tends to lose accuracy on earlier tasks, and
 standard evaluations report this loss only as an average measured after the fact. This study
 asks whether a continual learner can instead issue, after every task, a statistical lower
-bound (a ``floor'') on its accuracy on each earlier task, and how much memory and accuracy
-such floors cost. Floors are computed from small audit sets that are held back from the
-training data, never trained on, and scored with one-sided Clopper--Pearson bounds whose
-error budget is shared so that all floors of a run hold together with probability at least
-95\%. Every stored byte, including the audit examples and their outcome log, is charged to a
-fixed memory budget equal to 2000 raw MNIST examples. The method stores all inputs at one bit
-per pixel, which leaves room for 600 audit examples per task. The comparison was
-preregistered on five development seeds and then run once on \NumHeldoutSeeds{} held-out
-seeds. On Split-MNIST and Permuted-MNIST, the mean floor on old tasks was
-\NumSplitMNISTMargin{} and \NumPermMNISTMargin{} percentage points above the project's earlier
-audited-replay arm, against a preregistered margin of \NumMargin{} points, and no held-out run
-had a floor above the measured test accuracy of its task. An uncertified replay learner using
-the same compressed inputs was \NumSplitMNISTCostAcc{} and \NumPermMNISTCostAcc{} points more
-accurate, while the certified learner took \NumSplitMNISTWallRatio{} and
-\NumPermMNISTWallRatio{} times as long to run. The floors describe accuracy on the
-training-file distribution rather than the test file, only one model family (a multilayer
-perceptron) was tested, and no external method was reproduced for comparison.
+bound (a ``floor'') on its accuracy on each earlier task, and what such floors cost. Floors are
+computed from small audit sets held back from the training data and never trained on, using
+one-sided Clopper--Pearson bounds with the error budget split so that all floors of a run hold
+together with probability at least 95\% under stated independence assumptions. Stored examples,
+audit outcomes and counts are charged to a packed storage budget equal to 2000 raw MNIST
+examples; model weights, optimiser state and verification tables lie outside it. The learner
+studied stores every input at one bit per pixel, which leaves room for 600 audit examples per
+task. The comparison was preregistered on five development seeds and run once on
+\NumHeldoutSeeds{} held-out seeds. On Split-MNIST and Permuted-MNIST the mean old-task floor
+was \NumSplitMNISTMargin{} and \NumPermMNISTMargin{} percentage points above that of the
+project's earlier 8-bit audited-replay learner, against a preregistered margin of \NumMargin{}
+points, and no held-out run had a final floor above measured test accuracy. The independence
+assumptions are not established for Permuted-MNIST, where images are reused across tasks, nor
+for audit pools that also informed design choices. As implemented, a replay learner without
+audits on the same inputs was \NumSplitMNISTCostAcc{} and \NumPermMNISTCostAcc{} points more
+accurate and \NumSplitMNISTWallRatio{} and \NumPermMNISTWallRatio{} times faster. Only one model
+family, a multilayer perceptron, was tested, and no external method was reproduced.
 
 \noindent\textit{Keywords:} continual learning, catastrophic forgetting, experience replay,
 statistical certification, Clopper--Pearson bound, preregistration
@@ -75,34 +75,36 @@ updates into it, with finite-sample bounds for held-out data \parencite{elmecker
 At the level of theory, \textcite{knoblauch2020optimal} showed that optimal continual learning
 in general requires perfect memory of the past and is NP-hard. Exact preservation of past
 performance with bounded memory is therefore not a realistic target, and a measured,
-probabilistic lower bound with an explicit memory cost is a more modest one.
+probabilistic lower bound with an explicit storage cost is a more modest one.
 
 This study takes the measured route. The learner keeps, for every task it has seen, a small
 audit set of examples that it never trains on. After every task it scores the current model on
 each audit set and turns the counts into one-sided Clopper--Pearson lower bounds
 \parencite{clopper1934use}, with the error probability split so that all of a run's floors hold
 at the same time with probability at least 95\%. The audit sets compete with the replay buffer
-for the same fixed memory, so every audit example is a replay example the learner gives up.
-The research question is whether a learner can raise these floors substantially at a fixed
-memory budget, without losing meaningful accuracy, and what it pays in other resources.
+for the same storage, so every audit example is a replay example the learner gives up. The
+research question is: under a fixed storage budget, how high can a learner's certified floors
+be, and what does obtaining them cost in accuracy and time?
 
 The certificate is model-agnostic in a narrow, methodological sense. It uses only the model's
 predictions on held-out audit examples, so it needs no access to weights, gradients or
 architecture, and it applies unchanged to any classifier that can be run on those examples.
 That is a property of the method, not an empirical finding: the experiments here use a single
-model family, a multilayer perceptron, and nothing in them shows how the floors or their memory
+model family, a multilayer perceptron, and nothing in them shows how the floors or their storage
 cost behave for other models.
 
 The contributions are:
 \begin{enumerate}
-  \item A preregistered, held-out comparison of a certified replay learner against the
-  project's own earlier audited-replay arm at matched total memory, with every stored byte
-  charged and the margin and validity rules fixed before the held-out seeds were run.
-  \item A measurement of what certification costs, against an uncertified replay learner on the
-  same inputs and memory: accuracy, and wall-clock time.
-  \item Two earlier rounds reported as they came out: a cost curve showing how many audit
-  examples per task tight floors need, and a design that met its success rule only by training
-  on its own audit examples.
+  \item A statement of the guarantee with its assumptions (Proposition~\ref{prop:cert}), and an
+  account of where the experiments here do and do not meet them.
+  \item A preregistered, held-out comparison of a 1-bit audited-replay learner against the
+  project's earlier 8-bit audited-replay learner under the same packed storage budget, with the
+  margin rule fixed before the held-out seeds were run.
+  \item Measurements of how many audit examples per task useful floors need, and of the accuracy
+  and time differences between the implemented audited learner and a replay learner without
+  audits.
+  \item Two earlier studies reported as they came out, including a design that met its success
+  rule only by training on its own audit examples.
 \end{enumerate}
 No claim is made of improving on the published methods above: none of them was reproduced in
 this study (Section~\ref{sec:limits}).
@@ -127,96 +129,169 @@ examples were drawn only from this pool. Test accuracy was measured on the separ
 
 The learner was the same in every arm: a multilayer perceptron with two hidden layers of 400
 units (784 inputs on MNIST, 3072 on CIFAR-10), trained with Adam at learning rate 0.001, batch
-size 128, for two epochs per task, under a fixed compute budget per task. Once the replay buffer held
-examples, each training batch was half new data and half replayed examples. The model that was measured and certified was the current network with
-its weights quantised to 12 bits and evaluated with exact integer arithmetic, so that the
-model scored on the audit sets and the model scored on the test set were bit-for-bit the same.
-None of these settings was tuned.
+size 128, for two epochs per task. Once the replay buffer held examples, each training batch was
+half new data and half replayed examples. Every arm ran under the same compute budget per task,
+counted in units: three units per trained example and one per forward pass, with audit forward
+passes charged. None of these settings was tuned. The audited arms measured, certified and
+tested the current network with its weights quantised to 12 bits and evaluated with exact
+integer arithmetic, so that the model scored on the audit sets and the model scored on the test
+set were the same. The arm without audits was tested with ordinary floating-point inference
+(Section~\ref{sec:arms}). All runs were made on one CPU (arm64) with Python 3.12 and PyTorch
+2.15.
 
-\subsection{Memory budget and what is charged}
-The total memory budget was the size of 2000 raw MNIST examples, counted in bytes: 2000 times
-785 bytes, or 1{,}570{,}000 bytes (6{,}146{,}000 bytes on CIFAR-10, from 3073-byte examples).
-Everything a learner carried from one task to the next was charged against this budget.
-For the certified variant this was: every stored example, replay or audit, at its packed size
-plus one label byte and a four-byte example identifier; one bit per audit example per floor in
-the outcome log; and two bytes for each floor's count. A run that held more than the budget
-failed. Two things were not charged for any arm: the optimiser's internal state, and two lookup
-tables used only by the check that audit examples never reach training (600{,}000 bytes on
-Split-MNIST, 1{,}200{,}000 on Permuted-MNIST and 500{,}000 on Split CIFAR-10). Both omissions are
-discussed in Section~\ref{sec:limits}.
+\subsection{Storage budget}
+The budget covers the packed storage a learner carries from one task to the next for replay
+and certification: stored examples, the audit outcome log and the floors' counts. For a task
+stream with input dimension $d$ it is the size of 2000 raw examples,
+\begin{equation}\label{eq:budget}
+B = 2000\,(d+1)\ \text{bytes},
+\end{equation}
+which is 1{,}570{,}000 bytes on MNIST ($d=784$) and 6{,}146{,}000 bytes on CIFAR-10
+($d=3072$). For the 1-bit learner, a stored example costs $b = \lceil d/8 \rceil + 1 + 4$ bytes
+(packed pixels, a label byte and a four-byte identifier): 103 bytes on MNIST and 389 on CIFAR-10.
+With $R$ replay slots, $a$ audit examples per task, $T$ tasks and $N$ floors per run, the arm
+holds
+\begin{equation}\label{eq:storage}
+S = b\,(R + aT) + \left\lceil \frac{aN}{8} \right\rceil + 2N \le B,
+\end{equation}
+where the second term is the outcome log (one bit per audit example per floor) and the third
+the two-byte count of each floor. A run that held more than $B$ failed. On Split-MNIST, for
+example, 12{,}231 replay slots with $a = 600$, $T = 5$ and $N = 15$ give $S$ = 1{,}569{,}948 bytes.
+
+Outside the budget, for every arm, are the model's weights (about 478{,}000 parameters), the
+optimiser's state, two lookup tables used only to check that audit examples never reach
+training (600{,}000 bytes on Split-MNIST, 1{,}200{,}000 on Permuted-MNIST and 500{,}000 on
+Split CIFAR-10), and all other runtime memory. The budget is a packed byte count, not a
+measurement of process memory.
 
 \subsection{Audit sets and the certified floor}
-After learning task $t$, the learner scored the current model on the stored audit examples of
-every task seen so far, giving one floor per task. Over a stream of $T$ tasks this produces
-$N = T(T+1)/2$ floors: 15 on Split-MNIST and Split CIFAR-10, and 55 on Permuted-MNIST. For a
-task with $k$ correct answers out of $n$ audit examples, the floor is the one-sided
-Clopper--Pearson lower bound at level $\delta = 0.05/N$: the largest accuracy $p$ for which the
-probability of $k$ or more correct answers out of $n$ is at most $\delta$
-\parencite{clopper1934use}. By the union bound, all $N$ floors of a run then hold together with
-probability at least 95\% over the draw of the audit examples.
+For each task $j$, the learner drew $a$ audit examples from the task's pool once, by a random
+ordering of the pool generated from the run seed and the task number only, and stored them.
+After learning task $t$, it scored the current model $h_t$ on the stored audit set of every
+task $j \le t$, giving one floor per task and checkpoint. Over $T$ tasks this produces
+\begin{equation}\label{eq:nfloors}
+N = \sum_{t=1}^{T} t = \frac{T(T+1)}{2}
+\end{equation}
+floors: 15 on Split-MNIST and Split CIFAR-10, and 55 on Permuted-MNIST. If $h_t$ answers
+$k_{t,j}$ of the $a$ audit examples of task $j$ correctly, the floor is the one-sided
+Clopper--Pearson lower bound \parencite{clopper1934use} at level $\delta = \alpha/N$ with
+$\alpha = 0.05$:
+\begin{equation}\label{eq:floor}
+L_{t,j} = \max\Big\{ p \in [0,1] : \Pr\big[\mathrm{Bin}(a,p) \ge k_{t,j}\big] \le \frac{\alpha}{N} \Big\},
+\qquad L_{t,j} = 0 \text{ if } k_{t,j} = 0.
+\end{equation}
 
-Four rules kept the floors honest. Audit examples were drawn by a random generator that did
-not depend on the learner. No audit example was ever used for training, replay, model
-selection or tuning, and an assertion stopped the run if an audit example's index appeared in
-a training batch. Nothing in training read the audit outcomes. The bound, its error split and
-the order in which audit examples were read were fixed in code before any run.
+The number reported for each run is the \emph{mean old-task floor} of the final model,
+\begin{equation}\label{eq:meanfloor}
+\bar{L}_{\mathrm{old}} = \frac{1}{T-1} \sum_{j=1}^{T-1} L_{T,j}.
+\end{equation}
 
-The quantity reported for each run is \emph{F1}: the mean, over old tasks (all tasks but the
-last), of the final model's floors. A floor is a statement about accuracy on the distribution
-the audit pool was drawn from, which is the training file. It is not a statement about the
-test file.
+Four rules were enforced in code. Audit examples were drawn by a generator that did not depend
+on the learner. No audit example was ever used for training, replay, model selection or tuning,
+and an assertion stopped the run if an audit example's index appeared in a training batch.
+Nothing in training read the audit outcomes. The bound, its error split and the order in which
+audit examples were read were fixed before any run.
 
-Before locking the preregistration, the coverage of the bound code was checked by simulation:
-audit outcomes were generated from known accuracies in 196 settings, with 50{,}000 to 400{,}000
-simulated runs each, and passed through the same bound functions the harness uses. The largest
-share of simulated runs in which any floor exceeded the true accuracy was 4.53\%, under the 5\%
-allowed.
+\subsection{What the floors guarantee}\label{sec:guarantee}
+Let $D_j$ be the distribution of task $j$'s labelled examples in the benchmark's training file,
+and let $A_j(h)$ be the accuracy of a classifier $h$ on $D_j$. The target of the certificate is
+$A_j(h_t)$: accuracy on the training-file distribution of the task, not on the test file and not
+on the finite audit pool. The guarantee rests on four assumptions.
+\begin{enumerate}
+  \item[(A1)] The examples of task $j$ in the training file, and hence its audit pool, are
+  independent draws from $D_j$.
+  \item[(A2)] The audit set of task $j$ is a uniformly random subset of the pool, chosen
+  independently of the data and the learner. A uniformly random subset of independent draws
+  is itself a set of independent draws from $D_j$, so sampling without replacement from the
+  pool does not affect the bound when the target is $D_j$.
+  \item[(A3)] Each model $h_t$ is a function of data independent of every audit set: no audit
+  example, no transformed copy of an audit image, and no audit outcome is used in training,
+  replay, model selection or tuning.
+  \item[(A4)] The procedure, including the learner, $a$, $\alpha$ and the floors to be issued,
+  was fixed without reference to the audit sets it is evaluated on.
+\end{enumerate}
 
-\subsection{Arms compared}
-\paragraph{Certified variant.} Every input, whether stored for replay, stored for audit or
+\begin{proposition}\label{prop:cert}
+Under (A1)--(A4), with probability at least $1-\alpha$ over the draw of the audit sets, every
+floor of a run holds at once: $A_j(h_t) \ge L_{t,j}$ for all $1 \le j \le t \le T$.
+\end{proposition}
+
+\noindent\emph{Proof sketch.} Fix $t$ and $j$. By (A1)--(A3), conditional on $h_t$, the count
+$k_{t,j}$ is binomial with $a$ trials and success probability $A_j(h_t)$, so the exact
+Clopper--Pearson bound gives $\Pr[A_j(h_t) < L_{t,j}] \le \alpha/N$. By (A4) the $N$ floors are
+a fixed family, and the union bound over them gives a total failure probability of at most
+$\alpha$. The floors need not be independent of each other, so reusing one audit set at
+several checkpoints is allowed.
+
+Two features of the experiments break these assumptions, and the guarantee is not established
+where they apply. First, on Permuted-MNIST every task uses the same MNIST images under a
+different permutation, so an image audited for one task was trained on, permuted differently,
+for the other tasks. Audit examples are disjoint from training only as (task, image) pairs, and
+(A3) fails: a classifier could in principle exploit the shared images. Second, on every
+benchmark the design of the 1-bit learner and the audit size of the 8-bit learner were chosen
+using floors from the development seeds, and the held-out seeds drew their audit sets from the
+same pools. (A4) is therefore not established for any reported floor. Neither feature shows that
+a reported floor is too high; each means the 95\% statement is not proven for these runs. Before
+locking the preregistration, the bound code was checked by simulation: audit outcomes were drawn
+from known accuracies under the binomial model in 196 settings, with 50{,}000 to 400{,}000 runs
+each, and the largest share of runs in which any floor exceeded the true accuracy was 4.53\%. This
+checks the implementation, not the assumptions.
+
+\subsection{Arms compared}\label{sec:arms}
+\paragraph{1-bit audited replay.} Every input, whether stored for replay, stored for audit or
 seen at test time, was reduced to one bit per pixel (1 if the original value was at least 128,
-0 otherwise) before the model saw it, so the floors and test accuracies refer to this
-one-bit system. A one-bit MNIST example takes 98 bytes for its pixels, 1 byte for its label and
-4 bytes for its identifier, 103 bytes in all. The variant drew 600 audit examples per task and
-spent the remaining budget on replay: 12{,}231 replay slots on Split-MNIST, 9{,}201 on
-Permuted-MNIST and 12{,}796 on Split CIFAR-10.
+0 otherwise) before the model saw it, so the floors and test accuracies refer to this one-bit
+system. The learner drew $a = 600$ audit examples per task and spent the rest of the budget on
+replay: 12{,}231 replay slots on Split-MNIST, 9{,}201 on Permuted-MNIST and 12{,}796 on Split
+CIFAR-10.
 
-\paragraph{Baseline (a).} The project's earlier audited-replay arm (round 3 below), which
-stores raw eight-bit examples and uses the same bound. It was run at the audit size that gave
-the highest F1 on the development seeds: \NumSplitMNISTBaseAudit{} audit examples per task on
-Split-MNIST and \NumPermMNISTBaseAudit{} on Permuted-MNIST, with the rest of the 2000-example
-budget in replay. Its example identifiers were not charged, which favours it. On Split
-CIFAR-10 the same recipe was run on raw inputs at \NumSplitCIFARBaseAudit{} audit examples
-per task.
+\paragraph{8-bit audited replay.} The project's earlier audited-replay learner (the audit-size
+sweep below), which stores raw eight-bit examples and uses the same bound. It was run at the audit
+size that gave the highest mean old-task floor on the development seeds:
+\NumSplitMNISTBaseAudit{} audit examples per task on Split-MNIST and \NumPermMNISTBaseAudit{} on
+Permuted-MNIST, with the rest of the 2000-example budget in replay. Its example identifiers were
+not charged, which favours it. On Split CIFAR-10 the same recipe was run on raw inputs at
+\NumSplitCIFARBaseAudit{} audit examples per task.
 
-\paragraph{Uncertified control.} The same learner on the same one-bit inputs, with the whole
-budget spent on replay and no audit sets, identifiers or floors. It certifies nothing; it
-measures what the floors cost.
+\paragraph{1-bit replay without audits.} The same learner on the same one-bit inputs, with the
+whole budget spent on replay and no audit sets, identifiers or floors. It certifies nothing. It
+was tested with floating-point inference rather than the 12-bit integer inference of the audited
+arms, so the accuracy and time differences between it and the 1-bit audited learner are
+differences between the two implemented systems. They include the effect of giving storage to
+audits and the effect of the different inference path, and the experiments do not separate them.
 
-A method from the literature \parencite{elmecker2025provably} was reimplemented from its paper,
-since its code was not public, as a second baseline. The reimplementation did not reproduce
-the numbers reported in the paper within the tolerance of 0.05 the project had set, so it was not run on
-held-out seeds and no comparison with it is made.
+A method from the literature \parencite{elmecker2025provably} was reimplemented from the text of
+its paper in December 2026, when the paper stated that its code would be released on publication.
+The reimplementation did not reproduce the numbers reported in the paper within the tolerance of
+0.05 the project had set, so it was not run on held-out seeds and no comparison with it is made.
+A repository that describes itself as the official code for that paper
+(github.com/leoelm/ProvablySafeModelUpdates) has since been found. It was not used, and whether
+it was available at the time of the attempt was not checked.
 
 \subsection{Preregistration and held-out protocol}
-All design work used development seeds 0 to 4. The preregistration fixed the variant, its code
-hash, the baselines, the scoring code, the rule and the held-out seeds, and was locked in a
-commit before any held-out run. Held-out seeds 100 to 119 were then each run once on every arm
-and benchmark, and the committed scoring code was run once on the results.
+All design work used development seeds 0 to 4. The preregistration fixed the learner, its code
+hash, the comparison arms, the scoring code, the rule and the held-out seeds, and was locked in a
+commit before any held-out run. Held-out seeds 100 to 119 were then each run once on every arm and
+benchmark, and the committed scoring code was run once on the results.
 
-The rule was fixed as follows. On each of Split-MNIST and Permuted-MNIST, the mean F1 of the
-certified variant over the \NumHeldoutSeeds{} held-out seeds had to be at least \NumMargin{}
-percentage points above that of baseline (a), compared unrounded. In addition, a validity check
-had to pass on both: a run counted as \emph{bad} if any of its final floors on an old task was
-above that task's measured test accuracy, and more than \NumMaxBadRuns{} bad runs out of 20 on a
-benchmark meant the certificate had failed there, whatever the margin. A correct floor can
-exceed measured test accuracy by chance, since test accuracy is itself measured on a finite
-set; in the simulation above this happened in 0.8\% to 3.3\% of runs, depending on the
-number of tasks and the accuracy level.
+Writing $\bar{L}^{(s)}_{\mathrm{1b}}$ and $\bar{L}^{(s)}_{\mathrm{8b}}$ for the mean old-task
+floors of the two audited learners on held-out seed $s$, the margin on a benchmark is
+\begin{equation}\label{eq:margin}
+\Delta = \frac{100}{20} \sum_{s=100}^{119} \big( \bar{L}^{(s)}_{\mathrm{1b}} - \bar{L}^{(s)}_{\mathrm{8b}} \big),
+\end{equation}
+in percentage points. The claim held if $\Delta \ge 3.0$, compared unrounded, on both
+Split-MNIST and Permuted-MNIST, and a second check passed on both. That check, here called the
+\emph{test-set exceedance diagnostic}, counts the runs in which any final old-task floor is above
+the task's measured test accuracy; more than \NumMaxBadRuns{} such runs of 20 on a benchmark
+would have failed the claim there. The diagnostic compares a floor for $D_j$ with an accuracy
+measured on a finite test file drawn differently, so it cannot confirm the 95\% statement. Even
+with independent runs, zero exceedances in 20 runs only bound the exceedance rate below
+\NumExceedUpper\% at 95\% confidence ($1 - 0.05^{1/20}$), and the runs here share audit pools and
+test sets.
 
 A second claim, a single 95\% bound on the average accuracy over old tasks, was considered and
-dropped before any held-out run. On the development seeds its margin over baseline (a) was 2.55
-and 2.93 points on the two deciding benchmarks, short of the 3.00 required. Its bound passed
+dropped before any held-out run. On the development seeds its margin over the 8-bit learner was
+2.55 and 2.93 points on the two deciding benchmarks, short of the 3.00 required. Its bound passed
 the coverage simulation. The decision used development data and is reported as such.
 
 \subsection{Use of AI tools in the research}
@@ -236,194 +311,212 @@ assertion did not fire. Table~\ref{tab:heldout} gives the means.
 
 \begin{table}[H]
 \centering\small
-\caption{Held-out results, means over seeds 100--119, in percent. F1 is the mean certified
-floor over old tasks. ``Floor $>$ test'' counts runs, of 20, with any final old-task floor
-above that task's measured test accuracy. Wall time is seconds per run.
-$^{\dagger}$Secondary benchmark.}
+\caption{Held-out results, means over seeds 100--119, in percent. $\bar{L}_{\mathrm{old}}$ is
+the mean old-task floor (Equation~\ref{eq:meanfloor}). ``Exceed.'' is the test-set exceedance
+diagnostic: runs, of 20, with any final old-task floor above that task's measured test accuracy.
+Wall time is seconds per run. $^{\dagger}$Secondary benchmark.}
 \label{tab:heldout}
+\setlength{\tabcolsep}{4pt}
 \input{generated/tab_heldout.tex}
 \end{table}
 
-On Split-MNIST the certified variant's mean F1 was \NumSplitMNISTFrozenFone{}\%, against
-\NumSplitMNISTBaseFone{}\% for baseline (a), a margin of \NumSplitMNISTMargin{} points (standard
-error \NumSplitMNISTMarginSE{} over seeds). On Permuted-MNIST the figures were
-\NumPermMNISTFrozenFone{}\% and \NumPermMNISTBaseFone{}\%, a margin of \NumPermMNISTMargin{}
-points (standard error \NumPermMNISTMarginSE{}). The variant's F1 was higher than the baseline's
-on every one of the 20 seeds on both benchmarks; the per-seed margins ranged from
-\NumSplitMNISTMarginMin{} to \NumSplitMNISTMarginMax{} points on Split-MNIST and from
-\NumPermMNISTMarginMin{} to \NumPermMNISTMarginMax{} on Permuted-MNIST
-(Figure~\ref{fig:seeds}). No run of the variant on either benchmark had a floor above test
-accuracy. Both parts of the rule were therefore met, and the preregistered claim holds on the
-held-out seeds.
+On Split-MNIST the 1-bit learner's mean old-task floor was \NumSplitMNISTFrozenFone{}\%, against
+\NumSplitMNISTBaseFone{}\% for the 8-bit learner, a margin of \NumSplitMNISTMargin{} points
+(standard error \NumSplitMNISTMarginSE{} over seeds). On Permuted-MNIST the figures were
+\NumPermMNISTFrozenFone{}\% and \NumPermMNISTBaseFone{}\%, a margin of \NumPermMNISTMargin{} points
+(standard error \NumPermMNISTMarginSE{}). The 1-bit learner's floor was higher on every one of the
+20 seeds on both benchmarks; the per-seed margins ranged from \NumSplitMNISTMarginMin{} to
+\NumSplitMNISTMarginMax{} points on Split-MNIST and from \NumPermMNISTMarginMin{} to
+\NumPermMNISTMarginMax{} on Permuted-MNIST (Figure~\ref{fig:seeds}). The exceedance diagnostic
+found no run on either benchmark with a final floor above test accuracy. Both parts of the
+preregistered rule were therefore met. As Section~\ref{sec:guarantee} sets out, meeting the rule
+does not by itself establish the 95\% statement for these runs.
+
+The margins are differences between lower confidence bounds. The corresponding differences in
+measured old-task test accuracy are smaller: \NumSplitMNISTTestOldGain{} points on Split-MNIST
+and \NumPermMNISTTestOldGain{} on Permuted-MNIST. The rest of each margin,
+\NumSplitMNISTGapCut{} and \NumPermMNISTGapCut{} points, is a smaller gap between test accuracy
+and floor. This split is arithmetic on Table~\ref{tab:heldout}, not a causal decomposition.
 
 On Split CIFAR-10, which was secondary, the margin was \NumSplitCIFARMargin{} points (standard
-error \NumSplitCIFARMarginSE{}), the variant was ahead on \NumSplitCIFARSeedsAhead{} of 20 seeds,
-and no run of the variant had a floor above test accuracy; two runs of baseline (a) did. All
-CIFAR-10 accuracies were low: \NumSplitCIFARFrozenAcc{}\% over all tasks for the variant and
-\NumSplitCIFARControlAcc{}\% for the control, where chance is 10\%, and old-task test accuracy
-was \NumSplitCIFARFrozenTestOld{}\%. The floors there are correspondingly low
+error \NumSplitCIFARMarginSE{}), the 1-bit learner was ahead on \NumSplitCIFARSeedsAhead{} of 20
+seeds, and the diagnostic found no exceedance for it and two for the 8-bit learner. All CIFAR-10
+accuracies were low: \NumSplitCIFARFrozenAcc{}\% over all tasks for the 1-bit audited learner and
+\NumSplitCIFARControlAcc{}\% for the learner without audits, where chance is 10\%, and old-task
+test accuracy was \NumSplitCIFARFrozenTestOld{}\%. The floors there are correspondingly low
 (\NumSplitCIFARFrozenFone{}\%) and carry little practical meaning.
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{fig_heldout_seeds.pdf}
-\caption{F1 per held-out seed (dots) and its mean (bar) for baseline (a) and the certified
-variant. Horizontal jitter is for legibility only.}
+\caption{Mean old-task floor per held-out seed (dots) and its mean over seeds (bar) for the 8-bit
+and the 1-bit audited-replay learners. Horizontal jitter is for legibility only.}
 \label{fig:seeds}
 \end{figure}
 
-\subsection{What certification costs}
-Table~\ref{tab:cost} sets the margin beside the two costs. Against the uncertified control on
-the same one-bit inputs, the certified variant lost \NumSplitMNISTCostAcc{} points of accuracy
-over all tasks on Split-MNIST, \NumPermMNISTCostAcc{} on Permuted-MNIST and
-\NumSplitCIFARCostAcc{} on Split CIFAR-10. The cost in time was larger: a run of the variant
-took \NumSplitMNISTWallRatio{}, \NumPermMNISTWallRatio{} and \NumSplitCIFARWallRatio{} times as
-long as a run of the control. These times include the harness measuring test accuracy after
-every task, which uses the slower integer inference for the audited arms and not for the
-control, so they overstate the cost of the audits themselves. Baseline (a), which also uses
-integer inference, took a similar time to the variant.
+\subsection{Differences from replay without audits}
+Table~\ref{tab:cost} sets the margin beside two differences between the implemented 1-bit
+audited learner and the 1-bit learner without audits. The learner without audits was more
+accurate over all tasks by \NumSplitMNISTCostAcc{} points on Split-MNIST, \NumPermMNISTCostAcc{}
+on Permuted-MNIST and \NumSplitCIFARCostAcc{} on Split CIFAR-10. A run of the audited learner took
+\NumSplitMNISTWallRatio{}, \NumPermMNISTWallRatio{} and \NumSplitCIFARWallRatio{} times as long.
+Both differences mix the storage given to audits with the integer inference the audited arms use
+for every test evaluation, and the wall times were not broken down into training, audit
+inference, bound computation and testing. They are therefore not a measurement of what
+certification alone costs. The 8-bit audited learner, which also uses integer inference, took a
+similar time to the 1-bit audited learner.
 
 \begin{table}[H]
 \centering\small
-\caption{Held-out F1 margin over baseline (a) ($\pm$ standard error over 20 seeds), accuracy
-given up relative to the uncertified control (control minus variant, points), and ratio of mean
-wall time per run (variant / control).}
+\caption{Held-out margin $\Delta$ (Equation~\ref{eq:margin}, $\pm$ standard error over 20 seeds),
+accuracy of the 1-bit learner without audits minus that of the 1-bit audited learner (points),
+and ratio of mean wall time per run (audited / without audits). The two learners use different
+inference paths.}
 \label{tab:cost}
 \input{generated/tab_cost.tex}
 \end{table}
 
-\subsection{Earlier rounds}
-Two earlier rounds, run on development seeds 0 to 4 only, explain the design.
+\subsection{Earlier studies}
+Two earlier studies, run on development seeds 0 to 4 only, explain the design.
 
-\paragraph{How many audit examples a tight floor needs.} Round 3 ran the audited-replay arm
-(baseline (a) above) over a grid of total memories and audit sizes and measured the gap
-between each old task's test accuracy and its floor (Figure~\ref{fig:curve},
-Table~\ref{tab:round3}). The gap shrank steadily as the audit size grew. At 2000 examples of total memory the smallest
-gap was \NumRthreeGapTwoHundredTwoKSplitMNIST{} points on Split-MNIST, at 200 audit examples per
-task, and \NumRthreeGapHundredTwoKPermMNIST{} points on Permuted-MNIST, at 100 per task (the
-largest audit size that fit). A gap
-under 5 points first appeared at 500 audit examples per task, which only fit in the larger
-budget of 10{,}000 examples (\NumRthreeGapFiveHundredTenKSplitMNIST{} and
-\NumRthreeGapFiveHundredTenKPermMNIST{} points). The round's declared rule, a gap of at most 5
-points within 2000 examples, was not met. At the larger budget, holding 500 audit examples
-per task instead of replay examples cost little accuracy (\NumRthreeGivenUpFiveHundredTenKSplitMNIST{} and
-\NumRthreeGivenUpFiveHundredTenKPermMNIST{} points). Round 4's one-bit storage was chosen to fit
-a similar number of audit examples into the small budget.
+\paragraph{Audit-size sweep: how many audit examples a tight floor needs.} The 8-bit
+audited-replay learner was run over a grid of storage budgets and audit sizes, and the gap
+between each old task's test accuracy and its floor was measured (Figure~\ref{fig:curve},
+Table~\ref{tab:round3}). The gap shrank steadily as the audit size grew. At a budget of 2000
+examples the smallest gap was \NumRthreeGapTwoHundredTwoKSplitMNIST{} points on Split-MNIST, at 200
+audit examples per task, and \NumRthreeGapHundredTwoKPermMNIST{} points on Permuted-MNIST, at 100
+per task (the largest audit size that fit). A gap under 5 points first appeared at 500 audit
+examples per task, which only fit in the larger budget of 10{,}000 examples
+(\NumRthreeGapFiveHundredTenKSplitMNIST{} and \NumRthreeGapFiveHundredTenKPermMNIST{} points). The
+study's declared rule, a gap of at most 5 points within 2000 examples, was not met. At the larger
+budget, holding 500 audit examples per task instead of replay examples cost little accuracy
+(\NumRthreeGivenUpFiveHundredTenKSplitMNIST{} and \NumRthreeGivenUpFiveHundredTenKPermMNIST{}
+points). The 1-bit storage of the held-out learner was chosen to fit a similar number of audit
+examples into the small budget.
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{fig_round3_curve.pdf}
-\caption{Round 3, development seeds. Left: test accuracy minus floor on old tasks. Right:
-accuracy given up relative to replay with the whole budget, against audit examples per task, at
-total memories of 2000 and 10{,}000 examples.}
+\caption{Audit-size sweep, development seeds. Left: test accuracy minus floor on old tasks.
+Right: accuracy given up relative to replay with the whole budget, against audit examples per
+task, at budgets of 2000 and 10{,}000 examples.}
 \label{fig:curve}
 \end{figure}
 
 \begin{table}[H]
 \centering\small
-\caption{Round 3 cells at total memories of 2000 and 10{,}000 examples, development seeds 0--4,
-in percent or points.}
+\caption{Audit-size sweep at budgets of 2000 and 10{,}000 examples, development seeds 0--4, in
+percent or points.}
 \label{tab:round3}
 \input{generated/tab_round3.tex}
 \end{table}
 
-\paragraph{A success rule that could be met by leaking.} Round 2 tested four designs against
-replay at matched memory, with a success rule based on accuracy alone. Two designs, C and D,
-met it. Both let audit examples be reused as replay data. Figure~\ref{fig:leak} shows the
-consequence: on old tasks, their accuracy on their own audit sets exceeded their test accuracy
-by \NumRtwoLeakCSplitMNIST{} and \NumRtwoLeakDSplitMNIST{} points on Split-MNIST and by
-\NumRtwoLeakCPermMNIST{} and \NumRtwoLeakDPermMNIST{} points on Permuted-MNIST, against
-\NumRtwoLeakASplitMNIST{} to \NumRtwoLeakBPermMNIST{} points for designs A and B, which did not
-reuse audit data. Floors computed from such audit sets are not valid. The two designs were
-voided, and the requirement that audit examples never reach training, with an assertion that
-stops the run, was added for rounds 3 and 4.
+\paragraph{Gated replay: a success rule that could be met by leaking.} An earlier study tested a
+gated replay learner, in which a gate checks the working weights against floors from the audit
+sets every few steps and rejects updates that would lower a floor. Four designs were compared with
+replay at matched storage under a success rule based on accuracy alone: a \emph{step-back} gate
+that retreats toward the last accepted weights on a rejection, an \emph{exact-bound} gate that uses
+Clopper--Pearson instead of Hoeffding bounds, an \emph{audit-reuse} gate that also replays the
+audit examples of finished tasks, and a \emph{combined} gate with all three changes. The
+audit-reuse and combined designs met the rule. Figure~\ref{fig:leak} shows why: on old tasks their
+accuracy on their own audit sets exceeded their test accuracy by \NumRtwoLeakCSplitMNIST{} and
+\NumRtwoLeakDSplitMNIST{} points on Split-MNIST and by \NumRtwoLeakCPermMNIST{} and
+\NumRtwoLeakDPermMNIST{} points on Permuted-MNIST, against \NumRtwoLeakASplitMNIST{} to
+\NumRtwoLeakBPermMNIST{} points for the two designs that did not reuse audit data. Floors computed
+from audit sets the model has trained on violate (A3) and are not valid. The two designs were
+voided, and the requirement that audit examples never reach training, with an assertion that stops
+the run, was added to every later study.
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.7\linewidth]{fig_round2_leak.pdf}
-\caption{Round 2, development seeds: accuracy on a design's own audit examples minus test
-accuracy, old tasks, averaged over total memories of 200, 500 and 2000 examples. Designs C and
-D reused audit examples for replay.}
+\caption{Gated replay, development seeds: accuracy on a design's own audit examples minus test
+accuracy, old tasks, averaged over budgets of 200, 500 and 2000 examples. The audit-reuse and
+combined designs replayed audit examples.}
 \label{fig:leak}
 \end{figure}
 
 % ---------------------------------------------------------------- discussion
 \section{Discussion}
 The preregistered claim held on held-out seeds with margins well above the bar, and the
-validity check found no run in which a floor exceeded measured test accuracy. The accuracy
-given up relative to an uncertified learner on the same inputs was under one point on every
-benchmark. Within its scope, the result shows that per-task floors with a shared 95\% guarantee
-can be raised substantially at a fixed memory budget by changing how memory is spent.
+exceedance diagnostic found no final floor above measured test accuracy. The learner without
+audits was less than one point more accurate on every benchmark, though that difference also
+reflects a different inference path. Within its scope, the result shows that per-task floors with
+a shared error budget can be raised substantially under a fixed storage budget by changing how
+that storage is spent. The guarantee those floors carry, however, holds only under assumptions
+(A1)--(A4), and Section~\ref{sec:guarantee} identifies two ways the present runs fall short of
+them.
 
 The source of the gain should be stated plainly. The bound is the standard Clopper--Pearson
-bound, and the union-bound split is the simplest available. What changed between baseline (a)
-and the variant is storage: at one bit per pixel an example costs about an eighth as much, so
-the same budget holds 600 audit examples per task instead of 100 or 200, and far more replay
-examples as well. More audit examples tighten the floors, as round 3 predicts, and more replay
-raises the accuracy the floors sit under. The two effects were not separated in this study. The
-method is therefore best read as a careful accounting of memory for certification, not as a new
-bound or a new learning algorithm. It also depends on inputs that survive binarisation; MNIST
-digits do, and natural images such as CIFAR-10 lose much of their information.
+bound, and the union-bound split is the simplest available. What changed between the two audited
+learners is storage: at one bit per pixel an example costs about an eighth as much, so the same
+budget holds 600 audit examples per task instead of 100 or 200, and far more replay examples as
+well. More audit examples tighten the floors, as the audit-size sweep predicts, and more replay
+raises the accuracy the floors sit under; on the MNIST benchmarks the first effect accounts for
+most of the margin in the arithmetic split above. The two effects were not separated
+experimentally. The method is therefore best read as a careful accounting of storage for
+certification, not as a new bound or a new learning algorithm. It also depends on inputs that
+survive binarisation; MNIST digits do, and natural images such as CIFAR-10 lose much of their
+information.
 
-The same reading applies to model-agnosticism. The floors are valid for any classifier because
-they use only its predictions on examples it never trained on. How high the floors are depends on
-the model's accuracy and on how much memory is left for audit examples once the model's own
-needs are met, and both were measured here for one multilayer perceptron only. Whether the
-margins over baseline (a) carry over to convolutional networks, transformers or pretrained
-models is untested.
+The same reading applies to model-agnosticism. The floors are valid for any classifier that meets
+(A1)--(A4), because they use only its predictions on examples it never trained on. How high the
+floors are depends on the model's accuracy and on how much storage is left for audit examples,
+and both were measured here for one multilayer perceptron only. Whether the margins carry over
+to convolutional networks, transformers or pretrained models is untested.
 
 \subsection{Limitations}\label{sec:limits}
 \begin{enumerate}
-  \item \emph{What a floor certifies.} Floors bound accuracy on the audit-pool distribution,
-  which is a held-back part of the training file, not the test file. A classifier trained to
-  tell audit-pool rows from test rows reached 52.48\% on raw Split-MNIST inputs (50\% is chance),
-  3.83 standard errors above chance, so the two MNIST files differ slightly. A reference model
-  was not more accurate on the pool than on the test set on any benchmark.
-  \item \emph{No external baseline.} The comparison is with the project's own earlier arm. The
-  reimplementation of the closest published method did not reproduce its paper's numbers, so
-  no claim of improving on prior work is made.
-  \item \emph{Image reuse on Permuted-MNIST.} Every task uses the same MNIST images under a
-  different permutation, so an audit example of one task is a training example of the other
-  tasks, differently permuted. Audit examples are disjoint from training as (task, image) pairs,
-  not as images.
-  \item \emph{Shared audit pools.} Held-out seeds drew new audit examples from the same pools as
-  the development seeds, and used the same test sets. The 20 held-out runs are therefore not
-  independent tests of how the pool relates to the test set.
+  \item \emph{The guarantee is not established for these runs.} (A3) fails on Permuted-MNIST
+  through image reuse, and (A4) is not established on any benchmark because design choices used
+  floors computed on the same audit pools (Section~\ref{sec:guarantee}).
+  \item \emph{What a floor certifies.} Floors bound accuracy on the training-file distribution of
+  each task, not on the test file. A classifier trained to tell audit-pool rows from test rows
+  reached 52.48\% on raw Split-MNIST inputs (50\% is chance), 3.83 standard errors above chance,
+  so the two MNIST files differ slightly. A reference model was not more accurate on the pool than
+  on the test set on any benchmark.
+  \item \emph{Storage, not memory.} The budget counts packed replay and audit storage only. Model
+  weights, optimiser state, the disjointness tables and runtime memory are outside it.
+  \item \emph{No external baseline.} The comparison is with the project's own earlier learner. The
+  reimplementation of the closest published method did not reproduce its paper's numbers, and its
+  official code was not used, so no claim of improving on prior work is made.
+  \item \emph{Unmatched comparison with replay.} The learner without audits used a different
+  inference path, so the accuracy and time differences are between implemented systems.
   \item \emph{Low CIFAR-10 accuracy.} On Split CIFAR-10 the multilayer perceptron was little
   better than chance on old tasks after the final task, and the floors there mean little.
-  \item \emph{Uncharged memory.} Optimiser state and the disjointness check's lookup tables were
-  not charged, for any arm. Charging the tables would put every audited arm, baseline (a)
-  included, over the budget.
-  \item \emph{Wall time.} Runs of the variant took \NumSplitMNISTWallRatio{} to
-  \NumPermMNISTWallRatio{} times as long as the control, partly because of how the harness
-  measures test accuracy.
-  \item \emph{Development-stage choices.} The variant's design was chosen among five attempts on
-  the same five development seeds (the sixth attempt is that design with all its memory
-  charged), and the second claim was dropped after inspecting development
-  results. Both decisions were made before any held-out run and are disclosed.
-  \item \emph{Scale and model family.} Three small benchmarks, one architecture (a
-  multilayer perceptron), one learning rate, and floors for the one-bit system only. The method
-  is model-agnostic by construction; it was tested on one model family.
+  \item \emph{Development-stage choices.} The 1-bit learner's design was chosen among five
+  attempts on the same five development seeds (a sixth attempt is that design with all its
+  storage charged), and the second claim was dropped after inspecting development results. Both
+  decisions were made before any held-out run and are disclosed.
+  \item \emph{Scale and model family.} Three small benchmarks, one architecture (a multilayer
+  perceptron), one learning rate, and floors for the one-bit system only. The method is
+  model-agnostic by construction; it was tested on one model family.
 \end{enumerate}
 
 \subsection{Future work}
-The most useful next steps are a working reimplementation of a published certified method, so
-that the comparison can include prior art; an experiment that separates the effect of more
-audit examples from that of more replay; a disjointness check that needs no lookup table, so
-that all memory can be charged; and larger benchmarks such as CIFAR-100 with a convolutional
-network, where binarisation is unlikely to be acceptable and other compression will be needed.
+The most direct next step is a new preregistered evaluation, kept separate from the one reported
+here, in which certification images are reserved by image identity before any task is built,
+excluded from training and replay in every task, and kept out of all development decisions. That
+would meet (A3) and (A4) by construction. Other useful steps are a learner without audits that
+uses the same integer inference, with timing split into training, audit inference, bound
+computation and testing; floors recomputed on nested audit subsets of the same frozen models, to
+separate the audit-size effect from the replay effect; a comparison with the published code of a
+certified method; and larger benchmarks such as CIFAR-100 with a convolutional network, where
+binarisation is unlikely to be acceptable and other compression will be needed.
 
 % ---------------------------------------------------------------- conclusion
 \section{Conclusion}
 A replay learner that keeps small, never-trained-on audit sets can report, after every task,
 lower bounds on its accuracy on each earlier task that hold together with probability at least
-95\%. Storing inputs at one bit per pixel let such a learner fit three to six times as many
-audit examples into a fixed memory budget as the project's earlier design. In a preregistered
+95\%, provided the audit sets are independent of everything the learner and its designer used.
+Storing inputs at one bit per pixel let such a learner fit three to six times as many audit
+examples into a fixed packed storage budget as the project's earlier design. In a preregistered
 test on 20 held-out seeds this raised the mean old-task floor by \NumSplitMNISTMargin{} points on
 Split-MNIST and \NumPermMNISTMargin{} points on Permuted-MNIST, with no floor above measured test
-accuracy and less than one point of accuracy given up, at the price of a much longer run time.
-The floors refer to the training-file distribution, the benchmarks are small, and a comparison
-with published certified methods remains to be done.
+accuracy. Against a learner without audits it was less than one point less accurate and much
+slower, as implemented. The independence assumptions were not met on Permuted-MNIST and not
+established elsewhere, the floors refer to the training-file distribution, only one model family
+was tested, and a comparison with published certified methods remains to be done.
 
 % ---------------------------------------------------------------- AI declaration
 \section*{Declaration on the Use of AI-Assisted Technologies}
@@ -441,8 +534,11 @@ with published certified methods remains to be done.
 \end{itemize}
 
 \section*{Data and Code Availability}
-[Repository URL, commit of the locked preregistration, commit of the held-out result, and the
-command that regenerates every table and figure: \texttt{python paper/scripts/make\_figures.py}.]
+Code, the locked preregistration, the per-seed result records and the scripts that regenerate
+every table and figure are in the repository github.com/Antigro09/AGI-Arch-Research [confirm it
+is public, or give an archived copy]. The preregistration was locked in commit 8a41e3a and the
+held-out results were committed in be03496. The command \texttt{python paper/scripts/make\_figures.py}
+recomputes every number in this paper from the committed records.
 
 \section*{Acknowledgments}
 [Optional.]

@@ -82,6 +82,9 @@ print(f"figures: {len(want_h - missing)} of 3 generated PNGs embedded byte for b
       f"({len(media)} media files in the docx, the rest from the template's header/footer)")
 
 # ---- 3. text, section by section
+W_T = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}t"
+
+
 def docx_text():
     out = []
     body = doc.element.body
@@ -89,10 +92,10 @@ def docx_text():
         tag = el.tag.split("}")[1]
         if tag == "p":
             out.append("".join(" " if t.tag.endswith("}tab") else (t.text or "") for t in el.iter()
-                               if t.tag.endswith("}t") or t.tag.endswith("}tab")))
+                               if (t.tag == W_T or t.tag.endswith("}tab"))))
         elif tag == "tbl":  # read row by row, as pdftotext reads the LaTeX table
             for tr in el.iter("{http://schemas.openxmlformats.org/wordprocessingml/2006/main}tr"):
-                out.append(" ".join("".join(t.text or "" for t in tc.iter() if t.tag.endswith("}t"))
+                out.append(" ".join("".join(t.text or "" for t in tc.iter() if t.tag == W_T)
                                     for tc in tr.iter("{http://schemas.openxmlformats.org/wordprocessingml/2006/main}tc")))
     return "\n".join(out)
 
@@ -102,22 +105,49 @@ pt = subprocess.run(["pdftotext", os.path.join(PAPER, "main.pdf"), "-"], capture
                     check=True).stdout
 # drop LaTeX page numbers (lines that are a bare number) and join hyphenated line breaks
 pt = re.sub(r"\n\s*\d+\s*\n\f", "\n", pt)  # page numbers sit just before each form feed
-pt = re.sub(r"(\w)-\n(\w)", r"\1\2", pt)
+pt = re.sub(r"([a-z])-\n([a-z])", r"\1\2", pt)
+pt = re.sub(r"\b(Permuted|Split)(MNIST|CIFAR)", r"\1-\2", pt)  # pdftotext drops a hyphen at a line end  # hyphenation; keeps "Permuted-MNIST" apart
+
+
+_cursor = {}
 
 
 def section_words(text, start, end):
-    i = text.upper().find(start.upper())
-    j = text.upper().find(end.upper(), i + 1)
-    return tokens(text[i:j])
+    """Words from heading `start` to heading `end`, searching forward from the previous section,
+    so a phrase that also occurs earlier in the prose is not taken for the heading."""
+    up = text.upper()
+    i = up.find(start.upper(), _cursor.get(id(text), 0))
+    j = up.find(end.upper(), i + 1)
+    _cursor[id(text)] = i + 1
+    return tokens(text[i:j] if j > 0 else text[i:])
 
 
-SECTIONS = [("Abstract", "Keywords"), ("Introduction", "Methods\n"), ("Benchmarks and learner", "Memory budget"),
-            ("Memory budget", "Audit sets and"), ("Audit sets and", "Arms compared"),
+SECTIONS = [("Abstract", "Keywords"), ("Introduction", "Methods\n"), ("Benchmarks and learner", "Storage budget"),
+            ("Storage budget", "Audit sets and"), ("Audit sets and", "What the floors guarantee"),
+            ("What the floors guarantee", "Arms compared"),
             ("Arms compared", "Preregistration and"), ("Preregistration and", "Use of AI tools"),
-            ("Held-out comparison", "What certification costs"), ("Earlier rounds", "Discussion\n"),
+            ("Held-out comparison", "Differences from replay"), ("Differences from replay", "Earlier studies"),
+            ("Earlier studies", "Discussion\n"),
             ("Discussion\n", "Limitations\n"), ("Limitations\n", "Future work"), ("Future work", "Conclusion\n"),
             ("Conclusion\n", "Declaration on the Use"), ("Declaration on the Use", "Data and Code"),
             ("References", "\u0000")]
+# Math: the docx holds Word equations, whose text is left out of the comparison; the PDF's
+# math comes through pdftotext as loose symbols. Words that occur in any equation (both as
+# Word renders them and as the LaTeX source spells them) may therefore differ.
+M_NS = "{http://schemas.openxmlformats.org/officeDocument/2006/math}"
+MATH_WORDS = Counter()
+for om in doc.element.body.iter(M_NS + "oMath"):
+    txt = "".join(t.text or "" for t in om.iter(M_NS + "t"))
+    for w in tokens(txt) + tokens(" ".join(txt)):
+        MATH_WORDS[w] += 50
+for snippet, _ in M.collect_math([open(os.path.join(PAPER, "main.tex")).read()]):
+    for w in tokens(re.sub(r"\\", " ", snippet)) + tokens(re.sub(r"\\[A-Za-z]+", " ", snippet)):
+        MATH_WORDS[w] += 50
+        MATH_WORDS[w + "'s"] += 50
+letters = {w for w in MATH_WORDS if len(w) == 1 and w.isalpha()}
+for x in letters:
+    for y in letters:
+        MATH_WORDS[x + y] += 50
 FIG_WORDS = Counter()
 for f in ("fig_heldout_seeds.pdf", "fig_round3_curve.pdf", "fig_round2_leak.pdf"):
     FIG_WORDS += Counter(tokens(subprocess.run(["pdftotext", os.path.join(GEN, f), "-"], capture_output=True,
@@ -127,10 +157,12 @@ for a, b in SECTIONS:
     p = section_words(pt, a, b)
     # tables and captions sit in different places in the two layouts; compare the prose
     # words only, as a multiset difference plus an order ratio
-    sm = SequenceMatcher(None, d, p, autojunk=False)
+    keep = lambda w: w not in MATH_WORDS and w not in FIG_WORDS  # noqa: E731
+    sm = SequenceMatcher(None, [w for w in d if keep(w)], [w for w in p if keep(w)], autojunk=False)
     ratio = sm.ratio()
-    extra_d = [d[i] for tag, i1, i2, j1, j2 in sm.get_opcodes() if tag in ("replace", "delete") for i in range(i1, i2)]
-    extra_p = [p[j] for tag, i1, i2, j1, j2 in sm.get_opcodes() if tag in ("replace", "insert") for j in range(j1, j2)]
+    dd, pp = [w for w in d if keep(w)], [w for w in p if keep(w)]
+    extra_d = [dd[i] for tag, i1, i2, j1, j2 in sm.get_opcodes() if tag in ("replace", "delete") for i in range(i1, i2)]
+    extra_p = [pp[j] for tag, i1, i2, j1, j2 in sm.get_opcodes() if tag in ("replace", "insert") for j in range(j1, j2)]
     print(f"section {a.strip()!r}: docx {len(d)} words, pdf {len(p)} words, order match {ratio:.4f}")
     if extra_d or extra_p:
         print(f"   only in docx: {extra_d[:40]}")
@@ -139,14 +171,15 @@ for a, b in SECTIONS:
         continue  # the LaTeX PDF breaks long URLs across lines; checked by eye
     # words in the docx but not the PDF: none allowed. Words in the PDF but not the docx: only
     # the text inside the vector figures (axis labels, ticks), which the PNGs carry as pixels.
-    only_d = Counter(d) - Counter(p)
-    only_p = Counter(p) - Counter(d) - FIG_WORDS
+    only_d = Counter(d) - Counter(p) - MATH_WORDS
+    only_p = Counter(p) - Counter(d) - FIG_WORDS - MATH_WORDS
     if only_d or only_p:
         fail.append(f"section {a.strip()}: words differ: docx {dict(only_d)}, pdf {dict(only_p)}")
-    elif ratio < 0.97:
+    elif ratio < 0.98:
         fail.append(f"section {a.strip()}: word order differs (ratio {ratio:.4f})")
 
 # ---- 4. word counts
+_cursor.clear()
 for label, a, b in (("abstract", "Abstract", "Keywords"), ("body, Introduction to end of Conclusion",
                                                            "Introduction", "Declaration on the Use")):
     print(f"word count, {label}: docx {len(section_words(dt, a, b))}, pdf {len(section_words(pt, a, b))}")

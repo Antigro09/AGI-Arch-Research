@@ -21,11 +21,12 @@ Build (TeX Live with newtx, biblatex-apa and biber):
 
     python paper/scripts/make_figures.py      # from the repository root; numpy + matplotlib
     cd paper && latexmk -pdf main.tex         # or skeleton.tex
-    cd .. && python paper/scripts/make_docx.py   # python-docx
+    cd .. && python paper/scripts/make_docx.py   # python-docx and pandoc (math to Word equations)
     python paper/scripts/check_docx.py         # needs main.pdf and pdftotext
 
 Edit `main.tex`, not `main.docx`: the Word file is rebuilt from the LaTeX each time.
-The Word file follows the template's rules (Times New Roman, justified, line spacing 1.15),
-which differ from the LaTeX layout (12 pt, double spaced).
+The Word file uses the template's page setup with the journal's guidelines (Times New Roman
+12 pt, double spaced, page numbers). Equations are native Word equations; LibreOffice needs
+its Math module to show them.
 
 The figure script needs no torch and runs no training.

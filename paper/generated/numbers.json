@@ -1,4 +1,9 @@
 {
+ "ExceedUpper": {
+  "source": "exact one-sided 95% bound for 0 of n_seeds, 1 - 0.05^(1/n)",
+  "text": "13.9",
+  "value": 13.910834066826517
+ },
  "HeldoutSeeds": {
   "source": "continual/summarize_round4.py HELDOUT_SEEDS",
   "text": "20",
@@ -94,6 +99,11 @@
   "text": "170.5",
   "value": 170.47116171121598
  },
+ "PermMNISTGapCut": {
+  "source": "continual/results/round4/heldout/summary_heldout.json",
+  "text": "8.52",
+  "value": 8.521806262576604
+ },
  "PermMNISTMargin": {
   "source": "continual/results/round4/heldout/summary_heldout.json",
   "text": "10.70",
@@ -118,6 +128,11 @@
   "source": "per-seed records under continual/results/round4/heldout",
   "text": "20",
   "value": 20
+ },
+ "PermMNISTTestOldGain": {
+  "source": "continual/results/round4/heldout/summary_heldout.json",
+  "text": "2.18",
+  "value": 2.179333333333322
  },
  "PermMNISTWallRatio": {
   "source": "continual/results/round4/heldout/summary_heldout.json",
@@ -389,6 +404,11 @@
   "text": "8.9",
   "value": 8.945536768436432
  },
+ "SplitMNISTGapCut": {
+  "source": "continual/results/round4/heldout/summary_heldout.json",
+  "text": "4.09",
+  "value": 4.089170163227385
+ },
  "SplitMNISTMargin": {
   "source": "continual/results/round4/heldout/summary_heldout.json",
   "text": "7.40",
@@ -413,6 +433,11 @@
   "source": "per-seed records under continual/results/round4/heldout",
   "text": "20",
   "value": 20
+ },
+ "SplitMNISTTestOldGain": {
+  "source": "continual/results/round4/heldout/summary_heldout.json",
+  "text": "3.31",
+  "value": 3.3124201749357596
  },
  "SplitMNISTWallRatio": {
   "source": "continual/results/round4/heldout/summary_heldout.json",

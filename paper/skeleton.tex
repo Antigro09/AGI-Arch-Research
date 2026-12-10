@@ -25,7 +25,7 @@ Corresponding author: [email address]\par
 %  - the problem in one or two sentences (forgetting; why a guarantee on old tasks matters)
 %  - what a "certified floor" is here (audit-pool distribution, shared 95%)
 %  - the method's key idea at the level of the memory budget
-%  - the preregistered held-out result: margins, validity counts (FACTS.md R1-R2)
+%  - the preregistered held-out result: margins, test-set exceedance diagnostic (FACTS.md R1-R2)
 %  - the cost: accuracy vs the uncertified control, wall time (R3-R4)
 %  - the main limitation(s) (L1, L2 at least)
 \noindent Keywords: [3-6 keywords]
@@ -51,19 +51,22 @@ Corresponding author: [email address]\par
 % TODO: Split-MNIST (class-incremental, 5 tasks), Permuted-MNIST (domain-incremental,
 % 10 tasks), Split CIFAR-10 (secondary); MLP 400-400, Adam, lr, batch, epochs; cite
 % LeCun et al. 1998 and Krizhevsky 2009 for the datasets.
-\subsection{Memory budget and what is charged}
-% TODO: bytes per stored example, the 2000-example budget in bytes, what is charged
-% and what is not (lookup tables, optimizer state: L6).
+\subsection{Storage budget}
+% TODO: packed replay+audit storage budget, bytes per stored example; what lies outside it:
+% model weights, optimizer state, lookup tables, runtime memory (L6).
 \subsection{Audit sets and the certified floor}
+% Also: a subsection stating the guarantee as a proposition with assumptions (A1)-(A4):
+% target population, audit sampling, what training/selection may access, checkpoints covered;
+% and where the experiments break them (L0). Equations: budget, storage, N, floor, mean floor, margin.
 % TODO: audit pool held back from the training file; disjointness assertion;
-% Clopper-Pearson (cite 1934) at 0.05/N; N = T(T+1)/2; F1 definition; what the floor is
+% Clopper-Pearson (cite 1934) at 0.05/N; N = T(T+1)/2; mean old-task floor (bar L_old) definition; what the floor is
 % a statement about (L1).
 \subsection{Arms compared}
-% TODO: certified variant (1-bit inputs), baseline (a) (round-3 arm, dev-best audit size),
+% TODO: 1-bit audited replay, 8-bit audited replay (earlier learner, dev-best audit size),
 % uncertified control; why baseline (b) is absent (L2).
 \subsection{Preregistration and held-out protocol}
 % TODO: dev seeds 0-4, lock commit, held-out seeds 100-119 run once, the rule (margin and
-% validity check), claim 2 dropped before held-out (L8), coverage simulation (R6).
+% exceedance diagnostic), claim 2 dropped before held-out (L8), coverage simulation (R6).
 \subsection{Use of AI tools in the research}
 % TODO (required by PJPCR when AI is part of the method or workflow): which tools built
 % and ran the code, what you checked yourself, how. Write this yourself.
@@ -93,7 +96,7 @@ Corresponding author: [email address]\par
 \begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{fig_heldout_seeds.pdf}
-\caption{[Factual label: per-seed F1, held-out.]}
+\caption{[Factual label: per-seed mean old-task floor, held-out.]}
 \label{fig:seeds}
 \end{figure}
 
