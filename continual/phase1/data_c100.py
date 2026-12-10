@@ -12,7 +12,7 @@ It must be at <root>/CIFAR100/cifar-100-binary.tar.gz. This module does not down
 The archive is read as raw bytes: per image one coarse-label byte, one fine-label byte and
 3072 pixel bytes (red, green, blue planes, row by row). Nothing in it is unpickled,
 extracted to disk or executed. Its size and its MD5 as published on the CIFAR page are
-checked on every load; its SHA-256 is printed the first time so it can be recorded.
+checked on every load, with the SHA-256 recorded when the file was first read.
 
 Three disjoint roles for the 50,000 training images, fixed here by image index and label
 only (no pixel and no model is looked at), with generators declared below:
@@ -45,8 +45,9 @@ from dataclasses import dataclass
 import numpy as np
 
 ARCHIVE = os.path.join("CIFAR100", "cifar-100-binary.tar.gz")
-ARCHIVE_BYTES = None  # recorded on first successful load; the MD5 below is the binding check
+ARCHIVE_BYTES = 168_513_733
 ARCHIVE_MD5 = "03b5dce01913d631647c71ecec9e9cb8"  # published on https://www.cs.toronto.edu/~kriz/cifar.html
+ARCHIVE_SHA256 = "58a81ae192c23a4be8b1804d68e518ed807d710a4eb253b1f2a199162a40d8ec"  # recorded 2026-12-10 on first read
 RECORD_BYTES = 2 + 3072
 N_CLASSES = 100
 N_TASKS = 10
@@ -67,15 +68,15 @@ def check_archive(path: str) -> str:
             "CIFAR-100 is not there. Put cifar-100-binary.tar.gz from "
             "https://www.cs.toronto.edu/~kriz/cifar-100-binary.tar.gz into <data root>/CIFAR100/."
         )
-    if ARCHIVE_BYTES is not None and os.path.getsize(path) != ARCHIVE_BYTES:
+    if os.path.getsize(path) != ARCHIVE_BYTES:
         raise ValueError(f"the CIFAR-100 archive has {os.path.getsize(path)} bytes, expected {ARCHIVE_BYTES}")
     md5, sha = hashlib.md5(), hashlib.sha256()
     with open(path, "rb") as f:
         for block in iter(lambda: f.read(1 << 20), b""):
             md5.update(block)
             sha.update(block)
-    if md5.hexdigest() != ARCHIVE_MD5:
-        raise ValueError("the CIFAR-100 archive does not have the published MD5")
+    if md5.hexdigest() != ARCHIVE_MD5 or sha.hexdigest() != ARCHIVE_SHA256:
+        raise ValueError("the CIFAR-100 archive does not have the published checksum")
     return sha.hexdigest()
 
 
