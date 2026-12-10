@@ -39,7 +39,7 @@ paper.
 | L7 | Wall time 8.4x to 18.6x the control; partly the harness's integer-inference test evaluation. | `summary_heldout.json`; `results/round4/logs/16_wall_breakdown.txt` |
 | L8 | Claim 2 (average bound) dropped after inspecting dev results, before held-out (+2.55 / +2.93 vs 3.00). The variant's design was chosen among five attempts on the dev seeds. | `PREREG_R4.md` sections 1, 6 |
 | L9 | Floors refer to the 1-bit system, not to a model on raw inputs. | `PREREG_R4.md` section 10 |
-| L10 | Small scale: three benchmarks, one MLP, untuned settings. | `PREREG_R4.md` section 10 |
+| L10 | Small scale: three benchmarks, one MLP, untuned settings. "Model-agnostic" (in the title) is a property of the method (the certificate needs only predictions on held-out audit examples); it was tested on one model family only. | `PREREG_R4.md` section 10 |
 | L11 | The gain is from storage (1-bit rows buy 3-6x the audit examples and more replay), not a new bound; audit and replay effects were not separated. Baseline (a) was not charged for ids (favours it). | `PREREG_R4.md` sections 2, 3 |
 | L12 | Commits before 2026-12-08 were rewritten to scrub a local path; older result files cite pre-rewrite hashes. Cite `8a41e3a` and `be03496`, which are after the rewrite. | `continual/results/round2/PROVENANCE_HASH_REWRITE.md` |
 
@@ -48,4 +48,5 @@ paper.
 - "Guarantees accuracy on new data" or "on the test set" (L1).
 - "Outperforms state-of-the-art" or "beats certified CL methods" (L2).
 - "Negligible cost" without the wall-time ratio (L7).
+- "Works across architectures" or any empirical generality claim from "model-agnostic" (L10).
 - "Provably" for anything beyond the Clopper-Pearson plus union-bound statement.

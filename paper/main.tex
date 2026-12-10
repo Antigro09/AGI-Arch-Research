@@ -8,7 +8,7 @@
 % ---------------------------------------------------------------- title page
 \begin{titlepage}
 \centering
-{\large\bfseries Certified Accuracy Floors for Old Tasks in Continual Learning\\ at a Fixed Memory Budget: A Preregistered Held-Out Study\par}
+{\large\bfseries Model-Agnostic Statistical Certification of Knowledge Retention\\ in Continually Learning Neural Networks\par}
 \vspace{2em}
 [Author full name]\par
 [School], [City], [State], [Country]\par
@@ -37,8 +37,8 @@ had a floor above the measured test accuracy of its task. An uncertified replay 
 the same compressed inputs was \NumSplitMNISTCostAcc{} and \NumPermMNISTCostAcc{} points more
 accurate, while the certified learner took \NumSplitMNISTWallRatio{} and
 \NumPermMNISTWallRatio{} times as long to run. The floors describe accuracy on the
-training-file distribution rather than the test file, the scale is small, and no external
-method was reproduced for comparison.
+training-file distribution rather than the test file, only one model family (a multilayer
+perceptron) was tested, and no external method was reproduced for comparison.
 
 \noindent\textit{Keywords:} continual learning, catastrophic forgetting, experience replay,
 statistical certification, Clopper--Pearson bound, preregistration
@@ -85,6 +85,13 @@ at the same time with probability at least 95\%. The audit sets compete with the
 for the same fixed memory, so every audit example is a replay example the learner gives up.
 The research question is whether a learner can raise these floors substantially at a fixed
 memory budget, without losing meaningful accuracy, and what it pays in other resources.
+
+The certificate is model-agnostic in a narrow, methodological sense. It uses only the model's
+predictions on held-out audit examples, so it needs no access to weights, gradients or
+architecture, and it applies unchanged to any classifier that can be run on those examples.
+That is a property of the method, not an empirical finding: the experiments here use a single
+model family, a multilayer perceptron, and nothing in them shows how the floors or their memory
+cost behave for other models.
 
 The contributions are:
 \begin{enumerate}
@@ -358,6 +365,13 @@ method is therefore best read as a careful accounting of memory for certificatio
 bound or a new learning algorithm. It also depends on inputs that survive binarisation; MNIST
 digits do, and natural images such as CIFAR-10 lose much of their information.
 
+The same reading applies to model-agnosticism. The floors are valid for any classifier because
+they use only its predictions on examples it never trained on. How high the floors are depends on
+the model's accuracy and on how much memory is left for audit examples once the model's own
+needs are met, and both were measured here for one multilayer perceptron only. Whether the
+margins over baseline (a) carry over to convolutional networks, transformers or pretrained
+models is untested.
+
 \subsection{Limitations}\label{sec:limits}
 \begin{enumerate}
   \item \emph{What a floor certifies.} Floors bound accuracy on the audit-pool distribution,
@@ -387,8 +401,9 @@ digits do, and natural images such as CIFAR-10 lose much of their information.
   the same five development seeds (the sixth attempt is that design with all its memory
   charged), and the second claim was dropped after inspecting development
   results. Both decisions were made before any held-out run and are disclosed.
-  \item \emph{Scale.} Three small benchmarks, one architecture, one learning rate, and floors
-  for the one-bit system only.
+  \item \emph{Scale and model family.} Three small benchmarks, one architecture (a
+  multilayer perceptron), one learning rate, and floors for the one-bit system only. The method
+  is model-agnostic by construction; it was tested on one model family.
 \end{enumerate}
 
 \subsection{Future work}
