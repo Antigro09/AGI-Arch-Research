@@ -20,7 +20,7 @@ Outputs, all under paper/generated/:
   tab_heldout.tex     Table 1
   tab_cost.tex        Table 2
   tab_round3.tex      Table 3
-  fig_heldout_seeds.pdf, fig_round3_curve.pdf, fig_round2_leak.pdf
+  fig_*.pdf and fig_*.png (300 dpi, for the Word version)
 
 The script stops with an error if its recomputation of the held-out means differs from the
 committed summary_heldout.json, so a number in the paper cannot drift from the scored result.
@@ -251,9 +251,10 @@ for ax, b in zip(axs, ORDER):
     ax.set_xticks([0, 1], ["Baseline (a)", "Certified\nvariant"])
     ax.set_title(LABEL[b] + (" (secondary)" if b == "split_cifar10" else ""), fontsize=9)
     ax.set_xlim(-0.6, 1.6)
-axs[0].set_ylabel("F1: mean certified floor, old tasks (%)")
+axs[0].set_ylabel("F1, old tasks (%)")
 fig.tight_layout()
-fig.savefig(os.path.join(OUT, "fig_heldout_seeds.pdf"))
+fig.savefig(os.path.join(OUT, "fig_heldout_seeds.pdf"), metadata={"CreationDate": None})
+fig.savefig(os.path.join(OUT, "fig_heldout_seeds.png"), dpi=300)
 plt.close(fig)
 
 # Figure 2: round-3 cost curve
@@ -267,12 +268,13 @@ for b, ls in (("split", "-"), ("permuted", "--")):
 for ax in axs:
     ax.set_xscale("log")
     ax.set_xlabel("Audit examples per task")
-axs[0].set_ylabel("Test acc. minus floor, old tasks (points)")
-axs[1].set_ylabel("Accuracy given up vs replay (points)")
+axs[0].set_ylabel("Test acc. minus floor (points)")
+axs[1].set_ylabel("Acc. given up vs replay (points)")
 axs[1].axhline(0, color=C_GR, lw=0.6)
 axs[0].legend(fontsize=7, frameon=False)
 fig.tight_layout()
-fig.savefig(os.path.join(OUT, "fig_round3_curve.pdf"))
+fig.savefig(os.path.join(OUT, "fig_round3_curve.pdf"), metadata={"CreationDate": None})
+fig.savefig(os.path.join(OUT, "fig_round3_curve.png"), dpi=300)
 plt.close(fig)
 
 # Figure 3: round-2 audit minus test accuracy, by arm
@@ -288,7 +290,8 @@ ax.set_xticks([0, 1], [LABEL["split"], LABEL["permuted"]])
 ax.axhline(0, color="black", lw=0.6)
 ax.set_ylabel("Audit acc. minus test acc.,\nold tasks (points)")
 fig.tight_layout()
-fig.savefig(os.path.join(OUT, "fig_round2_leak.pdf"))
+fig.savefig(os.path.join(OUT, "fig_round2_leak.pdf"), metadata={"CreationDate": None})
+fig.savefig(os.path.join(OUT, "fig_round2_leak.png"), dpi=300)
 plt.close(fig)
 
 print(f"wrote {len(NUM)} numbers, 3 tables and 3 figures to {rel(OUT)}")

@@ -19,7 +19,10 @@ https://princeton-jpcr.org/submission-guidelines (re-read it; rules change).
       `references.bib`; two entries note details still to confirm).
 
 ## Format
-- [ ] Times New Roman 12 pt, double spaced, page numbers on every page (set in `preamble.tex`).
+- [ ] Submit the .docx built on the journal's template (`main.docx`). The template asks for
+      Times New Roman, justified body text and line spacing 1.15; the guidelines page was read
+      earlier as 12 pt double spaced. Confirm which one the journal wants and follow it.
+- [ ] Page numbers on every page (the template's footer has them).
 - [ ] Title page: title, author, school, city, state, country, corresponding email.
 - [ ] Abstract 150-300 words (count it in the PDF).
 - [ ] Body 2,000-8,000 words excluding references (count it; tables and captions are usually

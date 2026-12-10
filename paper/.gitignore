@@ -9,3 +9,4 @@
 *.run.xml
 *.pdf
 !generated/*.pdf
+!generated/*.png
