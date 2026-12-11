@@ -1,0 +1,29 @@
+ValueError: budget 384125 cannot hold the fixed costs (204808) and the audit
+ValueError: budget 384125 cannot hold the fixed costs (204808) and the audit
+task1_ncm_fp32_B384125_sh25_code_s10.json: FAA(heldout) 19.93  a=4 cap=0  F1 0.14 min 0.00 viol 0  1s
+task1_ncm_fp32_B384125_sh0_code_s10.json: FAA(heldout) 19.93  a=0 cap=0  1s
+task1_ncm_fp32_B384125_sh10_code_s10.json: FAA(heldout) 19.93  a=1 cap=0  F1 0.01 min 0.00 viol 0  1s
+task1_ncm_int8_B384125_sh10_code_s10.json: FAA(heldout) 19.91  a=7 cap=0  F1 0.84 min 0.00 viol 0  1s
+task1_ncm_int8_B384125_sh0_code_s10.json: FAA(heldout) 19.91  a=0 cap=0  1s
+task1_ncm_int8_B384125_sh10_fp32_s10.json: FAA(heldout) 19.91  a=1 cap=0  F1 0.01 min 0.00 viol 0  1s
+task1_ncm_int8_B384125_sh25_code_s10.json: FAA(heldout) 19.91  a=18 cap=0  F1 3.29 min 0.01 viol 0  1s
+ValueError: budget 384125 cannot hold the fixed costs (208904) and the audit
+ValueError: budget 384125 cannot hold the fixed costs (208904) and the audit
+task1_ncm_int8_B384125_sh25_fp32_s10.json: FAA(heldout) 19.91  a=4 cap=0  F1 0.14 min 0.00 viol 0  1s
+ValueError: budget 384125 cannot hold the fixed costs (208904) and the audit
+ValueError: budget 384125 cannot hold the fixed costs (208904) and the audit
+task1_ncm_int4_B384125_sh0_code_s10.json: FAA(heldout) 19.67  a=0 cap=0  1s
+task1_ncm_int4_B384125_sh10_fp32_s10.json: FAA(heldout) 19.67  a=1 cap=0  F1 0.01 min 0.00 viol 0  1s
+task1_ncm_int4_B384125_sh10_code_s10.json: FAA(heldout) 19.67  a=14 cap=0  F1 2.24 min 0.00 viol 0  1s
+task1_ncm_int4_B384125_sh25_fp32_s10.json: FAA(heldout) 19.67  a=4 cap=0  F1 0.14 min 0.00 viol 0  1s
+task1_ncm_int4_B384125_sh25_code_s10.json: FAA(heldout) 19.67  a=37 cap=0  F1 6.67 min 2.05 viol 0  1s
+ValueError: budget 384125 cannot hold the fixed costs (208904) and the audit
+ValueError: budget 384125 cannot hold the fixed costs (208904) and the audit
+task1_ncm_bit1_B384125_sh0_code_s10.json: FAA(heldout) 19.71  a=0 cap=0  1s
+ValueError: budget 384125 cannot hold the fixed costs (210952) and the audit
+ValueError: budget 384125 cannot hold the fixed costs (210952) and the audit
+ValueError: budget 384125 cannot hold the fixed costs (210952) and the audit
+task1_ncm_bit1_B384125_sh10_code_s10.json: FAA(heldout) 19.71  a=59 cap=0  F1 9.51 min 2.64 viol 0  1s
+task1_ncm_bit1_B384125_sh10_fp32_s10.json: FAA(heldout) 19.71  a=1 cap=0  F1 0.01 min 0.00 viol 0  1s
+task1_ncm_bit1_B384125_sh25_fp32_s10.json: FAA(heldout) 19.71  a=4 cap=0  F1 0.83 min 0.00 viol 0  1s
+task1_ncm_bit1_B384125_sh25_code_s10.json: FAA(heldout) 19.71  a=147 cap=0  F1 12.07 min 3.60 viol 0  1s
