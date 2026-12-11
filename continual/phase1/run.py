@@ -27,7 +27,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
 import data_c100  # noqa: E402
-from budget import LABEL_BYTES, Ledger, param_bytes  # noqa: E402
+from budget import IMAGE_BYTES, LABEL_BYTES, Ledger, param_bytes  # noqa: E402
 from methods import Learner, ReservoirBuffer, evaluate  # noqa: E402
 from model import n_params, resnet18_cifar  # noqa: E402
 from representations import ImageRep  # noqa: E402
@@ -94,12 +94,26 @@ def main(argv=None):
     ap.add_argument("--synthetic", action="store_true", help="smoke test on random pixels")
     ap.add_argument("--max-steps-per-task", type=int, default=0, help="smoke tests only")
     ap.add_argument("--tag", default="")
+    ap.add_argument("--budget-bytes", type=int, default=0,
+                    help="byte budget for buffer plus audit; sets --buffer from the ledger's item sizes")
+    ap.add_argument("--audit-per-task", type=int, default=0,
+                    help="raw audit images per task, reserved for all tasks from the start, never trained on")
+    ap.add_argument("--save-correct", action="store_true",
+                    help="save per-example outcomes on the eval sets after every task (.npz)")
     for k in ("lr", "optim_mom", "optim_wd", "alpha", "beta"):
         ap.add_argument(f"--{k}", type=float, default=None)
     a = ap.parse_args(argv)
 
     if a.seed > DEV_SEED_MAX and not data_c100.prereg_locked():
         raise SystemExit(f"seed {a.seed} is held out; PREREG_PHASE1.md is not LOCKED")
+    audit_bytes = data_c100.N_TASKS * a.audit_per_task * (IMAGE_BYTES + LABEL_BYTES)
+    if a.budget_bytes:
+        if a.buffer:
+            raise SystemExit("give --buffer or --budget-bytes, not both")
+        per_item = IMAGE_BYTES + LABEL_BYTES + (400 if a.method == "derpp" else 0)
+        a.buffer = max(0, (a.budget_bytes - audit_bytes - 8) // per_item)
+    elif a.audit_per_task:
+        raise SystemExit("--audit-per-task needs --budget-bytes")
     if a.method in ("er", "derpp", "er_ace") and a.buffer <= 0:
         raise SystemExit("replay methods need --buffer > 0")
     cfg = dict(BEST[a.method])
@@ -130,6 +144,7 @@ def main(argv=None):
     acc_til = np.full((T, T), np.nan)
     t0 = time.time()
     task_times = []
+    correct = {}
     phases = [list(range(T))] if a.method == "joint" else [[t] for t in range(T)]
     steps = 0
     for ph in phases:
@@ -152,7 +167,11 @@ def main(argv=None):
             if a.max_steps_per_task:
                 break
         k = ph[-1] + 1
-        cil, full, til = evaluate(net, rep, ev, k, data_c100.CLASSES_PER_TASK)
+        co = {} if a.save_correct else None
+        cil, full, til = evaluate(net, rep, ev, k, data_c100.CLASSES_PER_TASK, correct_out=co)
+        if co is not None:
+            for j, parts in co.items():
+                correct[f"after{ph[-1]}_task{j}"] = np.concatenate(parts)
         row = ph[-1]
         acc[row, :k], acc_full[row, :k], acc_til[row, :k] = cil, full, til
         task_times.append(time.time() - ts)
@@ -173,7 +192,12 @@ def main(argv=None):
         if a.method == "derpp":
             led.add_items("buffer_logits_fp32", buf.capacity, 4 * 100)
         led.add_fixed("reservoir_counter_int64", 8)
+    if a.audit_per_task:
+        led.add_items("audit_images", data_c100.N_TASKS * a.audit_per_task, IMAGE_BYTES)
+        led.add_items("audit_labels", data_c100.N_TASKS * a.audit_per_task, LABEL_BYTES)
     led.report("trainable_model_fp32", param_bytes(net))
+    if a.budget_bytes and led.charged() > a.budget_bytes:
+        raise RuntimeError(f"ledger {led.charged()} exceeds the budget {a.budget_bytes}")
 
     key = (a.method, a.buffer if a.method in ("er", "derpp", "er_ace") else 0)
     res = {
@@ -183,6 +207,8 @@ def main(argv=None):
         "synthetic": a.synthetic,
         "method": a.method,
         "buffer_examples": a.buffer,
+        "budget_bytes": a.budget_bytes,
+        "audit_per_task": a.audit_per_task,
         "seed": a.seed,
         "role": a.role,
         "cosine_head": a.cosine_head,
@@ -208,8 +234,10 @@ def main(argv=None):
     }
     sub = "smoke" if smoke else a.role
     os.makedirs(os.path.join(a.out, sub), exist_ok=True)
-    name = f"{a.method}{'_cos' if a.cosine_head else ''}_m{a.buffer}_s{a.seed}{('_' + a.tag) if a.tag else ''}.json"
+    name = f"{a.method}{'_cos' if a.cosine_head else ''}_m{a.buffer}{f'_B{a.budget_bytes}_a{a.audit_per_task}' if a.budget_bytes else ''}_s{a.seed}{('_' + a.tag) if a.tag else ''}.json"
     path = os.path.join(a.out, sub, name)
+    if a.save_correct:
+        np.savez_compressed(path[:-5] + "_correct.npz", **correct)
     with open(path, "w") as f:
         json.dump(res, f, indent=1)
     print(f"FAA {faa:.2f} (published {res['published_faa']})  wall {wall/60:.1f} min  -> {path}")

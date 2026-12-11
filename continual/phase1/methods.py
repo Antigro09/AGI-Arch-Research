@@ -139,9 +139,11 @@ def ace_mask(present: torch.Tensor, seen_max: int, num_classes: int, batch: int,
 
 
 @torch.no_grad()
-def evaluate(net, rep, tasks_eval, n_tasks_seen: int, classes_per_task: int, batch: int = 500):
+def evaluate(net, rep, tasks_eval, n_tasks_seen: int, classes_per_task: int, batch: int = 500, correct_out=None):
     """Per task j < n_tasks_seen: class-IL accuracy over the classes seen so far (Mammoth's
-    evaluate), class-IL over all 100 logits, and task-IL. Returns three lists of floats."""
+    evaluate), class-IL over all 100 logits, and task-IL. Returns three lists of floats.
+    If `correct_out` is a dict, the per-example outcomes of the first metric (the deployed
+    system: argmax over the classes seen so far) are appended to it per task, in data order."""
     net.eval()
     n_seen = n_tasks_seen * classes_per_task
     cil, cil_full, til = [], [], []
@@ -151,7 +153,10 @@ def evaluate(net, rep, tasks_eval, n_tasks_seen: int, classes_per_task: int, bat
         for s in range(0, len(y), batch):
             out = net(rep.eval(x[s:s + batch]))
             yy = y[s:s + batch]
-            c1 += int((out[:, :n_seen].argmax(1) == yy).sum())
+            hit = out[:, :n_seen].argmax(1) == yy
+            c1 += int(hit.sum())
+            if correct_out is not None:
+                correct_out.setdefault(j, []).append(hit.cpu().numpy())
             c2 += int((out.argmax(1) == yy).sum())
             lo = j * classes_per_task
             c3 += int((out[:, lo:lo + classes_per_task].argmax(1) + lo == yy).sum())

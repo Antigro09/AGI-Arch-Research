@@ -259,3 +259,51 @@ def test_heldout_seed_refused(tmp_path, monkeypatch):
     monkeypatch.setattr(data_c100, "PREREG_PATH", str(tmp_path / "nope.md"))
     with pytest.raises(SystemExit):
         run.main(["--method", "sgd", "--seed", "100", "--synthetic", "--device", "cpu", "--out", str(tmp_path)])
+
+
+# --- audited arms (track A) -----------------------------------------------------------
+def test_budget_sets_capacity_and_ledger_fits(tmp_path):
+    B = 2000 * 3073
+    r = run.main(["--method", "derpp", "--budget-bytes", str(B), "--audit-per-task", "50", "--seed", "0",
+                  "--synthetic", "--device", "cpu", "--max-steps-per-task", "1", "--out", str(tmp_path),
+                  "--save-correct"])
+    assert r["buffer_examples"] == (B - 10 * 50 * 3073 - 8) // 3473
+    assert r["ledger"]["charged_bytes"] <= B
+    assert r["ledger"]["items"]["audit_images"]["count"] == 500
+    r2 = run.main(["--method", "er_ace", "--budget-bytes", str(B), "--audit-per-task", "50", "--seed", "0",
+                   "--synthetic", "--device", "cpu", "--max-steps-per-task", "1", "--out", str(tmp_path)])
+    assert r2["buffer_examples"] == (B - 10 * 50 * 3073 - 8) // 3073 > r["buffer_examples"]
+    z = np.load(str(tmp_path / "smoke" / f"derpp_m{r['buffer_examples']}_B{B}_a50_s0_correct.npz"))
+    assert z["after9_task0"].shape == (50,) and "after0_task1" not in z
+
+
+def test_floors_scoring():
+    import floors
+    from gate import clopper_pearson_lb
+
+    T, n, a = 3, 200, 80
+    rng = np.random.default_rng(0)
+    correct = {f"after{k}_task{j}": rng.random(n) < 0.7 for k in range(T) for j in range(k + 1)}
+    s = floors.score(correct, seed=5, a=a, T=T)
+    ia = floors.audit_index(5, 1, n, a)
+    assert len(set(ia)) == a
+    c = correct["after2_task1"]
+    assert abs(s["floors"][2][1] - clopper_pearson_lb(int(c[ia].sum()), a, 0.05 / 6)) < 1e-12
+    assert s["floors"][2][1] < c[ia].mean()
+    assert abs(s["F1"] - 100 * np.mean(s["floors"][2][:2])) < 1e-9
+    # audit sets differ by task and by seed, and do not depend on the outcomes
+    assert set(floors.audit_index(5, 0, n, a)) != set(ia) != set(floors.audit_index(6, 1, n, a))
+
+
+def test_floor_coverage_simulation():
+    """All floors of a run below the true accuracy at least 95% of the time (here: far more,
+    since Bonferroni over 55 is conservative)."""
+    from gate import clopper_pearson_lb
+
+    rng = np.random.default_rng(1)
+    p, n, N, bad = 0.45, 100, 55, 0
+    for _ in range(400):
+        k = rng.binomial(n, p, size=N)
+        if any(clopper_pearson_lb(int(x), n, 0.05 / N) > p for x in k):
+            bad += 1
+    assert bad / 400 <= 0.05

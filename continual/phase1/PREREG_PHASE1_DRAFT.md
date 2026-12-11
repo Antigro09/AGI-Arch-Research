@@ -153,3 +153,24 @@ A miss is reported as a miss. No rerun, no other bound, no added claim.
    points), more than the guarantee's nominal rate suggests, and that is unexplained. With all 500 pool
    images per task stored there is no remainder; with fewer there is. Proposed: remainder
    of the pool is the binding check, the test file is reported.
+
+## 10. Decisions taken (2026-12-11)
+
+Anthony delegated the choices of section 9 ("choose whatever would make this paper the
+strongest", project chat, 2026-12-11 00:20 EST). He did not pick option by option, and he
+has not reviewed this document. The choices below are Claude's recommendations, taken
+under that delegation. This file stays a draft until the dev results and the DER++
+diagnosis have been reported to him.
+
+1. Encoder: (a) ImageNet-1k supervised ResNet-18 is the main track B result; (c) an encoder
+   trained on task 1 only and then frozen is the control for the leakage objection.
+2. Track A (from scratch) is a claim, not only a table.
+3. Dev grid for track B: audit share 10, 25, 50% of bytes; float32, int8, int4, 1 bit.
+4. Tiny ImageNet: later, with its own preregistration.
+5. G0 tolerance 2.0 points (used; passed). Validity rule: more than 3 of 20 runs fails.
+6. Validity reference: held-back training-file images the system never trained on or
+   audited decide; the test file is reported beside them.
+
+"Strongest" is read here as: the claim most likely to survive a hostile reviewer, not the
+largest number. No threshold is set to be easy to pass, and nothing in sections 3, 6 or 8
+is loosened.
