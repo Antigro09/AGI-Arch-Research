@@ -1,0 +1,11 @@
+[sgd M=0 s=0] after task 0: CIL 88.30  (279s)
+[sgd M=0 s=0] after task 1: CIL 43.20  (280s)
+[sgd M=0 s=0] after task 2: CIL 29.97  (280s)
+[sgd M=0 s=0] after task 3: CIL 22.40  (280s)
+[sgd M=0 s=0] after task 4: CIL 18.00  (279s)
+[sgd M=0 s=0] after task 5: CIL 14.98  (279s)
+[sgd M=0 s=0] after task 6: CIL 12.90  (280s)
+[sgd M=0 s=0] after task 7: CIL 11.05  (279s)
+[sgd M=0 s=0] after task 8: CIL 10.17  (280s)
+[sgd M=0 s=0] after task 9: CIL 9.43  (279s)
+FAA 9.43 (published 9.43)  wall 46.6 min  -> /Users/anthonycavero/Documents/Research/AGI-phase1/continual/phase1/../results/phase1/protocol/sgd_m0_s0.json

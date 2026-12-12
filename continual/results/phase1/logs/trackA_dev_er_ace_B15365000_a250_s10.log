@@ -1,0 +1,11 @@
+[er_ace M=2499 s=10] after task 0: CIL 84.22  (249s)
+[er_ace M=2499 s=10] after task 1: CIL 72.89  (487s)
+[er_ace M=2499 s=10] after task 2: CIL 69.41  (489s)
+[er_ace M=2499 s=10] after task 3: CIL 65.50  (487s)
+[er_ace M=2499 s=10] after task 4: CIL 62.00  (487s)
+[er_ace M=2499 s=10] after task 5: CIL 58.52  (487s)
+[er_ace M=2499 s=10] after task 6: CIL 56.44  (488s)
+[er_ace M=2499 s=10] after task 7: CIL 54.14  (488s)
+[er_ace M=2499 s=10] after task 8: CIL 51.98  (487s)
+[er_ace M=2499 s=10] after task 9: CIL 49.76  (487s)
+FAA 49.76 (published None)  wall 77.2 min  -> /Users/anthonycavero/Documents/Research/AGI-phase1/continual/phase1/../results/phase1/dev/er_ace_m2499_B15365000_a250_s10.json
