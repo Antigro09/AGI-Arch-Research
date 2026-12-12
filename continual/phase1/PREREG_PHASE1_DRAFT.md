@@ -174,3 +174,57 @@ diagnosis have been reported to him.
 "Strongest" is read here as: the claim most likely to survive a hostile reviewer, not the
 largest number. No threshold is set to be easy to pass, and nothing in sections 3, 6 or 8
 is loosened.
+
+## 11. Proposed final claims after the dev stage (2026-12-11). STILL A DRAFT.
+
+This section replaces section 7 and decision 6 of section 10 if Anthony accepts it. Dev
+evidence: `results/phase1/TRACKB_DEV_imagenet.md`, `TRACKB_DEV_task1.md` (903 runs each,
+dev seeds 10 to 12), `TRACKA_DEV.md` (12 runs, dev seed 10), all scored on the validation
+split. The audit pool and the test file were not read in the dev stage.
+
+Confirmatory: seeds 100 to 119, each run once, role `confirmatory` (450 training images per
+class; audit pool of 500 per task; test file). Means over the 20 seeds, unrounded.
+
+**Frozen configuration of the candidate (B3):** ER-ACE on a linear head, 4-bit codes, 25%
+of the byte budget to the audit (capped at the 500 pool images per task; bytes the cap
+frees go to the buffer), head learning rate 0.01, 50 epochs, flip augmentation. Budgets
+1,536,500 and 6,146,000 bytes. Chosen on dev because it is at or near the best F1 at both
+budgets without the audit taking the whole held-out set at the smaller one.
+
+**Claim B (main; ImageNet encoder).** At both budgets:
+- B-lever: F1 of B3 minus F1 of B4 (the same system with the audit stored in float32) is
+  at least 10.0 points at 1,536,500 bytes and at least 5.0 at 6,146,000. Dev: +23.7, +10.4.
+- B-price: final average accuracy of B3 is at most 2.0 points below B2 (the same learner,
+  no audit). Dev: 0.8 and 0.4 below.
+- B-replay: final average accuracy of B3 is at least 3.0 points above class means with the
+  same audit. Dev: +7.6 and +10.7.
+- Validity: at most 3 of 20 runs with a final old-task floor above that task's accuracy
+  on the test file (1,000 images per task).
+
+**Claim B-control (encoder trained on task 1 only, one encoder per run seed).** B-lever
+at least 5.0 and 4.0 points (dev +13.2, +9.0); B-price at most 2.0 (dev 0.8 and below 0);
+same validity rule. No B-replay claim. Stated in advance: this control shows the lever
+without outside data; it does not show good accuracy without outside data. On dev it
+reaches 31.6% and 34.6%, against 45.8% for from-scratch ER-ACE with an audit at the larger
+budget. The accuracy of claim B comes from ImageNet pretraining and the paper says so.
+
+**Claim A (from scratch, ER-ACE, raw-image audit, 25% of bytes).** Budgets 6,146,000
+(50 audit images per task) and 15,365,000 (125 per task).
+- A-price: the audited arm's final average accuracy is at most 5.0 points below the
+  unaudited arm's at 6,146,000 bytes and at most 4.0 at 15,365,000. Dev (one seed): 3.2, 1.6.
+- A-floor: F1 at least 18.0 and 30.0. Dev (one seed): 26.2 and 39.7.
+- Same validity rule.
+DER++ with the same audit is run on seeds 100 to 104 and reported, not claimed.
+
+**Why decision 6 is reversed.** The dev grid showed that the best configurations audit
+almost every held-out image of a task, leaving as few as 2 for the reference, and at 150
+reference images the reference accuracy has a standard error near 4 points, as large as
+the gap the check is meant to detect. "Floors above reference" counts on dev are therefore
+noise where the reference is small and are not evidence about validity. The test file
+decides, as in Phase 0; the pool remainder is reported where it has at least 250 images.
+
+**Not claimed:** any comparison of track A with track B; anything about `lid` on
+CIFAR-100; anything called verified.
+
+**Cost:** track A about 34 hours of M5 time for ER-ACE (80 runs) plus about 13 for the
+DER++ report; track B minutes, plus about 2 hours to train 20 task-1 encoders.
