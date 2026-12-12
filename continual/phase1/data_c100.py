@@ -133,7 +133,8 @@ def role_indices(y_train: np.ndarray) -> dict[str, np.ndarray]:
     return out
 
 
-def prereg_locked(path: str = PREREG_PATH) -> bool:
+def prereg_locked(path: str | None = None) -> bool:
+    path = PREREG_PATH if path is None else path  # read at call time
     if not os.path.exists(path):
         return False
     with open(path, encoding="utf-8") as f:

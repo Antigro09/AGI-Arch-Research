@@ -307,3 +307,116 @@ def test_floor_coverage_simulation():
         if any(clopper_pearson_lb(int(x), n, 0.05 / N) > p for x in k):
             bad += 1
     assert bad / 400 <= 0.05
+
+
+# --- confirmatory path (synthetic data only; the real audit pool is not read here) ------
+def test_run_confirmatory_synthetic_floors(tmp_path):
+    B = 400 * 3073
+    r = run.main(["--method", "er_ace", "--budget-bytes", str(B), "--audit-per-task", "20", "--seed", "0",
+                  "--synthetic", "--role", "confirmatory", "--device", "cpu", "--max-steps-per-task", "1",
+                  "--out", str(tmp_path)])
+    fl = r["floors"]
+    assert fl["a"] == 20 and len(fl["floors"]) == 10
+    assert r["ledger"]["items"]["audit_images"]["count"] == 200 and r["ledger"]["charged_bytes"] <= B
+    z = np.load(str(tmp_path / "smoke" / f"er_ace_m{r['buffer_examples']}_B{B}_a20_s0_correct.npz"))
+    assert z["after9_task3"].shape == (50,)  # outcomes on the (fake) audit pool, not the eval set
+    r0 = run.main(["--method", "er_ace", "--budget-bytes", str(B), "--seed", "0", "--synthetic",
+                   "--role", "confirmatory", "--device", "cpu", "--max-steps-per-task", "1", "--out", str(tmp_path)])
+    assert r0["floors"] is None and r0["buffer_examples"] > r["buffer_examples"]
+    with pytest.raises(SystemExit):
+        run.main(["--method", "er_ace", "--budget-bytes", str(B), "--audit-per-task", "20", "--seed", "0",
+                  "--synthetic", "--role", "confirmatory", "--device", "cpu", "--save-correct", "--out", str(tmp_path)])
+
+
+def _fake_cache(root, d=16):
+    import features
+
+    rng = np.random.default_rng(0)
+    ytr = np.repeat(np.arange(100), 500)[rng.permutation(50000)]
+    yte = np.repeat(np.arange(100), 20)
+    mu = rng.normal(size=(100, d)).astype(np.float32)
+    f = lambda y: (mu[y] + 0.5 * rng.normal(size=(len(y), d))).astype(np.float32)  # noqa: E731
+    p = features.cache_path(str(root), "imagenet", 0)
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    np.savez(p, train=f(ytr), train_flip=f(ytr), test=f(yte), y_train=ytr, y_test=yte)
+    return ytr
+
+
+def test_track_b_confirmatory_on_fake_features(tmp_path, monkeypatch):
+    import track_b
+
+    ytr = _fake_cache(tmp_path)
+    args = ["--encoder", "imagenet", "--quant", "int4", "--budget-bytes", "200000", "--seed", "100",
+            "--role", "confirmatory", "--data-root", str(tmp_path), "--out", str(tmp_path), "--n-epochs", "1"]
+    monkeypatch.setattr(data_c100, "PREREG_PATH", str(tmp_path / "nope.md"))
+    with pytest.raises(SystemExit):
+        track_b.main(args + ["--method", "ncm", "--audit-share", "0.25"])
+    lock = tmp_path / "PREREG_PHASE1.md"
+    lock.write_text("# x\n\nSTATUS: LOCKED\n")
+    monkeypatch.setattr(data_c100, "PREREG_PATH", str(lock))
+    tr, ho = track_b.split_roles(ytr, "confirmatory")
+    r = data_c100.role_indices(ytr)
+    assert set(ho) == set(r["audit"]) and not set(tr) & set(ho) and len(tr) == 45000
+    res = track_b.main(args + ["--method", "ncm", "--audit-share", "0.25"])
+    assert res["heldout_per_task"] == 500 and res["faa_test"] is not None
+    assert res["floors"]["a"] == res["audit_per_task"] > 0
+    assert res["ledger"]["charged_bytes"] <= 200000
+    code = track_b.main(args + ["--method", "er_ace", "--audit-share", "0.25"])
+    fp = track_b.main(args + ["--method", "er_ace", "--audit-share", "0.25", "--audit-store", "fp32"])
+    assert code["audit_per_task"] > fp["audit_per_task"] > 0  # the lever: more audit items per byte
+    assert code["audit_per_task"] == 500 and code["buffer_items"] > fp["buffer_items"]  # cap frees bytes for replay
+
+
+def _b(enc, method, B, share, store, seed, faa, f1, floor=0.3, acc=0.5):
+    fl = None if share == 0 else {"F1": f1, "floors": [[floor] * 10] * 10}
+    return {"role": "confirmatory", "encoder": enc, "enc_seed": seed if enc == "task1" else 0, "method": method,
+            "quant": "int4", "budget_bytes": B, "audit_share": share, "audit_store": store, "seed": seed,
+            "faa_test": faa, "acc_test": [[acc] * 10] * 10, "floors": fl}
+
+
+def _a(B, a, seed, faa, f1, floor=0.2, acc=0.4):
+    return {"role": "confirmatory", "smoke": False, "method": "er_ace", "budget_bytes": B, "audit_per_task": a,
+            "seed": seed, "faa_cil": faa, "acc_cil": [[acc] * 10] * 10,
+            "floors": None if a == 0 else {"F1": f1, "floors": [[floor] * 10] * 10}}
+
+
+def test_score_confirmatory_rules():
+    import score_confirmatory as sc
+
+    def build(b3_f1=40.0, bad_runs=0, a_f1_small=18.0, drop=()):
+        b, a = {}, {}
+        for s in sc.SEEDS:
+            for enc in ("imagenet", "task1"):
+                for B in (sc.B_SMALL, sc.B_LARGE):
+                    rows = [_b(enc, "er_ace", B, 0.25, "code", s, 60.0, b3_f1, floor=0.9 if s - 100 < bad_runs else 0.3),
+                            _b(enc, "er_ace", B, 0.25, "fp32", s, 60.0, 30.0),
+                            _b(enc, "er_ace", B, 0.0, "code", s, 62.0, None),
+                            _b(enc, "ncm", B, 0.25, "code", s, 57.0, 20.0)]
+                    for r in rows:
+                        k = (r["encoder"], r["method"], "int4", B, r["audit_share"], r["audit_store"], s)
+                        if k[:6] + (None,) not in drop and (k[0], k[1], k[4], k[5], s) not in drop:
+                            b[k] = r
+            for B, (n, _, _) in sc.CLAIM_A.items():
+                a[("er_ace", B, n, s)] = _a(B, n, s, 45.0, a_f1_small if B == sc.B_LARGE else 30.0)
+                a[("er_ace", B, 0, s)] = _a(B, 0, s, 50.0 if B == sc.B_LARGE else 49.0, None)
+        return b, a
+
+    quiet = lambda *x: None  # noqa: E731
+    # every value exactly at its threshold: lever 10.0, price 2.0, replay 3.0, A-price 5.0/4.0, F1 18/30
+    r = sc.score(*build(), out=quiet)
+    assert all(r.values()) and len(r) == 6
+    # one hair under the lever threshold at the small budget fails claim B there, and only there
+    r = sc.score(*build(b3_f1=39.99), out=quiet)
+    assert r[("B", sc.B_SMALL)] is False and r[("B", sc.B_LARGE)] is True and r[("A", sc.B_LARGE)] is True
+    # validity: 3 violating runs pass, 4 fail
+    assert all(sc.score(*build(bad_runs=3), out=quiet).values())
+    r = sc.score(*build(bad_runs=4), out=quiet)
+    assert r[("B", sc.B_SMALL)] is False and r[("B-control", sc.B_LARGE)] is False and r[("A", sc.B_XL)] is True
+    r = sc.score(*build(a_f1_small=17.99), out=quiet)
+    assert r[("A", sc.B_LARGE)] is False and r[("A", sc.B_XL)] is True
+    # a missing seed makes the cell incomplete, never a pass
+    b, a = build()
+    del b[("imagenet", "er_ace", "int4", sc.B_SMALL, 0.25, "code", 107)]
+    del a[("er_ace", sc.B_XL, 0, 119)]
+    r = sc.score(b, a, out=quiet)
+    assert r[("B", sc.B_SMALL)] is None and r[("A", sc.B_XL)] is None and r[("B", sc.B_LARGE)] is True

@@ -27,6 +27,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
 import data_c100  # noqa: E402
+import floors  # noqa: E402
 from budget import IMAGE_BYTES, LABEL_BYTES, Ledger, param_bytes  # noqa: E402
 from methods import Learner, ReservoirBuffer, evaluate  # noqa: E402
 from model import n_params, resnet18_cifar  # noqa: E402
@@ -66,7 +67,7 @@ def pick_device(name: str):
     return torch.device(name)
 
 
-def synthetic_tasks(n_per_class: int, n_eval_per_class: int, seed: int):
+def synthetic_tasks(n_per_class: int, n_eval_per_class: int, seed: int, with_audit: bool = False):
     """Random-pixel stand-in with the real shapes, for smoke tests only."""
     rng = np.random.default_rng(seed)
     tasks = []
@@ -76,7 +77,11 @@ def synthetic_tasks(n_per_class: int, n_eval_per_class: int, seed: int):
         ye = np.repeat(np.array(cls), n_eval_per_class)
         x = rng.integers(0, 256, (len(y), 3072), dtype=np.uint8)
         xe = rng.integers(0, 256, (len(ye), 3072), dtype=np.uint8)
-        tasks.append(data_c100.C100Task(t, cls, x, y, np.arange(len(y)), xe, ye))
+        task = data_c100.C100Task(t, cls, x, y, np.arange(len(y)), xe, ye)
+        if with_audit:
+            task.y_audit = np.repeat(np.array(cls), n_eval_per_class)
+            task.x_audit = rng.integers(0, 256, (len(task.y_audit), 3072), dtype=np.uint8)
+        tasks.append(task)
     return tasks
 
 
@@ -85,7 +90,7 @@ def main(argv=None):
     ap.add_argument("--method", required=True, choices=sorted(BEST))
     ap.add_argument("--buffer", type=int, default=0, help="examples (Mammoth convention)")
     ap.add_argument("--seed", type=int, required=True)
-    ap.add_argument("--role", default="protocol", choices=["protocol", "dev", "dev_test"])
+    ap.add_argument("--role", default="protocol", choices=["protocol", "dev", "dev_test", "confirmatory"])
     ap.add_argument("--device", default="mps")
     ap.add_argument("--data-root", default=os.path.join(HERE, "..", "data"))
     ap.add_argument("--out", default=os.path.join(HERE, "..", "results", "phase1"))
@@ -127,10 +132,15 @@ def main(argv=None):
     torch.manual_seed(a.seed)
     np.random.seed(a.seed)
     dev = pick_device(a.device)
-    tasks = synthetic_tasks(20, 5, a.seed) if a.synthetic else data_c100.load(a.data_root, a.role)
+    conf = a.role == "confirmatory"
+    if conf and a.save_correct:
+        raise SystemExit("--save-correct is for dev; the confirmatory role saves audit outcomes itself")
+    tasks = synthetic_tasks(20, 5, a.seed, with_audit=conf) if a.synthetic else data_c100.load(a.data_root, a.role)
     to_dev = lambda arr, dt=None: torch.as_tensor(arr, device=dev) if dt is None else torch.as_tensor(arr, dtype=dt, device=dev)  # noqa: E731
     tr = [(to_dev(t.x_train), to_dev(t.y_train, torch.long)) for t in tasks]
     ev = [(to_dev(t.x_eval), to_dev(t.y_eval, torch.long)) for t in tasks]
+    # confirmatory, audited arm only: the audit pool, never trained on, read for outcomes only
+    aud = [(to_dev(t.x_audit), to_dev(t.y_audit, torch.long)) for t in tasks] if conf and a.audit_per_task else None
 
     net = resnet18_cifar(100, cosine_head=a.cosine_head).to(dev)
     rep = ImageRep(a.seed, dev)
@@ -171,6 +181,11 @@ def main(argv=None):
         cil, full, til = evaluate(net, rep, ev, k, data_c100.CLASSES_PER_TASK, correct_out=co)
         if co is not None:
             for j, parts in co.items():
+                correct[f"after{ph[-1]}_task{j}"] = np.concatenate(parts)
+        if aud is not None:
+            ca = {}
+            evaluate(net, rep, aud, k, data_c100.CLASSES_PER_TASK, correct_out=ca)
+            for j, parts in ca.items():
                 correct[f"after{ph[-1]}_task{j}"] = np.concatenate(parts)
         row = ph[-1]
         acc[row, :k], acc_full[row, :k], acc_til[row, :k] = cil, full, til
@@ -231,12 +246,13 @@ def main(argv=None):
         "forgetting_cil": forgetting,
         "published_faa": PUBLISHED.get(key),
         "ledger": led.to_dict(),
+        "floors": floors.score(correct, a.seed, a.audit_per_task, T) if aud is not None else None,
     }
     sub = "smoke" if smoke else a.role
     os.makedirs(os.path.join(a.out, sub), exist_ok=True)
     name = f"{a.method}{'_cos' if a.cosine_head else ''}_m{a.buffer}{f'_B{a.budget_bytes}_a{a.audit_per_task}' if a.budget_bytes else ''}_s{a.seed}{('_' + a.tag) if a.tag else ''}.json"
     path = os.path.join(a.out, sub, name)
-    if a.save_correct:
+    if a.save_correct or aud is not None:
         np.savez_compressed(path[:-5] + "_correct.npz", **correct)
     with open(path, "w") as f:
         json.dump(res, f, indent=1)
