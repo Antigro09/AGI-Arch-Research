@@ -1,6 +1,6 @@
 """Phase 2 claims, thresholds and the threshold-setting rule (PREREG_PHASE2_DRAFT.md, s. 5-6).
 
-Thresholds marked None are set from the dev runs by `propose_thresholds` (the rule below,
+Thresholds were set from the dev runs (results/phase2/DEV_SUMMARY.md, locked 2026-12-15) by `propose_thresholds` (the rule below,
 fixed before any dev run), written in here by hand at the lock, and never changed after.
 The scorer refuses to score while any threshold of a claim is None.
 """
@@ -23,11 +23,11 @@ INHERITED_LEVER = {"pretrained": {B_SMALL: 10.0, B_LARGE: 5.0}, "control": {B_SM
 # claim name -> dataset, encoder, kind, parts per budget. None = set at the lock from dev.
 CLAIMS = {
     "T": {"dataset": "tiny", "encoder": "places365", "kind": "pretrained",
-          "lever": {B_SMALL: None, B_LARGE: None}, "floor": {B_SMALL: None, B_LARGE: None}, "replay": True},
+          "lever": {B_SMALL: 7.0, B_LARGE: 5.0}, "floor": {B_SMALL: 21.0, B_LARGE: 30.0}, "replay": True},
     "T-control": {"dataset": "tiny", "encoder": "task1", "kind": "control",
-                  "lever": {B_SMALL: None, B_LARGE: None}, "floor": {B_SMALL: None, B_LARGE: None}, "replay": False},
+                  "lever": {B_SMALL: 4.0, B_LARGE: 3.0}, "floor": {B_SMALL: 8.0, B_LARGE: 16.0}, "replay": False},
     "C-P": {"dataset": "c100", "encoder": "places365", "kind": "pretrained",
-            "lever": {B_SMALL: None, B_LARGE: None}, "floor": {B_SMALL: None, B_LARGE: None}, "replay": True},
+            "lever": {B_SMALL: 8.0, B_LARGE: 5.0}, "floor": {B_SMALL: 28.0, B_LARGE: 36.0}, "replay": True},
 }
 # Run but never claimed: Tiny ImageNet with the ImageNet-1k encoder (contaminated).
 REPORTED_ONLY = [("tiny", "imagenet")]

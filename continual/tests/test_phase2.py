@@ -109,8 +109,11 @@ def test_dev_roles_never_touch_audit_pool():
     assert not pool & set(tr) and not pool & set(ho)
 
 
-def test_draft_is_not_locked():
-    assert not data_tiny.prereg_locked()  # until Anthony has reviewed it
+def test_lock_state(tmp_path, monkeypatch):
+    assert data_tiny.prereg_locked()  # locked by Anthony, 2026-12-15
+    assert all(v is not None for c in claims.CLAIMS.values() for k in ("lever", "floor") for v in c[k].values())
+    monkeypatch.setattr(data_tiny, "PREREG_PATH", str(tmp_path / "missing.md"))
+    assert not data_tiny.prereg_locked()
 
 
 # --- augmentation and encoders --------------------------------------------------------
@@ -176,9 +179,9 @@ def test_track_b2_dev_and_confirmatory(tmp_path, monkeypatch):
     write_fake_cache(tmp_path)
     base = ["--dataset", "tiny", "--encoder", "places365", "--budget-bytes", str(claims.B_SMALL), "--seed", "300",
             "--data-root", str(tmp_path), "--out", str(tmp_path / "out"), "--n-epochs", "1"]
-    with pytest.raises(SystemExit):  # held-out seed before the lock
-        track_b2.main(base + ["--method", "ncm"])
     monkeypatch.setattr(data_tiny, "PREREG_PATH", str(tmp_path / "P.md"))
+    with pytest.raises(SystemExit):  # held-out seed without a lock file
+        track_b2.main(base + ["--method", "ncm"])
     (tmp_path / "P.md").write_text("STATUS: LOCKED\n")
     monkeypatch.setattr(data_tiny, "ARCHIVE_SHA256", "x")
     conf = base + ["--role", "confirmatory", "--audit-share", "0.25"]
@@ -211,8 +214,10 @@ def fake_run(ds, enc, method, B, share, store, seed, faa, f1, T=10, viol=False):
 
 
 def test_scorer_rules_and_refuses_unset_thresholds():
+    unset = {"X": {"dataset": "tiny", "encoder": "places365", "kind": "pretrained", "replay": True,
+                   "lever": {claims.B_SMALL: None, claims.B_LARGE: 5.0}, "floor": {claims.B_SMALL: 30.0, claims.B_LARGE: 40.0}}}
     with pytest.raises(SystemExit):
-        score_phase2.score({}, claims.CLAIMS, out=lambda *_: None)
+        score_phase2.score({}, unset, out=lambda *_: None)
     seeds = [300, 301]
     cl = {"X": {"dataset": "tiny", "encoder": "places365", "kind": "pretrained", "replay": True,
                 "lever": {claims.B_SMALL: 10.0, claims.B_LARGE: 5.0}, "floor": {claims.B_SMALL: 30.0, claims.B_LARGE: 40.0}}}

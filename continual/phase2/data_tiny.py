@@ -52,7 +52,7 @@ import numpy as np
 ARCHIVE = os.path.join("TinyImageNet", "tiny-imagenet-200.zip")
 CACHE = os.path.join("TinyImageNet", "tiny_uint8.npz")
 ARCHIVE_MD5 = "90528d7ca1a48142e341f4ef8d21d0de"
-ARCHIVE_SHA256 = "6198c8ae015e2b3e007c7841da39ec069199b9aa3bfa943a462022fe5e43c821"  # pinned 2026-12-14 from the first read on Anthony's Mac (results/phase2/DOWNLOADS.md)
+ARCHIVE_SHA256 = "6198c8ae015e2b3e007c7841da39ec069199b9aa3bfa943a462022fe5e43c821"  # first read on the Mac, 2026-12-14, MD5 matched
 SIDE = 64
 IMAGE_BYTES = 3 * SIDE * SIDE  # 12,288
 N_CLASSES = 200
