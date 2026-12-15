@@ -1,0 +1,11 @@
+[derpp M=1327 s=10] after task 0: CIL 84.89  (725s)
+[derpp M=1327 s=10] after task 1: CIL 75.67  (725s)
+[derpp M=1327 s=10] after task 2: CIL 69.70  (724s)
+[derpp M=1327 s=10] after task 3: CIL 64.94  (723s)
+[derpp M=1327 s=10] after task 4: CIL 60.62  (722s)
+[derpp M=1327 s=10] after task 5: CIL 56.63  (721s)
+[derpp M=1327 s=10] after task 6: CIL 56.03  (656s)
+[derpp M=1327 s=10] after task 7: CIL 52.08  (654s)
+[derpp M=1327 s=10] after task 8: CIL 50.05  (654s)
+[derpp M=1327 s=10] after task 9: CIL 46.84  (652s)
+FAA 46.84 (published None)  wall 115.9 min  -> /Users/anthonycavero/Documents/Research/AGI-phase1/continual/phase1/../results/phase1/dev/derpp_m1327_B6146000_a50_s10.json

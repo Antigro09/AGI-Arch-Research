@@ -1,0 +1,89 @@
+{
+ "seed": 3,
+ "status": "ok",
+ "config": {
+  "projection_strategy": "sample_largest_closest",
+  "n_certificate_samples": 400,
+  "min_acc_limit": 1,
+  "min_acc_increment": 0.12,
+  "n_iters": 200,
+  "primal_learning_rate": 0.33,
+  "dual_learning_rate": 0.01,
+  "penalty_coefficient": 1,
+  "checkpoint": 20,
+  "l2_lambda": 0.01,
+  "unbias_lambda": 0.01,
+  "lr": 0.001,
+  "weight_decay": 0,
+  "epochs": 5,
+  "batch_size": 64
+ },
+ "device": "cpu",
+ "torch": "2.15.0",
+ "accuracy_matrix": [
+  [
+   0.9926,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.9834,
+   0.195,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.9834,
+   0.1874,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.9834,
+   0.1844,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.9834,
+   0.1814,
+   0.0,
+   0.0,
+   0.0005
+  ]
+ ],
+ "final_certificates_after_each_task": [
+  [],
+  [
+   0.8700000047683716
+  ],
+  [
+   0.8700000047683716,
+   0.10000000149011612
+  ],
+  [
+   0.8700000047683716,
+   0.10000000149011612,
+   0.0
+  ],
+  [
+   0.8700000047683716,
+   0.10000000149011612,
+   0.0,
+   0.0
+  ]
+ ],
+ "mean_acc_over_seen": [
+  0.9926,
+  0.5892000000000001,
+  0.3902666666666667,
+  0.29195000000000004,
+  0.23306
+ ],
+ "wall_seconds": 333.28937125205994
+}

@@ -1,0 +1,480 @@
+imagenet_ncm_int4_B1536500_sh0_code_s100.json: FAA(heldout) 55.04  a=0 cap=0  1s
+imagenet_ncm_int4_B6146000_sh0_code_s100.json: FAA(heldout) 55.04  a=0 cap=0  1s
+imagenet_ncm_int4_B1536500_sh25_code_s100.json: FAA(heldout) 55.04  a=149 cap=0  F1 42.20 min 33.65 viol 0  1s
+imagenet_ncm_int4_B6146000_sh25_code_s100.json: FAA(heldout) 55.04  a=500 cap=0  F1 48.62 min 42.37 viol 0  1s
+imagenet_er_ace_fp32_B1536500_sh0_code_s100.json: FAA(heldout) 56.82  a=0 cap=749  109s
+imagenet_er_ace_int4_B1536500_sh0_code_s100.json: FAA(heldout) 63.64  a=0 cap=5962  110s
+imagenet_er_ace_int4_B1536500_sh25_fp32_s100.json: FAA(heldout) 62.88  a=18 cap=4527  F1 26.30 min 4.44 viol 0  110s
+imagenet_er_ace_int4_B1536500_sh25_code_s100.json: FAA(heldout) 62.16  a=149 cap=4472  F1 48.70 min 40.69 viol 0  110s
+task1_ncm_int4_B1536500_sh0_code_s100.json: FAA(heldout) 20.28  a=0 cap=0  1s
+imagenet_er_ace_fp32_B6146000_sh0_code_s100.json: FAA(heldout) 60.68  a=0 cap=2999  109s
+task1_ncm_int4_B1536500_sh25_code_s100.json: FAA(heldout) 20.28  a=149 cap=0  F1 10.36 min 1.33 viol 0  1s
+imagenet_er_ace_int4_B6146000_sh25_code_s100.json: FAA(heldout) 66.38  a=500 cap=18898  F1 60.50 min 50.74 viol 0  110s
+imagenet_er_ace_int4_B6146000_sh25_fp32_s100.json: FAA(heldout) 66.00  a=74 cap=17998  F1 48.06 min 35.63 viol 0  110s
+task1_ncm_int4_B6146000_sh0_code_s100.json: FAA(heldout) 20.28  a=0 cap=0  1s
+imagenet_er_ace_int4_B6146000_sh0_code_s100.json: FAA(heldout) 66.84  a=0 cap=23898  111s
+task1_ncm_int4_B6146000_sh25_code_s100.json: FAA(heldout) 20.28  a=500 cap=0  F1 15.53 min 5.33 viol 0  1s
+task1_er_ace_fp32_B1536500_sh0_code_s100.json: FAA(heldout) 23.88  a=0 cap=749  108s
+imagenet_ncm_int4_B1536500_sh0_code_s101.json: FAA(heldout) 55.04  a=0 cap=0  1s
+task1_er_ace_int4_B1536500_sh0_code_s100.json: FAA(heldout) 33.92  a=0 cap=5962  109s
+task1_er_ace_int4_B1536500_sh25_code_s100.json: FAA(heldout) 32.88  a=149 cap=4472  F1 21.97 min 11.61 viol 0  109s
+task1_er_ace_int4_B1536500_sh25_fp32_s100.json: FAA(heldout) 33.60  a=18 cap=4527  F1 8.10 min 0.25 viol 0  109s
+imagenet_ncm_int4_B1536500_sh25_code_s101.json: FAA(heldout) 55.04  a=149 cap=0  F1 41.97 min 29.92 viol 0  1s
+task1_er_ace_fp32_B6146000_sh0_code_s100.json: FAA(heldout) 31.16  a=0 cap=2999  108s
+imagenet_ncm_int4_B6146000_sh0_code_s101.json: FAA(heldout) 55.04  a=0 cap=0  1s
+task1_er_ace_int4_B6146000_sh25_code_s100.json: FAA(heldout) 35.36  a=500 cap=18898  F1 29.97 min 19.42 viol 0  110s
+task1_er_ace_int4_B6146000_sh0_code_s100.json: FAA(heldout) 35.72  a=0 cap=23898  110s
+task1_er_ace_int4_B6146000_sh25_fp32_s100.json: FAA(heldout) 35.26  a=74 cap=17998  F1 18.97 min 6.50 viol 0  110s
+imagenet_ncm_int4_B6146000_sh25_code_s101.json: FAA(heldout) 55.04  a=500 cap=0  F1 48.62 min 42.37 viol 0  1s
+imagenet_er_ace_fp32_B1536500_sh0_code_s101.json: FAA(heldout) 56.98  a=0 cap=749  108s
+imagenet_er_ace_int4_B1536500_sh0_code_s101.json: FAA(heldout) 63.08  a=0 cap=5962  109s
+task1_ncm_int4_B1536500_sh0_code_s101.json: FAA(heldout) 19.52  a=0 cap=0  1s
+imagenet_er_ace_int4_B1536500_sh25_fp32_s101.json: FAA(heldout) 62.26  a=18 cap=4527  F1 29.63 min 12.71 viol 0  109s
+imagenet_er_ace_int4_B1536500_sh25_code_s101.json: FAA(heldout) 62.48  a=149 cap=4472  F1 50.29 min 39.39 viol 0  109s
+task1_ncm_int4_B1536500_sh25_code_s101.json: FAA(heldout) 19.52  a=149 cap=0  F1 11.82 min 5.27 viol 0  1s
+imagenet_er_ace_fp32_B6146000_sh0_code_s101.json: FAA(heldout) 61.76  a=0 cap=2999  109s
+task1_ncm_int4_B6146000_sh0_code_s101.json: FAA(heldout) 19.52  a=0 cap=0  1s
+imagenet_er_ace_int4_B6146000_sh25_code_s101.json: FAA(heldout) 66.16  a=500 cap=18898  F1 60.12 min 51.75 viol 0  110s
+imagenet_er_ace_int4_B6146000_sh0_code_s101.json: FAA(heldout) 66.52  a=0 cap=23898  110s
+imagenet_er_ace_int4_B6146000_sh25_fp32_s101.json: FAA(heldout) 66.02  a=74 cap=17998  F1 45.76 min 39.48 viol 0  111s
+task1_ncm_int4_B6146000_sh25_code_s101.json: FAA(heldout) 19.52  a=500 cap=0  F1 15.00 min 7.25 viol 0  1s
+task1_er_ace_fp32_B1536500_sh0_code_s101.json: FAA(heldout) 23.36  a=0 cap=749  109s
+task1_er_ace_int4_B1536500_sh25_code_s101.json: FAA(heldout) 32.20  a=149 cap=4472  F1 21.43 min 15.90 viol 0  108s
+imagenet_ncm_int4_B1536500_sh0_code_s102.json: FAA(heldout) 55.04  a=0 cap=0  1s
+task1_er_ace_int4_B1536500_sh0_code_s101.json: FAA(heldout) 32.78  a=0 cap=5962  109s
+task1_er_ace_int4_B1536500_sh25_fp32_s101.json: FAA(heldout) 32.64  a=18 cap=4527  F1 8.41 min 2.51 viol 0  109s
+imagenet_ncm_int4_B1536500_sh25_code_s102.json: FAA(heldout) 55.04  a=149 cap=0  F1 43.35 min 35.54 viol 0  1s
+task1_er_ace_fp32_B6146000_sh0_code_s101.json: FAA(heldout) 31.82  a=0 cap=2999  109s
+task1_er_ace_int4_B6146000_sh0_code_s101.json: FAA(heldout) 35.26  a=0 cap=23898  109s
+imagenet_ncm_int4_B6146000_sh0_code_s102.json: FAA(heldout) 55.04  a=0 cap=0  1s
+task1_er_ace_int4_B6146000_sh25_code_s101.json: FAA(heldout) 34.98  a=500 cap=18898  F1 29.55 min 19.42 viol 0  109s
+imagenet_ncm_int4_B6146000_sh25_code_s102.json: FAA(heldout) 55.04  a=500 cap=0  F1 48.62 min 42.37 viol 0  1s
+task1_er_ace_int4_B6146000_sh25_fp32_s101.json: FAA(heldout) 34.68  a=74 cap=17998  F1 20.89 min 11.96 viol 0  110s
+imagenet_er_ace_fp32_B1536500_sh0_code_s102.json: FAA(heldout) 57.28  a=0 cap=749  109s
+imagenet_er_ace_int4_B1536500_sh25_fp32_s102.json: FAA(heldout) 62.98  a=18 cap=4527  F1 33.76 min 6.82 viol 0  109s
+imagenet_er_ace_int4_B1536500_sh25_code_s102.json: FAA(heldout) 63.08  a=149 cap=4472  F1 51.15 min 45.98 viol 0  109s
+imagenet_er_ace_int4_B1536500_sh0_code_s102.json: FAA(heldout) 64.46  a=0 cap=5962  110s
+task1_ncm_int4_B1536500_sh0_code_s102.json: FAA(heldout) 20.68  a=0 cap=0  1s
+task1_ncm_int4_B1536500_sh25_code_s102.json: FAA(heldout) 20.68  a=149 cap=0  F1 12.69 min 3.55 viol 0  1s
+imagenet_er_ace_fp32_B6146000_sh0_code_s102.json: FAA(heldout) 61.86  a=0 cap=2999  108s
+task1_ncm_int4_B6146000_sh0_code_s102.json: FAA(heldout) 20.68  a=0 cap=0  1s
+imagenet_er_ace_int4_B6146000_sh0_code_s102.json: FAA(heldout) 67.42  a=0 cap=23898  109s
+imagenet_er_ace_int4_B6146000_sh25_code_s102.json: FAA(heldout) 66.92  a=500 cap=18898  F1 61.03 min 51.55 viol 0  110s
+imagenet_er_ace_int4_B6146000_sh25_fp32_s102.json: FAA(heldout) 66.64  a=74 cap=17998  F1 47.40 min 33.13 viol 0  109s
+task1_ncm_int4_B6146000_sh25_code_s102.json: FAA(heldout) 20.68  a=500 cap=0  F1 15.76 min 5.48 viol 0  1s
+task1_er_ace_fp32_B1536500_sh0_code_s102.json: FAA(heldout) 23.12  a=0 cap=749  108s
+imagenet_ncm_int4_B1536500_sh0_code_s103.json: FAA(heldout) 55.04  a=0 cap=0  1s
+task1_er_ace_int4_B1536500_sh0_code_s102.json: FAA(heldout) 33.30  a=0 cap=5962  109s
+task1_er_ace_int4_B1536500_sh25_fp32_s102.json: FAA(heldout) 32.40  a=18 cap=4527  F1 8.13 min 0.01 viol 0  109s
+imagenet_ncm_int4_B1536500_sh25_code_s103.json: FAA(heldout) 55.04  a=149 cap=0  F1 39.58 min 33.65 viol 0  1s
+task1_er_ace_int4_B1536500_sh25_code_s102.json: FAA(heldout) 31.66  a=149 cap=4472  F1 22.35 min 14.27 viol 0  110s
+task1_er_ace_fp32_B6146000_sh0_code_s102.json: FAA(heldout) 31.72  a=0 cap=2999  109s
+imagenet_ncm_int4_B6146000_sh0_code_s103.json: FAA(heldout) 55.04  a=0 cap=0  1s
+task1_er_ace_int4_B6146000_sh0_code_s102.json: FAA(heldout) 35.82  a=0 cap=23898  110s
+task1_er_ace_int4_B6146000_sh25_fp32_s102.json: FAA(heldout) 35.10  a=74 cap=17998  F1 19.21 min 11.96 viol 0  110s
+imagenet_ncm_int4_B6146000_sh25_code_s103.json: FAA(heldout) 55.04  a=500 cap=0  F1 48.62 min 42.37 viol 0  1s
+task1_er_ace_int4_B6146000_sh25_code_s102.json: FAA(heldout) 34.84  a=500 cap=18898  F1 29.42 min 19.42 viol 0  111s
+imagenet_er_ace_fp32_B1536500_sh0_code_s103.json: FAA(heldout) 55.96  a=0 cap=749  108s
+task1_ncm_int4_B1536500_sh0_code_s103.json: FAA(heldout) 19.28  a=0 cap=0  1s
+imagenet_er_ace_int4_B1536500_sh25_code_s103.json: FAA(heldout) 62.56  a=149 cap=4472  F1 47.28 min 40.03 viol 0  108s
+imagenet_er_ace_int4_B1536500_sh0_code_s103.json: FAA(heldout) 63.04  a=0 cap=5962  109s
+imagenet_er_ace_int4_B1536500_sh25_fp32_s103.json: FAA(heldout) 62.62  a=18 cap=4527  F1 29.81 min 16.19 viol 0  109s
+task1_ncm_int4_B1536500_sh25_code_s103.json: FAA(heldout) 19.28  a=149 cap=0  F1 11.30 min 3.55 viol 0  1s
+imagenet_er_ace_fp32_B6146000_sh0_code_s103.json: FAA(heldout) 61.26  a=0 cap=2999  108s
+task1_ncm_int4_B6146000_sh0_code_s103.json: FAA(heldout) 19.28  a=0 cap=0  1s
+task1_ncm_int4_B6146000_sh25_code_s103.json: FAA(heldout) 19.28  a=500 cap=0  F1 14.67 min 5.33 viol 0  1s
+imagenet_er_ace_int4_B6146000_sh25_code_s103.json: FAA(heldout) 65.92  a=500 cap=18898  F1 60.11 min 49.53 viol 0  110s
+imagenet_er_ace_int4_B6146000_sh0_code_s103.json: FAA(heldout) 66.90  a=0 cap=23898  111s
+imagenet_er_ace_int4_B6146000_sh25_fp32_s103.json: FAA(heldout) 66.50  a=74 cap=17998  F1 46.24 min 35.63 viol 0  110s
+task1_er_ace_fp32_B1536500_sh0_code_s103.json: FAA(heldout) 23.38  a=0 cap=749  109s
+task1_er_ace_int4_B1536500_sh0_code_s103.json: FAA(heldout) 32.74  a=0 cap=5962  109s
+task1_er_ace_int4_B1536500_sh25_fp32_s103.json: FAA(heldout) 31.72  a=18 cap=4527  F1 8.90 min 1.08 viol 0  109s
+imagenet_ncm_int4_B1536500_sh0_code_s104.json: FAA(heldout) 55.04  a=0 cap=0  1s
+task1_er_ace_int4_B1536500_sh25_code_s103.json: FAA(heldout) 32.32  a=149 cap=4472  F1 21.24 min 10.58 viol 0  109s
+imagenet_ncm_int4_B1536500_sh25_code_s104.json: FAA(heldout) 55.04  a=149 cap=0  F1 42.03 min 34.27 viol 1  1s
+task1_er_ace_fp32_B6146000_sh0_code_s103.json: FAA(heldout) 31.48  a=0 cap=2999  109s
+imagenet_ncm_int4_B6146000_sh0_code_s104.json: FAA(heldout) 55.04  a=0 cap=0  1s
+task1_er_ace_int4_B6146000_sh0_code_s103.json: FAA(heldout) 34.70  a=0 cap=23898  110s
+task1_er_ace_int4_B6146000_sh25_code_s103.json: FAA(heldout) 34.70  a=500 cap=18898  F1 29.48 min 17.61 viol 0  110s
+task1_er_ace_int4_B6146000_sh25_fp32_s103.json: FAA(heldout) 34.88  a=74 cap=17998  F1 19.22 min 11.00 viol 0  110s
+imagenet_ncm_int4_B6146000_sh25_code_s104.json: FAA(heldout) 55.04  a=500 cap=0  F1 48.62 min 42.37 viol 0  1s
+imagenet_er_ace_fp32_B1536500_sh0_code_s104.json: FAA(heldout) 56.74  a=0 cap=749  108s
+imagenet_er_ace_int4_B1536500_sh0_code_s104.json: FAA(heldout) 63.70  a=0 cap=5962  109s
+task1_ncm_int4_B1536500_sh0_code_s104.json: FAA(heldout) 20.42  a=0 cap=0  1s
+imagenet_er_ace_int4_B1536500_sh25_code_s104.json: FAA(heldout) 62.52  a=149 cap=4472  F1 48.97 min 40.69 viol 0  110s
+imagenet_er_ace_int4_B1536500_sh25_fp32_s104.json: FAA(heldout) 61.98  a=18 cap=4527  F1 22.22 min 9.58 viol 0  109s
+task1_ncm_int4_B1536500_sh25_code_s104.json: FAA(heldout) 20.42  a=149 cap=0  F1 11.64 min 1.65 viol 0  1s
+imagenet_er_ace_fp32_B6146000_sh0_code_s104.json: FAA(heldout) 61.44  a=0 cap=2999  110s
+imagenet_er_ace_int4_B6146000_sh0_code_s104.json: FAA(heldout) 67.14  a=0 cap=23898  111s
+task1_ncm_int4_B6146000_sh0_code_s104.json: FAA(heldout) 20.42  a=0 cap=0  1s
+imagenet_er_ace_int4_B6146000_sh25_code_s104.json: FAA(heldout) 66.88  a=500 cap=18898  F1 61.01 min 51.35 viol 0  110s
+imagenet_er_ace_int4_B6146000_sh25_fp32_s104.json: FAA(heldout) 66.34  a=74 cap=17998  F1 45.49 min 34.37 viol 0  110s
+task1_ncm_int4_B6146000_sh25_code_s104.json: FAA(heldout) 20.42  a=500 cap=0  F1 15.83 min 4.70 viol 0  1s
+task1_er_ace_int4_B1536500_sh0_code_s104.json: FAA(heldout) 33.92  a=0 cap=5962  108s
+task1_er_ace_fp32_B1536500_sh0_code_s104.json: FAA(heldout) 25.98  a=0 cap=749  108s
+task1_er_ace_int4_B1536500_sh25_code_s104.json: FAA(heldout) 32.84  a=149 cap=4472  F1 21.33 min 15.90 viol 0  109s
+imagenet_ncm_int4_B1536500_sh0_code_s105.json: FAA(heldout) 55.04  a=0 cap=0  1s
+imagenet_ncm_int4_B1536500_sh25_code_s105.json: FAA(heldout) 55.04  a=149 cap=0  F1 42.23 min 33.02 viol 0  1s
+task1_er_ace_int4_B1536500_sh25_fp32_s104.json: FAA(heldout) 32.60  a=18 cap=4527  F1 6.19 min 0.25 viol 0  109s
+task1_er_ace_fp32_B6146000_sh0_code_s104.json: FAA(heldout) 31.36  a=0 cap=2999  109s
+task1_er_ace_int4_B6146000_sh25_fp32_s104.json: FAA(heldout) 36.12  a=74 cap=17998  F1 19.60 min 12.94 viol 0  108s
+imagenet_ncm_int4_B6146000_sh0_code_s105.json: FAA(heldout) 55.04  a=0 cap=0  1s
+task1_er_ace_int4_B6146000_sh0_code_s104.json: FAA(heldout) 35.72  a=0 cap=23898  111s
+task1_er_ace_int4_B6146000_sh25_code_s104.json: FAA(heldout) 36.06  a=500 cap=18898  F1 30.69 min 19.42 viol 0  110s
+imagenet_ncm_int4_B6146000_sh25_code_s105.json: FAA(heldout) 55.04  a=500 cap=0  F1 48.62 min 42.37 viol 0  1s
+imagenet_er_ace_int4_B1536500_sh25_code_s105.json: FAA(heldout) 62.52  a=149 cap=4472  F1 51.15 min 42.00 viol 0  109s
+imagenet_er_ace_int4_B1536500_sh25_fp32_s105.json: FAA(heldout) 62.92  a=18 cap=4527  F1 27.13 min 12.71 viol 0  109s
+imagenet_er_ace_int4_B1536500_sh0_code_s105.json: FAA(heldout) 64.32  a=0 cap=5962  109s
+imagenet_er_ace_fp32_B1536500_sh0_code_s105.json: FAA(heldout) 57.50  a=0 cap=749  110s
+task1_ncm_int4_B1536500_sh0_code_s105.json: FAA(heldout) 19.52  a=0 cap=0  1s
+task1_ncm_int4_B1536500_sh25_code_s105.json: FAA(heldout) 19.52  a=149 cap=0  F1 11.55 min 3.14 viol 0  1s
+imagenet_er_ace_fp32_B6146000_sh0_code_s105.json: FAA(heldout) 61.74  a=0 cap=2999  109s
+task1_ncm_int4_B6146000_sh0_code_s105.json: FAA(heldout) 19.52  a=0 cap=0  1s
+imagenet_er_ace_int4_B6146000_sh25_fp32_s105.json: FAA(heldout) 66.78  a=74 cap=17998  F1 50.07 min 27.09 viol 0  110s
+imagenet_er_ace_int4_B6146000_sh0_code_s105.json: FAA(heldout) 67.24  a=0 cap=23898  110s
+imagenet_er_ace_int4_B6146000_sh25_code_s105.json: FAA(heldout) 66.28  a=500 cap=18898  F1 60.40 min 50.54 viol 0  110s
+task1_ncm_int4_B6146000_sh25_code_s105.json: FAA(heldout) 19.52  a=500 cap=0  F1 15.07 min 3.94 viol 0  0s
+task1_er_ace_fp32_B1536500_sh0_code_s105.json: FAA(heldout) 23.24  a=0 cap=749  109s
+task1_er_ace_int4_B1536500_sh0_code_s105.json: FAA(heldout) 32.10  a=0 cap=5962  110s
+imagenet_ncm_int4_B1536500_sh0_code_s106.json: FAA(heldout) 55.04  a=0 cap=0  1s
+task1_er_ace_int4_B1536500_sh25_fp32_s105.json: FAA(heldout) 31.92  a=18 cap=4527  F1 7.66 min 0.01 viol 0  109s
+task1_er_ace_int4_B1536500_sh25_code_s105.json: FAA(heldout) 32.16  a=149 cap=4472  F1 22.11 min 9.57 viol 0  109s
+imagenet_ncm_int4_B1536500_sh25_code_s106.json: FAA(heldout) 55.04  a=149 cap=0  F1 43.75 min 36.81 viol 0  1s
+task1_er_ace_fp32_B6146000_sh0_code_s105.json: FAA(heldout) 30.56  a=0 cap=2999  109s
+imagenet_ncm_int4_B6146000_sh0_code_s106.json: FAA(heldout) 55.04  a=0 cap=0  1s
+task1_er_ace_int4_B6146000_sh25_code_s105.json: FAA(heldout) 33.96  a=500 cap=18898  F1 28.66 min 17.97 viol 0  110s
+task1_er_ace_int4_B6146000_sh0_code_s105.json: FAA(heldout) 34.58  a=0 cap=23898  110s
+task1_er_ace_int4_B6146000_sh25_fp32_s105.json: FAA(heldout) 34.86  a=74 cap=17998  F1 20.42 min 7.35 viol 0  110s
+imagenet_ncm_int4_B6146000_sh25_code_s106.json: FAA(heldout) 55.04  a=500 cap=0  F1 48.62 min 42.37 viol 0  1s
+imagenet_er_ace_int4_B1536500_sh25_code_s106.json: FAA(heldout) 63.08  a=149 cap=4472  F1 52.54 min 45.98 viol 0  109s
+imagenet_er_ace_int4_B1536500_sh0_code_s106.json: FAA(heldout) 63.54  a=0 cap=5962  109s
+imagenet_er_ace_fp32_B1536500_sh0_code_s106.json: FAA(heldout) 56.04  a=0 cap=749  109s
+task1_ncm_int4_B1536500_sh0_code_s106.json: FAA(heldout) 19.98  a=0 cap=0  1s
+imagenet_er_ace_int4_B1536500_sh25_fp32_s106.json: FAA(heldout) 62.30  a=18 cap=4527  F1 26.05 min 16.19 viol 0  109s
+task1_ncm_int4_B1536500_sh25_code_s106.json: FAA(heldout) 19.98  a=149 cap=0  F1 10.90 min 2.75 viol 0  1s
+imagenet_er_ace_int4_B6146000_sh25_fp32_s106.json: FAA(heldout) 66.56  a=74 cap=17998  F1 49.96 min 40.78 viol 0  108s
+imagenet_er_ace_fp32_B6146000_sh0_code_s106.json: FAA(heldout) 61.98  a=0 cap=2999  110s
+task1_ncm_int4_B6146000_sh0_code_s106.json: FAA(heldout) 19.98  a=0 cap=0  1s
+imagenet_er_ace_int4_B6146000_sh25_code_s106.json: FAA(heldout) 66.38  a=500 cap=18898  F1 60.61 min 49.74 viol 0  110s
+imagenet_er_ace_int4_B6146000_sh0_code_s106.json: FAA(heldout) 67.14  a=0 cap=23898  111s
+task1_ncm_int4_B6146000_sh25_code_s106.json: FAA(heldout) 19.98  a=500 cap=0  F1 15.44 min 5.96 viol 0  1s
+task1_er_ace_fp32_B1536500_sh0_code_s106.json: FAA(heldout) 24.72  a=0 cap=749  107s
+imagenet_ncm_int4_B1536500_sh0_code_s107.json: FAA(heldout) 55.04  a=0 cap=0  1s
+task1_er_ace_int4_B1536500_sh25_fp32_s106.json: FAA(heldout) 32.00  a=18 cap=4527  F1 5.34 min 0.25 viol 0  108s
+task1_er_ace_int4_B1536500_sh0_code_s106.json: FAA(heldout) 32.74  a=0 cap=5962  109s
+imagenet_ncm_int4_B1536500_sh25_code_s107.json: FAA(heldout) 55.04  a=149 cap=0  F1 40.96 min 30.54 viol 0  1s
+task1_er_ace_int4_B1536500_sh25_code_s106.json: FAA(heldout) 30.80  a=149 cap=4472  F1 20.91 min 12.66 viol 0  110s
+task1_er_ace_fp32_B6146000_sh0_code_s106.json: FAA(heldout) 30.98  a=0 cap=2999  109s
+imagenet_ncm_int4_B6146000_sh0_code_s107.json: FAA(heldout) 55.04  a=0 cap=0  1s
+task1_er_ace_int4_B6146000_sh0_code_s106.json: FAA(heldout) 34.58  a=0 cap=23898  110s
+task1_er_ace_int4_B6146000_sh25_fp32_s106.json: FAA(heldout) 33.94  a=74 cap=17998  F1 17.16 min 9.13 viol 0  110s
+task1_er_ace_int4_B6146000_sh25_code_s106.json: FAA(heldout) 34.40  a=500 cap=18898  F1 29.27 min 16.72 viol 0  110s
+imagenet_ncm_int4_B6146000_sh25_code_s107.json: FAA(heldout) 55.04  a=500 cap=0  F1 48.62 min 42.37 viol 0  1s
+imagenet_er_ace_fp32_B1536500_sh0_code_s107.json: FAA(heldout) 57.00  a=0 cap=749  109s
+imagenet_er_ace_int4_B1536500_sh25_code_s107.json: FAA(heldout) 62.40  a=149 cap=4472  F1 48.94 min 41.34 viol 0  109s
+imagenet_er_ace_int4_B1536500_sh0_code_s107.json: FAA(heldout) 64.02  a=0 cap=5962  109s
+task1_ncm_int4_B1536500_sh0_code_s107.json: FAA(heldout) 20.30  a=0 cap=0  1s
+task1_ncm_int4_B1536500_sh25_code_s107.json: FAA(heldout) 20.30  a=149 cap=0  F1 11.82 min 3.14 viol 0  1s
+imagenet_er_ace_int4_B1536500_sh25_fp32_s107.json: FAA(heldout) 62.96  a=18 cap=4527  F1 23.27 min 12.71 viol 0  109s
+imagenet_er_ace_fp32_B6146000_sh0_code_s107.json: FAA(heldout) 60.94  a=0 cap=2999  109s
+imagenet_er_ace_int4_B6146000_sh0_code_s107.json: FAA(heldout) 66.76  a=0 cap=23898  110s
+task1_ncm_int4_B6146000_sh0_code_s107.json: FAA(heldout) 20.30  a=0 cap=0  1s
+imagenet_er_ace_int4_B6146000_sh25_fp32_s107.json: FAA(heldout) 66.58  a=74 cap=17998  F1 47.94 min 36.90 viol 0  110s
+imagenet_er_ace_int4_B6146000_sh25_code_s107.json: FAA(heldout) 66.36  a=500 cap=18898  F1 60.31 min 52.16 viol 0  110s
+task1_ncm_int4_B6146000_sh25_code_s107.json: FAA(heldout) 20.30  a=500 cap=0  F1 15.46 min 5.96 viol 0  1s
+task1_er_ace_fp32_B1536500_sh0_code_s107.json: FAA(heldout) 24.34  a=0 cap=749  108s
+imagenet_ncm_int4_B1536500_sh0_code_s108.json: FAA(heldout) 55.04  a=0 cap=0  1s
+task1_er_ace_int4_B1536500_sh25_code_s107.json: FAA(heldout) 32.20  a=149 cap=4472  F1 23.14 min 13.73 viol 0  109s
+task1_er_ace_int4_B1536500_sh25_fp32_s107.json: FAA(heldout) 31.86  a=18 cap=4527  F1 5.78 min 1.08 viol 0  109s
+task1_er_ace_int4_B1536500_sh0_code_s107.json: FAA(heldout) 34.18  a=0 cap=5962  110s
+imagenet_ncm_int4_B1536500_sh25_code_s108.json: FAA(heldout) 55.04  a=149 cap=0  F1 43.22 min 37.45 viol 0  1s
+task1_er_ace_fp32_B6146000_sh0_code_s107.json: FAA(heldout) 31.48  a=0 cap=2999  109s
+imagenet_ncm_int4_B6146000_sh0_code_s108.json: FAA(heldout) 55.04  a=0 cap=0  1s
+task1_er_ace_int4_B6146000_sh0_code_s107.json: FAA(heldout) 35.56  a=0 cap=23898  110s
+task1_er_ace_int4_B6146000_sh25_code_s107.json: FAA(heldout) 35.08  a=500 cap=18898  F1 29.36 min 22.16 viol 0  110s
+task1_er_ace_int4_B6146000_sh25_fp32_s107.json: FAA(heldout) 35.00  a=74 cap=17998  F1 19.63 min 12.94 viol 0  110s
+imagenet_ncm_int4_B6146000_sh25_code_s108.json: FAA(heldout) 55.04  a=500 cap=0  F1 48.62 min 42.37 viol 0  1s
+imagenet_er_ace_fp32_B1536500_sh0_code_s108.json: FAA(heldout) 56.48  a=0 cap=749  108s
+imagenet_er_ace_int4_B1536500_sh0_code_s108.json: FAA(heldout) 63.60  a=0 cap=5962  109s
+task1_ncm_int4_B1536500_sh0_code_s108.json: FAA(heldout) 18.84  a=0 cap=0  1s
+imagenet_er_ace_int4_B1536500_sh25_code_s108.json: FAA(heldout) 62.78  a=149 cap=4472  F1 49.53 min 45.31 viol 0  109s
+imagenet_er_ace_int4_B1536500_sh25_fp32_s108.json: FAA(heldout) 63.16  a=18 cap=4527  F1 23.92 min 16.19 viol 0  109s
+task1_ncm_int4_B1536500_sh25_code_s108.json: FAA(heldout) 18.84  a=149 cap=0  F1 11.59 min 5.27 viol 0  1s
+imagenet_er_ace_fp32_B6146000_sh0_code_s108.json: FAA(heldout) 61.46  a=0 cap=2999  109s
+task1_ncm_int4_B6146000_sh0_code_s108.json: FAA(heldout) 18.84  a=0 cap=0  1s
+imagenet_er_ace_int4_B6146000_sh0_code_s108.json: FAA(heldout) 66.50  a=0 cap=23898  110s
+imagenet_er_ace_int4_B6146000_sh25_fp32_s108.json: FAA(heldout) 66.80  a=74 cap=17998  F1 49.80 min 40.78 viol 0  110s
+imagenet_er_ace_int4_B6146000_sh25_code_s108.json: FAA(heldout) 67.20  a=500 cap=18898  F1 61.12 min 53.58 viol 0  110s
+task1_ncm_int4_B6146000_sh25_code_s108.json: FAA(heldout) 18.84  a=500 cap=0  F1 14.17 min 5.96 viol 0  1s
+task1_er_ace_fp32_B1536500_sh0_code_s108.json: FAA(heldout) 23.94  a=0 cap=749  109s
+task1_er_ace_int4_B1536500_sh0_code_s108.json: FAA(heldout) 32.28  a=0 cap=5962  109s
+task1_er_ace_int4_B1536500_sh25_code_s108.json: FAA(heldout) 30.78  a=149 cap=4472  F1 20.94 min 11.10 viol 0  109s
+task1_er_ace_int4_B1536500_sh25_fp32_s108.json: FAA(heldout) 31.34  a=18 cap=4527  F1 7.12 min 1.08 viol 0  109s
+imagenet_ncm_int4_B1536500_sh0_code_s109.json: FAA(heldout) 55.04  a=0 cap=0  0s
+imagenet_ncm_int4_B1536500_sh25_code_s109.json: FAA(heldout) 55.04  a=149 cap=0  F1 41.25 min 34.27 viol 0  1s
+task1_er_ace_fp32_B6146000_sh0_code_s108.json: FAA(heldout) 30.14  a=0 cap=2999  108s
+imagenet_ncm_int4_B6146000_sh0_code_s109.json: FAA(heldout) 55.04  a=0 cap=0  1s
+task1_er_ace_int4_B6146000_sh25_fp32_s108.json: FAA(heldout) 33.82  a=74 cap=17998  F1 19.83 min 7.35 viol 0  109s
+task1_er_ace_int4_B6146000_sh0_code_s108.json: FAA(heldout) 34.00  a=0 cap=23898  110s
+task1_er_ace_int4_B6146000_sh25_code_s108.json: FAA(heldout) 33.74  a=500 cap=18898  F1 28.29 min 19.24 viol 0  110s
+imagenet_ncm_int4_B6146000_sh25_code_s109.json: FAA(heldout) 55.04  a=500 cap=0  F1 48.62 min 42.37 viol 0  1s
+imagenet_er_ace_int4_B1536500_sh0_code_s109.json: FAA(heldout) 63.74  a=0 cap=5962  109s
+imagenet_er_ace_fp32_B1536500_sh0_code_s109.json: FAA(heldout) 58.10  a=0 cap=749  109s
+imagenet_er_ace_int4_B1536500_sh25_fp32_s109.json: FAA(heldout) 62.82  a=18 cap=4527  F1 28.67 min 12.71 viol 0  109s
+task1_ncm_int4_B1536500_sh0_code_s109.json: FAA(heldout) 20.18  a=0 cap=0  1s
+imagenet_er_ace_int4_B1536500_sh25_code_s109.json: FAA(heldout) 63.26  a=149 cap=4472  F1 50.77 min 44.64 viol 0  110s
+task1_ncm_int4_B1536500_sh25_code_s109.json: FAA(heldout) 20.18  a=149 cap=0  F1 10.55 min 1.65 viol 0  1s
+imagenet_er_ace_int4_B6146000_sh25_code_s109.json: FAA(heldout) 66.48  a=500 cap=18898  F1 60.73 min 49.74 viol 0  110s
+imagenet_er_ace_fp32_B6146000_sh0_code_s109.json: FAA(heldout) 60.76  a=0 cap=2999  110s
+imagenet_er_ace_int4_B6146000_sh0_code_s109.json: FAA(heldout) 66.48  a=0 cap=23898  111s
+imagenet_er_ace_int4_B6146000_sh25_fp32_s109.json: FAA(heldout) 66.66  a=74 cap=17998  F1 49.62 min 43.44 viol 0  110s
+task1_ncm_int4_B6146000_sh0_code_s109.json: FAA(heldout) 20.18  a=0 cap=0  1s
+task1_ncm_int4_B6146000_sh25_code_s109.json: FAA(heldout) 20.18  a=500 cap=0  F1 15.28 min 5.64 viol 0  1s
+task1_er_ace_fp32_B1536500_sh0_code_s109.json: FAA(heldout) 22.88  a=0 cap=749  108s
+task1_er_ace_int4_B1536500_sh25_code_s109.json: FAA(heldout) 34.20  a=149 cap=4472  F1 23.37 min 14.81 viol 0  108s
+task1_er_ace_int4_B1536500_sh0_code_s109.json: FAA(heldout) 34.40  a=0 cap=5962  109s
+imagenet_ncm_int4_B1536500_sh0_code_s110.json: FAA(heldout) 55.04  a=0 cap=0  1s
+task1_er_ace_int4_B1536500_sh25_fp32_s109.json: FAA(heldout) 33.56  a=18 cap=4527  F1 8.12 min 2.51 viol 0  109s
+imagenet_ncm_int4_B1536500_sh25_code_s110.json: FAA(heldout) 55.04  a=149 cap=0  F1 41.01 min 34.91 viol 0  1s
+task1_er_ace_fp32_B6146000_sh0_code_s109.json: FAA(heldout) 32.22  a=0 cap=2999  109s
+imagenet_ncm_int4_B6146000_sh0_code_s110.json: FAA(heldout) 55.04  a=0 cap=0  1s
+task1_er_ace_int4_B6146000_sh0_code_s109.json: FAA(heldout) 36.22  a=0 cap=23898  110s
+task1_er_ace_int4_B6146000_sh25_code_s109.json: FAA(heldout) 35.94  a=500 cap=18898  F1 30.76 min 17.79 viol 0  110s
+task1_er_ace_int4_B6146000_sh25_fp32_s109.json: FAA(heldout) 36.46  a=74 cap=17998  F1 20.91 min 11.96 viol 0  110s
+imagenet_ncm_int4_B6146000_sh25_code_s110.json: FAA(heldout) 55.04  a=500 cap=0  F1 48.62 min 42.37 viol 0  1s
+imagenet_er_ace_fp32_B1536500_sh0_code_s110.json: FAA(heldout) 55.46  a=0 cap=749  108s
+task1_ncm_int4_B1536500_sh0_code_s110.json: FAA(heldout) 19.74  a=0 cap=0  1s
+imagenet_er_ace_int4_B1536500_sh25_code_s110.json: FAA(heldout) 63.60  a=149 cap=4472  F1 50.68 min 44.64 viol 0  109s
+imagenet_er_ace_int4_B1536500_sh0_code_s110.json: FAA(heldout) 63.30  a=0 cap=5962  109s
+imagenet_er_ace_int4_B1536500_sh25_fp32_s110.json: FAA(heldout) 62.54  a=18 cap=4527  F1 26.92 min 12.71 viol 0  109s
+task1_ncm_int4_B1536500_sh25_code_s110.json: FAA(heldout) 19.74  a=149 cap=0  F1 12.33 min 2.37 viol 0  1s
+imagenet_er_ace_fp32_B6146000_sh0_code_s110.json: FAA(heldout) 61.34  a=0 cap=2999  110s
+imagenet_er_ace_int4_B6146000_sh25_fp32_s110.json: FAA(heldout) 66.96  a=74 cap=17998  F1 50.27 min 38.18 viol 0  109s
+task1_ncm_int4_B6146000_sh0_code_s110.json: FAA(heldout) 19.74  a=0 cap=0  1s
+imagenet_er_ace_int4_B6146000_sh0_code_s110.json: FAA(heldout) 67.00  a=0 cap=23898  110s
+imagenet_er_ace_int4_B6146000_sh25_code_s110.json: FAA(heldout) 67.02  a=500 cap=18898  F1 61.08 min 52.16 viol 0  111s
+task1_ncm_int4_B6146000_sh25_code_s110.json: FAA(heldout) 19.74  a=500 cap=0  F1 15.12 min 6.12 viol 0  1s
+task1_er_ace_fp32_B1536500_sh0_code_s110.json: FAA(heldout) 23.66  a=0 cap=749  109s
+task1_er_ace_int4_B1536500_sh25_code_s110.json: FAA(heldout) 30.86  a=149 cap=4472  F1 21.12 min 13.73 viol 0  108s
+imagenet_ncm_int4_B1536500_sh0_code_s111.json: FAA(heldout) 55.04  a=0 cap=0  1s
+task1_er_ace_int4_B1536500_sh0_code_s110.json: FAA(heldout) 32.80  a=0 cap=5962  110s
+imagenet_ncm_int4_B1536500_sh25_code_s111.json: FAA(heldout) 55.04  a=149 cap=0  F1 42.05 min 32.39 viol 0  1s
+task1_er_ace_int4_B1536500_sh25_fp32_s110.json: FAA(heldout) 30.70  a=18 cap=4527  F1 5.85 min 0.25 viol 0  109s
+task1_er_ace_int4_B6146000_sh25_code_s110.json: FAA(heldout) 34.18  a=500 cap=18898  F1 28.84 min 18.51 viol 0  106s
+imagenet_ncm_int4_B6146000_sh0_code_s111.json: FAA(heldout) 55.04  a=0 cap=0  1s
+task1_er_ace_fp32_B6146000_sh0_code_s110.json: FAA(heldout) 31.52  a=0 cap=2999  109s
+task1_er_ace_int4_B6146000_sh0_code_s110.json: FAA(heldout) 34.02  a=0 cap=23898  110s
+imagenet_ncm_int4_B6146000_sh25_code_s111.json: FAA(heldout) 55.04  a=500 cap=0  F1 48.62 min 42.37 viol 0  1s
+task1_er_ace_int4_B6146000_sh25_fp32_s110.json: FAA(heldout) 33.90  a=74 cap=17998  F1 19.37 min 6.50 viol 0  110s
+imagenet_er_ace_fp32_B1536500_sh0_code_s111.json: FAA(heldout) 56.68  a=0 cap=749  111s
+imagenet_er_ace_int4_B1536500_sh0_code_s111.json: FAA(heldout) 63.58  a=0 cap=5962  111s
+imagenet_er_ace_int4_B1536500_sh25_code_s111.json: FAA(heldout) 62.98  a=149 cap=4472  F1 49.53 min 45.98 viol 0  111s
+imagenet_er_ace_int4_B1536500_sh25_fp32_s111.json: FAA(heldout) 62.38  a=18 cap=4527  F1 22.79 min 6.82 viol 0  111s
+task1_ncm_int4_B1536500_sh0_code_s111.json: FAA(heldout) 18.94  a=0 cap=0  1s
+task1_ncm_int4_B1536500_sh25_code_s111.json: FAA(heldout) 18.94  a=149 cap=0  F1 10.64 min 2.37 viol 0  1s
+imagenet_er_ace_fp32_B6146000_sh0_code_s111.json: FAA(heldout) 62.04  a=0 cap=2999  110s
+imagenet_er_ace_int4_B6146000_sh25_fp32_s111.json: FAA(heldout) 66.56  a=74 cap=17998  F1 48.52 min 38.18 viol 0  108s
+task1_ncm_int4_B6146000_sh0_code_s111.json: FAA(heldout) 18.94  a=0 cap=0  1s
+task1_ncm_int4_B6146000_sh25_code_s111.json: FAA(heldout) 18.94  a=500 cap=0  F1 14.46 min 5.33 viol 0  1s
+imagenet_er_ace_int4_B6146000_sh0_code_s111.json: FAA(heldout) 67.12  a=0 cap=23898  111s
+imagenet_er_ace_int4_B6146000_sh25_code_s111.json: FAA(heldout) 66.76  a=500 cap=18898  F1 60.73 min 52.56 viol 0  111s
+task1_er_ace_fp32_B1536500_sh0_code_s111.json: FAA(heldout) 23.30  a=0 cap=749  109s
+task1_er_ace_int4_B1536500_sh0_code_s111.json: FAA(heldout) 33.00  a=0 cap=5962  110s
+task1_er_ace_int4_B1536500_sh25_code_s111.json: FAA(heldout) 32.10  a=149 cap=4472  F1 20.71 min 13.73 viol 0  109s
+imagenet_ncm_int4_B1536500_sh0_code_s112.json: FAA(heldout) 55.04  a=0 cap=0  1s
+task1_er_ace_int4_B1536500_sh25_fp32_s111.json: FAA(heldout) 32.08  a=18 cap=4527  F1 7.43 min 1.08 viol 0  110s
+imagenet_ncm_int4_B1536500_sh25_code_s112.json: FAA(heldout) 55.04  a=149 cap=0  F1 42.56 min 34.27 viol 0  1s
+task1_er_ace_fp32_B6146000_sh0_code_s111.json: FAA(heldout) 30.68  a=0 cap=2999  108s
+imagenet_ncm_int4_B6146000_sh0_code_s112.json: FAA(heldout) 55.04  a=0 cap=0  1s
+task1_er_ace_int4_B6146000_sh0_code_s111.json: FAA(heldout) 34.90  a=0 cap=23898  109s
+task1_er_ace_int4_B6146000_sh25_code_s111.json: FAA(heldout) 34.80  a=500 cap=18898  F1 29.27 min 20.33 viol 0  109s
+imagenet_ncm_int4_B6146000_sh25_code_s112.json: FAA(heldout) 55.04  a=500 cap=0  F1 48.62 min 42.37 viol 0  1s
+task1_er_ace_int4_B6146000_sh25_fp32_s111.json: FAA(heldout) 34.84  a=74 cap=17998  F1 17.20 min 10.05 viol 0  110s
+imagenet_er_ace_int4_B1536500_sh25_code_s112.json: FAA(heldout) 62.52  a=149 cap=4472  F1 50.29 min 44.64 viol 0  93s
+task1_ncm_int4_B1536500_sh0_code_s112.json: FAA(heldout) 20.30  a=0 cap=0  1s
+task1_ncm_int4_B1536500_sh25_code_s112.json: FAA(heldout) 20.30  a=149 cap=0  F1 11.79 min 3.14 viol 0  1s
+imagenet_er_ace_fp32_B1536500_sh0_code_s112.json: FAA(heldout) 57.52  a=0 cap=749  110s
+imagenet_er_ace_int4_B1536500_sh0_code_s112.json: FAA(heldout) 63.78  a=0 cap=5962  110s
+imagenet_er_ace_int4_B1536500_sh25_fp32_s112.json: FAA(heldout) 63.20  a=18 cap=4527  F1 25.75 min 12.71 viol 0  111s
+imagenet_er_ace_fp32_B6146000_sh0_code_s112.json: FAA(heldout) 62.16  a=0 cap=2999  111s
+imagenet_er_ace_int4_B6146000_sh25_code_s112.json: FAA(heldout) 66.00  a=500 cap=18898  F1 60.13 min 50.14 viol 0  111s
+imagenet_er_ace_int4_B6146000_sh0_code_s112.json: FAA(heldout) 66.56  a=0 cap=23898  112s
+task1_ncm_int4_B6146000_sh0_code_s112.json: FAA(heldout) 20.30  a=0 cap=0  1s
+imagenet_er_ace_int4_B6146000_sh25_fp32_s112.json: FAA(heldout) 65.88  a=74 cap=17998  F1 49.43 min 38.18 viol 0  111s
+task1_ncm_int4_B6146000_sh25_code_s112.json: FAA(heldout) 20.30  a=500 cap=0  F1 15.48 min 6.28 viol 0  1s
+task1_er_ace_fp32_B1536500_sh0_code_s112.json: FAA(heldout) 24.50  a=0 cap=749  109s
+imagenet_ncm_int4_B1536500_sh0_code_s113.json: FAA(heldout) 55.04  a=0 cap=0  1s
+imagenet_ncm_int4_B1536500_sh25_code_s113.json: FAA(heldout) 55.04  a=149 cap=0  F1 41.23 min 34.27 viol 0  1s
+task1_er_ace_int4_B1536500_sh25_code_s112.json: FAA(heldout) 32.46  a=149 cap=4472  F1 23.24 min 12.66 viol 1  108s
+task1_er_ace_int4_B1536500_sh0_code_s112.json: FAA(heldout) 33.34  a=0 cap=5962  109s
+task1_er_ace_int4_B1536500_sh25_fp32_s112.json: FAA(heldout) 33.00  a=18 cap=4527  F1 7.45 min 1.08 viol 0  108s
+task1_er_ace_fp32_B6146000_sh0_code_s112.json: FAA(heldout) 31.10  a=0 cap=2999  109s
+imagenet_ncm_int4_B6146000_sh0_code_s113.json: FAA(heldout) 55.04  a=0 cap=0  1s
+task1_er_ace_int4_B6146000_sh0_code_s112.json: FAA(heldout) 35.12  a=0 cap=23898  110s
+task1_er_ace_int4_B6146000_sh25_fp32_s112.json: FAA(heldout) 34.64  a=74 cap=17998  F1 20.91 min 9.13 viol 0  109s
+imagenet_ncm_int4_B6146000_sh25_code_s113.json: FAA(heldout) 55.04  a=500 cap=0  F1 48.62 min 42.37 viol 0  1s
+task1_er_ace_int4_B6146000_sh25_code_s112.json: FAA(heldout) 34.88  a=500 cap=18898  F1 29.73 min 17.07 viol 0  110s
+imagenet_er_ace_fp32_B1536500_sh0_code_s113.json: FAA(heldout) 56.50  a=0 cap=749  108s
+task1_ncm_int4_B1536500_sh0_code_s113.json: FAA(heldout) 19.52  a=0 cap=0  1s
+task1_ncm_int4_B1536500_sh25_code_s113.json: FAA(heldout) 19.52  a=149 cap=0  F1 11.99 min 5.27 viol 0  1s
+imagenet_er_ace_int4_B1536500_sh25_code_s113.json: FAA(heldout) 62.08  a=149 cap=4472  F1 47.72 min 42.65 viol 0  108s
+imagenet_er_ace_int4_B1536500_sh0_code_s113.json: FAA(heldout) 63.76  a=0 cap=5962  109s
+imagenet_er_ace_int4_B1536500_sh25_fp32_s113.json: FAA(heldout) 62.74  a=18 cap=4527  F1 27.26 min 12.71 viol 0  108s
+imagenet_er_ace_fp32_B6146000_sh0_code_s113.json: FAA(heldout) 61.58  a=0 cap=2999  109s
+task1_ncm_int4_B6146000_sh0_code_s113.json: FAA(heldout) 19.52  a=0 cap=0  1s
+imagenet_er_ace_int4_B6146000_sh0_code_s113.json: FAA(heldout) 66.58  a=0 cap=23898  110s
+imagenet_er_ace_int4_B6146000_sh25_fp32_s113.json: FAA(heldout) 66.56  a=74 cap=17998  F1 47.31 min 39.48 viol 0  110s
+task1_ncm_int4_B6146000_sh25_code_s113.json: FAA(heldout) 19.52  a=500 cap=0  F1 14.86 min 5.80 viol 0  1s
+imagenet_er_ace_int4_B6146000_sh25_code_s113.json: FAA(heldout) 67.00  a=500 cap=18898  F1 60.96 min 52.97 viol 0  110s
+task1_er_ace_fp32_B1536500_sh0_code_s113.json: FAA(heldout) 25.08  a=0 cap=749  108s
+imagenet_ncm_int4_B1536500_sh0_code_s114.json: FAA(heldout) 55.04  a=0 cap=0  1s
+imagenet_ncm_int4_B1536500_sh25_code_s114.json: FAA(heldout) 55.04  a=149 cap=0  F1 43.71 min 33.65 viol 0  1s
+task1_er_ace_int4_B1536500_sh0_code_s113.json: FAA(heldout) 33.74  a=0 cap=5962  108s
+task1_er_ace_int4_B1536500_sh25_code_s113.json: FAA(heldout) 32.68  a=149 cap=4472  F1 22.12 min 14.27 viol 0  109s
+task1_er_ace_int4_B1536500_sh25_fp32_s113.json: FAA(heldout) 33.28  a=18 cap=4527  F1 7.23 min 1.08 viol 0  108s
+task1_er_ace_fp32_B6146000_sh0_code_s113.json: FAA(heldout) 31.88  a=0 cap=2999  109s
+imagenet_ncm_int4_B6146000_sh0_code_s114.json: FAA(heldout) 55.04  a=0 cap=0  1s
+task1_er_ace_int4_B6146000_sh0_code_s113.json: FAA(heldout) 35.78  a=0 cap=23898  110s
+task1_er_ace_int4_B6146000_sh25_fp32_s113.json: FAA(heldout) 35.74  a=74 cap=17998  F1 19.24 min 11.96 viol 0  110s
+task1_er_ace_int4_B6146000_sh25_code_s113.json: FAA(heldout) 35.78  a=500 cap=18898  F1 30.48 min 18.69 viol 0  109s
+imagenet_ncm_int4_B6146000_sh25_code_s114.json: FAA(heldout) 55.04  a=500 cap=0  F1 48.62 min 42.37 viol 0  1s
+imagenet_er_ace_fp32_B1536500_sh0_code_s114.json: FAA(heldout) 57.12  a=0 cap=749  107s
+task1_ncm_int4_B1536500_sh0_code_s114.json: FAA(heldout) 20.34  a=0 cap=0  1s
+task1_ncm_int4_B1536500_sh25_code_s114.json: FAA(heldout) 20.34  a=149 cap=0  F1 12.42 min 3.96 viol 0  1s
+imagenet_er_ace_int4_B1536500_sh0_code_s114.json: FAA(heldout) 63.66  a=0 cap=5962  108s
+imagenet_er_ace_int4_B1536500_sh25_code_s114.json: FAA(heldout) 62.26  a=149 cap=4472  F1 48.86 min 41.34 viol 0  109s
+imagenet_er_ace_int4_B1536500_sh25_fp32_s114.json: FAA(heldout) 62.26  a=18 cap=4527  F1 22.04 min 16.19 viol 0  108s
+imagenet_er_ace_fp32_B6146000_sh0_code_s114.json: FAA(heldout) 61.36  a=0 cap=2999  108s
+task1_ncm_int4_B6146000_sh0_code_s114.json: FAA(heldout) 20.34  a=0 cap=0  1s
+imagenet_er_ace_int4_B6146000_sh0_code_s114.json: FAA(heldout) 66.60  a=0 cap=23898  110s
+imagenet_er_ace_int4_B6146000_sh25_code_s114.json: FAA(heldout) 66.44  a=500 cap=18898  F1 60.34 min 52.76 viol 0  110s
+imagenet_er_ace_int4_B6146000_sh25_fp32_s114.json: FAA(heldout) 66.14  a=74 cap=17998  F1 48.26 min 36.90 viol 0  110s
+task1_ncm_int4_B6146000_sh25_code_s114.json: FAA(heldout) 20.34  a=500 cap=0  F1 15.50 min 5.33 viol 0  1s
+task1_er_ace_fp32_B1536500_sh0_code_s114.json: FAA(heldout) 23.70  a=0 cap=749  107s
+imagenet_ncm_int4_B1536500_sh0_code_s115.json: FAA(heldout) 55.04  a=0 cap=0  1s
+imagenet_ncm_int4_B1536500_sh25_code_s115.json: FAA(heldout) 55.04  a=149 cap=0  F1 43.52 min 36.81 viol 0  1s
+task1_er_ace_int4_B1536500_sh0_code_s114.json: FAA(heldout) 32.76  a=0 cap=5962  109s
+task1_er_ace_int4_B1536500_sh25_code_s114.json: FAA(heldout) 32.08  a=149 cap=4472  F1 22.12 min 15.35 viol 0  108s
+task1_er_ace_int4_B1536500_sh25_fp32_s114.json: FAA(heldout) 32.12  a=18 cap=4527  F1 5.66 min 1.08 viol 0  109s
+task1_er_ace_fp32_B6146000_sh0_code_s114.json: FAA(heldout) 31.00  a=0 cap=2999  109s
+imagenet_ncm_int4_B6146000_sh0_code_s115.json: FAA(heldout) 55.04  a=0 cap=0  1s
+task1_er_ace_int4_B6146000_sh0_code_s114.json: FAA(heldout) 35.44  a=0 cap=23898  111s
+task1_er_ace_int4_B6146000_sh25_code_s114.json: FAA(heldout) 35.22  a=500 cap=18898  F1 29.69 min 20.51 viol 0  110s
+imagenet_ncm_int4_B6146000_sh25_code_s115.json: FAA(heldout) 55.04  a=500 cap=0  F1 48.62 min 42.37 viol 0  1s
+task1_er_ace_int4_B6146000_sh25_fp32_s114.json: FAA(heldout) 35.36  a=74 cap=17998  F1 19.76 min 11.96 viol 0  111s
+imagenet_er_ace_fp32_B1536500_sh0_code_s115.json: FAA(heldout) 56.58  a=0 cap=749  107s
+task1_ncm_int4_B1536500_sh0_code_s115.json: FAA(heldout) 19.90  a=0 cap=0  1s
+task1_ncm_int4_B1536500_sh25_code_s115.json: FAA(heldout) 19.90  a=149 cap=0  F1 12.54 min 2.00 viol 0  1s
+imagenet_er_ace_int4_B1536500_sh0_code_s115.json: FAA(heldout) 63.14  a=0 cap=5962  109s
+imagenet_er_ace_int4_B1536500_sh25_fp32_s115.json: FAA(heldout) 62.94  a=18 cap=4527  F1 22.80 min 12.71 viol 0  108s
+imagenet_er_ace_int4_B1536500_sh25_code_s115.json: FAA(heldout) 63.40  a=149 cap=4472  F1 50.12 min 41.34 viol 0  109s
+imagenet_er_ace_fp32_B6146000_sh0_code_s115.json: FAA(heldout) 61.42  a=0 cap=2999  111s
+imagenet_er_ace_int4_B6146000_sh25_code_s115.json: FAA(heldout) 66.52  a=500 cap=18898  F1 60.40 min 52.97 viol 0  110s
+imagenet_er_ace_int4_B6146000_sh0_code_s115.json: FAA(heldout) 67.20  a=0 cap=23898  111s
+imagenet_er_ace_int4_B6146000_sh25_fp32_s115.json: FAA(heldout) 66.28  a=74 cap=17998  F1 48.13 min 39.48 viol 0  110s
+task1_ncm_int4_B6146000_sh0_code_s115.json: FAA(heldout) 19.90  a=0 cap=0  1s
+task1_ncm_int4_B6146000_sh25_code_s115.json: FAA(heldout) 19.90  a=500 cap=0  F1 15.24 min 4.86 viol 0  1s
+task1_er_ace_fp32_B1536500_sh0_code_s115.json: FAA(heldout) 24.24  a=0 cap=749  108s
+imagenet_ncm_int4_B1536500_sh0_code_s116.json: FAA(heldout) 55.04  a=0 cap=0  1s
+task1_er_ace_int4_B1536500_sh0_code_s115.json: FAA(heldout) 33.66  a=0 cap=5962  109s
+imagenet_ncm_int4_B1536500_sh25_code_s116.json: FAA(heldout) 55.04  a=149 cap=0  F1 41.01 min 34.91 viol 0  1s
+task1_er_ace_int4_B1536500_sh25_fp32_s115.json: FAA(heldout) 32.84  a=18 cap=4527  F1 9.50 min 0.01 viol 0  108s
+task1_er_ace_int4_B1536500_sh25_code_s115.json: FAA(heldout) 32.94  a=149 cap=4472  F1 23.04 min 17.01 viol 0  109s
+task1_er_ace_fp32_B6146000_sh0_code_s115.json: FAA(heldout) 32.52  a=0 cap=2999  110s
+task1_er_ace_int4_B6146000_sh0_code_s115.json: FAA(heldout) 35.78  a=0 cap=23898  110s
+task1_er_ace_int4_B6146000_sh25_fp32_s115.json: FAA(heldout) 35.32  a=74 cap=17998  F1 20.42 min 7.35 viol 0  109s
+imagenet_ncm_int4_B6146000_sh0_code_s116.json: FAA(heldout) 55.04  a=0 cap=0  1s
+task1_er_ace_int4_B6146000_sh25_code_s115.json: FAA(heldout) 35.88  a=500 cap=18898  F1 30.56 min 19.05 viol 0  110s
+imagenet_ncm_int4_B6146000_sh25_code_s116.json: FAA(heldout) 55.04  a=500 cap=0  F1 48.62 min 42.37 viol 0  1s
+imagenet_er_ace_fp32_B1536500_sh0_code_s116.json: FAA(heldout) 56.72  a=0 cap=749  108s
+task1_ncm_int4_B1536500_sh0_code_s116.json: FAA(heldout) 19.44  a=0 cap=0  1s
+imagenet_er_ace_int4_B1536500_sh0_code_s116.json: FAA(heldout) 63.68  a=0 cap=5962  108s
+imagenet_er_ace_int4_B1536500_sh25_code_s116.json: FAA(heldout) 62.82  a=149 cap=4472  F1 48.33 min 43.31 viol 0  109s
+task1_ncm_int4_B1536500_sh25_code_s116.json: FAA(heldout) 19.44  a=149 cap=0  F1 10.85 min 3.14 viol 0  1s
+imagenet_er_ace_int4_B1536500_sh25_fp32_s116.json: FAA(heldout) 62.08  a=18 cap=4527  F1 24.50 min 16.19 viol 0  109s
+imagenet_er_ace_fp32_B6146000_sh0_code_s116.json: FAA(heldout) 62.12  a=0 cap=2999  109s
+imagenet_er_ace_int4_B6146000_sh0_code_s116.json: FAA(heldout) 66.22  a=0 cap=23898  110s
+task1_ncm_int4_B6146000_sh0_code_s116.json: FAA(heldout) 19.44  a=0 cap=0  1s
+imagenet_er_ace_int4_B6146000_sh25_code_s116.json: FAA(heldout) 66.82  a=500 cap=18898  F1 60.87 min 51.95 viol 0  110s
+imagenet_er_ace_int4_B6146000_sh25_fp32_s116.json: FAA(heldout) 66.32  a=74 cap=17998  F1 49.20 min 40.78 viol 0  110s
+task1_ncm_int4_B6146000_sh25_code_s116.json: FAA(heldout) 19.44  a=500 cap=0  F1 14.92 min 6.12 viol 0  1s
+task1_er_ace_fp32_B1536500_sh0_code_s116.json: FAA(heldout) 23.22  a=0 cap=749  108s
+task1_er_ace_int4_B1536500_sh25_code_s116.json: FAA(heldout) 31.10  a=149 cap=4472  F1 18.48 min 9.57 viol 0  108s
+imagenet_ncm_int4_B1536500_sh0_code_s117.json: FAA(heldout) 55.04  a=0 cap=0  1s
+task1_er_ace_int4_B1536500_sh25_fp32_s116.json: FAA(heldout) 31.74  a=18 cap=4527  F1 5.29 min 0.01 viol 0  108s
+task1_er_ace_int4_B1536500_sh0_code_s116.json: FAA(heldout) 32.56  a=0 cap=5962  109s
+imagenet_ncm_int4_B1536500_sh25_code_s117.json: FAA(heldout) 55.04  a=149 cap=0  F1 42.71 min 29.31 viol 0  1s
+task1_er_ace_fp32_B6146000_sh0_code_s116.json: FAA(heldout) 29.98  a=0 cap=2999  109s
+imagenet_ncm_int4_B6146000_sh0_code_s117.json: FAA(heldout) 55.04  a=0 cap=0  1s
+task1_er_ace_int4_B6146000_sh0_code_s116.json: FAA(heldout) 34.30  a=0 cap=23898  111s
+imagenet_ncm_int4_B6146000_sh25_code_s117.json: FAA(heldout) 55.04  a=500 cap=0  F1 48.62 min 42.37 viol 0  1s
+task1_er_ace_int4_B6146000_sh25_fp32_s116.json: FAA(heldout) 34.28  a=74 cap=17998  F1 19.41 min 11.00 viol 0  110s
+task1_er_ace_int4_B6146000_sh25_code_s116.json: FAA(heldout) 34.58  a=500 cap=18898  F1 29.23 min 18.51 viol 0  111s
+imagenet_er_ace_fp32_B1536500_sh0_code_s117.json: FAA(heldout) 56.78  a=0 cap=749  108s
+task1_ncm_int4_B1536500_sh0_code_s117.json: FAA(heldout) 19.96  a=0 cap=0  1s
+imagenet_er_ace_int4_B1536500_sh0_code_s117.json: FAA(heldout) 63.70  a=0 cap=5962  109s
+imagenet_er_ace_int4_B1536500_sh25_code_s117.json: FAA(heldout) 62.14  a=149 cap=4472  F1 50.17 min 42.00 viol 0  109s
+imagenet_er_ace_int4_B1536500_sh25_fp32_s117.json: FAA(heldout) 63.12  a=18 cap=4527  F1 26.52 min 16.19 viol 0  109s
+task1_ncm_int4_B1536500_sh25_code_s117.json: FAA(heldout) 19.96  a=149 cap=0  F1 11.51 min 4.82 viol 0  1s
+imagenet_er_ace_fp32_B6146000_sh0_code_s117.json: FAA(heldout) 62.16  a=0 cap=2999  109s
+task1_ncm_int4_B6146000_sh0_code_s117.json: FAA(heldout) 19.96  a=0 cap=0  1s
+imagenet_er_ace_int4_B6146000_sh0_code_s117.json: FAA(heldout) 66.68  a=0 cap=23898  110s
+imagenet_er_ace_int4_B6146000_sh25_code_s117.json: FAA(heldout) 66.78  a=500 cap=18898  F1 60.66 min 53.37 viol 0  110s
+imagenet_er_ace_int4_B6146000_sh25_fp32_s117.json: FAA(heldout) 66.64  a=74 cap=17998  F1 49.21 min 38.18 viol 0  110s
+task1_ncm_int4_B6146000_sh25_code_s117.json: FAA(heldout) 19.96  a=500 cap=0  F1 15.31 min 7.09 viol 0  1s
+task1_er_ace_fp32_B1536500_sh0_code_s117.json: FAA(heldout) 24.34  a=0 cap=749  105s
+task1_er_ace_int4_B1536500_sh0_code_s117.json: FAA(heldout) 32.32  a=0 cap=5962  105s
+imagenet_ncm_int4_B1536500_sh0_code_s118.json: FAA(heldout) 55.04  a=0 cap=0  1s
+imagenet_ncm_int4_B1536500_sh25_code_s118.json: FAA(heldout) 55.04  a=149 cap=0  F1 44.99 min 36.81 viol 0  1s
+task1_er_ace_int4_B1536500_sh25_code_s117.json: FAA(heldout) 31.86  a=149 cap=4472  F1 21.75 min 13.20 viol 0  110s
+task1_er_ace_int4_B1536500_sh25_fp32_s117.json: FAA(heldout) 31.44  a=18 cap=4527  F1 8.39 min 1.08 viol 0  109s
+task1_er_ace_fp32_B6146000_sh0_code_s117.json: FAA(heldout) 30.94  a=0 cap=2999  102s
+imagenet_ncm_int4_B6146000_sh0_code_s118.json: FAA(heldout) 55.04  a=0 cap=0  1s
+imagenet_ncm_int4_B6146000_sh25_code_s118.json: FAA(heldout) 55.04  a=500 cap=0  F1 48.62 min 42.37 viol 0  1s
+task1_er_ace_int4_B6146000_sh25_fp32_s117.json: FAA(heldout) 34.58  a=74 cap=17998  F1 21.12 min 14.95 viol 0  111s
+task1_er_ace_int4_B6146000_sh0_code_s117.json: FAA(heldout) 34.68  a=0 cap=23898  112s
+task1_er_ace_int4_B6146000_sh25_code_s117.json: FAA(heldout) 34.28  a=500 cap=18898  F1 28.78 min 19.78 viol 0  112s
+imagenet_er_ace_fp32_B1536500_sh0_code_s118.json: FAA(heldout) 56.66  a=0 cap=749  109s
+imagenet_er_ace_int4_B1536500_sh0_code_s118.json: FAA(heldout) 63.12  a=0 cap=5962  110s
+task1_ncm_int4_B1536500_sh0_code_s118.json: FAA(heldout) 19.56  a=0 cap=0  1s
+task1_ncm_int4_B1536500_sh25_code_s118.json: FAA(heldout) 19.56  a=149 cap=0  F1 11.20 min 3.55 viol 0  1s
+imagenet_er_ace_int4_B1536500_sh25_code_s118.json: FAA(heldout) 61.60  a=149 cap=4472  F1 49.71 min 40.69 viol 0  109s
+imagenet_er_ace_int4_B1536500_sh25_fp32_s118.json: FAA(heldout) 62.60  a=18 cap=4527  F1 29.92 min 20.00 viol 0  110s
+imagenet_er_ace_fp32_B6146000_sh0_code_s118.json: FAA(heldout) 60.98  a=0 cap=2999  109s
+task1_ncm_int4_B6146000_sh0_code_s118.json: FAA(heldout) 19.56  a=0 cap=0  1s
+task1_ncm_int4_B6146000_sh25_code_s118.json: FAA(heldout) 19.56  a=500 cap=0  F1 14.74 min 6.12 viol 0  1s
+imagenet_er_ace_int4_B6146000_sh0_code_s118.json: FAA(heldout) 66.62  a=0 cap=23898  110s
+imagenet_er_ace_int4_B6146000_sh25_code_s118.json: FAA(heldout) 66.14  a=500 cap=18898  F1 60.15 min 51.35 viol 0  109s
+imagenet_er_ace_int4_B6146000_sh25_fp32_s118.json: FAA(heldout) 66.28  a=74 cap=17998  F1 48.35 min 40.78 viol 0  109s
+task1_er_ace_fp32_B1536500_sh0_code_s118.json: FAA(heldout) 23.68  a=0 cap=749  108s
+imagenet_ncm_int4_B1536500_sh0_code_s119.json: FAA(heldout) 55.04  a=0 cap=0  1s
+task1_er_ace_int4_B1536500_sh0_code_s118.json: FAA(heldout) 32.62  a=0 cap=5962  109s
+imagenet_ncm_int4_B1536500_sh25_code_s119.json: FAA(heldout) 55.04  a=149 cap=0  F1 43.60 min 37.45 viol 0  1s
+task1_er_ace_int4_B1536500_sh25_fp32_s118.json: FAA(heldout) 32.30  a=18 cap=4527  F1 9.81 min 1.08 viol 0  108s
+task1_er_ace_int4_B1536500_sh25_code_s118.json: FAA(heldout) 31.34  a=149 cap=4472  F1 21.43 min 13.20 viol 0  109s
+task1_er_ace_fp32_B6146000_sh0_code_s118.json: FAA(heldout) 31.34  a=0 cap=2999  109s
+imagenet_ncm_int4_B6146000_sh0_code_s119.json: FAA(heldout) 55.04  a=0 cap=0  1s
+imagenet_ncm_int4_B6146000_sh25_code_s119.json: FAA(heldout) 55.04  a=500 cap=0  F1 48.62 min 42.37 viol 0  1s
+task1_er_ace_int4_B6146000_sh25_fp32_s118.json: FAA(heldout) 34.74  a=74 cap=17998  F1 18.28 min 9.13 viol 0  109s
+task1_er_ace_int4_B6146000_sh25_code_s118.json: FAA(heldout) 35.20  a=500 cap=18898  F1 29.99 min 17.79 viol 0  110s
+task1_er_ace_int4_B6146000_sh0_code_s118.json: FAA(heldout) 34.68  a=0 cap=23898  111s
+imagenet_er_ace_fp32_B1536500_sh0_code_s119.json: FAA(heldout) 56.74  a=0 cap=749  108s
+imagenet_er_ace_int4_B1536500_sh0_code_s119.json: FAA(heldout) 64.72  a=0 cap=5962  108s
+task1_ncm_int4_B1536500_sh0_code_s119.json: FAA(heldout) 19.88  a=0 cap=0  1s
+imagenet_er_ace_int4_B1536500_sh25_code_s119.json: FAA(heldout) 62.94  a=149 cap=4472  F1 51.73 min 44.64 viol 0  108s
+task1_ncm_int4_B1536500_sh25_code_s119.json: FAA(heldout) 19.88  a=149 cap=0  F1 11.14 min 2.75 viol 0  1s
+imagenet_er_ace_int4_B1536500_sh25_fp32_s119.json: FAA(heldout) 62.18  a=18 cap=4527  F1 19.41 min 12.71 viol 0  109s
+imagenet_er_ace_fp32_B6146000_sh0_code_s119.json: FAA(heldout) 61.40  a=0 cap=2999  109s
+task1_ncm_int4_B6146000_sh0_code_s119.json: FAA(heldout) 19.88  a=0 cap=0  1s
+imagenet_er_ace_int4_B6146000_sh0_code_s119.json: FAA(heldout) 67.22  a=0 cap=23898  108s
+imagenet_er_ace_int4_B6146000_sh25_fp32_s119.json: FAA(heldout) 66.98  a=74 cap=17998  F1 49.04 min 34.37 viol 0  108s
+task1_ncm_int4_B6146000_sh25_code_s119.json: FAA(heldout) 19.88  a=500 cap=0  F1 15.26 min 5.64 viol 0  1s
+imagenet_er_ace_int4_B6146000_sh25_code_s119.json: FAA(heldout) 66.82  a=500 cap=18898  F1 60.86 min 51.95 viol 0  110s
+task1_er_ace_fp32_B1536500_sh0_code_s119.json: FAA(heldout) 23.74  a=0 cap=749  108s
+task1_er_ace_int4_B1536500_sh0_code_s119.json: FAA(heldout) 32.44  a=0 cap=5962  110s
+task1_er_ace_int4_B1536500_sh25_fp32_s119.json: FAA(heldout) 32.98  a=18 cap=4527  F1 6.70 min 1.08 viol 0  110s
+task1_er_ace_int4_B1536500_sh25_code_s119.json: FAA(heldout) 31.78  a=149 cap=4472  F1 21.57 min 12.14 viol 0  110s
+task1_er_ace_int4_B6146000_sh25_fp32_s119.json: FAA(heldout) 34.86  a=74 cap=17998  F1 18.95 min 9.13 viol 0  87s
+task1_er_ace_fp32_B6146000_sh0_code_s119.json: FAA(heldout) 31.74  a=0 cap=2999  91s
+task1_er_ace_int4_B6146000_sh0_code_s119.json: FAA(heldout) 35.14  a=0 cap=23898  91s
+task1_er_ace_int4_B6146000_sh25_code_s119.json: FAA(heldout) 35.14  a=500 cap=18898  F1 29.91 min 17.79 viol 0  90s

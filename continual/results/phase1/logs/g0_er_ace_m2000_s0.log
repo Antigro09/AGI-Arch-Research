@@ -1,0 +1,11 @@
+[er_ace M=2000 s=0] after task 0: CIL 88.30  (310s)
+[er_ace M=2000 s=0] after task 1: CIL 77.65  (609s)
+[er_ace M=2000 s=0] after task 2: CIL 71.23  (596s)
+[er_ace M=2000 s=0] after task 3: CIL 67.15  (591s)
+[er_ace M=2000 s=0] after task 4: CIL 63.20  (589s)
+[er_ace M=2000 s=0] after task 5: CIL 58.60  (593s)
+[er_ace M=2000 s=0] after task 6: CIL 57.19  (596s)
+[er_ace M=2000 s=0] after task 7: CIL 53.69  (596s)
+[er_ace M=2000 s=0] after task 8: CIL 52.22  (596s)
+[er_ace M=2000 s=0] after task 9: CIL 50.01  (591s)
+FAA 50.01 (published 49.72)  wall 94.4 min  -> /Users/anthonycavero/Documents/Research/AGI-phase1/continual/phase1/../results/phase1/protocol/er_ace_m2000_s0.json

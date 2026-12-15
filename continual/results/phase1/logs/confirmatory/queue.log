@@ -1,0 +1,9 @@
+2026-12-12 01:25:15 queue started at ec5520ffb5621cf115cfe28ae1d4952393ea3919
+2026-12-12 02:01:17 encoders done
+2026-12-12 03:15:07 track B done:      480 files
+2026-12-12 12:44:29 RESTART after a reboot (Mac restarted about 07:47 for the ACT while the queue was paused). In-flight runs lost and restarted from scratch with the same seeds: er_ace B15365000 a0 s101, er_ace B15365000 a125 s101, er_ace B6146000 a0 s102. No result file existed for them. 6 track A and 480 track B result files kept, none rerun.
+2026-12-12 12:44:29 queue started at 688cac368b587e025516dbee334df61daafab126
+2026-12-12 12:44:40 encoders done
+2026-12-12 12:44:40 track B done:      480 files
+2026-12-14 22:40:12 track A done:      100 files
+2026-12-14 22:40:12 scored

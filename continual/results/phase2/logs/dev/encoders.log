@@ -1,0 +1,9 @@
+Tiny ImageNet SHA-256 6198c8ae015e2b3e007c7841da39ec069199b9aa3bfa943a462022fe5e43c821 (pin this in data_tiny.ARCHIVE_SHA256 before the lock)
+wrote /Users/anthonycavero/Documents/Research/AGI-phase2/continual/phase2/../data/phase2_features/tiny_places365.npz weights sha256 2f4759217d470da2b803f8f66cd4488a066406b555a5fb95ee9a4663f9f05588
+wrote /Users/anthonycavero/Documents/Research/AGI-phase2/continual/phase2/../data/phase2_features/c100_places365.npz weights sha256 2f4759217d470da2b803f8f66cd4488a066406b555a5fb95ee9a4663f9f05588
+wrote /Users/anthonycavero/Documents/Research/AGI-phase2/continual/phase2/../data/phase2_features/tiny_imagenet.npz 
+wrote /Users/anthonycavero/Documents/Research/AGI-phase2/continual/phase2/../data/phase2_features/tiny_task1_s20.npz 
+wrote /Users/anthonycavero/Documents/Research/AGI-phase2/continual/phase2/../data/phase2_features/tiny_task1_s21.npz 
+wrote /Users/anthonycavero/Documents/Research/AGI-phase2/continual/phase2/../data/phase2_features/tiny_task1_s22.npz 
+wrote /Users/anthonycavero/Documents/Research/AGI-phase2/continual/phase2/../data/phase2_features/tiny_task1_s23.npz 
+wrote /Users/anthonycavero/Documents/Research/AGI-phase2/continual/phase2/../data/phase2_features/tiny_task1_s24.npz 
