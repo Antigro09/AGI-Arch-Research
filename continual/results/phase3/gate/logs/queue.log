@@ -1,0 +1,11 @@
+2026-12-18 00:59:58 gate queue started at 88c26a1758740f81206ca940011352a860a3717f, device mps
+2026-12-18 00:59:58 seed 40 start
+2026-12-18 02:12:53 gate stopped by hand (mps run at chance), seed 40 partial kept; relaunching on cpu
+2026-12-18 02:12:53 gate queue started at f8e187e6b41b1e6a9ef4ea5f8c656480aa305b5d, device cpu
+2026-12-18 02:12:53 seed 41 start
+2026-12-18 02:12:53 seed 42 start
+2026-12-18 02:12:53 seed 40 start
+2026-12-18 11:25:29 seed 40 exit 0
+2026-12-18 11:30:42 seed 41 exit 0
+2026-12-18 11:31:46 seed 42 exit 0
+2026-12-18 11:31:47 gate queue done
