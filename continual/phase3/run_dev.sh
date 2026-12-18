@@ -57,14 +57,14 @@ fi
 # 4. P2 failed: uncached C0 (seeds 43-44; 40-42 are the gate) and C1 on the GPU
 say "P2 equivalence failed; uncached C runs"
 for s in 43 44; do
-  [[ -f $OUT/C0_dev/cop2l_dino_vit_$s.json ]] && continue
-  ( cd $CODE && $VPY class_incremental_cifar100_10_tasks_benchmark.py -m cop2l -r $OUT/C0_dev -d mps -b vit -s $s ) \
+  [[ -f $OUT/C0_dev/cop2l_dino_vit_$s.json ]] && grep -q '"task_9_p1"' $OUT/C0_dev/cop2l_dino_vit_$s.json && continue
+  ( cd $CODE && $VPY class_incremental_cifar100_10_tasks_benchmark.py -m cop2l -r $OUT/C0_dev -d cpu -b vit -s $s ) \
     > $LOG/c0_seed_$s.log 2>&1
   say "C0 seed $s exit $?"
 done
 for s in 40 41 42 43 44; do
   [[ -f $OUT/C1_dev/c1_s$s.json ]] && continue
-  $VPY continual/phase3/run_cop2l.py --arm C1 --code $CODE --seed $s --role dev --device mps > $LOG/c1_seed_$s.log 2>&1
+  $VPY continual/phase3/run_cop2l.py --arm C1 --code $CODE --seed $s --role dev --device cpu > $LOG/c1_seed_$s.log 2>&1
   say "C1 seed $s exit $?"
 done
 $VPY continual/phase3/claims3.py --code $CODE > $OUT/DEV_SUMMARY.md 2>> $LOG/score.log

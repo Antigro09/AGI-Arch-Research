@@ -9,7 +9,7 @@ ROOT=$PWD
 CODE=$ROOT/.local-cop2l/code
 OUT=$ROOT/continual/results/phase3
 LOG=$OUT/logs/confirmatory
-DEVICE=${DEVICE:-mps}
+DEVICE=${DEVICE:-cpu}
 mkdir -p $LOG
 grep -q '^STATUS: LOCKED' continual/phase3/PREREG_PHASE3.md || { echo "not locked"; exit 1; }
 say() { echo "$(date '+%F %T') $*" >> $LOG/queue.log }
@@ -39,7 +39,7 @@ if grep -q '"cached": true' continual/phase3/PREREG_PHASE3.md; then
     echo "$(date "+%F %T") $1 cached seed $2 exit $?"' _ >> $LOG/queue.log
 else
   for s in {500..519}; do
-    if [[ ! -f $OUT/C0_confirmatory/cop2l_dino_vit_$s.json ]]; then
+    if ! grep -qs '"task_9_p1"' $OUT/C0_confirmatory/cop2l_dino_vit_$s.json; then
       say "C0 seed $s start"
       ( cd $CODE && $VPY class_incremental_cifar100_10_tasks_benchmark.py -m cop2l -r $OUT/C0_confirmatory -d $DEVICE -b vit -s $s ) \
         > $LOG/c0_seed_$s.log 2>&1

@@ -11,7 +11,7 @@ CODE=$ROOT/.local-cop2l/code
 VENV=$ROOT/.venv-cop2l
 OUT=$ROOT/continual/results/phase3/gate
 LOG=$OUT/logs
-DEVICE=${DEVICE:-mps}
+DEVICE=${DEVICE:-cpu}
 mkdir -p $LOG
 say() { echo "$(date '+%F %T') $*" >> $LOG/queue.log }
 say "gate queue started at $(git rev-parse HEAD), device $DEVICE"
@@ -31,14 +31,25 @@ if [[ ! -f $CODE/PHASE3_PATCHED ]]; then
   $VENV/bin/python continual/phase3/patch_cop2l.py --zip $ZIP --out $CODE >> $LOG/patch.log 2>&1 || { say "patch failed"; exit 1 }
 fi
 
-# 3. three seeds, one at a time (the authors put a whole task through the encoder in one batch)
-for s in 40 41 42; do
+# 3. three seeds. The authors' script rewrites its result file after every task, so a file
+#    counts as done only when it holds the final task's bound log. On the CPU the seeds run side
+#    by side (DEVICE=mps trained at chance on 2026-12-18; see logs/queue.log), on mps one at a time.
+done_file() { [[ -f $1 ]] && grep -q '"task_9_p1"' $1 }
+run_seed() {
+  local s=$1
   f=$OUT/cop2l_dino_vit_$s.json
-  [[ -f $f ]] && continue
+  done_file $f && return
+  [[ -f $f ]] && mv $f $OUT/logs/partial_cop2l_dino_vit_${s}_$(date +%s).json
   say "seed $s start"
-  ( cd $CODE && /usr/bin/time -l $VENV/bin/python class_incremental_cifar100_10_tasks_benchmark.py \
-      -m cop2l -r $OUT -d $DEVICE -b vit -s $s ) > $LOG/seed_$s.log 2>&1
+  ( cd $CODE && OMP_NUM_THREADS=${OMP_NUM_THREADS:-5} /usr/bin/time -l $VENV/bin/python class_incremental_cifar100_10_tasks_benchmark.py \
+      -m cop2l -r $OUT -d $DEVICE -b vit -s $s ) > $LOG/seed_${s}_$DEVICE.log 2>&1
   say "seed $s exit $?"
-done
+}
+if [[ $DEVICE == cpu ]]; then
+  for s in 40 41 42; do run_seed $s & done
+  wait
+else
+  for s in 40 41 42; do run_seed $s; done
+fi
 $VENV/bin/python continual/phase3/score_gate.py $OUT > $OUT/GATE_RESULT.md 2>> $LOG/score.log
 say "gate queue done"

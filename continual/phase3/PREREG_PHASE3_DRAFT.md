@@ -112,6 +112,11 @@ reproduction check, and as in Phase 1's G0 it reads the test file for C0 only.
 
 - **Pass:** the 3-seed mean FAA is within 2.0 points of their reported 73.49 (Table 9), and
   `len(full_dataset)` is 50,000.
+- **Device note (2026-12-18, before any gate result):** the first gate attempt on the Apple GPU
+  (`-d mps`) trained at chance: seed 40's accuracy on the classes seen so far fell to 0-3% from task 2
+  on, while the same seed through the same code on the CPU with cached features learned normally
+  (FAA 70.9), and DINO outputs on mps and CPU agree to 3e-6. So the gate and every uncached run use
+  the CPU. The device is not part of the method. The partial mps file is kept under `gate/logs/`.
 - **Fail:** stop Phase 3 and report. Anthony decides whether to contact the authors. No arm is
   retuned to rescue the gate.
 
