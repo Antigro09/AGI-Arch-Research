@@ -1,6 +1,6 @@
 # Phase 3 preregistration DRAFT: head-to-head with CoP2L at matched memory
 
-STATUS: DRAFT, NOT LOCKED. Nothing in this file has been run. Anthony reviews it, answers
+STATUS: DRAFT, NOT LOCKED. Gate G-R (section 5) approved by Anthony 2026-12-18 ("yes lock and patch and run"); no claim arm has been run. Anthony reviews it, answers
 section 10, and locks it himself. Until then no dev run, no read of the audit pool, and no
 seed of 500 or above is used for Phase 3.
 
@@ -66,11 +66,12 @@ expected.
 | Patch | What it changes | Why |
 |---|---|---|
 | P0 | In `class_incremental_cifar100_10_tasks_benchmark.py`: `num_classes=100`, `num_exp=10`, `fixed_class_order=np.arange(100)` | Makes the script the benchmark the paper describes |
+| P0b | Same file: accept `-d mps` so the Apple GPU can be used (their script only knows `cuda` or `cpu`) | Compute only; no change to the method |
 | P1 | Instrumentation only: log `len(full_dataset)`; for every bound, log `complement_error`, both compression-set sizes, `dataset_size`, `c_star_list`, `k`; log the number of distinct old-task training indices read by each bound computation; log per-task test accuracy after every task; log wall time | Fact F, and lets us recompute their bound at delta = 0.05 without rerunning |
 | P2 | Only if one dev run of C0 takes more than 30 min: replace the on-the-fly DINO forward with a lookup into features cached once (their transform has no augmentation, and the encoder is in eval mode, so outputs are the same up to float rounding) | Compute. Before use, equivalence check on dev seed 40: FAA within 0.1 points and every bound within 0.005 of the uncached run. If it fails, P2 is dropped and the runs stay uncached. |
 | P3 (arm C1 only) | Hold out the audit pool from the stream; insert quantise-then-decode after DINO on every forward (training, buffer, complement, test, audit); shrink the raw-image buffer to the bytes left after the audit; after each task, score the audit and store hit/miss outcomes | Turns CoP2L's learner into C1 (section 4) |
 
-Patches are applied by `continual/phase3/patch_cop2l.py` (to be written; it edits their files by
+Patches are applied by `continual/phase3/patch_cop2l.py` (P0, P0b and P1 written 2026-12-18; it edits their files by
 anchored replacement and refuses to run if an anchor is missing or the zip's SHA-256 differs from
 `94ec3ca84c0c85a8d5162926c48280d0e1f976dfed648b9c7796a983fefd48e7`, the hash of the copy read for this draft).
 
