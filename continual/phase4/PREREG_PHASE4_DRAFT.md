@@ -70,8 +70,11 @@ From the authors' zip (SHA-256 `94ec3ca8...e48e7`, pinned in Phase 3), file
   their validity is unaffected, but the paper should say the pool was reused.
 - **Bytes:** a raw Tiny image costs 12,288 B plus a 1-byte label. A 4-bit code of a 384-d
   feature costs 192 + 1 B, and of a 512-d feature 256 + 1 B.
-- **Budget:** CoP2L's own buffer, 2,000 raw Tiny images = **24,578,000 B**. E arms also run at a
-  quarter of that, 6,144,500 B.
+- **Budget:** C arms use CoP2L's own buffer, 2,000 raw Tiny images = **24,578,000 B**. E arms run
+  at Phase 3's budgets, **1,536,500 and 6,146,000 B**, because E's replay stores 193-byte codes,
+  not raw images. At 24,578,000 B the E buffer would hold about 127,000 codes, more than the
+  whole stream (about 100,000 images), so it would never forget and the comparison would be
+  trivial.
 - **Floors:** 40 x 41 / 2 = **820 floors**, one-sided Clopper-Pearson at 0.05/820, all
   simultaneous.
 
@@ -79,7 +82,7 @@ From the authors' zip (SHA-256 `94ec3ca8...e48e7`, pinned in Phase 3), file
 |---|---|---|---|---|
 | **C0** | DINO ViT-S/8 | CoP2L, P0-T+P1+P2 | 2,000 raw images, **plus the retained old-task data its bound reads (P1)** | CoP2L's bound, recomputed at delta 0.05 |
 | **C1** | DINO ViT-S/8 | CoP2L learner, P3 | Audit codes, capped at the held-out pool: 225 per task in dev, 250 in confirmatory (1,930,000 B at 250), plus quantiser tables; the rest as raw images (about 1,842) | Ours, 0.05/820 |
-| **E0 / E1** | DINO ViT-S/8 | ER-ACE head, Phase 1 track-B settings unchanged | As Phase 3, at both budgets | E1: ours, 0.05/820 |
+| **E0 / E1** | DINO ViT-S/8 | ER-ACE head, Phase 1 track-B settings unchanged | int4-code buffer (E1: 25% audit share) at 1,536,500 and 6,146,000 B | E1: ours, 0.05/820 |
 | **C0p / C1p** | Places365 ResNet-18 (Phase 2's cached features, 512-d, never trained on ImageNet) | As C0 / C1, cached | As C0 / C1 at 24,578,000 B | As C0 / C1 |
 
 The C0p/C1p control applies only if Anthony picks it (decision pending, see section 10). C0p
@@ -137,7 +140,7 @@ for K1 (or K1p) is at or below 4.0 points, it is not claimed.**
 
 As in Phase 3: after the lock, seeds 600 to 619, every cell once, through a queue that skips
 existing results. No change to thresholds, arms, seeds or patches after the lock. Scoring is by
-`score_phase4.py`, committed before the lock.
+`score4.py confirmatory`, committed before the lock.
 
 ## 8. What each outcome means (decided now)
 
@@ -160,6 +163,15 @@ existing results. No change to thresholds, arms, seeds or patches after the lock
 - E arms: Phase 2's Tiny track B took 3.8 min per run per worker, so 80 confirmatory runs take
   under 2 h.
 - Uncached spot check: 1 to 3 days in the background, on spare cores.
+
+## 9a. Code (written 2026-12-18, before any Phase 4 run)
+
+`continual/phase4/`: `common4.py` (seeds, roles, label map, byte plan), `patch_tiny.py` (P0-T,
+P0b, Phase 3's P1), `encoders4.py` (DINO features of Tiny), `run_cop2l4.py` (C0/C1 and C0p/C1p,
+cached), `track_b4.py` (E0/E1), `score4.py` (gate, spot, dev with the threshold rule,
+confirmatory), and the queues `run_dev4.sh`, `run_spot4.sh` and `run_confirmatory4.sh`. Smoke
+tests on fake features in the container: the patch diff is exactly P0-T, P0b and P1, and the
+cached C0 runs all 40 tasks and logs `task_39_p1`.
 
 ## 10. Questions for Anthony before the lock
 

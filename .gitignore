@@ -17,3 +17,4 @@ __pycache__/
 # Phase 3: CoP2L authors code (no licence; never commit) and its environment
 .local-cop2l/
 .venv-cop2l/
+.local-cop2l-tiny/
