@@ -81,3 +81,16 @@ def c1_plan(budget: int, n_heldout_per_task: int, dim: int = DINO_DIM) -> dict:
     assert charged <= budget
     return {"audit_per_task": a, "audit_item_bytes": audit_item, "fixed_bytes": fixed,
             "mem_size": mem, "charged_bytes": int(charged)}
+
+
+def load_c0(path: str) -> dict:
+    """A C0 result in the authors' layout (their script writes it directly; run_cop2l.py --arm C0
+    --cached nests it under cop2l_log and records wall time separately)."""
+    import json
+
+    d = json.load(open(path))
+    if "cop2l_log" in d:
+        log = dict(d["cop2l_log"])
+        log["time"] = {"total_time": d["wall_seconds"]}
+        return log
+    return d

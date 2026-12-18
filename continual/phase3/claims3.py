@@ -36,9 +36,11 @@ def rule(values) -> float:
     return float(max(0, math.floor(v.mean() - max(4.0, 3 * sd))))
 
 
-def c0_file(seed: int) -> str:
-    for sub in ("gate", "C0_dev"):
-        f = os.path.join(RES, sub, f"cop2l_dino_vit_{seed}.json")
+def c0_file(seed: int, cached: bool) -> str:
+    """Cached C0 (patch P2) if the equivalence check passed, else the authors' uncached runs."""
+    cands = [os.path.join(RES, "C0c_dev", f"c0_s{seed}.json")] if cached else \
+        [os.path.join(RES, sub, f"cop2l_dino_vit_{seed}.json") for sub in ("gate", "C0_dev")]
+    for f in cands:
         if os.path.exists(f):
             return f
     raise FileNotFoundError(f"C0 seed {seed}")
@@ -54,6 +56,7 @@ def c0_floor(d: dict, kl, delta: float) -> float:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--code", required=True)
+    ap.add_argument("--cached", action="store_true", help="C0 and C1 from the P2 runs")
     a = ap.parse_args()
     sys.path.insert(0, os.path.abspath(a.code))
     from bound.bound_kl import kl_bound_for_update as kl  # the authors' function, unchanged
@@ -61,8 +64,8 @@ def main() -> None:
     seeds = common3.DEV_SEEDS
     rows, diffs = [], []
     for s in seeds:
-        c0 = json.load(open(c0_file(s)))
-        c1 = json.load(open(os.path.join(RES, "C1_dev", f"c1_s{s}.json")))
+        c0 = common3.load_c0(c0_file(s, a.cached))
+        c1 = json.load(open(os.path.join(RES, "C1c_dev" if a.cached else "C1_dev", f"c1_s{s}.json")))
         f0, f001 = c0_floor(c0, kl, 0.05), c0_floor(c0, kl, 0.01)
         f1 = c1["floors"]["F1"]
         diffs.append(f1 - f0)

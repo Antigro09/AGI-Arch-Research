@@ -50,8 +50,12 @@ def main() -> None:
     seeds = common3.CONF_SEEDS
     c0, c1 = {}, {}
     for s in seeds:
-        c0[s] = json.load(open(os.path.join(RES, "C0_confirmatory", f"cop2l_dino_vit_{s}.json")))
-        c1[s] = json.load(open(os.path.join(RES, "C1_confirmatory", f"c1_s{s}.json")))
+        if th.get("cached", False):
+            c0[s] = common3.load_c0(os.path.join(RES, "C0c_confirmatory", f"c0_s{s}.json"))
+            c1[s] = json.load(open(os.path.join(RES, "C1c_confirmatory", f"c1_s{s}.json")))
+        else:
+            c0[s] = common3.load_c0(os.path.join(RES, "C0_confirmatory", f"cop2l_dino_vit_{s}.json"))
+            c1[s] = json.load(open(os.path.join(RES, "C1_confirmatory", f"c1_s{s}.json")))
 
     def c0_stats(d, delta):
         p1 = d["bound"][f"task_{T-1}_p1"]
