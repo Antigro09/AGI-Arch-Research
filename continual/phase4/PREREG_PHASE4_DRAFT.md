@@ -85,7 +85,7 @@ From the authors' zip (SHA-256 `94ec3ca8...e48e7`, pinned in Phase 3), file
 | **E0 / E1** | DINO ViT-S/8 | ER-ACE head, Phase 1 track-B settings unchanged | int4-code buffer (E1: 25% audit share) at 1,536,500 and 6,146,000 B | E1: ours, 0.05/820 |
 | **C0p / C1p** | Places365 ResNet-18 (Phase 2's cached features, 512-d, never trained on ImageNet) | As C0 / C1, cached | As C0 / C1 at 24,578,000 B | As C0 / C1 |
 
-The C0p/C1p control applies only if Anthony picks it (decision pending, see section 10). C0p
+The C0p/C1p control is claimed (Anthony's choice, section 10). C0p
 has no published number to reproduce. It is CoP2L's learner and bound code on different
 cached features, so it is a control, not a reproduction.
 
@@ -175,8 +175,8 @@ cached C0 runs all 40 tasks and logs `task_39_p1`.
 
 ## 10. Questions for Anthony before the lock
 
-1. **Encoder (on the decision card):** DINO plus the Places365 control (recommended), DINO only,
-   or Places365 only.
+1. **Encoder: ANSWERED 2026-12-18 22:46Z.** Anthony chose "DINO plus clean control (both)": C0p/C1p
+   are claimed arms (K1p, K3p), and the lock's JSON carries `"control": true`.
 2. **Gate:** a cached 3-seed gate against the published 51.59, plus one uncached seed reported
    but not gating (recommended), or the full uncached 3-seed gate (adds about 1.5 to 3 days)?
 3. **Lock:** do you lock it yourself after dev, or delegate it as in Phase 3?
