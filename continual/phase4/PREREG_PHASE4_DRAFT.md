@@ -1,7 +1,7 @@
 # Phase 4 preregistration DRAFT: CoP2L head-to-head on a second benchmark (Split Tiny ImageNet, 40 tasks)
 
-STATUS: DRAFT, NOT LOCKED. Anthony said yes to this block on 2026-12-18. No run of any kind
-has been made for Phase 4. The audit pool and seeds 600 and above are refused until
+STATUS: DRAFT, NOT LOCKED. Anthony said yes to this block on 2026-12-18. Dev runs (seeds 60-64)
+were made on 2026-12-18; gate G-R FAILED (cached mean FAA 47.16 vs 51.59), see GATE_RESULT.md. The audit pool and seeds 600 and above are refused until
 `PREREG_PHASE4.md` exists and says `STATUS: LOCKED`.
 
 Written 2026-12-18. This copies Phase 3 (`continual/phase3/PREREG_PHASE3.md`, locked 7651b10,
@@ -179,4 +179,5 @@ cached C0 runs all 40 tasks and logs `task_39_p1`.
    are claimed arms (K1p, K3p), and the lock's JSON carries `"control": true`.
 2. **Gate:** a cached 3-seed gate against the published 51.59, plus one uncached seed reported
    but not gating (recommended), or the full uncached 3-seed gate (adds about 1.5 to 3 days)?
-3. **Lock:** do you lock it yourself after dev, or delegate it as in Phase 3?
+3. **Lock: ANSWERED 2026-12-19 03:41Z.** Anthony locks Phase 4 himself ("I lock it myself"). Claude
+   proposes thresholds by the rule and waits; no confirmatory seed runs before his lock.
