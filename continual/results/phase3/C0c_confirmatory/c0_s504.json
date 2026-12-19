@@ -1,0 +1,1275 @@
+{
+ "phase": 3,
+ "arm": "C0",
+ "cached_features": true,
+ "seed": 504,
+ "role": "confirmatory",
+ "budget_bytes": 6146000,
+ "plan": {
+  "mem_size": 2000,
+  "charged_bytes_declared": 6146000
+ },
+ "label_check": "torchvision train labels == Phase 1 archive labels",
+ "device": "cpu",
+ "torch": "2.6.0",
+ "git_rev": "7651b10f1c83b6569c03a3c21e41fa1fe8f43cc7",
+ "wall_seconds": 267.3034188747406,
+ "task_seconds": [
+  4.417431116104126,
+  23.38667130470276,
+  26.461503982543945,
+  27.296064853668213,
+  27.664364099502563,
+  32.86986517906189,
+  30.144588947296143,
+  29.903033018112183,
+  28.502424001693726,
+  33.50199794769287
+ ],
+ "train_per_class": 500,
+ "heldout_per_task": 0,
+ "acc_heldout": [
+  [
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN
+  ],
+  [
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN
+  ],
+  [
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN
+  ],
+  [
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN
+  ],
+  [
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN
+  ],
+  [
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN
+  ],
+  [
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN
+  ],
+  [
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN
+  ],
+  [
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN
+  ],
+  [
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN
+  ]
+ ],
+ "acc_test": [
+  [
+   0.954,
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN
+  ],
+  [
+   0.951,
+   0.902,
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN
+  ],
+  [
+   0.902,
+   0.899,
+   0.888,
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN
+  ],
+  [
+   0.858,
+   0.816,
+   0.883,
+   0.914,
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN
+  ],
+  [
+   0.835,
+   0.769,
+   0.821,
+   0.879,
+   0.924,
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN
+  ],
+  [
+   0.782,
+   0.739,
+   0.799,
+   0.797,
+   0.845,
+   0.905,
+   NaN,
+   NaN,
+   NaN,
+   NaN
+  ],
+  [
+   0.769,
+   0.708,
+   0.776,
+   0.749,
+   0.814,
+   0.823,
+   0.906,
+   NaN,
+   NaN,
+   NaN
+  ],
+  [
+   0.723,
+   0.687,
+   0.751,
+   0.71,
+   0.789,
+   0.741,
+   0.792,
+   0.918,
+   NaN,
+   NaN
+  ],
+  [
+   0.704,
+   0.65,
+   0.723,
+   0.701,
+   0.74,
+   0.719,
+   0.72,
+   0.864,
+   0.917,
+   NaN
+  ],
+  [
+   0.697,
+   0.652,
+   0.71,
+   0.63,
+   0.663,
+   0.65,
+   0.708,
+   0.695,
+   0.839,
+   0.92
+  ]
+ ],
+ "faa_heldout": null,
+ "faa_test": 71.63999999999999,
+ "floors": null,
+ "cop2l_log": {
+  "bound": {
+   "task_0_bound": {
+    "0": 0.23520114935272957
+   },
+   "task_0_compression_1": {
+    "0": 332
+   },
+   "task_0_compression_2": {
+    "0": 0
+   },
+   "task_0_complement": {
+    "0": 4668
+   },
+   "task_0_futur_bound": 0.9995250859213374,
+   "task_0_p1": {
+    "full_dataset_len": 50000,
+    "complement_error": [
+     0.0002142245072835891
+    ],
+    "first_compression_size": [
+     332
+    ],
+    "second_compression_size": [
+     0
+    ],
+    "dataset_size": [
+     5000
+    ],
+    "c_star_list": [
+     332
+    ],
+    "k": 4,
+    "delta": 0.01,
+    "complement_indices_read_per_task": [
+     4668
+    ],
+    "old_task_indices_read": 0,
+    "distinct_indices_read": 4668,
+    "max_index_read": 49998
+   },
+   "task_1_bound": {
+    "0": 0.4387117412386191,
+    "1": 0.4217777559533715
+   },
+   "task_1_compression_1": {
+    "0": 738,
+    "1": 830
+   },
+   "task_1_compression_2": {
+    "0": 0,
+    "1": 0
+   },
+   "task_1_complement": {
+    "0": 4262,
+    "1": 4170
+   },
+   "task_1_futur_bound": 0.9972676574528931,
+   "task_1_p1": {
+    "full_dataset_len": 50000,
+    "complement_error": [
+     0.015954950727358086,
+     0.0
+    ],
+    "first_compression_size": [
+     738,
+     830
+    ],
+    "second_compression_size": [
+     0,
+     0
+    ],
+    "dataset_size": [
+     5000,
+     5000
+    ],
+    "c_star_list": [
+     332,
+     1236
+    ],
+    "k": 4,
+    "delta": 0.01,
+    "complement_indices_read_per_task": [
+     4262,
+     4170
+    ],
+    "old_task_indices_read": 4262,
+    "distinct_indices_read": 8432,
+    "max_index_read": 49997
+   },
+   "task_2_bound": {
+    "0": 0.6194961783428912,
+    "1": 0.5490832478280132,
+    "2": 0.40549331893328866
+   },
+   "task_2_compression_1": {
+    "0": 600,
+    "1": 1114,
+    "2": 752
+   },
+   "task_2_compression_2": {
+    "0": 262,
+    "1": 0,
+    "2": 0
+   },
+   "task_2_complement": {
+    "0": 4138,
+    "1": 3886,
+    "2": 4248
+   },
+   "task_2_futur_bound": 0.995566441385255,
+   "task_2_p1": {
+    "full_dataset_len": 50000,
+    "complement_error": [
+     0.050749154180763645,
+     0.019814719505918732,
+     0.0014124293785310327
+    ],
+    "first_compression_size": [
+     600,
+     1114,
+     752
+    ],
+    "second_compression_size": [
+     262,
+     0,
+     0
+    ],
+    "dataset_size": [
+     5000,
+     5000,
+     5000
+    ],
+    "c_star_list": [
+     332,
+     1236,
+     1160
+    ],
+    "k": 4,
+    "delta": 0.01,
+    "complement_indices_read_per_task": [
+     4138,
+     3886,
+     4248
+    ],
+    "old_task_indices_read": 8024,
+    "distinct_indices_read": 12272,
+    "max_index_read": 49997
+   },
+   "task_3_bound": {
+    "0": 0.6968774325108416,
+    "1": 0.6896770540384485,
+    "2": 0.5152133414859515,
+    "3": 0.4070818411807219
+   },
+   "task_3_compression_1": {
+    "0": 557,
+    "1": 1086,
+    "2": 946,
+    "3": 749
+   },
+   "task_3_compression_2": {
+    "0": 354,
+    "1": 117,
+    "2": 0,
+    "3": 0
+   },
+   "task_3_complement": {
+    "0": 4089,
+    "1": 3797,
+    "2": 4054,
+    "3": 4251
+   },
+   "task_3_futur_bound": 0.9938703090913787,
+   "task_3_p1": {
+    "full_dataset_len": 50000,
+    "complement_error": [
+     0.08217168011738807,
+     0.06452462470371345,
+     0.022940305870744915,
+     0.0016466713714420322
+    ],
+    "first_compression_size": [
+     557,
+     1086,
+     946,
+     749
+    ],
+    "second_compression_size": [
+     354,
+     117,
+     0,
+     0
+    ],
+    "dataset_size": [
+     5000,
+     5000,
+     5000,
+     5000
+    ],
+    "c_star_list": [
+     332,
+     1236,
+     1160,
+     1081
+    ],
+    "k": 4,
+    "delta": 0.01,
+    "complement_indices_read_per_task": [
+     4089,
+     3797,
+     4054,
+     4251
+    ],
+    "old_task_indices_read": 11940,
+    "distinct_indices_read": 16191,
+    "max_index_read": 49997
+   },
+   "task_4_bound": {
+    "0": 0.7338681069979858,
+    "1": 0.7581571704308689,
+    "2": 0.6524332281840834,
+    "3": 0.5549388741627501,
+    "4": 0.4013472999997286
+   },
+   "task_4_compression_1": {
+    "0": 530,
+    "1": 1047,
+    "2": 930,
+    "3": 936,
+    "4": 737
+   },
+   "task_4_compression_2": {
+    "0": 411,
+    "1": 189,
+    "2": 75,
+    "3": 0,
+    "4": 0
+   },
+   "task_4_complement": {
+    "0": 4059,
+    "1": 3764,
+    "2": 3995,
+    "3": 4064,
+    "4": 4263
+   },
+   "task_4_futur_bound": 0.9926844050411032,
+   "task_4_p1": {
+    "full_dataset_len": 50000,
+    "complement_error": [
+     0.09460458240946046,
+     0.10175345377258238,
+     0.07584480600750942,
+     0.046505905511810997,
+     0.0007037297677692234
+    ],
+    "first_compression_size": [
+     530,
+     1047,
+     930,
+     936,
+     737
+    ],
+    "second_compression_size": [
+     411,
+     189,
+     75,
+     0,
+     0
+    ],
+    "dataset_size": [
+     5000,
+     5000,
+     5000,
+     5000,
+     5000
+    ],
+    "c_star_list": [
+     332,
+     1236,
+     1160,
+     1081,
+     1046
+    ],
+    "k": 4,
+    "delta": 0.01,
+    "complement_indices_read_per_task": [
+     4059,
+     3764,
+     3995,
+     4064,
+     4263
+    ],
+    "old_task_indices_read": 15882,
+    "distinct_indices_read": 20145,
+    "max_index_read": 49997
+   },
+   "task_5_bound": {
+    "0": 0.7915752477138953,
+    "1": 0.8031854995859204,
+    "2": 0.6957855119130641,
+    "3": 0.6796917432270357,
+    "4": 0.6028068759625678,
+    "5": 0.4634500134633789
+   },
+   "task_5_compression_1": {
+    "0": 518,
+    "1": 1021,
+    "2": 912,
+    "3": 954,
+    "4": 915,
+    "5": 948
+   },
+   "task_5_compression_2": {
+    "0": 451,
+    "1": 235,
+    "2": 118,
+    "3": 41,
+    "4": 0,
+    "5": 0
+   },
+   "task_5_complement": {
+    "0": 4031,
+    "1": 3744,
+    "2": 3970,
+    "3": 4005,
+    "4": 4085,
+    "5": 4052
+   },
+   "task_5_futur_bound": 0.9933096906772576,
+   "task_5_p1": {
+    "full_dataset_len": 50000,
+    "complement_error": [
+     0.1391714214835028,
+     0.1348824786324786,
+     0.09294710327455924,
+     0.11161048689138575,
+     0.08274173806609542,
+     0.0002467917077986215
+    ],
+    "first_compression_size": [
+     518,
+     1021,
+     912,
+     954,
+     915,
+     948
+    ],
+    "second_compression_size": [
+     451,
+     235,
+     118,
+     41,
+     0,
+     0
+    ],
+    "dataset_size": [
+     5000,
+     5000,
+     5000,
+     5000,
+     5000,
+     5000
+    ],
+    "c_star_list": [
+     332,
+     1236,
+     1160,
+     1081,
+     1046,
+     1258
+    ],
+    "k": 4,
+    "delta": 0.01,
+    "complement_indices_read_per_task": [
+     4031,
+     3744,
+     3970,
+     4005,
+     4085,
+     4052
+    ],
+    "old_task_indices_read": 19835,
+    "distinct_indices_read": 23887,
+    "max_index_read": 49997
+   },
+   "task_6_bound": {
+    "0": 0.8197938869196322,
+    "1": 0.8355588102141605,
+    "2": 0.7383113639612653,
+    "3": 0.7367257023818401,
+    "4": 0.6700763243435068,
+    "5": 0.6441098838947572,
+    "6": 0.4158271277705955
+   },
+   "task_6_compression_1": {
+    "0": 497,
+    "1": 1005,
+    "2": 891,
+    "3": 925,
+    "4": 903,
+    "5": 1121,
+    "6": 779
+   },
+   "task_6_compression_2": {
+    "0": 484,
+    "1": 264,
+    "2": 149,
+    "3": 85,
+    "4": 39,
+    "5": 0,
+    "6": 0
+   },
+   "task_6_complement": {
+    "0": 4019,
+    "1": 3731,
+    "2": 3960,
+    "3": 3990,
+    "4": 4058,
+    "5": 3879,
+    "6": 4221
+   },
+   "task_6_futur_bound": 0.9925722288059045,
+   "task_6_p1": {
+    "full_dataset_len": 50000,
+    "complement_error": [
+     0.16148295595919382,
+     0.16537121415170197,
+     0.12070707070707065,
+     0.14636591478696737,
+     0.11212419911286353,
+     0.07862851250322245,
+     0.00023691068467190934
+    ],
+    "first_compression_size": [
+     497,
+     1005,
+     891,
+     925,
+     903,
+     1121,
+     779
+    ],
+    "second_compression_size": [
+     484,
+     264,
+     149,
+     85,
+     39,
+     0,
+     0
+    ],
+    "dataset_size": [
+     5000,
+     5000,
+     5000,
+     5000,
+     5000,
+     5000,
+     5000
+    ],
+    "c_star_list": [
+     332,
+     1236,
+     1160,
+     1081,
+     1046,
+     1258,
+     1029
+    ],
+    "k": 4,
+    "delta": 0.01,
+    "complement_indices_read_per_task": [
+     4019,
+     3731,
+     3960,
+     3990,
+     4058,
+     3879,
+     4221
+    ],
+    "old_task_indices_read": 23637,
+    "distinct_indices_read": 27858,
+    "max_index_read": 49997
+   },
+   "task_7_bound": {
+    "0": 0.8442121252395745,
+    "1": 0.8559208152124718,
+    "2": 0.7776009935135613,
+    "3": 0.7839055853721675,
+    "4": 0.7032647728588848,
+    "5": 0.7736183255591231,
+    "6": 0.6450877401886248,
+    "7": 0.41465484630316496
+   },
+   "task_7_compression_1": {
+    "0": 473,
+    "1": 989,
+    "2": 880,
+    "3": 919,
+    "4": 879,
+    "5": 1116,
+    "6": 930,
+    "7": 774
+   },
+   "task_7_compression_2": {
+    "0": 515,
+    "1": 291,
+    "2": 169,
+    "3": 108,
+    "4": 71,
+    "5": 38,
+    "6": 0,
+    "7": 0
+   },
+   "task_7_complement": {
+    "0": 4012,
+    "1": 3720,
+    "2": 3951,
+    "3": 3973,
+    "4": 4050,
+    "5": 3846,
+    "6": 4070,
+    "7": 4226
+   },
+   "task_7_futur_bound": 0.993263900710593,
+   "task_7_p1": {
+    "full_dataset_len": 50000,
+    "complement_error": [
+     0.18469591226321036,
+     0.18387096774193545,
+     0.15439129334345736,
+     0.18751573118550213,
+     0.12691358024691357,
+     0.1794071762870515,
+     0.11253071253071256,
+     0.0
+    ],
+    "first_compression_size": [
+     473,
+     989,
+     880,
+     919,
+     879,
+     1116,
+     930,
+     774
+    ],
+    "second_compression_size": [
+     515,
+     291,
+     169,
+     108,
+     71,
+     38,
+     0,
+     0
+    ],
+    "dataset_size": [
+     5000,
+     5000,
+     5000,
+     5000,
+     5000,
+     5000,
+     5000,
+     5000
+    ],
+    "c_star_list": [
+     332,
+     1236,
+     1160,
+     1081,
+     1046,
+     1258,
+     1029,
+     1010
+    ],
+    "k": 4,
+    "delta": 0.01,
+    "complement_indices_read_per_task": [
+     4012,
+     3720,
+     3951,
+     3973,
+     4050,
+     3846,
+     4070,
+     4226
+    ],
+    "old_task_indices_read": 27622,
+    "distinct_indices_read": 31848,
+    "max_index_read": 49999
+   },
+   "task_8_bound": {
+    "0": 0.8583027846363563,
+    "1": 0.8887631911261282,
+    "2": 0.7984785619384424,
+    "3": 0.8024669689388378,
+    "4": 0.7631329927336297,
+    "5": 0.8078617198641722,
+    "6": 0.7141048502230825,
+    "7": 0.5508333024693486,
+    "8": 0.3683118350663156
+   },
+   "task_8_compression_1": {
+    "0": 461,
+    "1": 983,
+    "2": 868,
+    "3": 897,
+    "4": 886,
+    "5": 1116,
+    "6": 935,
+    "7": 890,
+    "8": 618
+   },
+   "task_8_compression_2": {
+    "0": 533,
+    "1": 314,
+    "2": 191,
+    "3": 137,
+    "4": 87,
+    "5": 61,
+    "6": 16,
+    "7": 0,
+    "8": 0
+   },
+   "task_8_complement": {
+    "0": 4006,
+    "1": 3703,
+    "2": 3941,
+    "3": 3966,
+    "4": 4027,
+    "5": 3823,
+    "6": 4049,
+    "7": 4110,
+    "8": 4382
+   },
+   "task_8_futur_bound": 0.9922943168077196,
+   "task_8_p1": {
+    "full_dataset_len": 50000,
+    "complement_error": [
+     0.19720419370943587,
+     0.23035376721577094,
+     0.168992641461558,
+     0.19742813918305602,
+     0.17904147007698035,
+     0.2069055715406749,
+     0.1625092615460607,
+     0.04768856447688563,
+     0.000684618895481548
+    ],
+    "first_compression_size": [
+     461,
+     983,
+     868,
+     897,
+     886,
+     1116,
+     935,
+     890,
+     618
+    ],
+    "second_compression_size": [
+     533,
+     314,
+     191,
+     137,
+     87,
+     61,
+     16,
+     0,
+     0
+    ],
+    "dataset_size": [
+     5000,
+     5000,
+     5000,
+     5000,
+     5000,
+     5000,
+     5000,
+     5000,
+     5000
+    ],
+    "c_star_list": [
+     332,
+     1236,
+     1160,
+     1081,
+     1046,
+     1258,
+     1029,
+     1010,
+     841
+    ],
+    "k": 4,
+    "delta": 0.01,
+    "complement_indices_read_per_task": [
+     4006,
+     3703,
+     3941,
+     3966,
+     4027,
+     3823,
+     4049,
+     4110,
+     4382
+    ],
+    "old_task_indices_read": 31625,
+    "distinct_indices_read": 36007,
+    "max_index_read": 49999
+   },
+   "task_9_bound": {
+    "0": 0.873291640205393,
+    "1": 0.8968982378770677,
+    "2": 0.8175412553582783,
+    "3": 0.8562873407465443,
+    "4": 0.8262549347324616,
+    "5": 0.8576187026585174,
+    "6": 0.7519324431876073,
+    "7": 0.7370762703217517,
+    "8": 0.5336859949611481,
+    "9": 0.4060235370247318
+   },
+   "task_9_compression_1": {
+    "0": 452,
+    "1": 973,
+    "2": 858,
+    "3": 889,
+    "4": 873,
+    "5": 1107,
+    "6": 922,
+    "7": 925,
+    "8": 733,
+    "9": 726
+   },
+   "task_9_compression_2": {
+    "0": 547,
+    "1": 328,
+    "2": 205,
+    "3": 154,
+    "4": 108,
+    "5": 87,
+    "6": 39,
+    "7": 16,
+    "8": 0,
+    "9": 0
+   },
+   "task_9_complement": {
+    "0": 4001,
+    "1": 3699,
+    "2": 3937,
+    "3": 3957,
+    "4": 4019,
+    "5": 3806,
+    "6": 4039,
+    "7": 4059,
+    "8": 4267,
+    "9": 4274
+   },
+   "task_9_futur_bound": 0.9936329569077476,
+   "task_9_p1": {
+    "full_dataset_len": 50000,
+    "complement_error": [
+     0.2144463884028993,
+     0.23871316572046497,
+     0.18694437388874774,
+     0.2688905736669194,
+     0.2515551132122419,
+     0.26668418286915396,
+     0.1884129735082941,
+     0.188470066518847,
+     0.0630419498476682,
+     0.0007019185774450598
+    ],
+    "first_compression_size": [
+     452,
+     973,
+     858,
+     889,
+     873,
+     1107,
+     922,
+     925,
+     733,
+     726
+    ],
+    "second_compression_size": [
+     547,
+     328,
+     205,
+     154,
+     108,
+     87,
+     39,
+     16,
+     0,
+     0
+    ],
+    "dataset_size": [
+     5000,
+     5000,
+     5000,
+     5000,
+     5000,
+     5000,
+     5000,
+     5000,
+     5000,
+     5000
+    ],
+    "c_star_list": [
+     332,
+     1236,
+     1160,
+     1081,
+     1046,
+     1258,
+     1029,
+     1010,
+     841,
+     949
+    ],
+    "k": 4,
+    "delta": 0.01,
+    "complement_indices_read_per_task": [
+     4001,
+     3699,
+     3937,
+     3957,
+     4019,
+     3806,
+     4039,
+     4059,
+     4267,
+     4274
+    ],
+    "old_task_indices_read": 35784,
+    "distinct_indices_read": 40058,
+    "max_index_read": 49999
+   }
+  },
+  "time": {},
+  "training_operation": 8559040,
+  "epoch_counter": 6353,
+  "task_0": {
+   "Top1_Acc_Exp/eval_phase/test_stream/Task000/Exp000": 0.954,
+   "Top1_Acc_Stream/eval_phase/test_stream/Task000": 0.954,
+   "Loss_Stream/eval_phase/test_stream/Task000": 0.13689200007915497,
+   "StreamForgetting/eval_phase/test_stream": 0.0
+  },
+  "task_1": {
+   "Top1_Acc_Exp/eval_phase/test_stream/Task000/Exp000": 0.951,
+   "Top1_Acc_Stream/eval_phase/test_stream/Task000": 0.9265,
+   "Loss_Stream/eval_phase/test_stream/Task000": 0.24652264894545078,
+   "StreamForgetting/eval_phase/test_stream": 0.0030000000000000027,
+   "ExperienceForgetting/eval_phase/test_stream/Task000/Exp000": 0.0030000000000000027,
+   "Top1_Acc_Exp/eval_phase/test_stream/Task000/Exp001": 0.902
+  },
+  "task_2": {
+   "Top1_Acc_Exp/eval_phase/test_stream/Task000/Exp000": 0.902,
+   "Top1_Acc_Stream/eval_phase/test_stream/Task000": 0.8963333333333333,
+   "Loss_Stream/eval_phase/test_stream/Task000": 0.3515224524537722,
+   "StreamForgetting/eval_phase/test_stream": 0.02749999999999997,
+   "ExperienceForgetting/eval_phase/test_stream/Task000/Exp000": 0.051999999999999935,
+   "Top1_Acc_Exp/eval_phase/test_stream/Task000/Exp001": 0.899,
+   "ExperienceForgetting/eval_phase/test_stream/Task000/Exp001": 0.0030000000000000027,
+   "Top1_Acc_Exp/eval_phase/test_stream/Task000/Exp002": 0.888
+  },
+  "task_3": {
+   "Top1_Acc_Exp/eval_phase/test_stream/Task000/Exp000": 0.858,
+   "Top1_Acc_Stream/eval_phase/test_stream/Task000": 0.86775,
+   "Loss_Stream/eval_phase/test_stream/Task000": 0.45904366371035576,
+   "StreamForgetting/eval_phase/test_stream": 0.06233333333333335,
+   "ExperienceForgetting/eval_phase/test_stream/Task000/Exp000": 0.09599999999999997,
+   "Top1_Acc_Exp/eval_phase/test_stream/Task000/Exp001": 0.816,
+   "ExperienceForgetting/eval_phase/test_stream/Task000/Exp001": 0.08600000000000008,
+   "Top1_Acc_Exp/eval_phase/test_stream/Task000/Exp002": 0.883,
+   "ExperienceForgetting/eval_phase/test_stream/Task000/Exp002": 0.0050000000000000044,
+   "Top1_Acc_Exp/eval_phase/test_stream/Task000/Exp003": 0.914
+  },
+  "task_4": {
+   "Top1_Acc_Exp/eval_phase/test_stream/Task000/Exp000": 0.835,
+   "Top1_Acc_Stream/eval_phase/test_stream/Task000": 0.8456,
+   "Loss_Stream/eval_phase/test_stream/Task000": 0.5694163861274719,
+   "StreamForgetting/eval_phase/test_stream": 0.08850000000000002,
+   "ExperienceForgetting/eval_phase/test_stream/Task000/Exp000": 0.119,
+   "Top1_Acc_Exp/eval_phase/test_stream/Task000/Exp001": 0.769,
+   "ExperienceForgetting/eval_phase/test_stream/Task000/Exp001": 0.133,
+   "Top1_Acc_Exp/eval_phase/test_stream/Task000/Exp002": 0.821,
+   "ExperienceForgetting/eval_phase/test_stream/Task000/Exp002": 0.06700000000000006,
+   "Top1_Acc_Exp/eval_phase/test_stream/Task000/Exp003": 0.879,
+   "ExperienceForgetting/eval_phase/test_stream/Task000/Exp003": 0.03500000000000003,
+   "Top1_Acc_Exp/eval_phase/test_stream/Task000/Exp004": 0.924
+  },
+  "task_5": {
+   "Top1_Acc_Exp/eval_phase/test_stream/Task000/Exp000": 0.782,
+   "Top1_Acc_Stream/eval_phase/test_stream/Task000": 0.8111666666666667,
+   "Loss_Stream/eval_phase/test_stream/Task000": 0.7038544812202454,
+   "StreamForgetting/eval_phase/test_stream": 0.124,
+   "ExperienceForgetting/eval_phase/test_stream/Task000/Exp000": 0.17199999999999993,
+   "Top1_Acc_Exp/eval_phase/test_stream/Task000/Exp001": 0.739,
+   "ExperienceForgetting/eval_phase/test_stream/Task000/Exp001": 0.16300000000000003,
+   "Top1_Acc_Exp/eval_phase/test_stream/Task000/Exp002": 0.799,
+   "ExperienceForgetting/eval_phase/test_stream/Task000/Exp002": 0.08899999999999997,
+   "Top1_Acc_Exp/eval_phase/test_stream/Task000/Exp003": 0.797,
+   "ExperienceForgetting/eval_phase/test_stream/Task000/Exp003": 0.11699999999999999,
+   "Top1_Acc_Exp/eval_phase/test_stream/Task000/Exp004": 0.845,
+   "ExperienceForgetting/eval_phase/test_stream/Task000/Exp004": 0.07900000000000007,
+   "Top1_Acc_Exp/eval_phase/test_stream/Task000/Exp005": 0.905
+  },
+  "task_6": {
+   "Top1_Acc_Exp/eval_phase/test_stream/Task000/Exp000": 0.769,
+   "Top1_Acc_Stream/eval_phase/test_stream/Task000": 0.7921428571428571,
+   "Loss_Stream/eval_phase/test_stream/Task000": 0.8206458694253649,
+   "StreamForgetting/eval_phase/test_stream": 0.14133333333333337,
+   "ExperienceForgetting/eval_phase/test_stream/Task000/Exp000": 0.18499999999999994,
+   "Top1_Acc_Exp/eval_phase/test_stream/Task000/Exp001": 0.708,
+   "ExperienceForgetting/eval_phase/test_stream/Task000/Exp001": 0.19400000000000006,
+   "Top1_Acc_Exp/eval_phase/test_stream/Task000/Exp002": 0.776,
+   "ExperienceForgetting/eval_phase/test_stream/Task000/Exp002": 0.11199999999999999,
+   "Top1_Acc_Exp/eval_phase/test_stream/Task000/Exp003": 0.749,
+   "ExperienceForgetting/eval_phase/test_stream/Task000/Exp003": 0.16500000000000004,
+   "Top1_Acc_Exp/eval_phase/test_stream/Task000/Exp004": 0.814,
+   "ExperienceForgetting/eval_phase/test_stream/Task000/Exp004": 0.1100000000000001,
+   "Top1_Acc_Exp/eval_phase/test_stream/Task000/Exp005": 0.823,
+   "ExperienceForgetting/eval_phase/test_stream/Task000/Exp005": 0.08200000000000007,
+   "Top1_Acc_Exp/eval_phase/test_stream/Task000/Exp006": 0.906
+  },
+  "task_7": {
+   "Top1_Acc_Exp/eval_phase/test_stream/Task000/Exp000": 0.723,
+   "Top1_Acc_Stream/eval_phase/test_stream/Task000": 0.763875,
+   "Loss_Stream/eval_phase/test_stream/Task000": 0.9243922465592622,
+   "StreamForgetting/eval_phase/test_stream": 0.17142857142857146,
+   "ExperienceForgetting/eval_phase/test_stream/Task000/Exp000": 0.23099999999999998,
+   "Top1_Acc_Exp/eval_phase/test_stream/Task000/Exp001": 0.687,
+   "ExperienceForgetting/eval_phase/test_stream/Task000/Exp001": 0.21499999999999997,
+   "Top1_Acc_Exp/eval_phase/test_stream/Task000/Exp002": 0.751,
+   "ExperienceForgetting/eval_phase/test_stream/Task000/Exp002": 0.137,
+   "Top1_Acc_Exp/eval_phase/test_stream/Task000/Exp003": 0.71,
+   "ExperienceForgetting/eval_phase/test_stream/Task000/Exp003": 0.20400000000000007,
+   "Top1_Acc_Exp/eval_phase/test_stream/Task000/Exp004": 0.789,
+   "ExperienceForgetting/eval_phase/test_stream/Task000/Exp004": 0.135,
+   "Top1_Acc_Exp/eval_phase/test_stream/Task000/Exp005": 0.741,
+   "ExperienceForgetting/eval_phase/test_stream/Task000/Exp005": 0.16400000000000003,
+   "Top1_Acc_Exp/eval_phase/test_stream/Task000/Exp006": 0.792,
+   "ExperienceForgetting/eval_phase/test_stream/Task000/Exp006": 0.11399999999999999,
+   "Top1_Acc_Exp/eval_phase/test_stream/Task000/Exp007": 0.918
+  },
+  "task_8": {
+   "Top1_Acc_Exp/eval_phase/test_stream/Task000/Exp000": 0.704,
+   "Top1_Acc_Stream/eval_phase/test_stream/Task000": 0.7486666666666667,
+   "Loss_Stream/eval_phase/test_stream/Task000": 0.9886824653016196,
+   "StreamForgetting/eval_phase/test_stream": 0.18625,
+   "ExperienceForgetting/eval_phase/test_stream/Task000/Exp000": 0.25,
+   "Top1_Acc_Exp/eval_phase/test_stream/Task000/Exp001": 0.65,
+   "ExperienceForgetting/eval_phase/test_stream/Task000/Exp001": 0.252,
+   "Top1_Acc_Exp/eval_phase/test_stream/Task000/Exp002": 0.723,
+   "ExperienceForgetting/eval_phase/test_stream/Task000/Exp002": 0.16500000000000004,
+   "Top1_Acc_Exp/eval_phase/test_stream/Task000/Exp003": 0.701,
+   "ExperienceForgetting/eval_phase/test_stream/Task000/Exp003": 0.21300000000000008,
+   "Top1_Acc_Exp/eval_phase/test_stream/Task000/Exp004": 0.74,
+   "ExperienceForgetting/eval_phase/test_stream/Task000/Exp004": 0.18400000000000005,
+   "Top1_Acc_Exp/eval_phase/test_stream/Task000/Exp005": 0.719,
+   "ExperienceForgetting/eval_phase/test_stream/Task000/Exp005": 0.18600000000000005,
+   "Top1_Acc_Exp/eval_phase/test_stream/Task000/Exp006": 0.72,
+   "ExperienceForgetting/eval_phase/test_stream/Task000/Exp006": 0.18600000000000005,
+   "Top1_Acc_Exp/eval_phase/test_stream/Task000/Exp007": 0.864,
+   "ExperienceForgetting/eval_phase/test_stream/Task000/Exp007": 0.05400000000000005,
+   "Top1_Acc_Exp/eval_phase/test_stream/Task000/Exp008": 0.917
+  },
+  "task_9": {
+   "Top1_Acc_Exp/eval_phase/test_stream/Task000/Exp000": 0.697,
+   "Top1_Acc_Stream/eval_phase/test_stream/Task000": 0.7164,
+   "Loss_Stream/eval_phase/test_stream/Task000": 1.106464861226082,
+   "StreamForgetting/eval_phase/test_stream": 0.22044444444444444,
+   "ExperienceForgetting/eval_phase/test_stream/Task000/Exp000": 0.257,
+   "Top1_Acc_Exp/eval_phase/test_stream/Task000/Exp001": 0.652,
+   "ExperienceForgetting/eval_phase/test_stream/Task000/Exp001": 0.25,
+   "Top1_Acc_Exp/eval_phase/test_stream/Task000/Exp002": 0.71,
+   "ExperienceForgetting/eval_phase/test_stream/Task000/Exp002": 0.17800000000000005,
+   "Top1_Acc_Exp/eval_phase/test_stream/Task000/Exp003": 0.63,
+   "ExperienceForgetting/eval_phase/test_stream/Task000/Exp003": 0.28400000000000003,
+   "Top1_Acc_Exp/eval_phase/test_stream/Task000/Exp004": 0.663,
+   "ExperienceForgetting/eval_phase/test_stream/Task000/Exp004": 0.261,
+   "Top1_Acc_Exp/eval_phase/test_stream/Task000/Exp005": 0.65,
+   "ExperienceForgetting/eval_phase/test_stream/Task000/Exp005": 0.255,
+   "Top1_Acc_Exp/eval_phase/test_stream/Task000/Exp006": 0.708,
+   "ExperienceForgetting/eval_phase/test_stream/Task000/Exp006": 0.19800000000000006,
+   "Top1_Acc_Exp/eval_phase/test_stream/Task000/Exp007": 0.695,
+   "ExperienceForgetting/eval_phase/test_stream/Task000/Exp007": 0.2230000000000001,
+   "Top1_Acc_Exp/eval_phase/test_stream/Task000/Exp008": 0.839,
+   "ExperienceForgetting/eval_phase/test_stream/Task000/Exp008": 0.07800000000000007,
+   "Top1_Acc_Exp/eval_phase/test_stream/Task000/Exp009": 0.92
+  }
+ }
+}
