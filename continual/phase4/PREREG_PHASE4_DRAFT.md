@@ -1,7 +1,8 @@
 # Phase 4 preregistration DRAFT: CoP2L head-to-head on a second benchmark (Split Tiny ImageNet, 40 tasks)
 
 STATUS: DRAFT, NOT LOCKED. Anthony said yes to this block on 2026-12-18. Dev runs (seeds 60-64)
-were made on 2026-12-18; gate G-R FAILED (cached mean FAA 47.16 vs 51.59), see GATE_RESULT.md. The audit pool and seeds 600 and above are refused until
+were made on 2026-12-18; gate G-R FAILED against the published number (cached mean FAA 47.16 vs 51.59); the authors' own
+code gives 47.41, and the gate was re-based on it after the failure (section 5a). The audit pool and seeds 600 and above are refused until
 `PREREG_PHASE4.md` exists and says `STATUS: LOCKED`.
 
 Written 2026-12-18. This copies Phase 3 (`continual/phase3/PREREG_PHASE3.md`, locked 7651b10,
@@ -106,6 +107,30 @@ Proposed instead:
   only, on the CPU, in the background. It is reported next to cached seed 60 whenever it
   finishes. If it lands more than 2.0 FAA points from cached seed 60, the paper says so.
 - **Fail:** stop and report. No retuning.
+
+### 5a. DEVIATION after the gate failed (2026-12-20, before any threshold was proposed)
+
+**This amendment was made after seeing gate G-R fail. The paper must say so.**
+
+- What happened: cached C0 on dev seeds 60-62 gave mean FAA 47.16 (47.47 / 46.13 / 47.89), 4.43
+  points below the published 51.59, outside the 2.0 tolerance (`GATE_RESULT.md`).
+- Diagnosis, in order:
+  1. `check_pipeline4.py` (22e82ee): our Phase 2 labels, mapped, equal Avalanche's for all 100,000
+     training and 10,000 test images; experience t holds classes 5t..5t+4 in seeds 60-62; DINO
+     features through Avalanche's own loader equal the cache (max abs diff 1.7e-4 over 600 images).
+  2. The authors' own script, uncached, with only P0-T, P0b and P1 (`run_spot4.sh`, seed 60, CPU,
+     591 min): FAA **47.41**, against 47.47 for cached seed 60 (difference +0.06). CoP2L F1 at
+     delta 0.05: 5.54 uncached vs 5.69 cached (`spot/SPOT_RESULT.md`).
+- Conclusion: the published 51.59 does not reproduce from the released code on this machine. P2
+  and our data pipeline are not the cause. The cause is unknown (a configuration difference
+  between the released script and the paper's run, or hardware). The authors are being asked.
+- **Amended gate (decided by Anthony, 2026-12-20 18:29Z, "ok then do that"):** C0 must reproduce
+  the authors' **released code**, not the published number: cached C0 seed 60 within 1.0 FAA point
+  of the uncached authors' script on seed 60 (met: +0.06), and the 3-seed cached mean within 2.0
+  of that uncached run (met: 47.16 vs 47.41). `len(full_dataset)` = 100,000 (met).
+- Reported in the paper next to every Tiny result: published 51.59, released code 47.41 on our
+  machine, our cached C0 47.16 (3 seeds).
+- Nothing else changes: arms, claims, the threshold rule, seeds and scoring stay as drafted.
 
 ## 6. Claims (confirmatory, seeds 600 to 619, means over seeds, unrounded)
 
