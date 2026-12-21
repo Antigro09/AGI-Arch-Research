@@ -1,0 +1,222 @@
+{
+ "arm": "U",
+ "seed": 71,
+ "smoke": false,
+ "budget": 1570000,
+ "layout": {
+  "budget": 1570000,
+  "audit_per_task": 600,
+  "slots": 12231,
+  "audit_bytes": 309000,
+  "log_bytes": 1125,
+  "count_bytes": 30,
+  "slot_bytes_total": 1259793,
+  "extra_bytes": 0,
+  "total": 1569948
+ },
+ "bytes_held": {
+  "replay": 1259793,
+  "audit": 309000,
+  "log": 1125,
+  "counts": 30
+ },
+ "bytes_charged": {
+  "replay": 1259793,
+  "audit": 309000,
+  "log": 1125,
+  "counts": 30
+ },
+ "n_params": 6179,
+ "audit_per_task": 600,
+ "delta_each": 0.0033333333333333335,
+ "counts": [
+  {
+   "after_task": 0,
+   "task": 0,
+   "correct": 590
+  },
+  {
+   "after_task": 1,
+   "task": 0,
+   "correct": 546
+  },
+  {
+   "after_task": 1,
+   "task": 1,
+   "correct": 585
+  },
+  {
+   "after_task": 2,
+   "task": 0,
+   "correct": 560
+  },
+  {
+   "after_task": 2,
+   "task": 1,
+   "correct": 514
+  },
+  {
+   "after_task": 2,
+   "task": 2,
+   "correct": 583
+  },
+  {
+   "after_task": 3,
+   "task": 0,
+   "correct": 560
+  },
+  {
+   "after_task": 3,
+   "task": 1,
+   "correct": 552
+  },
+  {
+   "after_task": 3,
+   "task": 2,
+   "correct": 528
+  },
+  {
+   "after_task": 3,
+   "task": 3,
+   "correct": 586
+  },
+  {
+   "after_task": 4,
+   "task": 0,
+   "correct": 565
+  },
+  {
+   "after_task": 4,
+   "task": 1,
+   "correct": 549
+  },
+  {
+   "after_task": 4,
+   "task": 2,
+   "correct": 525
+  },
+  {
+   "after_task": 4,
+   "task": 3,
+   "correct": 551
+  },
+  {
+   "after_task": 4,
+   "task": 4,
+   "correct": 592
+  }
+ ],
+ "final_floors": [
+  0.9108091984966643,
+  0.8795350364346506,
+  0.8342278626491049,
+  0.8833867045508056,
+  0.96822379387718
+ ],
+ "F1": 87.69897005328063,
+ "acc_matrix_test": [
+  [
+   0.985945945945946,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.9324324324324325,
+   0.9779116465863453,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.9383783783783783,
+   0.8689759036144579,
+   0.9722642460917801,
+   0.0,
+   0.0
+  ],
+  [
+   0.9459459459459459,
+   0.927710843373494,
+   0.8961169944528492,
+   0.9856945085371481,
+   0.0
+  ],
+  [
+   0.9454054054054054,
+   0.9141566265060241,
+   0.8905698436712053,
+   0.9187817258883249,
+   0.9810756972111554
+  ]
+ ],
+ "verif_matrix": [
+  [
+   0.9845583693638048,
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   0.9308214947498455,
+   0.9806201550387597,
+   null,
+   null,
+   null
+  ],
+  [
+   0.9413218035824583,
+   0.8660022148394242,
+   0.9674285714285714,
+   null,
+   null
+  ],
+  [
+   0.9549104385423101,
+   0.920265780730897,
+   0.8851428571428571,
+   0.9785166240409208,
+   null
+  ],
+  [
+   0.948733786287832,
+   0.9091915836101883,
+   0.88,
+   0.9069053708439898,
+   0.9802139037433155
+  ]
+ ],
+ "final_old_acc_test": 91.72284003677397,
+ "final_mean_acc_test": 92.99978597364229,
+ "validity_test_violations": 0,
+ "validity_verif_violations": 0,
+ "task_labels": [
+  [
+   5,
+   6
+  ],
+  [
+   3,
+   4
+  ],
+  [
+   8,
+   9
+  ],
+  [
+   1,
+   2
+  ],
+  [
+   0,
+   7
+  ]
+ ],
+ "replay_filled": 12231,
+ "code_sha256": "9b9085ee0d941479e30acab797afe0694150b4ac3dd1c025f79c4ee1af1c106d",
+ "psmu_commit": "1aa3f5a7eed4ca5a6f0accbcf29e11332f6cb802",
+ "torch": "2.7.0",
+ "wall_seconds": 246.16923308372498
+}

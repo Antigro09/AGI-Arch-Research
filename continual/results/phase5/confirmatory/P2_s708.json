@@ -1,0 +1,225 @@
+{
+ "layout": {
+  "budget": 1570000,
+  "audit_per_task": 600,
+  "slots": 11751,
+  "audit_bytes": 309000,
+  "log_bytes": 1125,
+  "count_bytes": 30,
+  "slot_bytes_total": 1210353,
+  "extra_bytes": 49432,
+  "total": 1569940
+ },
+ "audit_per_task": 600,
+ "buffer_per_task": 2937,
+ "buffer_k": 419,
+ "buffer_calls": [
+  0,
+  2,
+  5,
+  0,
+  0
+ ],
+ "counts": [
+  {
+   "after_task": 0,
+   "task": 0,
+   "correct": 595
+  },
+  {
+   "after_task": 1,
+   "task": 0,
+   "correct": 549
+  },
+  {
+   "after_task": 1,
+   "task": 1,
+   "correct": 403
+  },
+  {
+   "after_task": 2,
+   "task": 0,
+   "correct": 477
+  },
+  {
+   "after_task": 2,
+   "task": 1,
+   "correct": 435
+  },
+  {
+   "after_task": 2,
+   "task": 2,
+   "correct": 282
+  },
+  {
+   "after_task": 3,
+   "task": 0,
+   "correct": 497
+  },
+  {
+   "after_task": 3,
+   "task": 1,
+   "correct": 419
+  },
+  {
+   "after_task": 3,
+   "task": 2,
+   "correct": 238
+  },
+  {
+   "after_task": 3,
+   "task": 3,
+   "correct": 159
+  },
+  {
+   "after_task": 4,
+   "task": 0,
+   "correct": 502
+  },
+  {
+   "after_task": 4,
+   "task": 1,
+   "correct": 440
+  },
+  {
+   "after_task": 4,
+   "task": 2,
+   "correct": 237
+  },
+  {
+   "after_task": 4,
+   "task": 3,
+   "correct": 123
+  },
+  {
+   "after_task": 4,
+   "task": 4,
+   "correct": 36
+  }
+ ],
+ "final_floors": [
+  0.79197056649711,
+  0.6815972275134141,
+  0.3411452429558319,
+  0.16220508092806205,
+  0.036791818961116406
+ ],
+ "acc_matrix_test": [
+  [
+   0.9935,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.9147,
+   0.6427,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.7932,
+   0.7107,
+   0.4428,
+   0.0,
+   0.0
+  ],
+  [
+   0.8248,
+   0.6898,
+   0.366,
+   0.227,
+   0.0
+  ],
+  [
+   0.8323,
+   0.7248,
+   0.3676,
+   0.1707,
+   0.06
+  ]
+ ],
+ "es_acc": [
+  [
+   0.9906
+  ],
+  [
+   0.897,
+   0.6731
+  ],
+  [
+   0.7735,
+   0.7194,
+   0.483
+  ],
+  [
+   0.7896,
+   0.7045,
+   0.383,
+   0.2435
+  ],
+  [
+   0.8012,
+   0.7274,
+   0.3807,
+   0.1839,
+   0.0577
+  ]
+ ],
+ "final_box_worst_case_on_audit": [
+  0.7416666666666667,
+  0.525,
+  0.32666666666666666,
+  0.055,
+  0.0
+ ],
+ "delta_each": 0.0033333333333333335,
+ "validity_verif_violations": null,
+ "bytes": {
+  "budget": 1570000,
+  "audit_per_task": 600,
+  "slots": 11751,
+  "audit_bytes": 309000,
+  "log_bytes": 1125,
+  "count_bytes": 30,
+  "slot_bytes_total": 1210353,
+  "extra_bytes": 49432,
+  "total": 1569940,
+  "buffer_held_as": "float tensors in their buffer; charged as 1-bit"
+ },
+ "arm": "P2",
+ "seed": 708,
+ "smoke": false,
+ "task_labels": [
+  [
+   3,
+   4
+  ],
+  [
+   2,
+   7
+  ],
+  [
+   6,
+   9
+  ],
+  [
+   0,
+   1
+  ],
+  [
+   5,
+   8
+  ]
+ ],
+ "F1": 49.42295294736045,
+ "final_old_acc_test": 52.385000000000005,
+ "final_mean_acc_test": 43.108000000000004,
+ "validity_test_violations": 0,
+ "code_sha256": "9b9085ee0d941479e30acab797afe0694150b4ac3dd1c025f79c4ee1af1c106d",
+ "psmu_commit": "1aa3f5a7eed4ca5a6f0accbcf29e11332f6cb802",
+ "torch": "2.7.0",
+ "wall_seconds": 1253.901128768921
+}
