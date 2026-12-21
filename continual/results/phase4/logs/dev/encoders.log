@@ -1,0 +1,4 @@
+Using cache found in /Users/anthonycavero/.cache/torch/hub/facebookresearch_dino_main
+Using cache found in /Users/anthonycavero/.cache/torch/hub/facebookresearch_dino_main
+mps vs cpu on 64 images: max abs diff 1.01e-04
+wrote /Users/anthonycavero/Documents/Research/AGI/continual/phase4/../data/phase4_features/tiny_dino_vits8.npz

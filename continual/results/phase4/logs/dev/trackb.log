@@ -1,0 +1,20 @@
+tiny_dino_vits8_er_ace_int4_B1536500_sh25_code_s60.json: FAA(heldout) 62.60  a=49 cap=5985  F1 34.42  157s
+tiny_dino_vits8_er_ace_int4_B1536500_sh0_code_s60.json: FAA(heldout) 62.99  a=0 cap=7945  157s
+tiny_dino_vits8_er_ace_int4_B6146000_sh0_code_s60.json: FAA(heldout) 64.59  a=0 cap=31828  158s
+tiny_dino_vits8_er_ace_int4_B6146000_sh25_code_s60.json: FAA(heldout) 63.78  a=199 cap=23868  F1 49.85  158s
+tiny_dino_vits8_er_ace_int4_B1536500_sh0_code_s61.json: FAA(heldout) 63.11  a=0 cap=7945  157s
+tiny_dino_vits8_er_ace_int4_B1536500_sh25_code_s61.json: FAA(heldout) 62.56  a=49 cap=5985  F1 33.80  156s
+tiny_dino_vits8_er_ace_int4_B6146000_sh0_code_s61.json: FAA(heldout) 64.30  a=0 cap=31828  157s
+tiny_dino_vits8_er_ace_int4_B6146000_sh25_code_s61.json: FAA(heldout) 64.36  a=199 cap=23868  F1 50.64  157s
+tiny_dino_vits8_er_ace_int4_B1536500_sh0_code_s62.json: FAA(heldout) 63.31  a=0 cap=7945  159s
+tiny_dino_vits8_er_ace_int4_B1536500_sh25_code_s62.json: FAA(heldout) 62.14  a=49 cap=5985  F1 32.03  159s
+tiny_dino_vits8_er_ace_int4_B6146000_sh0_code_s62.json: FAA(heldout) 64.28  a=0 cap=31828  158s
+tiny_dino_vits8_er_ace_int4_B6146000_sh25_code_s62.json: FAA(heldout) 63.88  a=199 cap=23868  F1 49.65  158s
+tiny_dino_vits8_er_ace_int4_B1536500_sh25_code_s63.json: FAA(heldout) 62.30  a=49 cap=5985  F1 33.72  159s
+tiny_dino_vits8_er_ace_int4_B1536500_sh0_code_s63.json: FAA(heldout) 62.51  a=0 cap=7945  160s
+tiny_dino_vits8_er_ace_int4_B6146000_sh0_code_s63.json: FAA(heldout) 64.24  a=0 cap=31828  161s
+tiny_dino_vits8_er_ace_int4_B6146000_sh25_code_s63.json: FAA(heldout) 63.96  a=199 cap=23868  F1 50.24  160s
+tiny_dino_vits8_er_ace_int4_B1536500_sh0_code_s64.json: FAA(heldout) 62.98  a=0 cap=7945  169s
+tiny_dino_vits8_er_ace_int4_B1536500_sh25_code_s64.json: FAA(heldout) 62.89  a=49 cap=5985  F1 32.73  169s
+tiny_dino_vits8_er_ace_int4_B6146000_sh0_code_s64.json: FAA(heldout) 63.99  a=0 cap=31828  169s
+tiny_dino_vits8_er_ace_int4_B6146000_sh25_code_s64.json: FAA(heldout) 64.24  a=199 cap=23868  F1 50.50  168s

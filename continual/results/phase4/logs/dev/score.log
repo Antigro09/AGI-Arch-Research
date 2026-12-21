@@ -1,0 +1,4 @@
+/Users/anthonycavero/Documents/Research/AGI/.local-cop2l-tiny/code/bound/bound_kl.py:12: SyntaxWarning: invalid escape sequence '\ '
+  complement_error: Error on the complement set (S_i \ (C_i \cup C^B_i))
+/Users/anthonycavero/Documents/Research/AGI/.local-cop2l-tiny/code/bound/bound_kl.py:38: SyntaxWarning: invalid escape sequence '\ '
+  complement_error: Error on the complement set (S_i \ (C_i \cup C^B_i))

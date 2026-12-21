@@ -1,0 +1,20 @@
+c100_dino_vits8_er_ace_int4_B1536500_sh25_code_s40.json: FAA(heldout) 77.73  a=199 cap=5955  F1 66.34  146s
+c100_dino_vits8_er_ace_int4_B1536500_sh0_code_s40.json: FAA(heldout) 78.33  a=0 cap=7945  147s
+c100_dino_vits8_er_ace_int4_B6146000_sh25_code_s40.json: FAA(heldout) 79.29  a=450 cap=27328  F1 72.92  147s
+c100_dino_vits8_er_ace_int4_B6146000_sh0_code_s40.json: FAA(heldout) 79.49  a=0 cap=31828  148s
+c100_dino_vits8_er_ace_int4_B1536500_sh0_code_s41.json: FAA(heldout) 78.42  a=0 cap=7945  153s
+c100_dino_vits8_er_ace_int4_B1536500_sh25_code_s41.json: FAA(heldout) 78.16  a=199 cap=5955  F1 69.38  154s
+c100_dino_vits8_er_ace_int4_B6146000_sh25_code_s41.json: FAA(heldout) 79.38  a=450 cap=27328  F1 72.81  154s
+c100_dino_vits8_er_ace_int4_B6146000_sh0_code_s41.json: FAA(heldout) 79.62  a=0 cap=31828  154s
+c100_dino_vits8_er_ace_int4_B1536500_sh0_code_s42.json: FAA(heldout) 78.18  a=0 cap=7945  144s
+c100_dino_vits8_er_ace_int4_B1536500_sh25_code_s42.json: FAA(heldout) 78.00  a=199 cap=5955  F1 67.42  144s
+c100_dino_vits8_er_ace_int4_B6146000_sh25_code_s42.json: FAA(heldout) 79.47  a=450 cap=27328  F1 73.07  145s
+c100_dino_vits8_er_ace_int4_B6146000_sh0_code_s42.json: FAA(heldout) 79.58  a=0 cap=31828  146s
+c100_dino_vits8_er_ace_int4_B1536500_sh0_code_s43.json: FAA(heldout) 77.84  a=0 cap=7945  144s
+c100_dino_vits8_er_ace_int4_B1536500_sh25_code_s43.json: FAA(heldout) 77.64  a=199 cap=5955  F1 67.27  144s
+c100_dino_vits8_er_ace_int4_B6146000_sh0_code_s43.json: FAA(heldout) 79.49  a=0 cap=31828  145s
+c100_dino_vits8_er_ace_int4_B6146000_sh25_code_s43.json: FAA(heldout) 79.04  a=450 cap=27328  F1 72.75  144s
+c100_dino_vits8_er_ace_int4_B1536500_sh0_code_s44.json: FAA(heldout) 78.27  a=0 cap=7945  137s
+c100_dino_vits8_er_ace_int4_B1536500_sh25_code_s44.json: FAA(heldout) 77.13  a=199 cap=5955  F1 67.20  137s
+c100_dino_vits8_er_ace_int4_B6146000_sh0_code_s44.json: FAA(heldout) 79.56  a=0 cap=31828  137s
+c100_dino_vits8_er_ace_int4_B6146000_sh25_code_s44.json: FAA(heldout) 78.96  a=450 cap=27328  F1 72.83  137s
