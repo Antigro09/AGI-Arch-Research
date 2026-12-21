@@ -18,3 +18,6 @@ __pycache__/
 .local-cop2l/
 .venv-cop2l/
 .local-cop2l-tiny/
+# Phase 5: PSMU authors code (MIT, pinned clone) and its environment
+.local-psmu/
+.venv-psmu/
