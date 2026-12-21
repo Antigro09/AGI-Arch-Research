@@ -1,0 +1,24 @@
+2026-12-18 16:38:13 dev queue started at 6e3ba9a7116795e005229ddaacfb4905826888cc, control 1
+2026-12-18 16:39:33 features done
+2026-12-18 16:49:43 C0 dino seed 60 exit 0
+2026-12-18 16:49:44 C0 dino seed 63 exit 0
+2026-12-18 16:49:50 C0 dino seed 61 exit 0
+2026-12-18 16:50:11 C0 dino seed 62 exit 0
+2026-12-18 16:57:37 C1 dino seed 60 exit 0
+2026-12-18 16:57:44 C1 dino seed 61 exit 0
+2026-12-18 16:58:04 C1 dino seed 62 exit 0
+2026-12-18 16:59:13 C0 dino seed 64 exit 0
+2026-12-18 17:04:56 C1 dino seed 63 exit 0
+2026-12-18 17:04:56 C1 dino seed 64 exit 0
+2026-12-18 17:22:02 C1 places365 seed 60 exit 0
+2026-12-18 17:25:34 C1 places365 seed 61 exit 0
+2026-12-18 17:25:46 C0 places365 seed 60 exit 0
+2026-12-18 17:32:12 C0 places365 seed 61 exit 0
+2026-12-18 17:46:51 C1 places365 seed 62 exit 0
+2026-12-18 17:47:22 C0 places365 seed 62 exit 0
+2026-12-18 17:50:50 C0 places365 seed 63 exit 0
+2026-12-18 17:55:19 C1 places365 seed 63 exit 0
+2026-12-18 18:05:51 C1 places365 seed 64 exit 0
+2026-12-18 18:07:17 C0 places365 seed 64 exit 0
+2026-12-18 18:07:17 E and C dev runs done
+2026-12-18 18:07:18 gate G-R did not pass; stopping before thresholds

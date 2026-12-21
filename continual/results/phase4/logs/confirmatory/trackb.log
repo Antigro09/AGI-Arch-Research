@@ -1,0 +1,80 @@
+tiny_dino_vits8_er_ace_int4_B1536500_sh0_code_s600.json: FAA(heldout) 63.72  a=0 cap=7945  176s
+tiny_dino_vits8_er_ace_int4_B1536500_sh25_code_s600.json: FAA(heldout) 63.41  a=49 cap=5985  F1 36.08  177s
+tiny_dino_vits8_er_ace_int4_B6146000_sh0_code_s600.json: FAA(heldout) 64.91  a=0 cap=31828  177s
+tiny_dino_vits8_er_ace_int4_B6146000_sh25_code_s600.json: FAA(heldout) 64.38  a=199 cap=23868  F1 50.58  177s
+tiny_dino_vits8_er_ace_int4_B1536500_sh0_code_s601.json: FAA(heldout) 63.30  a=0 cap=7945  185s
+tiny_dino_vits8_er_ace_int4_B1536500_sh25_code_s601.json: FAA(heldout) 62.64  a=49 cap=5985  F1 36.02  185s
+tiny_dino_vits8_er_ace_int4_B6146000_sh0_code_s601.json: FAA(heldout) 65.01  a=0 cap=31828  186s
+tiny_dino_vits8_er_ace_int4_B6146000_sh25_code_s601.json: FAA(heldout) 64.79  a=199 cap=23868  F1 50.95  186s
+tiny_dino_vits8_er_ace_int4_B1536500_sh0_code_s602.json: FAA(heldout) 63.41  a=0 cap=7945  189s
+tiny_dino_vits8_er_ace_int4_B1536500_sh25_code_s602.json: FAA(heldout) 63.23  a=49 cap=5985  F1 35.27  189s
+tiny_dino_vits8_er_ace_int4_B6146000_sh0_code_s602.json: FAA(heldout) 64.91  a=0 cap=31828  190s
+tiny_dino_vits8_er_ace_int4_B6146000_sh25_code_s602.json: FAA(heldout) 63.87  a=199 cap=23868  F1 50.36  189s
+tiny_dino_vits8_er_ace_int4_B1536500_sh0_code_s603.json: FAA(heldout) 63.80  a=0 cap=7945  188s
+tiny_dino_vits8_er_ace_int4_B1536500_sh25_code_s603.json: FAA(heldout) 62.98  a=49 cap=5985  F1 34.80  188s
+tiny_dino_vits8_er_ace_int4_B6146000_sh0_code_s603.json: FAA(heldout) 64.95  a=0 cap=31828  190s
+tiny_dino_vits8_er_ace_int4_B6146000_sh25_code_s603.json: FAA(heldout) 64.22  a=199 cap=23868  F1 50.62  188s
+tiny_dino_vits8_er_ace_int4_B1536500_sh0_code_s604.json: FAA(heldout) 63.44  a=0 cap=7945  189s
+tiny_dino_vits8_er_ace_int4_B1536500_sh25_code_s604.json: FAA(heldout) 63.30  a=49 cap=5985  F1 35.23  189s
+tiny_dino_vits8_er_ace_int4_B6146000_sh0_code_s604.json: FAA(heldout) 64.20  a=0 cap=31828  191s
+tiny_dino_vits8_er_ace_int4_B6146000_sh25_code_s604.json: FAA(heldout) 64.53  a=199 cap=23868  F1 51.23  190s
+tiny_dino_vits8_er_ace_int4_B1536500_sh0_code_s605.json: FAA(heldout) 63.41  a=0 cap=7945  189s
+tiny_dino_vits8_er_ace_int4_B1536500_sh25_code_s605.json: FAA(heldout) 63.57  a=49 cap=5985  F1 34.08  189s
+tiny_dino_vits8_er_ace_int4_B6146000_sh0_code_s605.json: FAA(heldout) 64.44  a=0 cap=31828  190s
+tiny_dino_vits8_er_ace_int4_B6146000_sh25_code_s605.json: FAA(heldout) 64.45  a=199 cap=23868  F1 50.29  189s
+tiny_dino_vits8_er_ace_int4_B1536500_sh0_code_s606.json: FAA(heldout) 64.12  a=0 cap=7945  188s
+tiny_dino_vits8_er_ace_int4_B1536500_sh25_code_s606.json: FAA(heldout) 62.81  a=49 cap=5985  F1 34.05  189s
+tiny_dino_vits8_er_ace_int4_B6146000_sh0_code_s606.json: FAA(heldout) 64.70  a=0 cap=31828  191s
+tiny_dino_vits8_er_ace_int4_B6146000_sh25_code_s606.json: FAA(heldout) 64.49  a=199 cap=23868  F1 50.24  190s
+tiny_dino_vits8_er_ace_int4_B1536500_sh0_code_s607.json: FAA(heldout) 63.70  a=0 cap=7945  192s
+tiny_dino_vits8_er_ace_int4_B1536500_sh25_code_s607.json: FAA(heldout) 63.46  a=49 cap=5985  F1 35.50  192s
+tiny_dino_vits8_er_ace_int4_B6146000_sh0_code_s607.json: FAA(heldout) 64.85  a=0 cap=31828  193s
+tiny_dino_vits8_er_ace_int4_B6146000_sh25_code_s607.json: FAA(heldout) 64.41  a=199 cap=23868  F1 50.38  193s
+tiny_dino_vits8_er_ace_int4_B1536500_sh0_code_s608.json: FAA(heldout) 63.92  a=0 cap=7945  186s
+tiny_dino_vits8_er_ace_int4_B1536500_sh25_code_s608.json: FAA(heldout) 63.06  a=49 cap=5985  F1 35.30  187s
+tiny_dino_vits8_er_ace_int4_B6146000_sh0_code_s608.json: FAA(heldout) 64.71  a=0 cap=31828  188s
+tiny_dino_vits8_er_ace_int4_B6146000_sh25_code_s608.json: FAA(heldout) 64.48  a=199 cap=23868  F1 50.97  187s
+tiny_dino_vits8_er_ace_int4_B1536500_sh0_code_s609.json: FAA(heldout) 62.80  a=0 cap=7945  184s
+tiny_dino_vits8_er_ace_int4_B1536500_sh25_code_s609.json: FAA(heldout) 62.82  a=49 cap=5985  F1 35.64  184s
+tiny_dino_vits8_er_ace_int4_B6146000_sh0_code_s609.json: FAA(heldout) 64.37  a=0 cap=31828  187s
+tiny_dino_vits8_er_ace_int4_B6146000_sh25_code_s609.json: FAA(heldout) 64.67  a=199 cap=23868  F1 50.84  187s
+tiny_dino_vits8_er_ace_int4_B1536500_sh0_code_s610.json: FAA(heldout) 63.91  a=0 cap=7945  194s
+tiny_dino_vits8_er_ace_int4_B1536500_sh25_code_s610.json: FAA(heldout) 63.06  a=49 cap=5985  F1 34.30  194s
+tiny_dino_vits8_er_ace_int4_B6146000_sh0_code_s610.json: FAA(heldout) 64.95  a=0 cap=31828  194s
+tiny_dino_vits8_er_ace_int4_B6146000_sh25_code_s610.json: FAA(heldout) 64.66  a=199 cap=23868  F1 51.05  195s
+tiny_dino_vits8_er_ace_int4_B1536500_sh0_code_s611.json: FAA(heldout) 63.20  a=0 cap=7945  191s
+tiny_dino_vits8_er_ace_int4_B1536500_sh25_code_s611.json: FAA(heldout) 63.24  a=49 cap=5985  F1 36.10  191s
+tiny_dino_vits8_er_ace_int4_B6146000_sh0_code_s611.json: FAA(heldout) 64.30  a=0 cap=31828  192s
+tiny_dino_vits8_er_ace_int4_B6146000_sh25_code_s611.json: FAA(heldout) 64.61  a=199 cap=23868  F1 51.07  192s
+tiny_dino_vits8_er_ace_int4_B1536500_sh0_code_s612.json: FAA(heldout) 62.53  a=0 cap=7945  189s
+tiny_dino_vits8_er_ace_int4_B1536500_sh25_code_s612.json: FAA(heldout) 62.99  a=49 cap=5985  F1 33.62  189s
+tiny_dino_vits8_er_ace_int4_B6146000_sh0_code_s612.json: FAA(heldout) 64.30  a=0 cap=31828  189s
+tiny_dino_vits8_er_ace_int4_B6146000_sh25_code_s612.json: FAA(heldout) 64.42  a=199 cap=23868  F1 50.57  190s
+tiny_dino_vits8_er_ace_int4_B1536500_sh0_code_s613.json: FAA(heldout) 63.19  a=0 cap=7945  196s
+tiny_dino_vits8_er_ace_int4_B1536500_sh25_code_s613.json: FAA(heldout) 64.08  a=49 cap=5985  F1 36.17  197s
+tiny_dino_vits8_er_ace_int4_B6146000_sh0_code_s613.json: FAA(heldout) 64.48  a=0 cap=31828  199s
+tiny_dino_vits8_er_ace_int4_B6146000_sh25_code_s613.json: FAA(heldout) 64.48  a=199 cap=23868  F1 50.82  198s
+tiny_dino_vits8_er_ace_int4_B1536500_sh0_code_s614.json: FAA(heldout) 63.23  a=0 cap=7945  195s
+tiny_dino_vits8_er_ace_int4_B1536500_sh25_code_s614.json: FAA(heldout) 63.01  a=49 cap=5985  F1 35.53  195s
+tiny_dino_vits8_er_ace_int4_B6146000_sh0_code_s614.json: FAA(heldout) 65.00  a=0 cap=31828  195s
+tiny_dino_vits8_er_ace_int4_B6146000_sh25_code_s614.json: FAA(heldout) 64.37  a=199 cap=23868  F1 50.57  195s
+tiny_dino_vits8_er_ace_int4_B1536500_sh0_code_s615.json: FAA(heldout) 63.84  a=0 cap=7945  194s
+tiny_dino_vits8_er_ace_int4_B1536500_sh25_code_s615.json: FAA(heldout) 62.95  a=49 cap=5985  F1 33.80  193s
+tiny_dino_vits8_er_ace_int4_B6146000_sh0_code_s615.json: FAA(heldout) 64.79  a=0 cap=31828  195s
+tiny_dino_vits8_er_ace_int4_B6146000_sh25_code_s615.json: FAA(heldout) 64.34  a=199 cap=23868  F1 50.63  195s
+tiny_dino_vits8_er_ace_int4_B1536500_sh0_code_s616.json: FAA(heldout) 63.30  a=0 cap=7945  193s
+tiny_dino_vits8_er_ace_int4_B1536500_sh25_code_s616.json: FAA(heldout) 63.58  a=49 cap=5985  F1 37.51  192s
+tiny_dino_vits8_er_ace_int4_B6146000_sh0_code_s616.json: FAA(heldout) 65.07  a=0 cap=31828  193s
+tiny_dino_vits8_er_ace_int4_B6146000_sh25_code_s616.json: FAA(heldout) 64.31  a=199 cap=23868  F1 50.65  195s
+tiny_dino_vits8_er_ace_int4_B1536500_sh0_code_s617.json: FAA(heldout) 63.07  a=0 cap=7945  197s
+tiny_dino_vits8_er_ace_int4_B1536500_sh25_code_s617.json: FAA(heldout) 63.30  a=49 cap=5985  F1 36.37  198s
+tiny_dino_vits8_er_ace_int4_B6146000_sh0_code_s617.json: FAA(heldout) 65.01  a=0 cap=31828  198s
+tiny_dino_vits8_er_ace_int4_B6146000_sh25_code_s617.json: FAA(heldout) 63.94  a=199 cap=23868  F1 50.07  199s
+tiny_dino_vits8_er_ace_int4_B1536500_sh0_code_s618.json: FAA(heldout) 63.73  a=0 cap=7945  188s
+tiny_dino_vits8_er_ace_int4_B1536500_sh25_code_s618.json: FAA(heldout) 63.62  a=49 cap=5985  F1 36.80  187s
+tiny_dino_vits8_er_ace_int4_B6146000_sh0_code_s618.json: FAA(heldout) 65.01  a=0 cap=31828  186s
+tiny_dino_vits8_er_ace_int4_B6146000_sh25_code_s618.json: FAA(heldout) 64.73  a=199 cap=23868  F1 50.74  186s
+tiny_dino_vits8_er_ace_int4_B1536500_sh0_code_s619.json: FAA(heldout) 63.67  a=0 cap=7945  182s
+tiny_dino_vits8_er_ace_int4_B1536500_sh25_code_s619.json: FAA(heldout) 62.66  a=49 cap=5985  F1 34.73  182s
+tiny_dino_vits8_er_ace_int4_B6146000_sh0_code_s619.json: FAA(heldout) 64.74  a=0 cap=31828  181s
+tiny_dino_vits8_er_ace_int4_B6146000_sh25_code_s619.json: FAA(heldout) 64.35  a=199 cap=23868  F1 50.79  174s
