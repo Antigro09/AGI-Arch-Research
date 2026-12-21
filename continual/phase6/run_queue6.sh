@@ -40,8 +40,10 @@ work() {
 
 say "$STAGE queue started at $(git rev-parse HEAD)"
 if [[ $STAGE == tune ]]; then
-  for s in 85 86 87; do $VPY $P6/tune6.py --list P1 | sed "s/^/P1 $s /"; done | work
-  for s in 85 86 87; do $VPY $P6/tune6.py --list P2 --p1 $OUT | sed "s/^/P2 $s /"; done | work
+  for s in 85 86 87; do $VPY $P6/tune6.py --list P1 --res $OUT | sed "s/^/P1 $s /"; done | work
+  for s in 85 86 87; do $VPY $P6/tune6.py --list P2 --res $OUT | sed "s/^/P2 $s /"; done | work
+  for arm in P1 P2; do for s in 85 86 87; do
+    $VPY $P6/tune6.py --list $arm --edge --res $OUT | sed "s/^/$arm $s /"; done; done | work
   $VPY $P6/tune6.py --pick --res $OUT > $OUT/TUNE_RANKING.json 2>> $LOG/score.log
 else
   if [[ $STAGE == dev ]]; then seeds=({80..84}); else seeds=({800..819}); fi

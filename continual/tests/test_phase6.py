@@ -61,6 +61,26 @@ def test_grids_start_with_the_released_setting():
     assert moved[0] == p2[0] and len(moved) == 37 and all(h["epochs"] == 20 for h in moved[1:])
 
 
+def test_edges_and_pick(tmp_path):
+    def put(arm, hp, f1):
+        for s in C.TUNE_SEEDS:
+            n = len(list(tmp_path.iterdir()))
+            C.write_json(str(tmp_path / f"{arm}_s{s}_{n}.json"), {"hp": hp, "seed": s, "F1": f1})
+
+    for hp in tune6.grid_p1():
+        put("P1", hp, 7.0 if hp == {"inc": 0.1, "lr": 0.02, "epochs": 20} else 5.0)
+    res = str(tmp_path)
+    e1 = tune6.edge("P1", tune6.ranking(res, "P1", tune6.grid(res, "P1"))[0][1])
+    assert [h["inc"] for h in e1] == [0.05, 0.02] and all(h["epochs"] == 20 for h in e1)
+    with pytest.raises(SystemExit):
+        tune6.final(res, "P1")  # edge runs missing
+    put("P1", e1[0], 8.0)
+    put("P1", e1[1], 6.0)
+    assert tune6.final(res, "P1")[0][1] == e1[0]
+    assert len(tune6.grid(res, "P2")) == 37
+    assert tune6.edge("P2", {"inc": 0.2}) == [] and len(tune6.edge("P2", {"inc": 0.35, "carve": 0})) == 4
+
+
 def test_verdict():
     s = {"diff1": {"mean": 5.0}, "diff2": {"mean": 9.9}, **{a: {"validity_runs": 3} for a in score6.CLAIM_ARMS}}
     lock = {"t1": 5.0, "t2": 10.0, "K1_claimed": True, "K2_claimed": True}

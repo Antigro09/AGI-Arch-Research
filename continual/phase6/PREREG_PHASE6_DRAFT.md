@@ -84,6 +84,11 @@ listed first, which starts with the released one.
   exact released P2 setting (5 epochs) out of the grid. It is added as a 37th candidate, listed
   first. When this was written, P1's grid was done and 9 P2 runs had been seen, all seed 85 with
   the released buffer policy. The change can only help PSMU.
+- **Second amendment, 2026-12-21, during tuning: grid edges.** If a grid's winner sits on its outer
+  allowance, the search goes further on that side with the winner's other settings: P1 at 0.1 adds
+  0.05 and 0.02; P2 at 0.35 adds 0.6 and 1.0 (constraint off), each with buffered images held out
+  or not. These join the ranking. When this was written, P1's winner was known to be at 0.1 and
+  P2's seed-85 winner at 0.35 (reuse policy, F1 44.3). It can only help PSMU on the tuning seeds.
 
 The choice is written to `psmu_config.json` and committed before dev. If a setting crashes, it is
 recorded, and any change to the grid is written here before dev.

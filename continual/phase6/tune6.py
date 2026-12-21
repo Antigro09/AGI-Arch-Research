@@ -2,7 +2,8 @@
 publish no CIFAR-100 settings. Our arms take PSMU's CIFAR recipe as released.
 
     python tune6.py --list P1                      one json setting per line
-    python tune6.py --list P2 --p1 <tune dir>      P2 inherits P1's choice (see grid_p2)
+    python tune6.py --list P2 --res <tune dir>     P2 inherits P1's choice (see grid_p2)
+    python tune6.py --list P2 --edge --res <dir>   extra settings if the winner is on the grid's edge
     python tune6.py --pick --res <tune dir>        writes psmu_config.json and prints the ranking
 
 Rule: the setting with the highest mean F1 over seeds 85-87; a tie goes to the earlier setting in
@@ -38,6 +39,25 @@ def grid_p2(p1: dict) -> list[dict]:
     return grid if P2_RELEASED in grid else [P2_RELEASED] + grid
 
 
+def edge(arm: str, best: dict) -> list[dict]:
+    """Extra settings when the grid's winner sits on the outer allowance of its grid. 1.0 turns
+    P2's accuracy constraint off, so that side has nothing further to try."""
+    if arm == "P1" and best["inc"] == 0.1:
+        return [{**best, "inc": i} for i in (0.05, 0.02)]
+    if arm == "P2" and best["inc"] == 0.35:
+        return [{**best, "inc": i, "carve": c} for i in (0.6, 1.0) for c in (1, 0)]
+    return []
+
+
+def grid(res: str, arm: str) -> list[dict]:
+    return grid_p1() if arm == "P1" else grid_p2(ranking(res, "P1", grid_p1())[0][1])
+
+
+def final(res: str, arm: str) -> list[tuple[float, dict]]:
+    g = grid(res, arm)
+    return ranking(res, arm, g + edge(arm, ranking(res, arm, g)[0][1]))
+
+
 def ranking(res: str, arm: str, grid: list[dict]) -> list[tuple[float, dict]]:
     recs = {}
     for f in os.listdir(res):
@@ -57,17 +77,17 @@ def ranking(res: str, arm: str, grid: list[dict]) -> list[tuple[float, dict]]:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--list", choices=["P1", "P2"])
-    ap.add_argument("--p1")
+    ap.add_argument("--edge", action="store_true", help="list the edge settings instead of the grid")
     ap.add_argument("--pick", action="store_true")
     ap.add_argument("--res")
     a = ap.parse_args()
     if a.list:
-        g = grid_p1() if a.list == "P1" else grid_p2(ranking(a.p1, "P1", grid_p1())[0][1])
+        g = grid(a.res, a.list)
+        g = edge(a.list, ranking(a.res, a.list, g)[0][1]) if a.edge else g
         for hp in g:
             print(json.dumps(hp, separators=(",", ":")))
     elif a.pick:
-        r1 = ranking(a.res, "P1", grid_p1())
-        r2 = ranking(a.res, "P2", grid_p2(r1[0][1]))
+        r1, r2 = final(a.res, "P1"), final(a.res, "P2")
         C.write_json(C.PSMU_CONFIG, {"P1": r1[0][1], "P2": r2[0][1]})
         print(json.dumps({"P1": r1, "P2": r2}, indent=1))
 
