@@ -1,0 +1,124 @@
+{
+ "certificates": {
+  "0": {
+   "selected_box": 1,
+   "n_boxes": 10,
+   "correct": 2279,
+   "n": 2339,
+   "insample_cert": 0.9825000166893005,
+   "max_param_outside_box": 0.0,
+   "floor": 0.9660153449356824
+  },
+  "1": {
+   "selected_box": 9,
+   "n_boxes": 10,
+   "correct": 17,
+   "n": 2214,
+   "insample_cert": 0.014999999664723873,
+   "max_param_outside_box": 0.0,
+   "floor": 0.004126414913589602
+  },
+  "2": {
+   "selected_box": 0,
+   "n_boxes": 1,
+   "correct": 0,
+   "n": 2441,
+   "insample_cert": 0.0,
+   "max_param_outside_box": 0.0,
+   "floor": 0.0
+  },
+  "3": {
+   "selected_box": 0,
+   "n_boxes": 1,
+   "correct": 0,
+   "n": 2470,
+   "insample_cert": 0.0,
+   "max_param_outside_box": 0.0,
+   "floor": 0.0
+  }
+ },
+ "final_floors": [
+  0.9660153449356824,
+  0.004126414913589602,
+  0.0,
+  0.0,
+  null
+ ],
+ "acc_matrix_test": [
+  [
+   0.998,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.9944,
+   0.063,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.9959,
+   0.0368,
+   0.001,
+   0.0,
+   0.0
+  ],
+  [
+   0.9959,
+   0.0368,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.9954,
+   0.0368,
+   0.0,
+   0.0,
+   0.0
+  ]
+ ],
+ "status": "ok",
+ "bytes": {
+  "box": 49432,
+  "stored_images": 0
+ },
+ "delta_each": 0.0125,
+ "released_style_cert_mean_old": 24.93750040885061,
+ "arm": "P1",
+ "seed": 711,
+ "smoke": false,
+ "task_labels": [
+  [
+   6,
+   9
+  ],
+  [
+   4,
+   5
+  ],
+  [
+   2,
+   3
+  ],
+  [
+   0,
+   7
+  ],
+  [
+   1,
+   8
+  ]
+ ],
+ "F1": 24.253543996231798,
+ "final_old_acc_test": 25.805,
+ "final_mean_acc_test": 20.644000000000002,
+ "validity_test_violations": 0,
+ "code_sha256": "9b9085ee0d941479e30acab797afe0694150b4ac3dd1c025f79c4ee1af1c106d",
+ "psmu_commit": "1aa3f5a7eed4ca5a6f0accbcf29e11332f6cb802",
+ "torch": "2.7.0",
+ "wall_seconds": 276.8482189178467
+}
