@@ -80,6 +80,10 @@ listed first, which starts with the released one.
   held out of training or not x how the buffer is spent: as released; spread so it lasts to the
   last task; or reused in full at every call (up to 3 per task). The last two are ours and exist to
   help PSMU. Learning rate and epochs come from P1's choice, epochs capped at 20.
+- **Amendment, 2026-12-21, during tuning.** P1's choice moved the epochs to 20, which left the
+  exact released P2 setting (5 epochs) out of the grid. It is added as a 37th candidate, listed
+  first. When this was written, P1's grid was done and 9 P2 runs had been seen, all seed 85 with
+  the released buffer policy. The change can only help PSMU.
 
 The choice is written to `psmu_config.json` and committed before dev. If a setting crashes, it is
 recorded, and any change to the grid is written here before dev.

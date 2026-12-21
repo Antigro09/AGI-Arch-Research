@@ -22,6 +22,10 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import common6 as C  # noqa: E402
 
 
+# The released buffer setting, always a candidate even when P1's choice moves lr or epochs.
+P2_RELEASED = {"inc": 0.2, "target": 0.65, "carve": 1, "policy": "released", "lr": 0.02, "epochs": 5}
+
+
 def grid_p1() -> list[dict]:
     return [{"inc": i, "lr": lr, "epochs": e}
             for i, lr, e in itertools.product((0.2, 0.1, 0.35, 0.6), (0.02, 0.005), (5, 20, 50))]
@@ -29,8 +33,9 @@ def grid_p1() -> list[dict]:
 
 def grid_p2(p1: dict) -> list[dict]:
     """P1's chosen lr and epochs (epochs capped at 20: P2 retrains up to 7 times per task)."""
-    return [{"inc": i, "target": t, "carve": c, "policy": p, "lr": p1["lr"], "epochs": min(20, p1["epochs"])}
+    grid = [{"inc": i, "target": t, "carve": c, "policy": p, "lr": p1["lr"], "epochs": min(20, p1["epochs"])}
             for p, i, t, c in itertools.product(("released", "spread", "reuse"), (0.2, 0.1, 0.35), (0.65, 0.8), (1, 0))]
+    return grid if P2_RELEASED in grid else [P2_RELEASED] + grid
 
 
 def ranking(res: str, arm: str, grid: list[dict]) -> list[tuple[float, dict]]:

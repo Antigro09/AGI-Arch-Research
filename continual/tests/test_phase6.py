@@ -57,6 +57,8 @@ def test_grids_start_with_the_released_setting():
     p2 = tune6.grid_p2(p1[0])
     assert p2[0] == {"inc": 0.2, "target": 0.65, "carve": 1, "policy": "released", "lr": 0.02, "epochs": 5}
     assert len(p2) == 36
+    moved = tune6.grid_p2({"inc": 0.1, "lr": 0.02, "epochs": 20})
+    assert moved[0] == p2[0] and len(moved) == 37 and all(h["epochs"] == 20 for h in moved[1:])
 
 
 def test_verdict():
